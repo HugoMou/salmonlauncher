@@ -47,6 +47,7 @@ public static class PageCatalog
         ["tools.diag"] = new("tools.diag", "崩溃诊断", "崩溃报告解析、特征匹配与修复建议。", typeof(SL.App.Pages.CrashDiagPage)),
         ["tools.log"] = new("tools.log", "应用日志", "尾部读取、关键词过滤与日志目录直达。", typeof(SL.App.Pages.AppLogPage)),
         ["tools.java"] = new("tools.java", "Java 运行环境", "扫描本机 Java、指定默认运行时与一键下载缺失版本。", typeof(SL.App.Pages.JavaPage)),
+        ["tools.stats"] = new("tools.stats", "运行统计", "每个实例的磁盘占用分解、游玩时长、会话次数与日志健康度。", typeof(SL.App.Pages.StatsPage)),
         ["tools.backups"] = new("tools.backups", "备份中心", "把实例打包成归档，出问题随时回滚；支持整包、存档、模组、配置四种范围。", typeof(SL.App.Pages.BackupsPage)),
         ["inst.overview"] = new("inst.overview", "实例概览", "实例信息、模组与存档计数、快捷启动与维护入口。", typeof(SL.App.Pages.InstanceOverviewPage)),
         ["inst.mods"] = new("inst.mods", "模组管理", "启停(改 .disabled 后缀)、删除与从本地导入。", typeof(SL.App.Pages.InstanceModsPage)),
@@ -102,6 +103,7 @@ public static class NavGroups
             new("tools.log", "应用日志", "\uE8A5"),
             new("tools.backups", "备份中心", "\uE7B8"),
             new("tools.java", "Java 环境", "\uE943"),
+            new("tools.stats", "运行统计", "\uE9D9"),
             new("tools.features", "功能中心", "\uE8B9"),
         ]),
         new("设置", [

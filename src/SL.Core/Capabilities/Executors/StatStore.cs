@@ -27,7 +27,7 @@ namespace SL.Core.Capabilities.Executors;
 /// <param name="End">最后一条带时间戳的行</param>
 /// <param name="Markers">命中启动标记的行数</param>
 /// <param name="SizeBytes">日志体积</param>
-internal sealed record LogSession(string File, DateTimeOffset Start, DateTimeOffset End, int Markers, long SizeBytes)
+public sealed record LogSession(string File, DateTimeOffset Start, DateTimeOffset End, int Markers, long SizeBytes)
 {
     /// <summary>这段会话的时长（异常值按 0 / 12 小时截断）。</summary>
     public TimeSpan Duration
@@ -49,7 +49,7 @@ internal sealed record LogSession(string File, DateTimeOffset Start, DateTimeOff
 /// <param name="Config">config 目录体积</param>
 /// <param name="Logs">logs 目录体积</param>
 /// <param name="Backups">实例内 backups 目录体积</param>
-internal sealed record InstanceSizes(long Total, long Mods, long Saves, long Config, long Logs, long Backups);
+public sealed record InstanceSizes(long Total, long Mods, long Saves, long Config, long Logs, long Backups);
 
 /// <summary>一个资源文件的统计项（模组、资源包、光影包共用）。</summary>
 /// <param name="Name">文件名</param>
@@ -57,13 +57,13 @@ internal sealed record InstanceSizes(long Total, long Mods, long Saves, long Con
 /// <param name="Enabled">是否启用（没有 .disabled 后缀）</param>
 /// <param name="ModifiedAt">最后修改时间</param>
 /// <param name="Scope">所属范围：mods / resourcepacks / shaderpacks</param>
-internal sealed record AssetStat(string Name, long SizeBytes, bool Enabled, DateTimeOffset ModifiedAt, string Scope);
+public sealed record AssetStat(string Name, long SizeBytes, bool Enabled, DateTimeOffset ModifiedAt, string Scope);
 
 /// <summary>
 /// 统计取数层：一切数字都来自真实磁盘与实例日志，不读取演示数据。
 /// 负责实例体积、模组清单、日志会话解析与健康评分，导出与快照落在 数据目录/stats。
 /// </summary>
-internal static class StatStore
+public static class StatStore
 {
     /// <summary>统计数据根目录（导出与快照）。</summary>
     public static string StatsRoot => Path.Combine(Boot.Runtime.Root, "stats");
