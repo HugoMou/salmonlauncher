@@ -13,6 +13,8 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using SL.App.Localization;
+
 namespace SL.App.Capabilities;
 
 /// <summary>
@@ -69,7 +71,7 @@ public static class CapabilityGroups
 
     /// <summary>分组中文名；未知分组回退为英文 id。</summary>
     public static string NameOf(string group)
-        => ByGroup.TryGetValue(group, out var info) ? info.Name : group;
+        => Loc.T(ByGroup.TryGetValue(group, out var info) ? info.Name : group);
 
     /// <summary>分组图标（Segoe MDL2 Assets 码点）。</summary>
     public static string GlyphOf(string group)

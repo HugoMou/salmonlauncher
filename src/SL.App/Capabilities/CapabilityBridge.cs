@@ -98,12 +98,83 @@ public static class CapabilityBridge
 
         var result = await Pipeline.InvokeAsync(descriptor.Id, args, dryRun).ConfigureAwait(true);
 
+        if (result.Ok && !dryRun)
+            RememberRecent(descriptor.Id);
+
         if (result.Ok)
             AppServices.Notify.Publish(NotifyKind.Success, result.Message);
         else
             AppServices.Notify.Publish(NotifyKind.Warning, result.Message);
 
         return result;
+    }
+
+    /// <summary>「最近执行」最多保留的条数。</summary>
+    public const int MaxRecent = 12;
+
+    /// <summary>把执行成功的能力记进「最近执行」（新的在前，重复的提到最前）。</summary>
+    private static void RememberRecent(string abilityId)
+    {
+        try
+        {
+            var settings = AppServices.Settings;
+            if (settings is null)
+                return;
+
+            settings.Update(c =>
+            {
+                c.RecentAbilities.RemoveAll(id => string.Equals(id, abilityId, StringComparison.OrdinalIgnoreCase));
+                c.RecentAbilities.Insert(0, abilityId);
+
+                while (c.RecentAbilities.Count > MaxRecent)
+                    c.RecentAbilities.RemoveAt(c.RecentAbilities.Count - 1);
+            });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "记录最近执行失败:" + ex.Message);
+        }
+    }
+
+    /// <summary>按记录顺序返回「最近执行」里仍然存在的能力（已被移除的 id 会被跳过）。</summary>
+    public static IReadOnlyList<CapabilityDescriptor> RecentAbilities()
+    {
+        try
+        {
+            var ids = AppServices.Settings?.Current?.RecentAbilities;
+            if (ids is null || ids.Count == 0)
+                return [];
+
+            var registry = Registry;
+            var list = new List<CapabilityDescriptor>(ids.Count);
+
+            foreach (var id in ids)
+            {
+                var descriptor = registry.Find(id);
+                if (descriptor is not null && !list.Any(d => d.Id == descriptor.Id))
+                    list.Add(descriptor);
+            }
+
+            return list;
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "读取最近执行失败:" + ex.Message);
+            return [];
+        }
+    }
+
+    /// <summary>清空「最近执行」记录。</summary>
+    public static void ClearRecent()
+    {
+        try
+        {
+            AppServices.Settings?.Update(c => c.RecentAbilities.Clear());
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "清空最近执行失败:" + ex.Message);
+        }
     }
 
     /// <summary>撤销最近一步可撤销操作。</summary>

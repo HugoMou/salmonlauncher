@@ -85,8 +85,17 @@ public class AppSettings
     /// <summary>Currently selected instance, shared across pages</summary>
     public string? ActiveInstanceId { get; set; }
 
-    /// <summary>Use Windows 11 Mica window backdrop when available; default off (normal solid background).</summary>
-    public bool UseMicaBackdrop { get; set; } = false;
+    /// <summary>Currently selected account ("msa:&lt;uuid&gt;" / "offline:&lt;name&gt;"); empty means none</summary>
+    public string? ActiveAccountId { get; set; }
+
+    /// <summary>Card / page transition animations (PCL-style micro interaction); on by default.</summary>
+    public bool EnableCardAnimation { get; set; } = true;
+
+    /// <summary>最近执行过的能力 id（新的在前，最多 12 条）</summary>
+    public List<string> RecentAbilities { get; set; } = [];
+
+    /// <summary>Use Windows 11 Mica window backdrop when available; on by default for the modern look.</summary>
+    public bool UseMicaBackdrop { get; set; } = true;
 }
 
 /// <summary>Read/write entry point for the settings file (atomic persistence).</summary>

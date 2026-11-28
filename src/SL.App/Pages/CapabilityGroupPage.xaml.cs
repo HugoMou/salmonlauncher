@@ -51,7 +51,7 @@ public sealed class GroupAbilityRow
         ? Loc.T("无参数")
         : string.Join(" · ", Descriptor.Params.Select(p => p.Required ? p.Name + "*" : p.Name));
 
-    public string VariantText => Descriptor.VariantCount() + " 变体";
+    public string VariantText => Descriptor.VariantCount() + " " + Loc.T("变体");
 
     public Visibility SafeVisibility => Descriptor.Risk == CapabilityRisk.Safe
         ? Visibility.Visible

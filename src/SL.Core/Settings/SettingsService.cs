@@ -83,7 +83,10 @@ public sealed class SettingsService : ISettingsService
         CheckLauncherUpdateOnStart = s.CheckLauncherUpdateOnStart,
         TermsVersion = s.TermsVersion ?? "",
         ActiveInstanceId = s.ActiveInstanceId ?? "",
+        ActiveAccountId = s.ActiveAccountId ?? "",
+        EnableCardAnimation = s.EnableCardAnimation,
         UseMicaBackdrop = s.UseMicaBackdrop,
+        RecentAbilities = (s.RecentAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(12).ToList(),
     };
 
     private static Data.Settings.AppSettings Map(AppConfig c) => new()
@@ -113,7 +116,10 @@ public sealed class SettingsService : ISettingsService
         CheckLauncherUpdateOnStart = c.CheckLauncherUpdateOnStart,
         TermsVersion = c.TermsVersion,
         ActiveInstanceId = c.ActiveInstanceId,
+        ActiveAccountId = c.ActiveAccountId,
+        EnableCardAnimation = c.EnableCardAnimation,
         UseMicaBackdrop = c.UseMicaBackdrop,
+        RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
     };
 
     private static AppConfig Clone(AppConfig c) => new()
@@ -122,7 +128,6 @@ public sealed class SettingsService : ISettingsService
         TransferConcurrency = c.TransferConcurrency,
         AccountName = c.AccountName,
         AccountType = c.AccountType,
-        ActiveAccountId = c.ActiveAccountId,
         MemoryMb = c.MemoryMb,
         JvmExtraArgs = c.JvmExtraArgs,
         JavaHome = c.JavaHome,
@@ -139,7 +144,10 @@ public sealed class SettingsService : ISettingsService
         CheckLauncherUpdateOnStart = c.CheckLauncherUpdateOnStart,
         TermsVersion = c.TermsVersion,
         ActiveInstanceId = c.ActiveInstanceId,
+        ActiveAccountId = c.ActiveAccountId,
+        EnableCardAnimation = c.EnableCardAnimation,
         UseMicaBackdrop = c.UseMicaBackdrop,
+        RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
     };
 
     private static bool ConfigEquals(AppConfig a, AppConfig b)
@@ -164,5 +172,7 @@ public sealed class SettingsService : ISettingsService
            && a.CheckLauncherUpdateOnStart == b.CheckLauncherUpdateOnStart
            && a.TermsVersion == b.TermsVersion
            && a.ActiveInstanceId == b.ActiveInstanceId
+           && a.ActiveAccountId == b.ActiveAccountId
+           && a.EnableCardAnimation == b.EnableCardAnimation
            && a.UseMicaBackdrop == b.UseMicaBackdrop;
 }

@@ -96,6 +96,9 @@ public sealed class AppConfig
 
     /// <summary>Card / page transition animations (PCL-style micro interaction); on by default.</summary>
     public bool EnableCardAnimation { get; set; } = true;
+
+    /// <summary>最近执行过的能力 id（新的在前，最多 12 条），功能中心据此显示「最近执行」。</summary>
+    public List<string> RecentAbilities { get; set; } = [];
 }
 
 public interface ISettingsService

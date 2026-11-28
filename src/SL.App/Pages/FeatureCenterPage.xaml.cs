@@ -58,7 +58,7 @@ public sealed class AbilityRow
         }
     }
 
-    public string VariantText => Descriptor.VariantCount() + " 变体";
+    public string VariantText => Descriptor.VariantCount() + " " + Loc.T("变体");
 
     public Visibility SafeVisibility => Descriptor.Risk == CapabilityRisk.Safe
         ? Visibility.Visible
@@ -81,7 +81,7 @@ public sealed class GroupCard
         Group = group;
         Name = CapabilityGroups.NameOf(group);
         Glyph = CapabilityGroups.GlyphOf(group);
-        Subtitle = group + " · " + abilities + " 个能力 · " + features + " 个功能点";
+        Subtitle = abilities + " " + Loc.T("个能力") + " · " + features + " " + Loc.T("个功能点");
     }
 
     public string Group { get; }
@@ -97,14 +97,16 @@ public sealed class GroupCard
 public sealed partial class FeatureCenterPage : Page
 {
     private readonly ObservableCollection<AbilityRow> _rows = [];
+    private readonly ObservableCollection<AbilityRow> _recent = [];
     private readonly ObservableCollection<GroupCard> _groups = [];
 
     public FeatureCenterPage()
     {
         InitializeComponent();
         AbilityList.ItemsSource = _rows;
+        RecentList.ItemsSource = _recent;
         GroupList.ItemsSource = _groups;
-        Loaded += (_, _) => Reload();
+        // 首次载入由 OnNavigatedTo 统一驱动，避免首次进入时重复遍历注册表。
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -128,7 +130,36 @@ public sealed partial class FeatureCenterPage : Page
         }
 
         RebuildGroups();
+        RebuildRecent();
         RefreshSearch(SearchBox.Text);
+    }
+
+    /// <summary>「最近执行」只在有记录时出现；记录里已被移除的能力会被跳过。</summary>
+    private void RebuildRecent()
+    {
+        _recent.Clear();
+
+        try
+        {
+            foreach (var descriptor in CapabilityBridge.RecentAbilities())
+                _recent.Add(new AbilityRow(descriptor));
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("FeatureCenter", "读取最近执行失败:" + ex.Message);
+        }
+
+        RecentCard.Visibility = _recent.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        RecentStatusText.Text = _recent.Count == 0
+            ? string.Empty
+            : string.Format(Loc.T("{0} / {1} 项"), _recent.Count, CapabilityBridge.MaxRecent);
+    }
+
+    private void OnClearRecent(object sender, RoutedEventArgs e)
+    {
+        CapabilityBridge.ClearRecent();
+        RebuildRecent();
+        AppServices.Notify.Publish(NotifyKind.Info, Loc.T("已清空最近执行"));
     }
 
     private void RebuildGroups()

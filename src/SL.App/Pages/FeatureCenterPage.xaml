@@ -24,6 +24,78 @@
     xmlns:controls="using:SL.App.Controls"
     Background="{ThemeResource Brush.PageBg}">
 
+    <Page.Resources>
+        <!-- 能力行模板：搜索结果与「最近执行」共用 -->
+        <DataTemplate x:Key="AbilityRowTemplate">
+            <Grid ColumnSpacing="12" Padding="0,7">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border Width="34" Height="34" CornerRadius="9"
+                        Background="{ThemeResource Brush.AccentSoft}"
+                        VerticalAlignment="Center">
+                    <FontIcon Glyph="{Binding Glyph}" FontSize="14"
+                              Foreground="{ThemeResource Brush.Accent}" />
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                    <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource Brush.Fg}" />
+                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                               TextTrimming="CharacterEllipsis"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                </StackPanel>
+
+                <!-- 风险徽章：安全 -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource Style.Badge}"
+                        Background="{ThemeResource Brush.SuccessSoft}"
+                        Visibility="{Binding SafeVisibility}">
+                    <TextBlock Text="安全" FontSize="10.5"
+                               Foreground="{ThemeResource Brush.Success}" />
+                </Border>
+
+                <!-- 风险徽章：需确认 -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource Style.Badge}"
+                        Background="{ThemeResource Brush.WarningSoft}"
+                        Visibility="{Binding ConfirmVisibility}">
+                    <TextBlock Text="需确认" FontSize="10.5"
+                               Foreground="{ThemeResource Brush.Warning}" />
+                </Border>
+
+                <!-- 风险徽章：危险 -->
+                <Border Grid.Column="2"
+                        Style="{StaticResource Style.Badge}"
+                        Background="{ThemeResource Brush.DangerSoft}"
+                        Visibility="{Binding DestructiveVisibility}">
+                    <TextBlock Text="危险" FontSize="10.5"
+                               Foreground="{ThemeResource Brush.Danger}" />
+                </Border>
+
+                <Border Grid.Column="3"
+                        Style="{StaticResource Style.Badge}"
+                        Background="{ThemeResource Brush.PanelGlass}">
+                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                               Foreground="{ThemeResource Brush.FgDim}" />
+                </Border>
+
+                <Button Grid.Column="4"
+                        Content="打开"
+                        Tag="{Binding}"
+                        Click="OnOpenAbility"
+                        VerticalAlignment="Center"
+                        Padding="12,4" />
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
     <ScrollViewer Padding="30,20,30,28"
                   VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">
@@ -189,6 +261,46 @@
                 </ListView>
             </Border>
 
+            <!-- 最近执行 -->
+            <Border x:Name="RecentCard"
+                    Style="{StaticResource Style.Card}"
+                    Padding="10"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="4">
+                    <Grid ColumnSpacing="12" Padding="6,2,6,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE81C;" FontSize="12"
+                                      Foreground="{ThemeResource Brush.FgFaint}" />
+                            <TextBlock Text="最近执行"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock x:Name="RecentStatusText"
+                                       FontSize="10.5"
+                                       VerticalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgFaint}" />
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                Content="清空"
+                                Click="OnClearRecent"
+                                Padding="10,3" />
+                    </Grid>
+
+                    <ListView x:Name="RecentList"
+                              MaxHeight="260"
+                              SelectionMode="None"
+                              IsItemClickEnabled="True"
+                              ItemClick="OnSearchItemClick"
+                              ItemTemplate="{StaticResource AbilityRowTemplate}" />
+                </StackPanel>
+            </Border>
+
             <!-- 分组目录 -->
             <StackPanel x:Name="GroupSection" Spacing="10">
                 <TextBlock Text="按分组进入" Style="{StaticResource Style.SectionTitle}" />
@@ -226,6 +338,8 @@
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Text="{Binding Subtitle}" FontSize="10.5"
+                                                   TextWrapping="Wrap"
+                                                   MaxLines="2"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>

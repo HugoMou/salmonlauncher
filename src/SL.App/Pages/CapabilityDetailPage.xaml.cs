@@ -320,9 +320,10 @@ public sealed partial class CapabilityDetailPage : Page
                 return combo.SelectedItem is string choice ? choice : string.Empty;
 
             case CapabilityParamKind.Integer when editor is NumberBox number:
+                // 参数按整数语义使用：取整并避免科学计数法（"1E+06" 会被能力端当成非法数字）。
                 return double.IsNaN(number.Value)
                     ? "0"
-                    : number.Value.ToString("G", CultureInfo.InvariantCulture);
+                    : Math.Round(number.Value).ToString("0", CultureInfo.InvariantCulture);
 
             case CapabilityParamKind.Text when editor is TextBox text:
                 return text.Text.Trim();
