@@ -390,7 +390,14 @@ public sealed partial class MainWindow : Window
         NavView.MenuItems.Clear();
         foreach (var group in NavGroups.All)
         {
-            NavView.MenuItems.Add(new NavigationViewItemHeader { Content = Loc.T(group.Title) });
+            NavView.MenuItems.Add(new NavigationViewItemHeader
+            {
+                Content = Loc.T(group.Title),
+                MinHeight = 28,
+                FontSize = 11,
+                Margin = new Thickness(14, 8, 0, 2),
+                Opacity = 0.75,
+            });
             foreach (var item in group.Items)
             {
                 NavView.MenuItems.Add(new NavigationViewItem
@@ -398,6 +405,11 @@ public sealed partial class MainWindow : Window
                     Content = Loc.T(item.Label),
                     Tag = item.Key,
                     Icon = new FontIcon { Glyph = item.Glyph },
+                    MinHeight = 34,
+                    FontSize = 13,
+                    Margin = new Thickness(6, 1, 6, 1),
+                    Padding = new Thickness(10, 0, 10, 0),
+                    CornerRadius = new CornerRadius(7),
                 });
             }
         }
