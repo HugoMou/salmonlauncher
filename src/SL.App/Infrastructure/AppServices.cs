@@ -42,6 +42,12 @@ public static class AppServices
 
         Settings = new Core.Settings.SettingsService();
 
+        // 把设置服务交给能力层：Core 里需要持久化设置的执行器通过这个挂载点落地
+        Core.Capabilities.Executors.SettingsBridge.Host = Settings;
+
+        // 反射注册全部能力执行器（幂等），命令面板与功能中心依赖它
+        Core.Capabilities.CapabilityBootstrap.EnsureLoaded();
+
         Transfers = new Core.Transfers.TransferEngine(new Core.Transfers.TransferOptions
         {
             MaxConcurrency = Settings.Current.TransferConcurrency,

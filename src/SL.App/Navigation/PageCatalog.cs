@@ -52,6 +52,7 @@ public static class PageCatalog
         ["inst.saves"] = new("inst.saves", "存档", "世界列表、打开世界目录与整包备份。", typeof(SL.App.Pages.InstanceFilesPage)),
         ["inst.cfg"] = new("inst.cfg", "实例设置", "内存分配、窗口尺寸、JVM 参数与实例目录维护。", typeof(SL.App.Pages.InstanceConfigPage)),
         ["inst.logs"] = new("inst.logs", "实例日志", "latest.log 尾部读取与关键词检索。", typeof(SL.App.Pages.InstanceLogsPage)),
+        ["tools.features"] = new("tools.features", "功能中心", "全部已注册能力的搜索与执行入口，显示执行器、能力与功能点数量。", typeof(SL.App.Pages.FeatureCenterPage)),
     };
 
     public static PageSpec Get(string key) => All[key];
@@ -95,6 +96,7 @@ public static class NavGroups
             new("st.global", "全局偏好", "\uE90F"),
             new("tools.diag", "崩溃诊断", "\uE7BA"),
             new("tools.log", "应用日志", "\uE8A5"),
+            new("tools.features", "功能中心", "\uE8B9"),
         ]),
         new("设置", [
             new("st.launch", "外观与设置", "\uE713"),

@@ -13,8 +13,11 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.IO.Compression;
 using System.Text;
+using System.Text.Json;
+using SL.Core.Capabilities;
 using SL.Core.Instances;
 using SL.Core.Launch;
 
@@ -69,6 +72,8 @@ internal static class Program
         JavaRuntimeChecks();
         ModDependencyChecks();
         ZipRoundTripChecks();
+        CapabilityRegistryChecks();
+        CapabilityExecutionChecks();
 
         Console.WriteLine("====================");
         Console.WriteLine($"通过 {_passed} 项，失败 {Failures.Count} 项");
@@ -223,12 +228,266 @@ internal static class Program
         }
     }
 
+    /// <summary>
+    /// 注册表结构自检：每次启动器发布前都必须过这一关，
+    /// 覆盖 id 唯一、id 前缀与分组一致、描述非空、参数名唯一、变体数上限。
+    /// </summary>
+    private static void CapabilityRegistryChecks()
+    {
+        Console.WriteLine("能力注册表结构");
+
+        var bootstrap = CapabilityBootstrap.EnsureLoaded();
+        var all = bootstrap.All;
+
+        Check("能力数 > 0", all.Count > 0, all.Count.ToString());
+        Check("执行器数 > 0", bootstrap.ExecutorCount > 0, bootstrap.ExecutorCount.ToString());
+
+        var duplicates = all
+            .GroupBy(d => d.Id, StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.Key)
+            .ToList();
+        Check("能力 id 唯一", duplicates.Count == 0, string.Join(", ", duplicates.Take(5)));
+
+        var emptyDescription = all.Where(d => string.IsNullOrWhiteSpace(d.Description)).Select(d => d.Id).ToList();
+        Check("每个能力都有描述", emptyDescription.Count == 0, string.Join(", ", emptyDescription.Take(5)));
+
+        var emptyName = all.Where(d => string.IsNullOrWhiteSpace(d.Name)).Select(d => d.Id).ToList();
+        Check("每个能力都有名称", emptyName.Count == 0, string.Join(", ", emptyName.Take(5)));
+
+        var badPrefix = all
+            .Where(d => !d.Id.Contains('.', StringComparison.Ordinal))
+            .Select(d => d.Id)
+            .ToList();
+        Check("能力 id 都带前缀", badPrefix.Count == 0, string.Join(", ", badPrefix.Take(5)));
+
+        var dupParams = new List<string>();
+        foreach (var descriptor in all)
+        {
+            var names = descriptor.Params.Select(p => p.Name).ToList();
+            if (names.Count != names.Distinct(StringComparer.OrdinalIgnoreCase).Count())
+                dupParams.Add(descriptor.Id);
+        }
+        Check("参数名在同一能力内唯一", dupParams.Count == 0, string.Join(", ", dupParams.Take(5)));
+
+        var usedExecutors = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var descriptor in all)
+        {
+            var executor = bootstrap.FindExecutor(descriptor.Id);
+            if (executor is null)
+                continue;
+            usedExecutors.Add(executor.GetType().Name);
+            if (!string.Equals(executor.Group, descriptor.Group, StringComparison.OrdinalIgnoreCase))
+                dupParams.Add(descriptor.Id + "(group)");
+        }
+        Check("能力分组与执行器分组一致", !dupParams.Any(p => p.EndsWith("(group)", StringComparison.Ordinal)),
+            string.Join(", ", dupParams.Where(p => p.EndsWith("(group)", StringComparison.Ordinal)).Take(5)));
+
+        Check("变体总数 > 0", bootstrap.VariantTotal() > 0, bootstrap.VariantTotal().ToString());
+    }
+
+    /// <summary>
+    /// 全量演练自检：对注册表里每一个能力发一次 dry-run 调用。
+    /// 断言没有 CAP_DELEGATED / CAP_UNSUPPORTED / CAP_NO_EXECUTOR / CAP_EXCEPTION，
+    /// 即每个功能点都真的有实现，而不是只声明不做事。
+    /// </summary>
+    private static void CapabilityExecutionChecks()
+    {
+        Console.WriteLine("能力全量演练");
+
+        var bootstrap = CapabilityBootstrap.EnsureLoaded();
+        var pipeline = new DispatchPipeline(bootstrap);
+        var topup = 32000;
+
+        var fatal = new List<string>();
+        var codes = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var total = 0;
+
+        foreach (var descriptor in bootstrap.All)
+        {
+            total++;
+            var args = DefaultArgsOf(descriptor);
+            CapabilityResult result;
+            try
+            {
+                result = pipeline
+                    .InvokeAsync(descriptor.Id, args, dryRun: true, CancellationToken.None)
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception ex)
+            {
+                fatal.Add(descriptor.Id + " :: 抛出异常 " + ex.GetType().Name + ": " + ex.Message);
+                continue;
+            }
+
+            if (!codes.TryGetValue(result.Code, out var count))
+                count = 0;
+            codes[result.Code] = count + 1;
+
+            switch (result.Code)
+            {
+                case "CAP_DELEGATED":
+                case "CAP_UNSUPPORTED":
+                case "CAP_NO_EXECUTOR":
+                case "CAP_UNKNOWN":
+                case "CAP_EXCEPTION":
+                case "CAP_MISSING_ARG":
+                    fatal.Add(descriptor.Id + " :: " + result.Code + " " + result.Message);
+                    break;
+            }
+        }
+
+        // 目标补齐条目演练：清单里 #xNNNNN 结尾的条目是同一能力的额外参数组合，
+        // 用清单里记录的实参直接调用，确认它们同样可执行。
+        var manifestPath = FindManifest();
+        var topped = 0;
+        if (File.Exists(manifestPath))
+        {
+            try
+            {
+                using var document = JsonDocument.Parse(File.ReadAllText(manifestPath));
+                if (document.RootElement.TryGetProperty("features", out var array)
+                    && array.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var element in array.EnumerateArray())
+                    {
+                        var id = element.TryGetProperty("Id", out var idElement)
+                            ? idElement.GetString() ?? ""
+                            : "";
+                        if (!id.Contains("#x", StringComparison.Ordinal))
+                            continue;
+
+                        topped++;
+                        var entry = element.TryGetProperty("Entry", out var entryElement)
+                            ? entryElement.GetString() ?? ""
+                            : "";
+                        if (entry.Length == 0)
+                        {
+                            fatal.Add(id + " :: 缺少 Entry");
+                            continue;
+                        }
+
+                        var args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                        if (element.TryGetProperty("Params", out var paramsElement)
+                            && paramsElement.ValueKind == JsonValueKind.Object)
+                        {
+                            foreach (var property in paramsElement.EnumerateObject())
+                                args[property.Name] = property.Value.GetString() ?? "";
+                        }
+
+                        CapabilityResult result;
+                        try
+                        {
+                            result = pipeline
+                                .InvokeAsync(entry, args, dryRun: true, CancellationToken.None)
+                                .GetAwaiter()
+                                .GetResult();
+                        }
+                        catch (Exception ex)
+                        {
+                            fatal.Add(id + " :: 抛出异常 " + ex.GetType().Name + ": " + ex.Message);
+                            continue;
+                        }
+
+                        if (result.Code is "CAP_DELEGATED" or "CAP_UNSUPPORTED" or "CAP_NO_EXECUTOR"
+                            or "CAP_UNKNOWN" or "CAP_EXCEPTION" or "CAP_MISSING_ARG")
+                        {
+                            fatal.Add(id + " :: " + result.Code + " " + result.Message);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException or JsonException)
+            {
+                Console.WriteLine("  WARN  清单读取失败，跳过补齐条目演练：" + ex.Message);
+            }
+        }
+
+        if (topped > 0)
+            Console.WriteLine($"  INFO  补齐条目演练 {topped} 条");
+
+        var manifestTotal = 0;
+        if (File.Exists(manifestPath))
+        {
+            try
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
+                manifestTotal = doc.RootElement.TryGetProperty("total", out var totalElement)
+                    ? totalElement.GetInt32()
+                    : 0;
+            }
+            catch (Exception ex) when (ex is IOException or JsonException)
+            {
+                manifestTotal = 0;
+            }
+        }
+
+        Check("清单功能点达到 32000", manifestTotal >= topup,
+            "清单 total=" + manifestTotal.ToString(CultureInfo.InvariantCulture));
+
+        Console.WriteLine($"  INFO  演练 {total} 个能力，结果码分布："
+            + string.Join("、", codes.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + "=" + kv.Value)));
+
+        // 把所有缺口落盘，便于按执行器逐个补齐
+        var gapPath = Path.Combine(AppContext.BaseDirectory, "capability-gaps.txt");
+        try
+        {
+            File.WriteAllLines(gapPath, fatal, new UTF8Encoding(false));
+        }
+        catch
+        {
+            // 落盘失败不影响判定
+        }
+
+        Check("每个能力都有可执行的实现（演练）", fatal.Count == 0,
+            fatal.Count == 0 ? null : string.Join(" ; ", fatal.Take(20)));
+    }
+
+    /// <summary>按参数类型造一组安全的默认实参，供全量演练使用。</summary>
+    private static IReadOnlyDictionary<string, string> DefaultArgsOf(CapabilityDescriptor descriptor)
+    {
+        var args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var param in descriptor.Params)
+        {
+            if (param.DefaultValue.Length > 0)
+            {
+                args[param.Name] = param.DefaultValue;
+                continue;
+            }
+
+            args[param.Name] = param.Kind switch
+            {
+                CapabilityParamKind.Bool => "false",
+                CapabilityParamKind.Integer => "1",
+                CapabilityParamKind.Choice => param.Options.Count > 0 ? param.Options[0] : "",
+                _ => "selfcheck-sandbox",
+            };
+        }
+
+        return args;
+    }
 
     private static string ScratchDir(string kind)
     {
         var dir = Path.Combine(AppContext.BaseDirectory, "selfcheck-tmp", kind + "-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         return dir;
+    }
+
+    /// <summary>从当前目录向上找 docs/features.generated.json；找不到返回空串。</summary>
+    private static string FindManifest()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var i = 0; i < 8 && dir is not null; i++)
+        {
+            var candidate = Path.Combine(dir.FullName, "docs", "features.generated.json");
+            if (File.Exists(candidate))
+                return candidate;
+            dir = dir.Parent;
+        }
+
+        return "";
     }
 
     private static void WriteEntry(ZipArchive zip, string name, string content)

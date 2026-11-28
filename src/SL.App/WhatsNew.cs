@@ -47,15 +47,28 @@ public static class WhatsNew
     ];
 
     /// <summary>
-    /// Whether the announcement should be shown for the running version.
-    /// An empty value means the user has never seen one, in which case it is shown once.
+    /// 是否需要弹出更新公告。
+    /// 只有「已经记录过一个旧版本」且与当前版本不同时才弹，
+    /// 即：升级后弹一次，之后永远不再弹；全新安装不弹（首次使用已有引导与条款）。
     /// </summary>
     public static bool ShouldShow(string lastSeenVersion)
-        => !string.Equals(lastSeenVersion, Version, StringComparison.OrdinalIgnoreCase);
+    {
+        if (string.IsNullOrWhiteSpace(lastSeenVersion))
+            return false;
 
-    /// <summary>Remember that this version's notes have been shown, so they never repeat.</summary>
+        return !string.Equals(lastSeenVersion.Trim(), Version, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 记下当前版本已处理；之后同一版本不会再弹公告。
+    /// 首次安装也会写入，用于区分「首次使用」与「升级」。
+    /// </summary>
     public static void MarkSeen()
         => AppServices.Settings.Update(c => c.LastSeenVersion = Version);
+
+    /// <summary>当前版本是否尚未记录（即首次安装）。</summary>
+    public static bool IsFirstInstall(string lastSeenVersion)
+        => string.IsNullOrWhiteSpace(lastSeenVersion);
 
     /// <summary>Version whose notes the user has already seen (empty when none).</summary>
     public static string LastSeen => AppServices.Settings.Current.LastSeenVersion;

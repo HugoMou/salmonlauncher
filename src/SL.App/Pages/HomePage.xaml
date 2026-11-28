@@ -23,6 +23,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:SL.App.Controls"
     mc:Ignorable="d">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto"
@@ -84,6 +85,7 @@
             <!-- 主操作卡：左侧启动，右侧账户 -->
             <Border Grid.Row="1"
                     Style="{ThemeResource Style.Card}"
+                    controls:HoverAnim.Enabled="True"
                     Padding="26,22">
                 <Grid ColumnSpacing="26">
                     <Grid.ColumnDefinitions>
@@ -344,6 +346,7 @@
             <!-- 上手指南 -->
             <Border Grid.Row="3"
                     Style="{ThemeResource Style.Card}"
+                    controls:HoverAnim.Enabled="True"
                     Padding="20,16">
                 <Grid ColumnSpacing="22">
                     <Grid.ColumnDefinitions>

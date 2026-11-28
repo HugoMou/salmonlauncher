@@ -125,10 +125,62 @@ public sealed partial class MainWindow : Window
         Loc.Changed += () => DispatcherQueue.TryEnqueue(OnLanguageChanged);
 
         ApplyAnimationPreference();
+        RegisterCommandPaletteShortcut();
         AppServices.Settings.Changed += _ => DispatcherQueue.TryEnqueue(ApplyAnimationPreference);
         AppServices.Nav.Attach(NavFrame);
         SyncShell();
         ApplyTheme();
+    }
+
+    // ---------------------------------------------------------- 命令面板
+
+    /// <summary>注册全局快捷键：Ctrl+K 打开命令面板，Ctrl+Z 撤销上一步。</summary>
+    private void RegisterCommandPaletteShortcut()
+    {
+        try
+        {
+            var palette = new Microsoft.UI.Xaml.Input.KeyboardAccelerator
+            {
+                Key = Windows.System.VirtualKey.K,
+                Modifiers = Windows.System.VirtualKeyModifiers.Control,
+            };
+            palette.Invoked += async (_, args) =>
+            {
+                args.Handled = true;
+                await ShowCommandPaletteAsync();
+            };
+            RootGrid.KeyboardAccelerators.Add(palette);
+
+            var undo = new Microsoft.UI.Xaml.Input.KeyboardAccelerator
+            {
+                Key = Windows.System.VirtualKey.Z,
+                Modifiers = Windows.System.VirtualKeyModifiers.Control,
+            };
+            undo.Invoked += async (_, args) =>
+            {
+                args.Handled = true;
+                await Capabilities.CapabilityBridge.UndoLastAsync();
+            };
+            RootGrid.KeyboardAccelerators.Add(undo);
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("Shell", "注册快捷键失败:" + ex.Message);
+        }
+    }
+
+    /// <summary>打开命令面板。</summary>
+    private async Task ShowCommandPaletteAsync()
+    {
+        try
+        {
+            var dialog = new Controls.CommandPaletteDialog { XamlRoot = RootGrid.XamlRoot };
+            await AppServices.Dialogs.ShowCustomAsync(dialog);
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("Shell", "打开命令面板失败:" + ex.Message);
+        }
     }
 
     /// <summary>卡片动效总开关：关闭后页面切换不再播放转场动画。</summary>
@@ -266,7 +318,16 @@ public sealed partial class MainWindow : Window
     {
         try
         {
-            if (!WhatsNew.ShouldShow(AppServices.Settings.Current.LastSeenVersion))
+            var lastSeen = AppServices.Settings.Current.LastSeenVersion;
+
+            // 首次安装：只记录版本，不弹公告
+            if (WhatsNew.IsFirstInstall(lastSeen))
+            {
+                WhatsNew.MarkSeen();
+                return;
+            }
+
+            if (!WhatsNew.ShouldShow(lastSeen))
                 return;
 
             // Record it before showing: if the window is closed while the dialog is open, or the
