@@ -54,6 +54,9 @@ public sealed class AppConfig
     /// <summary>用户手动指定的 JAVA_HOME；为空时自动探测（见 JavaFetch.EnsureJavaAsync）</summary>
     public string JavaHome { get; set; } = "";
 
+    /// <summary>上次停留的页面 key；启动时回到这一页（为空则回启动面板）</summary>
+    public string LastPageKey { get; set; } = "";
+
     /// <summary>Game window width (pixels)</summary>
     public int GameWidth { get; set; } = 854;
 

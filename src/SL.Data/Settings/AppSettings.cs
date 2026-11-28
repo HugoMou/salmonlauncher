@@ -44,6 +44,12 @@ public class AppSettings
     /// <summary>Extra JVM arguments (space-separated, inserted before the main class)</summary>
     public string JvmExtraArgs { get; set; } = "";
 
+    /// <summary>User-chosen JAVA_HOME; empty means auto-detect.</summary>
+    public string JavaHome { get; set; } = "";
+
+    /// <summary>Page key the user last stayed on; used to restore the landing page.</summary>
+    public string LastPageKey { get; set; } = "";
+
     /// <summary>Game window width (pixels)</summary>
     public int GameWidth { get; set; } = 854;
 

@@ -71,6 +71,8 @@ public sealed class SettingsService : ISettingsService
         Accent = string.IsNullOrWhiteSpace(s.AccentColor) ? "coral" : s.AccentColor,
         MemoryMb = Math.Clamp(s.MemoryMb, 512, 32768),
         JvmExtraArgs = s.JvmExtraArgs ?? "",
+        JavaHome = s.JavaHome ?? "",
+        LastPageKey = s.LastPageKey ?? "",
         GameWidth = Math.Clamp(s.GameWidth, 320, 7680),
         GameHeight = Math.Clamp(s.GameHeight, 240, 4320),
         DownloadSource = s.DownloadSource == "bmclapi" ? "bmclapi" : "auto",
@@ -101,6 +103,8 @@ public sealed class SettingsService : ISettingsService
         AccentColor = c.Accent,
         MemoryMb = Math.Clamp(c.MemoryMb, 512, 32768),
         JvmExtraArgs = c.JvmExtraArgs,
+        JavaHome = c.JavaHome,
+        LastPageKey = c.LastPageKey,
         GameWidth = Math.Clamp(c.GameWidth, 320, 7680),
         GameHeight = Math.Clamp(c.GameHeight, 240, 4320),
         DownloadSource = c.DownloadSource,
@@ -127,6 +131,8 @@ public sealed class SettingsService : ISettingsService
         ActiveAccountId = c.ActiveAccountId,
         MemoryMb = c.MemoryMb,
         JvmExtraArgs = c.JvmExtraArgs,
+        JavaHome = c.JavaHome,
+        LastPageKey = c.LastPageKey,
         GameWidth = c.GameWidth,
         GameHeight = c.GameHeight,
         DownloadSource = c.DownloadSource,
@@ -152,6 +158,8 @@ public sealed class SettingsService : ISettingsService
            && a.ActiveAccountId == b.ActiveAccountId
            && a.MemoryMb == b.MemoryMb
            && a.JvmExtraArgs == b.JvmExtraArgs
+           && a.JavaHome == b.JavaHome
+           && a.LastPageKey == b.LastPageKey
            && a.GameWidth == b.GameWidth
            && a.GameHeight == b.GameHeight
            && a.DownloadSource == b.DownloadSource

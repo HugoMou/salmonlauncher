@@ -399,20 +399,34 @@ public sealed partial class MainWindow : Window
                 Opacity = 0.75,
             });
             foreach (var item in group.Items)
-            {
-                NavView.MenuItems.Add(new NavigationViewItem
-                {
-                    Content = Loc.T(item.Label),
-                    Tag = item.Key,
-                    Icon = new FontIcon { Glyph = item.Glyph },
-                    MinHeight = 34,
-                    FontSize = 13,
-                    Margin = new Thickness(6, 1, 6, 1),
-                    Padding = new Thickness(10, 0, 10, 0),
-                    CornerRadius = new CornerRadius(7),
-                });
-            }
+                NavView.MenuItems.Add(BuildNavItem(item));
         }
+    }
+
+    /// <summary>
+    /// 造一条导航项；带子项时做成可展开的「更多」，父项本身不参与导航（Tag 留空）。
+    /// </summary>
+    private static NavigationViewItem BuildNavItem(NavGroups.Item item)
+    {
+        var node = new NavigationViewItem
+        {
+            Content = Loc.T(item.Label),
+            Tag = item.Children is null ? item.Key : null,
+            Icon = new FontIcon { Glyph = item.Glyph },
+            MinHeight = 34,
+            FontSize = 13,
+            Margin = new Thickness(6, 1, 6, 1),
+            Padding = new Thickness(10, 0, 10, 0),
+            CornerRadius = new CornerRadius(7),
+        };
+
+        if (item.Children is { Count: > 0 } children)
+        {
+            foreach (var child in children)
+                node.MenuItems.Add(BuildNavItem(child));
+        }
+
+        return node;
     }
 
     private void OnNavItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
@@ -449,6 +463,29 @@ public sealed partial class MainWindow : Window
         var item = FindItem(NavView.MenuItems, key);
         if (item is not null && !ReferenceEquals(NavView.SelectedItem, item))
             NavView.SelectedItem = item;
+
+        // 选中的是被收进「更多」的二级页面时，把父项自动展开，否则用户看不到自己在哪儿。
+        if (item is not null && FindParent(NavView.MenuItems, item) is { } parent)
+            NavView.Expand(parent);
+    }
+
+    private static NavigationViewItem? FindParent(IList<object> items, NavigationViewItem target)
+    {
+        foreach (var obj in items)
+        {
+            if (obj is not NavigationViewItem nvi)
+                continue;
+            foreach (var child in nvi.MenuItems)
+            {
+                if (ReferenceEquals(child, target))
+                    return nvi;
+            }
+
+            if (FindParent(nvi.MenuItems, target) is { } deeper)
+                return deeper;
+        }
+
+        return null;
     }
 
     private static NavigationViewItem? FindItem(IList<object> items, string tag)
