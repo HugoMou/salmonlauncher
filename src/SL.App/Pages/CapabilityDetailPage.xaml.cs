@@ -137,6 +137,7 @@ public sealed partial class CapabilityDetailPage : Page
             : Visibility.Collapsed;
 
         BackButton.Content = "← " + CapabilityGroups.NameOf(descriptor.Group);
+        UpdateFavoriteButton();
 
         ParamHintText.Text = descriptor.Params.Count == 0
             ? Loc.T("该能力没有参数，直接执行即可。")
@@ -494,6 +495,25 @@ public sealed partial class CapabilityDetailPage : Page
 
     private async void OnDryRun(object sender, RoutedEventArgs e)
         => await ExecuteAsync(true);
+
+    /// <summary>刷新收藏按钮的文案：已收藏显示「取消收藏」。</summary>
+    private void UpdateFavoriteButton()
+    {
+        var favorite = _descriptor is not null && CapabilityBridge.IsFavorite(_descriptor.Id);
+        FavoriteButton.Content = favorite ? Loc.T("取消收藏") : Loc.T("收藏");
+    }
+
+    private void OnToggleFavorite(object sender, RoutedEventArgs e)
+    {
+        if (_descriptor is null)
+            return;
+
+        var favorite = CapabilityBridge.ToggleFavorite(_descriptor.Id);
+        UpdateFavoriteButton();
+        AppServices.Notify.Publish(
+            NotifyKind.Info,
+            favorite ? Loc.T("已加入收藏") : Loc.T("已取消收藏"));
+    }
 
     private void OnReset(object sender, RoutedEventArgs e)
     {

@@ -261,6 +261,46 @@
                 </ListView>
             </Border>
 
+            <!-- 收藏 -->
+            <Border x:Name="FavoriteCard"
+                    Style="{StaticResource Style.Card}"
+                    Padding="10"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="4">
+                    <Grid ColumnSpacing="12" Padding="6,2,6,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE734;" FontSize="12"
+                                      Foreground="{ThemeResource Brush.FgFaint}" />
+                            <TextBlock Text="收藏"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock x:Name="FavoriteStatusText"
+                                       FontSize="10.5"
+                                       VerticalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgFaint}" />
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                Content="清空"
+                                Click="OnClearFavorites"
+                                Padding="10,3" />
+                    </Grid>
+
+                    <ListView x:Name="FavoriteList"
+                              MaxHeight="260"
+                              SelectionMode="None"
+                              IsItemClickEnabled="True"
+                              ItemClick="OnSearchItemClick"
+                              ItemTemplate="{StaticResource AbilityRowTemplate}" />
+                </StackPanel>
+            </Border>
+
             <!-- 最近执行 -->
             <Border x:Name="RecentCard"
                     Style="{StaticResource Style.Card}"

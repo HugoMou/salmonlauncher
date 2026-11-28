@@ -134,6 +134,13 @@
                                 Content="撤销上一步"
                                 Click="OnUndo" />
 
+                        <Button x:Name="FavoriteButton"
+                                Grid.Column="4"
+                                Content="收藏"
+                                HorizontalAlignment="Left"
+                                Margin="10,0,0,0"
+                                Click="OnToggleFavorite" />
+
                         <ProgressRing x:Name="BusyRing"
                                       Grid.Column="5"
                                       Width="20"

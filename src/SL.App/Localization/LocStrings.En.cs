@@ -1128,5 +1128,11 @@ public static partial class Loc
         ["整合包仓库"] = "Modpack repository",
         ["Java"] = "Java",
         ["Java 运行环境"] = "Java runtime",
+        // 收藏
+        ["收藏"] = "Favorites",
+        ["取消收藏"] = "Unfavorite",
+        ["已加入收藏"] = "Added to favorites",
+        ["已取消收藏"] = "Removed from favorites",
+        ["已清空收藏"] = "Favorites cleared",
     };
 }

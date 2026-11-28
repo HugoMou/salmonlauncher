@@ -98,6 +98,7 @@ public sealed partial class FeatureCenterPage : Page
 {
     private readonly ObservableCollection<AbilityRow> _rows = [];
     private readonly ObservableCollection<AbilityRow> _recent = [];
+    private readonly ObservableCollection<AbilityRow> _favorites = [];
     private readonly ObservableCollection<GroupCard> _groups = [];
 
     public FeatureCenterPage()
@@ -105,6 +106,7 @@ public sealed partial class FeatureCenterPage : Page
         InitializeComponent();
         AbilityList.ItemsSource = _rows;
         RecentList.ItemsSource = _recent;
+        FavoriteList.ItemsSource = _favorites;
         GroupList.ItemsSource = _groups;
         // 首次载入由 OnNavigatedTo 统一驱动，避免首次进入时重复遍历注册表。
     }
@@ -130,8 +132,37 @@ public sealed partial class FeatureCenterPage : Page
         }
 
         RebuildGroups();
+        RebuildFavorites();
         RebuildRecent();
         RefreshSearch(SearchBox.Text);
+    }
+
+    /// <summary>「收藏」只在有记录时出现；已被移除的能力会被跳过。</summary>
+    private void RebuildFavorites()
+    {
+        _favorites.Clear();
+
+        try
+        {
+            foreach (var descriptor in CapabilityBridge.FavoriteAbilities())
+                _favorites.Add(new AbilityRow(descriptor));
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("FeatureCenter", "读取收藏失败:" + ex.Message);
+        }
+
+        FavoriteCard.Visibility = _favorites.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        FavoriteStatusText.Text = _favorites.Count == 0
+            ? string.Empty
+            : string.Format(Loc.T("{0} / {1} 项"), _favorites.Count, CapabilityBridge.MaxFavorite);
+    }
+
+    private void OnClearFavorites(object sender, RoutedEventArgs e)
+    {
+        CapabilityBridge.ClearFavorites();
+        RebuildFavorites();
+        AppServices.Notify.Publish(NotifyKind.Info, Loc.T("已清空收藏"));
     }
 
     /// <summary>「最近执行」只在有记录时出现；记录里已被移除的能力会被跳过。</summary>

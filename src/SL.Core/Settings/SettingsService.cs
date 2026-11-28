@@ -87,6 +87,7 @@ public sealed class SettingsService : ISettingsService
         EnableCardAnimation = s.EnableCardAnimation,
         UseMicaBackdrop = s.UseMicaBackdrop,
         RecentAbilities = (s.RecentAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(12).ToList(),
+        FavoriteAbilities = (s.FavoriteAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(50).ToList(),
     };
 
     private static Data.Settings.AppSettings Map(AppConfig c) => new()
@@ -120,6 +121,7 @@ public sealed class SettingsService : ISettingsService
         EnableCardAnimation = c.EnableCardAnimation,
         UseMicaBackdrop = c.UseMicaBackdrop,
         RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
+        FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
     };
 
     private static AppConfig Clone(AppConfig c) => new()
@@ -148,6 +150,7 @@ public sealed class SettingsService : ISettingsService
         EnableCardAnimation = c.EnableCardAnimation,
         UseMicaBackdrop = c.UseMicaBackdrop,
         RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
+        FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
     };
 
     private static bool ConfigEquals(AppConfig a, AppConfig b)

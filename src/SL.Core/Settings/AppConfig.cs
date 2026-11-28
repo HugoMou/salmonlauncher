@@ -99,6 +99,9 @@ public sealed class AppConfig
 
     /// <summary>最近执行过的能力 id（新的在前，最多 12 条），功能中心据此显示「最近执行」。</summary>
     public List<string> RecentAbilities { get; set; } = [];
+
+    /// <summary>收藏的能力 id（最多 50 条），功能中心与能力详情页据此显示「收藏」。</summary>
+    public List<string> FavoriteAbilities { get; set; } = [];
 }
 
 public interface ISettingsService

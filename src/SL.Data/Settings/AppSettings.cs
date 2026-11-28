@@ -94,6 +94,9 @@ public class AppSettings
     /// <summary>最近执行过的能力 id（新的在前，最多 12 条）</summary>
     public List<string> RecentAbilities { get; set; } = [];
 
+    /// <summary>收藏的能力 id（最多 50 条）</summary>
+    public List<string> FavoriteAbilities { get; set; } = [];
+
     /// <summary>Use Windows 11 Mica window backdrop when available; on by default for the modern look.</summary>
     public bool UseMicaBackdrop { get; set; } = true;
 }

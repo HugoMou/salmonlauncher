@@ -177,6 +177,102 @@ public static class CapabilityBridge
         }
     }
 
+    /// <summary>「收藏」最多保留的条数。</summary>
+    public const int MaxFavorite = 50;
+
+    /// <summary>这个能力是否已收藏。</summary>
+    public static bool IsFavorite(string abilityId)
+    {
+        try
+        {
+            var ids = AppServices.Settings?.Current?.FavoriteAbilities;
+            return ids is not null && ids.Any(id => string.Equals(id, abilityId, StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "读取收藏失败:" + ex.Message);
+            return false;
+        }
+    }
+
+    /// <summary>切换收藏状态，返回切换后是否已收藏。</summary>
+    public static bool ToggleFavorite(string abilityId)
+    {
+        var nowFavorite = false;
+
+        try
+        {
+            var settings = AppServices.Settings;
+            if (settings is null)
+                return false;
+
+            settings.Update(c =>
+            {
+                var hit = c.FavoriteAbilities.FirstOrDefault(id => string.Equals(id, abilityId, StringComparison.OrdinalIgnoreCase));
+
+                if (hit is not null)
+                {
+                    c.FavoriteAbilities.Remove(hit);
+                    nowFavorite = false;
+                    return;
+                }
+
+                c.FavoriteAbilities.Add(abilityId);
+                nowFavorite = true;
+
+                while (c.FavoriteAbilities.Count > MaxFavorite)
+                    c.FavoriteAbilities.RemoveAt(c.FavoriteAbilities.Count - 1);
+            });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "切换收藏失败:" + ex.Message);
+        }
+
+        return nowFavorite;
+    }
+
+    /// <summary>按收藏顺序返回仍然存在的能力（已被移除的 id 会被跳过）。</summary>
+    public static IReadOnlyList<CapabilityDescriptor> FavoriteAbilities()
+    {
+        try
+        {
+            var ids = AppServices.Settings?.Current?.FavoriteAbilities;
+            if (ids is null || ids.Count == 0)
+                return [];
+
+            var registry = Registry;
+            var list = new List<CapabilityDescriptor>(ids.Count);
+
+            foreach (var id in ids)
+            {
+                var descriptor = registry.Find(id);
+                if (descriptor is not null && !list.Any(d => d.Id == descriptor.Id))
+                    list.Add(descriptor);
+            }
+
+            return list;
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "读取收藏失败:" + ex.Message);
+            return [];
+        }
+    }
+
+    /// <summary>清空收藏。</summary>
+    public static void ClearFavorites()
+    {
+        try
+        {
+            AppServices.Settings?.Update(c => c.FavoriteAbilities.Clear());
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "清空收藏失败:" + ex.Message);
+        }
+    }
+
     /// <summary>撤销最近一步可撤销操作。</summary>
     public static async Task UndoLastAsync()
     {
