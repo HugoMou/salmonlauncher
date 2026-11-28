@@ -55,6 +55,9 @@ public static class Modrinth
     private static readonly string OfficialCdn = "https://cdn.modrinth.com/data";
     private static readonly string MirrorCdn = "https://cdn.modrinth.com/data";
 
+    /// <summary>Modrinth v2 API 根地址；下面所有请求都用相对路径，必须靠 BaseAddress 拼成绝对地址。</summary>
+    private const string ApiRoot = "https://api.modrinth.com/v2";
+
     private static HttpClient CreateClient()
     {
         var handler = new SocketsHttpHandler
@@ -62,14 +65,20 @@ public static class Modrinth
             AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate,
             ConnectTimeout = TimeSpan.FromSeconds(15),
         };
-        var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
+        var client = new HttpClient(handler)
+        {
+            Timeout = TimeSpan.FromSeconds(30),
+            BaseAddress = new Uri(ApiRoot),
+        };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("SalmonLauncher/0.3 (SalmonLauncher Launcher)");
         return client;
     }
 
     private static async Task<JsonDocument> GetJsonAsync(string url, CancellationToken cancellation)
     {
-        var response = await Client.GetAsync(url, cancellation).ConfigureAwait(false);
+        // 允许相对路径（/search…）与绝对地址（外面传整条 URL 时）混用
+        var target = Uri.TryCreate(url, UriKind.Absolute, out var absolute) ? absolute : new Uri(ApiRoot + url);
+        var response = await Client.GetAsync(target, cancellation).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
         await using var stream = await response.Content.ReadAsStreamAsync(cancellation).ConfigureAwait(false);
         return await JsonDocument.ParseAsync(stream, cancellationToken: cancellation).ConfigureAwait(false);
