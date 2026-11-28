@@ -134,6 +134,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12"
                         Click="OnOpenMods">
@@ -161,6 +162,16 @@
                         <FontIcon Glyph="&#xE713;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
                         <TextBlock Text="实例设置" FontWeight="SemiBold" />
                         <TextBlock Text="内存、窗口与 JVM 参数"
+                                   FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="16,12"
+                        Click="OnOpenShots">
+                    <StackPanel Spacing="6">
+                        <FontIcon Glyph="&#xE722;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
+                        <TextBlock Text="截图" FontWeight="SemiBold" />
+                        <TextBlock Text="F2 拍下来的画面"
                                    FontSize="11" TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>

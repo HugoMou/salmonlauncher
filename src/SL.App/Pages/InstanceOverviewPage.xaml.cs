@@ -341,6 +341,8 @@ public sealed partial class InstanceOverviewPage : Page
 
     private void OnOpenCfg(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("inst.cfg");
 
+    private void OnOpenShots(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("inst.shots");
+
     /// <summary>把当前实例整包导出成 zip，导出后直接在资源管理器里选中它。</summary>
     private async void OnExportInstance(object sender, RoutedEventArgs e)
     {
