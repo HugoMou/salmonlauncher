@@ -43,6 +43,7 @@ public static class PageCatalog
         ["st.about"] = new("st.about", "关于", "版本信息、运行环境、能力概览与致谢。", typeof(SL.App.Pages.AboutPage)),
         ["tools.online"] = new("tools.online", "联机", "启动随附的 Campfire 与好友联机,并可在线检查与更新它的版本。", typeof(SL.App.Pages.MultiplayerPage)),
         ["tools.servers"] = new("tools.servers", "服务器", "收藏常用服务器,批量 Ping 出在线人数、延迟与 MOTD。", typeof(SL.App.Pages.ServersPage)),
+        ["inst.shots"] = new("inst.shots", "截图", "浏览实例下的游戏截图,缩略图预览、打开原图与清理。", typeof(SL.App.Pages.ScreenshotsPage)),
         ["tools.skins"] = new("tools.skins", "皮肤站", "按用户分栏查看已保存皮肤,并提供可旋转的 3D 方块模型预览。", typeof(SL.App.Pages.SkinStationPage)),
         ["tools.diag"] = new("tools.diag", "崩溃诊断", "崩溃报告解析、特征匹配与修复建议。", typeof(SL.App.Pages.CrashDiagPage)),
         ["tools.log"] = new("tools.log", "应用日志", "尾部读取、关键词过滤与日志目录直达。", typeof(SL.App.Pages.AppLogPage)),
@@ -84,6 +85,7 @@ public static class NavGroups
             new("inst.mods", "模组管理", "\uE7B8"),
             new("inst.saves", "存档", "\uE74E"),
             new("nav.more.instance", "更多", "\uE712", [
+                new("inst.shots", "截图", "\uE722"),
                 new("inst.packs", "资源包", "\uE8F1"),
                 new("inst.shaders", "光影", "\uE706"),
                 new("inst.cfg", "实例设置", "\uE713"),
