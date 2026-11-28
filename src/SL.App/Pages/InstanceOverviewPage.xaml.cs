@@ -341,6 +341,86 @@ public sealed partial class InstanceOverviewPage : Page
 
     private void OnOpenCfg(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("inst.cfg");
 
+    /// <summary>把当前实例整包导出成 zip，导出后直接在资源管理器里选中它。</summary>
+    private async void OnExportInstance(object sender, RoutedEventArgs e)
+    {
+        if (_current is null)
+        {
+            return;
+        }
+
+        var id = _current.InstanceId;
+        try
+        {
+            var path = await Task.Run(() => InstanceRegistry.ExportInstanceZip(id)).ConfigureAwait(true);
+            if (string.IsNullOrEmpty(path))
+            {
+                AppServices.Notify.Publish(NotifyKind.Warning, Loc.T("导出没有产生文件，请检查实例目录是否完整"));
+                return;
+            }
+
+            AppServices.Notify.Publish(NotifyKind.Success, Loc.T("已导出:") + System.IO.Path.GetFileName(path));
+            try
+            {
+                Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                AppLog.Warn("InstanceOverview", "定位导出文件失败:" + ex.Message);
+            }
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("InstanceOverview", ex);
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("导出失败:") + ex.Message);
+        }
+    }
+
+    /// <summary>从实例 zip 还原出一个新实例，完成后刷新下拉框。</summary>
+    private async void OnImportInstance(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var picker = new Windows.Storage.Pickers.FileOpenPicker();
+            picker.FileTypeFilter.Add(".zip");
+            var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.Window);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hwnd);
+
+            var file = await picker.PickSingleFileAsync();
+            if (file is null)
+            {
+                return;
+            }
+
+            var created = await Task.Run(() => InstanceRegistry.ImportInstanceZip(file.Path)).ConfigureAwait(true);
+            AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已导入为新实例 {0}"), created));
+            Reload(true);
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("InstanceOverview", ex);
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("导入失败:") + ex.Message);
+        }
+    }
+
+    private void OnRevealInstance(object sender, RoutedEventArgs e)
+    {
+        if (_current is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var dir = InstanceRegistry.InstanceDirOf(_current.InstanceId);
+            Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + dir + "\"") { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("InstanceOverview", "定位实例失败:" + ex.Message);
+        }
+    }
+
     private static void OpenPath(string path)
     {
         try
