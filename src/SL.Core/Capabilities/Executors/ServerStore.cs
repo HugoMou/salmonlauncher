@@ -39,7 +39,8 @@ public sealed class ServerEntry
     /// <summary>加入清单的时间。</summary>
     public DateTimeOffset AddedAt { get; set; }
 
-    /// <summary>最近一次连接时间；default 表示从未连接。</summary>
+    /// <summary>最近一次连接时间；default 表示从未连接。JSON 里的 null 也按 default 处理。</summary>
+    [JsonConverter(typeof(LenientDateTimeOffsetConverter))]
     public DateTimeOffset LastConnectedAt { get; set; }
 
     /// <summary>累计连接次数。</summary>
@@ -269,4 +270,36 @@ public static class ServerStore
                                                      && value.TryGetDateTimeOffset(out var parsed)
             ? parsed
             : null;
+}
+
+/// <summary>
+/// 宽容的 DateTimeOffset 转换器：把 JSON null 读成 default、写 default 成 null。
+/// 导出文件里「从未连接」的条目写的是 null，若按严格规则反序列化会整份清单失败，
+/// 表现为界面突然「一台服务器都没有」——这里吃掉这个差异。
+/// </summary>
+internal sealed class LenientDateTimeOffsetConverter : JsonConverter<DateTimeOffset>
+{
+    /// <inheritdoc />
+    public override DateTimeOffset Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        if (reader.TokenType == JsonTokenType.Null)
+            return default;
+
+        if (reader.TokenType == JsonTokenType.String && reader.TryGetDateTimeOffset(out var value))
+            return value;
+
+        if (reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray)
+            reader.Skip();
+
+        return default;
+    }
+
+    /// <inheritdoc />
+    public override void Write(Utf8JsonWriter writer, DateTimeOffset value, JsonSerializerOptions options)
+    {
+        if (value == default)
+            writer.WriteNullValue();
+        else
+            writer.WriteStringValue(value);
+    }
 }

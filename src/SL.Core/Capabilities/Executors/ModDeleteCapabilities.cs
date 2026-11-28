@@ -117,54 +117,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Bool("dryRun", true, "只预览不删除"),
             });
-yield return new CapabilityDescriptor(
-            "mod.moveToTrash",
-            Group,
-            "移入回收站",
-            "把模组移入实例回收站而非永久删除。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("modFile", true, "模组文件名"),
-                CapabilityParam.Bool("includeConfig", true, "是否同时移入关联配置"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.restoreFromTrash",
-            Group,
-            "从回收站还原",
-            "把回收站里的模组还原到 mods 目录。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("modFile", true, "回收站里的文件名"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.emptyTrash",
-            Group,
-            "清空回收站",
-            "永久删除回收站里的所有模组文件。",
-            CapabilityRisk.Destructive,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Bool("force", false, "不再二次确认"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.removeConfig",
-            Group,
-            "清理孤立配置",
-            "删除没有对应模组文件的配置文件。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Bool("dryRun", true, "只预览不删除"),
-            });
     }
 
     /// <inheritdoc />

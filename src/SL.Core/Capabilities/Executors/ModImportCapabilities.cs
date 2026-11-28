@@ -111,60 +111,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("filename", false, "保存文件名，留空从 URL 推断"),
                 CapabilityParam.Choice("verify", new[] { "sha256", "sha1", "none" }, "sha256", "校验方式"),
             });
-yield return new CapabilityDescriptor(
-            "mod.importFolder",
-            Group,
-            "批量导入文件夹",
-            "把文件夹里的所有 .jar 文件批量导入为模组。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("folder", true, "文件夹路径"),
-                CapabilityParam.Choice("overwrite", new[] { "skip", "replace" }, "skip", "同名文件"),
-                CapabilityParam.Bool("recursive", false, "是否递归子目录"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.importFromModrinth",
-            Group,
-            "从 Modrinth 导入",
-            "直接用 slug / project_id 从 Modrinth 下载并安装模组。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("slugOrId", true, "Modrinth slug 或 project_id"),
-                CapabilityParam.Text("version", false, "目标版本，留空自动匹配"),
-                CapabilityParam.Text("loader", false, "加载器，留空自动匹配"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.importFromCurseForge",
-            Group,
-            "从 CurseForge 导入",
-            "直接用 project_id / file_id 从 CurseForge 下载并安装模组。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("projectId", true, "CurseForge project ID"),
-                CapabilityParam.Text("fileId", false, "指定 file ID，留空取最新兼容"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.importUrl",
-            Group,
-            "从 URL 导入",
-            "从直链下载 .jar 并作为模组导入。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("url", true, "下载链接"),
-                CapabilityParam.Text("filename", false, "保存文件名，留空从 URL 推断"),
-                CapabilityParam.Choice("verify", new[] { "sha256", "sha1", "none" }, "sha256", "校验方式"),
-            });
     }
 
     /// <inheritdoc />

@@ -26,7 +26,7 @@
 
     <Grid x:Name="RootGrid">
         <Grid.RowDefinitions>
-            <RowDefinition Height="52" />
+            <RowDefinition Height="44" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
@@ -44,16 +44,16 @@
         <!-- Translucent navigation surface: the theme image stays visible behind the menu -->
         <Border x:Name="PaneBackdrop"
                 Grid.RowSpan="2"
-                Width="236"
+                Width="208"
                 HorizontalAlignment="Left"
                 Background="{ThemeResource Brush.PanelGlass}"
                 BorderBrush="{ThemeResource Brush.Border}"
                 BorderThickness="0,0,1,0" />
 
         <!-- Title bar drag area (ExtendsContentIntoTitleBar): brand stays in the pane, the bar carries the page context -->
-        <Grid x:Name="AppTitleBar" Height="52" Background="Transparent">
+        <Grid x:Name="AppTitleBar" Height="44" Background="Transparent">
             <StackPanel Orientation="Horizontal"
-                        Margin="250,0,0,0"
+                        Margin="222,0,0,0"
                         Spacing="12"
                         VerticalAlignment="Center">
                 <Border Width="4"
@@ -77,7 +77,7 @@
                         IsPaneOpen="True"
                         IsBackButtonVisible="Collapsed"
                         IsSettingsVisible="False"
-                        OpenPaneLength="236"
+                        OpenPaneLength="208"
                         ItemInvoked="OnNavItemInvoked">
             <NavigationView.Resources>
                 <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
@@ -85,21 +85,21 @@
 
             <!-- Brand block: the app identity lives in the pane, not in the title bar -->
             <NavigationView.PaneHeader>
-                <Grid Margin="16,18,12,14">
+                <Grid Margin="16,14,12,12">
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Image Source="ms-appx:///Assets/Logo.png"
-                               Width="32"
-                               Height="32"
+                               Width="30"
+                               Height="30"
                                Stretch="Uniform"
                                VerticalAlignment="Center" />
-                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <StackPanel VerticalAlignment="Center" Spacing="0">
                             <TextBlock Text="SalmonLauncher"
-                                       FontSize="14.5"
+                                       FontSize="15"
                                        FontWeight="SemiBold"
+                                       CharacterSpacing="-10"
                                        Foreground="{ThemeResource Brush.Fg}" />
-                            <TextBlock Text="MINECRAFT JAVA EDITION"
-                                       FontSize="9.5"
-                                       CharacterSpacing="120"
+                            <TextBlock Text="Minecraft Java Edition"
+                                       FontSize="10.5"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
                     </StackPanel>
@@ -108,13 +108,13 @@
 
             <!-- Footer: current account + build version -->
             <NavigationView.PaneFooter>
-                <StackPanel Margin="10,4,10,12" Spacing="6">
+                <StackPanel Margin="8,2,8,10" Spacing="4">
                     <Button x:Name="AccountButton"
                             Click="OnAccountClick"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Stretch"
-                            Padding="10,8"
-                            CornerRadius="10">
+                            Padding="8,7"
+                            CornerRadius="9">
                         <Grid ColumnSpacing="10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -157,7 +157,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- Notification layer (the page title is handled by the title bar and the page itself; only toasts live here) -->
-                    <StackPanel Margin="36,14,36,0" Spacing="10">
+                    <StackPanel Margin="40,12,40,0" Spacing="8">
                         <ItemsControl x:Name="NotifyHost">
                             <ItemsControl.ItemContainerStyle>
                                 <Style TargetType="ContentPresenter">

@@ -71,32 +71,6 @@ public sealed partial class ModInspectCapabilities : IExecutor
                 CapabilityParam.Bool("includeHash", false, "计算文件 SHA-256 指纹"),
                 CapabilityParam.Choice("format", new[] { "text", "json" }, "text", "输出格式"),
             });
-yield return new CapabilityDescriptor(
-            "mod.metadata",
-            Group,
-            "读取模组元数据",
-            "读取 fabric.mod.json / mods.toml / mcmod.info 并返回结构化信息。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id，留空用最近实例"),
-                CapabilityParam.Text("modFile", true, "模组文件名或路径"),
-                CapabilityParam.Choice("format", new[] { "json", "txt" }, "json", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "mod.detectDuplicates",
-            Group,
-            "检测重复模组",
-            "按 ModId + 版本号或文件哈希去重，可只列出或自动停用多余副本。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("mode", new[] { "list", "disableDuplicates" }, "list", "只列出还是自动停用"),
-                CapabilityParam.Choice("by", new[] { "idVersion", "sha256" }, "idVersion", "去重依据"),
-            });
-
         yield return new CapabilityDescriptor(
             "mod.shareCode",
             Group,

@@ -453,6 +453,17 @@ public sealed partial class OnboardingView : UserControl
 
         RefreshProgress();
         RefreshGate();
+
+        // 每一步都做一次淡入上浮，避免切换时内容硬跳
+        Controls.Motion.EnterItem(step switch
+        {
+            0 => PanelLang,
+            1 => PanelTerms,
+            2 => PanelMigrate,
+            3 => PanelAccount,
+            4 => PanelTheme,
+            _ => (FrameworkElement)PanelDone,
+        });
     }
 
     /// <summary>Advance page by page: completed dots get a tick, and the progress bar stays in sync with "Completed X/5".</summary>

@@ -57,8 +57,13 @@ public sealed partial class MainWindow : Window
 
         var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary).WorkArea;
         var width = System.Math.Min((int)(1180 * scale), area.Width - 24);
-        var height = System.Math.Min((int)(800 * scale), area.Height - 24);
+        var height = System.Math.Min((int)(780 * scale), area.Height - 24);
         AppWindow.Resize(new SizeInt32(width, height));
+
+        // 居中并确保整窗落在工作区内：窗口位置被系统恢复到屏幕外时，底部按钮会点不到
+        var x = area.X + System.Math.Max(0, (area.Width - width) / 2);
+        var y = area.Y + System.Math.Max(0, (area.Height - height) / 2);
+        AppWindow.Move(new PointInt32(x, y));
         SetWindowIcon();
 
         BuildMenu();

@@ -32,19 +32,6 @@ public sealed class ToolLaunchTimingCapabilities : IExecutor
     public IEnumerable<CapabilityDescriptor> Describe()
     {
         yield return new CapabilityDescriptor(
-            "tool.launchTiming",
-            Group,
-            "启动耗时统计",
-            "从实例 logs/latest.log 解析原版 Done (Xs)! 行，输出启动耗时统计。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id，留空用最近实例"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv", "md" }, "txt", "输出格式"),
-                CapabilityParam.Choice("range", new[] { "1h", "6h", "24h", "7d", "30d" }, "24h", "统计范围"),
-            });
-
-        yield return new CapabilityDescriptor(
             "tool.launchTimingTrend",
             Group,
             "启动耗时趋势",

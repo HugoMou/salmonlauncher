@@ -29,6 +29,27 @@ public sealed partial class HomePage : Page
         InitializeComponent();
         Root.DataContext = _vm;
         VersionBadgeText.Text = $"v{SL.Core.Boot.Runtime.AppVersion}";
+        _vm.PropertyChanged += (_, _) => SyncStatusDot();
+        SyncStatusDot();
+    }
+
+    /// <summary>状态点语义：选中实例=就绪（绿），未选=待配置（灰）。</summary>
+    private void SyncStatusDot()
+    {
+        try
+        {
+            var ready = _vm.SelectedInstance is not null && !_vm.Busy;
+            var key = ready ? "Brush.Success" : "Brush.FgFaint";
+            if (Application.Current.Resources.TryGetValue(key, out var brush)
+                && brush is Microsoft.UI.Xaml.Media.Brush fill)
+            {
+                StatusDot.Fill = fill;
+            }
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("Home", "更新状态点失败:" + ex.Message);
+        }
     }
 
     /// <summary>Picking an instance on the launch panel updates the shared instance used by every instance page.</summary>
@@ -36,6 +57,7 @@ public sealed partial class HomePage : Page
     {
         if (_vm.SelectedInstance is { } row)
             SL.App.Instances.InstanceContext.Select(row.Id);
+        SyncStatusDot();
     }
 
     /// <summary>Open the selected instance's folder in Explorer; jumps to the instances root when none is selected.</summary>

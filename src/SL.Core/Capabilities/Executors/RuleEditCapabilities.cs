@@ -104,40 +104,6 @@ public sealed partial class RuleEditCapabilities : IExecutor
             });
 
         yield return new CapabilityDescriptor(
-            "rule.import",
-            Group,
-            "导入规则",
-            "从 json / txt / md 导入用户规则，逐条校验正则后按冲突策略合并。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("path", true, "要导入的文件路径（相对路径按数据目录解析）"),
-                CapabilityParam.Choice("format", new[] { "json", "txt", "md" }, "json", "文件格式"),
-                CapabilityParam.Choice("onConflict", new[] { "replace", "skip", "merge" }, "skip", "同 id 冲突策略"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "导入到哪个规则库"),
-                CapabilityParam.Bool("strict", false, "遇到非法正则可整批失败"),
-                CapabilityParam.Choice("limit", RuleLibrary.LimitValues, "200", "最多导入多少条"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.export",
-            Group,
-            "导出规则",
-            "把规则导出成 txt / json / md / html，可只导内置或只导用户规则。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("format", RuleLibrary.FormatValues, "json", "导出格式"),
-                CapabilityParam.Choice("source", RuleLibrary.SourceFilterValues, "all", "导出内置、用户还是全部"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "读取哪个规则库"),
-                CapabilityParam.Bool("includeStats", true, "带上累计命中次数"),
-                CapabilityParam.Bool("pretty", true, "json 是否缩进美化"),
-                CapabilityParam.Text("path", false, "目标文件路径，留空写到 reports 目录"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-            });
-
-        yield return new CapabilityDescriptor(
             "rule.resetBuiltin",
             Group,
             "重置内置规则",
@@ -154,56 +120,6 @@ public sealed partial class RuleEditCapabilities : IExecutor
                 CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
             });
 
-        yield return new CapabilityDescriptor(
-            "rule.category",
-            Group,
-            "规则分类",
-            "按分类查看规则，或把某一级别的用户规则整批改到指定分类。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Choice("mode", new[] { "list", "set", "clear" }, "list", "查看、设置还是清空分类"),
-                CapabilityParam.Choice("category", RuleLibrary.CategoryEditValues, "other", "目标分类"),
-                CapabilityParam.Choice("severity", RuleLibrary.SeverityEditValues, "error", "只处理该级别的规则"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "处理哪个规则库"),
-                CapabilityParam.Choice("limit", RuleLibrary.SmallLimitValues, "100", "最多处理多少条"),
-                CapabilityParam.Text("ids", false, "规则 id 列表（逗号分隔）"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.severitySet",
-            Group,
-            "调整规则级别",
-            "把用户规则的级别设为指定值，或整体上调、下调一档。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Choice("mode", new[] { "set", "raise", "lower" }, "set", "直接设置、上调还是下调"),
-                CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "error", "目标级别（不能是 all）"),
-                CapabilityParam.Choice("category", RuleLibrary.CategoryFilterValues, "all", "按分类筛选"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "处理哪个规则库"),
-                CapabilityParam.Choice("limit", RuleLibrary.SmallLimitValues, "100", "最多处理多少条"),
-                CapabilityParam.Text("ids", false, "规则 id 列表（逗号分隔）"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.dedupe",
-            Group,
-            "规则去重",
-            "按正则、id 或标题找出重复规则，只报告或直接删除多余的用户规则。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Choice("by", new[] { "pattern", "id", "title" }, "pattern", "去重依据"),
-                CapabilityParam.Bool("caseSensitive", false, "比较时区分大小写"),
-                CapabilityParam.Choice("strategy", new[] { "keepFirst", "keepNewest" }, "keepFirst", "保留哪一条"),
-                CapabilityParam.Choice("source", RuleLibrary.SourceFilterValues, "all", "在哪些来源里查重"),
-                CapabilityParam.Choice("action", new[] { "report", "remove" }, "report", "只报告还是直接删除"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "处理哪个规则库"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-            });
 yield return new CapabilityDescriptor(
             "rule.matchLog",
             Group,
@@ -220,66 +136,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Integer("limit", "20", "最多返回多少条命中"),
             });
 
-        yield return new CapabilityDescriptor(
-            "rule.validate",
-            Group,
-            "规则库自检",
-            "扫描正则可编译性、重复 id、空 pattern、无建议等问题，可自动修正可修问题。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "检查范围"),
-                CapabilityParam.Bool("autoFix", false, "自动修正可修问题（删除空 pattern、去重 id）"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空用全局库"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.search",
-            Group,
-            "规则搜索",
-            "在 id、标题、正则、建议中模糊搜索。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("keyword", true, "关键字"),
-                CapabilityParam.Choice("field", new[] { "id", "title", "pattern", "advice", "any" }, "any", "搜索字段"),
-                CapabilityParam.Choice("category", RuleLibrary.CategoryFilterValues, "all", "限定分类"),
-                CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "限定级别"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "搜哪个库"),
-                CapabilityParam.Bool("caseSensitive", false, "区分大小写"),
-                CapabilityParam.Integer("limit", "50", "最多返回条数"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.sort",
-            Group,
-            "规则排序",
-            "按级别、分类、时间、来源或命中次数排序。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("by", RuleLibrary.SortValues, "severity", "排序依据"),
-                CapabilityParam.Choice("direction", new[] { "asc", "desc" }, "asc", "升序/降序"),
-                CapabilityParam.Choice("category", RuleLibrary.CategoryFilterValues, "all", "限定分类"),
-                CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "限定级别"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "搜哪个库"),
-                CapabilityParam.Integer("limit", "50", "最多返回条数"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.stats",
-            Group,
-            "规则统计",
-            "按分类、级别、来源、启用状态或单条规则汇总数量与命中次数。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("groupBy", new[] { "category", "severity", "source", "enabled", "rule" }, "category", "汇总维度"),
-                CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "统计前按级别筛选"),
-                CapabilityParam.Choice("format", RuleLibrary.FormatValues, "txt", "输出格式"),
-                CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "统计范围"),
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-            });
 yield return new CapabilityDescriptor(
             "rule.create",
             Group,
@@ -334,28 +190,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("newDescription", false, "新描述"),
                 CapabilityParam.Text("newTags", false, "新标签"),
                 CapabilityParam.Choice("newCategory", new[] { "mod", "resourcepack", "shader", "java", "launch", "instance", "world", "backup", "network", "file" }, "mod", "新分类"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.enable",
-            Group,
-            "启用规则",
-            "启用指定规则。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("ruleId", true, "规则 ID"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.disable",
-            Group,
-            "禁用规则",
-            "禁用指定规则。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("ruleId", true, "规则 ID"),
             });
 
         yield return new CapabilityDescriptor(

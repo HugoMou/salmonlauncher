@@ -103,61 +103,6 @@ public sealed partial class LogCapabilities : IExecutor
                 CapabilityParam.Choice("lines", LogSupport.LineCounts, "500", "扫描行数"),
                 CapabilityParam.Choice("format", LogSupport.Formats, "txt", "输出格式"),
             });
-yield return new CapabilityDescriptor(
-            "log.tail",
-            Group,
-            "读取日志尾部",
-            "读取实例 latest.log 最后 N 行，可指定行数。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id，留空用最近实例"),
-                CapabilityParam.Integer("lines", "200", "读取最后多少行"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.search",
-            Group,
-            "搜索日志",
-            "在实例日志里按关键字、正则、级别搜索，支持上下文行。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("keyword", true, "关键字"),
-                CapabilityParam.Choice("level", new[] { "all", "info", "warn", "error", "fatal" }, "all", "级别过滤"),
-                CapabilityParam.Integer("context", "3", "前后各多少行上下文"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.filterlevel",
-            Group,
-            "按级别过滤",
-            "只保留指定级别的日志行，其余丢弃。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("level", new[] { "info", "warn", "error", "fatal" }, "error", "保留级别"),
-                CapabilityParam.Choice("output", new[] { "stdout", "file" }, "stdout", "输出到标准输出还是文件"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.highlight",
-            Group,
-            "高亮关键字",
-            "在日志里给关键字加 ANSI 颜色或 HTML span 标记。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("keyword", true, "关键字"),
-                CapabilityParam.Choice("color", new[] { "red", "green", "yellow", "blue", "auto" }, "auto", "高亮颜色"),
-                CapabilityParam.Choice("output", new[] { "ansi", "html", "txt" }, "ansi", "输出格式"),
-            });
-
         yield return new CapabilityDescriptor(
             "log.exportsnippet",
             Group,
@@ -308,59 +253,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("format", new[] { "zip", "txt", "json" }, "zip", "输出格式"),
                 CapabilityParam.Choice("scope", new[] { "latest", "all", "crash", "errors" }, "latest", "导出范围"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.search",
-            Group,
-            "搜索日志",
-            "在日志中搜索关键字/正则。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("keyword", true, "搜索关键字/正则"),
-                CapabilityParam.Choice("mode", new[] { "plain", "regex" }, "plain", "搜索模式"),
-                CapabilityParam.Bool("caseSensitive", false, "区分大小写"),
-                CapabilityParam.Integer("context", "3", "上下文行数"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.tail",
-            Group,
-            "实时尾部",
-            "实时跟踪最新日志输出。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Integer("lines", "50", "初始显示行数"),
-                CapabilityParam.Choice("filter", new[] { "all", "errors", "warn", "info" }, "all", "过滤级别"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.clear",
-            Group,
-            "清理日志",
-            "清理旧日志文件。",
-            CapabilityRisk.Destructive,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("olderThan", new[] { "1d", "7d", "30d", "90d" }, "30d", "保留多少天内"),
-                CapabilityParam.Bool("dryRun", true, "只预览不删除"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.stats",
-            Group,
-            "日志统计",
-            "统计日志行数、错误数、警告数、体积。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
             });
 
         yield return new CapabilityDescriptor(

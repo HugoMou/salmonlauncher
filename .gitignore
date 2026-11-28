@@ -50,3 +50,9 @@ promo/test-shots/
 # ---------- Local version backups (large, environment-specific) ----------
 promo/versions/
 dist/
+
+# ---------- Local sandbox data + scratch dev scripts ----------
+.trial-data/
+.trial-data-*/
+tools/_*.py
+tools/_*.ps1

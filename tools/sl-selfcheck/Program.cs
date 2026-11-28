@@ -18,6 +18,7 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using SL.Core.Capabilities;
+using SL.Core.Capabilities.Executors;
 using SL.Core.Instances;
 using SL.Core.Launch;
 
@@ -72,6 +73,7 @@ internal static class Program
         JavaRuntimeChecks();
         ModDependencyChecks();
         ZipRoundTripChecks();
+        ServerStoreChecks();
         CapabilityRegistryChecks();
         CapabilityExecutionChecks();
 
@@ -226,6 +228,68 @@ internal static class Program
         {
             TryDelete(dir);
         }
+    }
+
+    /// <summary>
+    /// 服务器清单往返自检：重点覆盖「从未连接」条目写成 null 时间戳后
+    /// 再读回来不能整份清单变空（曾经的真实数据丢失缺陷）。
+    /// </summary>
+    private static void ServerStoreChecks()
+    {
+        Console.WriteLine("服务器清单往返");
+
+        var path = Path.Combine(Path.Combine(AppContext.BaseDirectory, "selfcheck-data"),
+            "config", "servers.json");
+        var dir = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(dir))
+            Directory.CreateDirectory(dir);
+
+        // 手写一份带 null 时间戳的文件，模拟 WriteJson 导出的形态
+        File.WriteAllText(path, """
+        {
+          "Version": 1,
+          "Servers": [
+            { "Name": "Alpha", "Address": "mc.example.com", "Favorite": true,
+              "AddedAt": "2026-01-02T03:04:05+08:00", "LastConnectedAt": null, "ConnectCount": 0 },
+            { "Name": "Beta", "Address": "127.0.0.1:25565", "Favorite": false,
+              "AddedAt": "2026-01-03T03:04:05+08:00", "LastConnectedAt": "2026-02-03T10:11:12+08:00",
+              "ConnectCount": 7 }
+          ]
+        }
+        """, new UTF8Encoding(false));
+
+        var loaded = ServerStore.ReadJson(path);
+        CheckEqual("null 时间戳不吞清单", 2, loaded.Count);
+        Check("首项从未连接", loaded.Count > 0 && loaded[0].LastConnectedAt == default);
+        CheckEqual("首项名称", "Alpha", loaded.Count > 0 ? loaded[0].Name : "");
+        Check("收藏位保留", loaded.Count > 0 && loaded[0].Favorite);
+        CheckEqual("连接次数保留", 7, loaded.Count > 1 ? loaded[1].ConnectCount : -1);
+
+        CheckEqual("从未连接文案", "从未连接", loaded.Count > 0 ? loaded[0].LastConnectedText : "");
+
+        var find = ServerStore.Find([.. loaded], "Beta");
+        Check("按名称查找命中", find is not null && find.Address == "127.0.0.1:25565");
+        Check("按名称查找未命中返回 null", ServerStore.Find([.. loaded], "Gamma") is null);
+        Check("按地址查找命中", ServerStore.FindByAddress([.. loaded], "mc.example.com") is not null);
+
+        var defaultPort = ServerAddress.TryParse("mc.example.com", out var endpoint, out _);
+        Check("地址解析默认端口", defaultPort && endpoint.Port == 25565);
+        Check("带端口地址解析", ServerAddress.TryParse("127.0.0.1:25566", out var two, out _) && two.Port == 25566);
+        Check("非法地址被拒", !ServerAddress.TryParse("  ", out _, out _));
+
+        // 离线探测：连不上的地址必须抛异常（页面据此显示离线），不允许静默假在线
+        var threw = false;
+        try
+        {
+            ServerPing.QueryAsync(new ServerEndpoint("127.0.0.1", 1), TimeSpan.FromSeconds(2),
+                CancellationToken.None).GetAwaiter().GetResult();
+        }
+        catch (Exception)
+        {
+            threw = true;
+        }
+
+        Check("离线服务器探测抛异常", threw);
     }
 
     /// <summary>

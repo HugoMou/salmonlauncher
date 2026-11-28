@@ -124,43 +124,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("mode", new[] { "download", "delete", "both" }, "download", "同步模式"),
             });
-yield return new CapabilityDescriptor(
-            "respack.exportAll",
-            Group,
-            "批量导出资源包",
-            "把实例里所有已安装的资源包批量导出为 zip。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("format", new[] { "zip", "tar.gz" }, "zip", "压缩格式"),
-                CapabilityParam.Choice("scope", new[] { "enabled", "all" }, "enabled", "导出范围"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "respack.importMultiple",
-            Group,
-            "批量导入资源包",
-            "一次性把多个 zip / 文件夹导入为资源包。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("paths", true, "逗号分隔的 zip/文件夹路径"),
-                CapabilityParam.Choice("overwrite", new[] { "skip", "replace" }, "skip", "同名包存在时"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "respack.sync",
-            Group,
-            "同步资源包",
-            "把本地资源包与远程源同步（下载更新/删除过期）。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("mode", new[] { "download", "delete", "both" }, "download", "同步模式"),
-            });
     }
 
     /// <inheritdoc />

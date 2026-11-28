@@ -176,87 +176,6 @@ public sealed partial class WorldBackupCapabilities : IExecutor
                 CapabilityParam.Bool("ignoreIcons", true, "忽略 icon.png 的差异"),
                 CapabilityParam.Bool("deepScan", true, "连 DIM* 维度目录一起比对"),
             });
-yield return new CapabilityDescriptor(
-            "world.snapshotList",
-            Group,
-            "快照列表",
-            "列出存档的所有历史快照。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.snapshotDiff",
-            Group,
-            "快照差异",
-            "对比两个快照的文件/体积/实体/方块实体差异。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Text("snapshot1", true, "第一个快照时间戳"),
-                CapabilityParam.Text("snapshot2", true, "第二个快照时间戳"),
-                CapabilityParam.Choice("mode", new[] { "files", "entities", "blocks", "all" }, "all", "对比维度"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.validateLevelDat",
-            Group,
-            "校验 level.dat",
-            "校验 level.dat 格式、版本、Data/Player/ChunkSections 完整性。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("mode", new[] { "basic", "strict" }, "basic", "校验深度"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.summary",
-            Group,
-            "存档摘要",
-            "输出存档的关键信息：版本、游戏模式、难度、生成时间、玩家数、实体数、区块数、体积。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-            });
-yield return new CapabilityDescriptor(
-            "world.snapshotList",
-            Group,
-            "快照列表",
-            "列出存档的所有历史快照。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.snapshotDiff",
-            Group,
-            "快照差异",
-            "对比两个快照的文件/体积/实体/方块实体差异。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Text("snapshot1", true, "第一个快照时间戳"),
-                CapabilityParam.Text("snapshot2", true, "第二个快照时间戳"),
-                CapabilityParam.Choice("mode", new[] { "files", "entities", "blocks", "all" }, "all", "对比维度"),
-            });
-
         yield return new CapabilityDescriptor(
             "world.validateLevelDat",
             Group,
@@ -353,19 +272,6 @@ yield return new CapabilityDescriptor(
             });
 
         yield return new CapabilityDescriptor(
-            "world.snapshotList",
-            Group,
-            "列出快照",
-            "列出存档的所有快照。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
             "world.snapshotRestore",
             Group,
             "恢复快照",
@@ -394,35 +300,6 @@ yield return new CapabilityDescriptor(
             });
 
         yield return new CapabilityDescriptor(
-            "world.snapshotDiff",
-            Group,
-            "快照差异",
-            "对比两个快照的差异。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Text("snapshot1", true, "第一个快照"),
-                CapabilityParam.Text("snapshot2", true, "第二个快照"),
-                CapabilityParam.Choice("mode", new[] { "files", "entities", "blocks", "all" }, "all", "对比维度"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.validateLevelDat",
-            Group,
-            "校验 level.dat",
-            "校验 level.dat 格式、版本、Data/Player/ChunkSections 完整性。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("mode", new[] { "basic", "strict", "deep" }, "basic", "校验深度"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
             "world.validateRegionFiles",
             Group,
             "校验区域文件",
@@ -434,76 +311,6 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("worldName", true, "存档名称"),
                 CapabilityParam.Choice("mode", new[] { "quick", "full" }, "quick", "校验深度"),
                 CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.summary",
-            Group,
-            "存档摘要",
-            "输出存档的关键信息。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md", "csv" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.export",
-            Group,
-            "导出存档",
-            "把存档导出为 zip/文件夹。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Choice("format", new[] { "zip", "folder" }, "zip", "导出格式"),
-                CapabilityParam.Text("targetPath", true, "目标路径"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.import",
-            Group,
-            "导入存档",
-            "从 zip/文件夹导入存档。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("sourcePath", true, "源路径"),
-                CapabilityParam.Text("worldName", true, "新存档名称"),
-                CapabilityParam.Choice("overwrite", new[] { "skip", "replace", "rename" }, "skip", "同名处理"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.clone",
-            Group,
-            "克隆存档",
-            "在同一实例或跨实例克隆存档。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("sourceInstanceId", false, "源实例 id"),
-                CapabilityParam.Text("sourceWorldName", true, "源存档名"),
-                CapabilityParam.Text("targetInstanceId", false, "目标实例 id"),
-                CapabilityParam.Text("targetWorldName", true, "目标存档名"),
-                CapabilityParam.Choice("overwrite", new[] { "skip", "replace" }, "skip", "同名处理"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "world.delete",
-            Group,
-            "删除存档",
-            "永久删除存档。",
-            CapabilityRisk.Destructive,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", true, "存档名称"),
-                CapabilityParam.Bool("force", false, "不再二次确认"),
-                CapabilityParam.Bool("trash", true, "移入回收站"),
             });
 
         yield return new CapabilityDescriptor(

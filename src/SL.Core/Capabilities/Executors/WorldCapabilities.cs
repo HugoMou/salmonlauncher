@@ -97,22 +97,6 @@ public sealed class WorldCapabilities : IExecutor
                 CapabilityParam.Bool("includeLevelName", true, "输出显示名列"),
             });
 
-        yield return new CapabilityDescriptor(
-            "world.summary",
-            Group,
-            "存档汇总",
-            "跨实例汇总存档数量、总体积、快照、标签与解析健康状况，用来一眼看出存档家底。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id（留空汇总全部实例）"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-                CapabilityParam.Bool("includeInstances", true, "按实例分组明细"),
-                CapabilityParam.Bool("includeBackups", true, "统计快照数量与体积"),
-                CapabilityParam.Bool("includeTags", true, "统计标签分布"),
-                CapabilityParam.Bool("includeIntegrity", true, "统计 level.dat 解析失败数"),
-                CapabilityParam.Bool("includeSizes", true, "统计体积"),
-            });
     }
 
     /// <inheritdoc />

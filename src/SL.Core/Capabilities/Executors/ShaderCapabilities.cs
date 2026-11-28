@@ -101,43 +101,6 @@ public sealed partial class ShaderCapabilities : IExecutor
                 CapabilityParam.Bool("keepCache", true, "cascade=with-cache 时保留图标缓存"),
                 CapabilityParam.Choice("batch", new[] { "one", "all", "enabled", "stale" }, "one", "处理范围：一个 / 全部 / 仅启用中 / 缺 shaders 目录的残留包"),
             });
-yield return new CapabilityDescriptor(
-            "shader.info",
-            Group,
-            "光影详情",
-            "显示 shaderpack.json / manifest 里的 id、版本、作者、格式版本、支持的着色器版本等。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id，留空用最近实例"),
-                CapabilityParam.Text("shaderName", true, "光影包目录名或文件名"),
-                CapabilityParam.Choice("format", new[] { "json", "txt" }, "json", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "shader.enable",
-            Group,
-            "启用光影",
-            "把光影包加入实例 shaderpacks 并刷新列表。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("shaderName", true, "光影包名称"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "shader.disable",
-            Group,
-            "禁用光影",
-            "把光影包从启用列表移除，不删除文件。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("shaderName", true, "光影包名称"),
-            });
-
         yield return new CapabilityDescriptor(
             "shader.import",
             Group,

@@ -185,59 +185,6 @@ public sealed class KeyCapabilities : IExecutor
             Choice("sort", KeyBindingStore.Sorts, "risk", "分组排序（risk 档位按数量降序）"),
             Flag("byScope", "附上按作用域汇总"),
             Flag("includeConflicts", "附上冲突计数"));
-yield return new CapabilityDescriptor(
-            "key.export",
-            Group,
-            "导出按键绑定",
-            "把按键绑定导出为 json/csv/txt。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("format", new[] { "json", "csv", "txt" }, "json", "输出格式"),
-                CapabilityParam.Choice("scope", new[] { "all", "custom", "default" }, "all", "导出范围"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "key.import",
-            Group,
-            "导入按键绑定",
-            "从 json/csv/txt 导入按键绑定。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("file", true, "按键文件路径"),
-                CapabilityParam.Choice("mode", new[] { "merge", "replace" }, "merge", "导入模式"),
-                CapabilityParam.Bool("force", false, "强制覆盖"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "key.reset",
-            Group,
-            "重置按键绑定",
-            "将按键绑定重置为默认值。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Choice("scope", new[] { "all", "custom" }, "custom", "重置范围"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "key.search",
-            Group,
-            "搜索按键绑定",
-            "在按键名称、描述、类别中搜索。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("keyword", true, "搜索关键字"),
-                CapabilityParam.Choice("field", new[] { "name", "description", "category", "all" }, "all", "搜索字段"),
-                CapabilityParam.Choice("mode", new[] { "plain", "regex" }, "plain", "搜索模式"),
-            });
-
         yield return new CapabilityDescriptor(
             "key.profileSave",
             Group,

@@ -202,32 +202,6 @@ yield return new CapabilityDescriptor(
             });
 
         yield return new CapabilityDescriptor(
-            "rule.stats",
-            Group,
-            "规则统计",
-            "统计规则总数、内置/自定义、分类分布、引用关系。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-                CapabilityParam.Bool("verbose", false, "是否包含详细列表"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "rule.search",
-            Group,
-            "搜索规则",
-            "在规则名称、描述、标签、条件、动作中搜索。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("keyword", true, "搜索关键字"),
-                CapabilityParam.Choice("field", new[] { "name", "description", "tags", "condition", "action", "all" }, "all", "搜索字段"),
-                CapabilityParam.Choice("mode", new[] { "plain", "regex" }, "plain", "搜索模式"),
-                CapabilityParam.Choice("format", new[] { "txt", "json" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
             "rule.categoryList",
             Group,
             "列出分类",

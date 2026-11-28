@@ -25,7 +25,7 @@ public sealed class NavService
 {
     private Frame _frame = null!;
 
-    public string CurrentKey { get; private set; } = "launch.home";
+    public string CurrentKey { get; private set; } = Environment.GetEnvironmentVariable("SL_START_PAGE") ?? "launch.home";
 
     /// <summary>Raised when the current page changes (including going back); keeps the NavigationView selection and title in sync.</summary>
     public event Action? CurrentChanged;
@@ -43,6 +43,9 @@ public sealed class NavService
         {
             view.Loaded += (_, _) => Localization.Loc.ApplyTo(view);
             Localization.Loc.ApplyTo(view);
+
+            // PCL 手感：页面整体淡入 + 从下方 14px 上浮到位
+            Controls.Motion.PageEnter(view);
         }
 
         if (e.Parameter is string key && PageCatalog.All.ContainsKey(key) && CurrentKey != key)

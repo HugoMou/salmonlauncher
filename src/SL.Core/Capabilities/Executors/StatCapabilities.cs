@@ -243,21 +243,6 @@ yield return new CapabilityDescriptor(
             });
 
         yield return new CapabilityDescriptor(
-            "stat.playTime",
-            Group,
-            "游戏时长统计",
-            "统计实例/存档的游戏时长。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Text("worldName", false, "存档名，留空统计实例总时长"),
-                CapabilityParam.Choice("range", new[] { "1d", "7d", "30d", "90d", "all" }, "all", "统计范围"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-                CapabilityParam.Choice("unit", new[] { "seconds", "minutes", "hours", "days" }, "hours", "时间单位"),
-            });
-
-        yield return new CapabilityDescriptor(
             "stat.modUsage",
             Group,
             "模组使用统计",

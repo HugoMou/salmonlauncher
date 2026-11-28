@@ -179,23 +179,6 @@ public sealed class WorldMaintenanceCapabilities : IExecutor
                 CapabilityParam.Choice("format", new[] { "txt", "json" }, "txt", "结果格式"),
             });
 
-        yield return new CapabilityDescriptor(
-            "world.validateLevelDat",
-            Group,
-            "校验 level.dat",
-            "逐项校验 gzip 头、NBT 根标签、Data 复合体、DataVersion 与显示名，并检查 level.dat_old 能否作为备份。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("worldName", true, "存档目录名"),
-                CapabilityParam.Text("instanceId", false, "实例 id（留空取最近安装的实例）"),
-                CapabilityParam.Bool("checkGzip", true, "校验 gzip 头"),
-                CapabilityParam.Bool("checkRootTag", true, "校验 NBT 根标签是 Compound"),
-                CapabilityParam.Bool("checkVersion", true, "校验 DataVersion"),
-                CapabilityParam.Bool("checkName", true, "校验显示名非空"),
-                CapabilityParam.Bool("fallbackOld", true, "检查 level.dat_old 备份"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-            });
     }
 
     /// <inheritdoc />

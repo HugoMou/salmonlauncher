@@ -54,38 +54,6 @@ public sealed class ResourcePackFilterCapabilities : IExecutor
                 CapabilityParam.Choice("verify", new[] { "sha", "none" }, "sha", "写出后是否计算 SHA-1"),
             });
 
-        yield return new CapabilityDescriptor(
-            "respack.search",
-            Group,
-            "搜索资源包",
-            "在显示名、文件名或包内描述里查找关键字，可区分大小写并包含已停用的包。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("keyword", true, "搜索关键字"),
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-                CapabilityParam.Choice("field", new[] { "name", "fileName", "description" }, "name", "匹配字段"),
-                CapabilityParam.Choice("match", new[] { "contains", "exact" }, "contains", "包含或完全匹配"),
-                CapabilityParam.Bool("caseSensitive", false, "区分大小写"),
-                CapabilityParam.Bool("includeDisabled", true, "把已停用的资源包也纳入搜索"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv", "md" }, "txt", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "respack.sort",
-            Group,
-            "资源包排序",
-            "按名称 / 体积 / 时间排列资源包，可按顶层目录分组后再排，只影响展示。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
-                CapabilityParam.Choice("by", new[] { "name", "size", "time" }, "name", "排序依据"),
-                CapabilityParam.Choice("order", new[] { "asc", "desc" }, "asc", "升序或降序"),
-                CapabilityParam.Choice("format", new[] { "txt", "json", "csv", "md" }, "txt", "输出格式"),
-                CapabilityParam.Bool("includeDisabled", true, "把已停用的资源包也算进来"),
-                CapabilityParam.Choice("group", new[] { "flat", "folder" }, "flat", "整体排序或先按顶层目录分组"),
-            });
     }
 
     /// <inheritdoc />

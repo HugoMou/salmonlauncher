@@ -33,69 +33,6 @@ public sealed class LogDeepCapabilities : IExecutor
     /// <inheritdoc />
     public IEnumerable<CapabilityDescriptor> Describe()
     {
-        yield return new CapabilityDescriptor(
-            "log.parseCrash",
-            Group,
-            "解析崩溃报告",
-            "从实例崩溃报告里提取描述、异常链、首帧与 Java/系统信息。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("file", false, "崩溃报告路径，留空取最新一份"),
-                CapabilityParam.Choice("detail", new[] { "brief", "normal", "full" }, "normal", "解析详细程度"),
-                CapabilityParam.Bool("includeMods", true, "附带模组清单"),
-                CapabilityParam.Bool("includeJava", true, "附带 Java 与系统信息"),
-                CapabilityParam.Bool("readOnly", true, "只解析不写出摘要文件"),
-                CapabilityParam.Choice("format", LogSupport.Formats, "md", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.extractStack",
-            Group,
-            "抽取堆栈",
-            "从日志或崩溃报告里抽出堆栈帧，可去 JDK 帧、可缩短命名空间。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("file", false, "日志文件名或绝对路径，留空取最新日志"),
-                CapabilityParam.Choice("kind", new[] { "runtime", "crash", "all" }, "all", "只取运行时帧 / 异常帧 / 全部"),
-                CapabilityParam.Bool("deobf", false, "把长命名空间缩短成短前缀"),
-                CapabilityParam.Bool("dropFrames", true, "去掉 java./jdk./sun. 反射帧"),
-                CapabilityParam.Choice("limit", new[] { "20", "50", "all" }, "50", "最多保留几帧"),
-                CapabilityParam.Choice("format", LogSupport.Formats, "md", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.diff",
-            Group,
-            "比对两份日志",
-            "把两份日志按行集合做差集，指出各侧独有的内容。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Text("file", false, "左侧日志，留空取最新日志"),
-                CapabilityParam.Text("compareTo", true, "右侧日志路径或文件名"),
-                CapabilityParam.Choice("mode", new[] { "line", "trim", "ignorecase" }, "trim", "行预处理方式"),
-                CapabilityParam.Bool("ignoreCase", false, "忽略大小写"),
-                CapabilityParam.Bool("dropNumbers", false, "把数字统一成 # 后再比对"),
-                CapabilityParam.Choice("maxRows", new[] { "50", "200", "1000" }, "200", "最多显示多少条差异"),
-                CapabilityParam.Choice("format", LogSupport.Formats, "md", "输出格式"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "log.archive",
-            Group,
-            "打包日志",
-            "把一段时间的日志与崩溃报告压成一个 zip，便于整包发出去。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Choice("window", new[] { "all", "d7", "d30" }, "d7", "打包哪些时间范围内的文件"),
-                CapabilityParam.Choice("mode", new[] { "safe", "force" }, "safe", "safe 不允许删除源文件"),
-                CapabilityParam.Choice("overwrite", new[] { "skip", "replace", "rename" }, "rename", "zip 重名处理"),
-                CapabilityParam.Bool("includeCrash", true, "把崩溃报告一起打包"),
-                CapabilityParam.Bool("deleteSource", false, "打包后删除源文件（仅 force 生效）"),
-            });
 yield return new CapabilityDescriptor(
             "log.analyzeCrash",
             Group,
