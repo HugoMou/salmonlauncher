@@ -28,14 +28,38 @@ using SL.App.Notify;
 namespace SL.App.Pages;
 
 /// <summary>A row in the instance list.</summary>
-public sealed class InstanceRow
+public sealed class InstanceRow : System.ComponentModel.INotifyPropertyChanged
 {
+    private bool _selected;
+
     public InstanceRow(InstanceInfo info)
     {
         Id = info.InstanceId;
         Detail = string.Format(Loc.T("安装于 {0} · {1} MB"), info.InstalledAt.ToString("yyyy-MM-dd HH:mm"), info.SizeMb);
         Badge = BadgeOf(info.InstanceId);
     }
+
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+
+    /// <summary>是否就是当前选中的实例（「全部实例」卡片上打勾）。</summary>
+    public bool IsSelected
+    {
+        get => _selected;
+        set
+        {
+            if (_selected == value)
+                return;
+            _selected = value;
+            Raise(nameof(IsSelected));
+            Raise(nameof(SelectedMarkVisibility));
+        }
+    }
+
+    public Microsoft.UI.Xaml.Visibility SelectedMarkVisibility
+        => _selected ? Microsoft.UI.Xaml.Visibility.Visible : Microsoft.UI.Xaml.Visibility.Collapsed;
+
+    private void Raise(string name)
+        => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
 
     public string Id { get; }
     public string Detail { get; }

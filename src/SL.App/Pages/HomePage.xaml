@@ -335,6 +335,7 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <Border Width="34"
                                                 Height="34"
@@ -362,6 +363,14 @@
                                                        TextTrimming="CharacterEllipsis"
                                                        Foreground="{ThemeResource Brush.FgDim}" />
                                         </StackPanel>
+                                        <!-- 当前实例打勾（仿 PCL 版本列表的选中态） -->
+                                        <FontIcon Grid.Column="2"
+                                                  Glyph="&#xE73E;"
+                                                  FontSize="12"
+                                                  Margin="4,0,0,0"
+                                                  VerticalAlignment="Center"
+                                                  Foreground="{ThemeResource Brush.Accent}"
+                                                  Visibility="{Binding SelectedMarkVisibility}" />
                                     </Grid>
                                 </Button>
                             </DataTemplate>

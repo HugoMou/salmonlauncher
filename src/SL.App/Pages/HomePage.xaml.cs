@@ -65,7 +65,18 @@ public sealed partial class HomePage : Page
             VersionBadgeBox.Text = "MC";
         }
 
+        SyncSelectionMark();
         SyncStatusDot();
+    }
+
+    /// <summary>「全部实例」卡片上只给当前实例打勾。</summary>
+    private void SyncSelectionMark()
+    {
+        if (_vm.Instances is not { } rows)
+            return;
+
+        foreach (var row in rows)
+            row.IsSelected = ReferenceEquals(row, _vm.SelectedInstance);
     }
 
     /// <summary>版本方块右侧的齿轮：直接跳到当前实例的设置页。</summary>
