@@ -29,10 +29,7 @@ public sealed class AppConfig
     public ThemePref Theme { get; set; } = ThemePref.FollowSystem;
 
     /// <summary>Color scheme Id: salmon / ink / sand / slate</summary>
-    public string Palette { get; set; } = "salmon";
 
-    /// <summary>Accent color Id: coral / ocean / forest / violet / amber</summary>
-    public string Accent { get; set; } = "coral";
 
     public int TransferConcurrency { get; set; } = 6;
 

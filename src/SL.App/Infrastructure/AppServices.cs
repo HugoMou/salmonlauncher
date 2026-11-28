@@ -64,7 +64,7 @@ public static class AppServices
         Settings.Changed += cfg =>
         {
             Transfers.Options.MaxConcurrency = cfg.TransferConcurrency;
-            ThemeManager.Apply(cfg.Theme, cfg.Palette, cfg.Accent);
+            ThemeManager.Apply(cfg.Theme);
             Core.Net.Modrinth.PreferMirror = cfg.ModrinthMirror;
             Core.Launch.LaunchPipeline.MirrorFirst = cfg.DownloadSource == "bmclapi";
         };

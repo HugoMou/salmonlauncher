@@ -39,7 +39,6 @@ public sealed partial class OnboardingView : UserControl
     private const int StepCount = 5;
 
     private readonly AccountVM _account = new();
-    private readonly List<WallpaperCard> _wallpapers = [];
     private readonly Ellipse[] _pending;
     private readonly Ellipse[] _current;
     private readonly Ellipse[] _done;
@@ -48,7 +47,6 @@ public sealed partial class OnboardingView : UserControl
     private readonly TextBlock[] _labels;
 
     private bool _loading;
-    private bool _wallpapersLoaded;
     private int _step;
 
     /// <summary>Number of pages reached: basis for the ticked dots and progress bar (only increases, so going back never unticks).</summary>
@@ -306,61 +304,35 @@ public sealed partial class OnboardingView : UserControl
         }
     }
 
-    // ---------------------------------------------------------- Page 5: Theme (Theme Workshop)
+    // ---------------------------------------------------------- Page 5: 深浅色
 
-    /// <summary>Same settings as the Theme Workshop: built-in scenes plus image picking, with colors sampled from the artwork.</summary>
-    private void LoadThemeStep()
+    private void LoadThemeStep() => RefreshThemeStatus();
+
+    private void RefreshThemeStatus()
     {
-        foreach (var scene in WallpaperFactory.Scenes)
-            _wallpapers.Add(new WallpaperCard { Scene = scene });
-
-        ThemeSceneGrid.ItemsSource = _wallpapers;
-        RefreshThemeStatus();
+        ThemeStatusText.Text = AppServices.Settings.Current.Theme switch
+        {
+            SL.Core.Settings.ThemePref.Light => Loc.T("当前：浅色"),
+            SL.Core.Settings.ThemePref.Dark => Loc.T("当前：深色"),
+            _ => Loc.T("当前：跟随系统"),
+        };
     }
 
-    private void RefreshThemeStatus() => ThemeStatusText.Text = ThemeApplier.CurrentSummary();
-
-    /// <summary>Thumbnails are generated only when the theme page is first entered, to keep the initial screen fast.</summary>
-    private async Task EnsureWallpapersAsync()
+    /// <summary>Three buttons carry the mode in Tag; only light / dark / follow-system exist now.</summary>
+    private void OnThemeModeClick(object sender, RoutedEventArgs e)
     {
-        if (_wallpapersLoaded)
+        if (sender is not Microsoft.UI.Xaml.FrameworkElement { Tag: string tag })
             return;
-        _wallpapersLoaded = true;
-        await Task.WhenAll(_wallpapers.Select(ThemeApplier.PrepareAsync)).ConfigureAwait(true);
-        RefreshThemeStatus();
-    }
 
-    private async void OnThemeSceneClick(object sender, ItemClickEventArgs e)
-    {
-        try
+        var pref = tag switch
         {
-            if (e.ClickedItem is not WallpaperCard card)
-                return;
-            if (await ThemeApplier.ApplySceneAsync(card).ConfigureAwait(true))
-                RefreshThemeStatus();
-        }
-        catch (Exception ex)
-        {
-            Core.Logging.AppLog.Error("UI", ex);
-        }
-    }
+            "light" => SL.Core.Settings.ThemePref.Light,
+            "dark" => SL.Core.Settings.ThemePref.Dark,
+            _ => SL.Core.Settings.ThemePref.FollowSystem,
+        };
 
-    private async void OnThemePickImage(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (await ThemeApplier.PickAndApplyAsync().ConfigureAwait(true))
-                RefreshThemeStatus();
-        }
-        catch (Exception ex)
-        {
-            Core.Logging.AppLog.Error("UI", ex);
-        }
-    }
-
-    private void OnThemeClear(object sender, RoutedEventArgs e)
-    {
-        ThemeApplier.ClearWallpaper();
+        AppServices.Settings.Update(c => c.Theme = pref);
+        Themes.ThemeManager.ApplyFromPref(pref);
         RefreshThemeStatus();
     }
 
@@ -449,7 +421,7 @@ public sealed partial class OnboardingView : UserControl
         SkipBtn.Visibility = step is 2 or 4 ? Visibility.Visible : Visibility.Collapsed;
 
         if (step == 4)
-            _ = EnsureWallpapersAsync();
+            RefreshThemeStatus();
 
         RefreshProgress();
         RefreshGate();
@@ -505,12 +477,6 @@ public sealed partial class OnboardingView : UserControl
     {
         SyncTermsVersion();
         RefreshProgress();
-        if (_wallpapers.Count > 0)
-        {
-            // Scene names are translated text, so rebind once after a language switch
-            ThemeSceneGrid.ItemsSource = null;
-            ThemeSceneGrid.ItemsSource = _wallpapers;
-        }
         RefreshThemeStatus();
     });
 

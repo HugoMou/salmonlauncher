@@ -23,11 +23,7 @@ public class AppSettings
     /// <summary>"dark" | "light" | "system"</summary>
     public string ThemeMode { get; set; } = "system";
 
-    /// <summary>Color palette: salmon / ink / sand / slate</summary>
-    public string ThemePalette { get; set; } = "salmon";
 
-    /// <summary>Accent color: coral / ocean / forest / violet / amber</summary>
-    public string AccentColor { get; set; } = "coral";
 
     /// <summary>Maximum download concurrency</summary>
     public int TransferConcurrency { get; set; } = 6;

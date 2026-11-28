@@ -253,7 +253,6 @@ public sealed partial class MainWindow : Window
         }
 
         // Re-evaluate content surface for the current wallpaper/backdrop combination.
-        ApplyWallpaper();
     }
 
     /// <summary>Taskbar / Alt+Tab icon: bundled Assets\Logo.ico (with multiple sizes from 16 to 256).</summary>
@@ -521,39 +520,10 @@ public sealed partial class MainWindow : Window
     {
         RootGrid.RequestedTheme = ThemeManager.IsDark ? ElementTheme.Dark : ElementTheme.Light;
         WallpaperScrim.Background = ThemedBrush("Brush.WallpaperScrim");
-        ApplyWallpaper();
-    }
 
-    private async void ApplyWallpaper()
-    {
-        var path = ThemeManager.BackgroundImage;
-        if (string.IsNullOrEmpty(path) || !File.Exists(path))
-        {
-            WallpaperLayer.Visibility = Visibility.Collapsed;
-            WallpaperBrush.ImageSource = null;
-            // Mica (opt-in) needs a translucent surface to show through; default uses normal palette background.
-            var useMica = AppServices.Settings.Current.UseMicaBackdrop && SystemBackdrop is not null;
-            SetContentBackground(ThemedBrush(useMica ? "Brush.PageBgMica" : "Brush.PageBg"));
-            return;
-        }
-
-        try
-        {
-            var file = await StorageFile.GetFileFromPathAsync(path);
-            using var stream = await file.OpenAsync(FileAccessMode.Read);
-            var bitmap = new BitmapImage();
-            await bitmap.SetSourceAsync(stream);
-
-            WallpaperBrush.ImageSource = bitmap;
-            WallpaperLayer.Visibility = Visibility.Visible;
-            SetContentBackground(ThemedBrush("Brush.PageBgTrans"));
-        }
-        catch
-        {
-            WallpaperLayer.Visibility = Visibility.Collapsed;
-            var useMica = AppServices.Settings.Current.UseMicaBackdrop && SystemBackdrop is not null;
-            SetContentBackground(ThemedBrush(useMica ? "Brush.PageBgMica" : "Brush.PageBg"));
-        }
+        // 主题壁纸功能已移除：背景只跟随深浅色，Mica 打开时透出桌面，否则用纯色底。
+        var useMica = AppServices.Settings.Current.UseMicaBackdrop && SystemBackdrop is not null;
+        SetContentBackground(ThemedBrush(useMica ? "Brush.PageBgMica" : "Brush.PageBg"));
     }
 
     /// <summary>The top notification area and page area share one background layer to keep the wallpaper from showing a color band under the title.</summary>

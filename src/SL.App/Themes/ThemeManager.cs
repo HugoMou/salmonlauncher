@@ -19,23 +19,11 @@ using Windows.UI;
 
 namespace SL.App.Themes;
 
-/// <summary>A complete color scheme (light/dark palettes), optionally with a wallpaper.</summary>
-public sealed record ThemePalette(
-    string Id,
-    string Name,
-    string Hint,
-    IReadOnlyDictionary<string, string> Dark,
-    IReadOnlyDictionary<string, string> Light,
-    string? Background = null);
-
-/// <summary>Accent color (orthogonal to the palette and freely combinable).</summary>
-public sealed record AccentChoice(string Id, string Name, string Dark, string Light);
-
 /// <summary>
-/// WinUI 3 theme switching:
+/// WinUI 3 theme switching. Only two themes exist now: light and dark, plus "follow system".
 /// - All custom Brush tokens are written into Application.Resources.ThemeDictionaries ("Light"/"Default"),
 ///   referenced by pages via ThemeResource, so the framework re-evaluates them automatically when RequestedTheme changes and pages need no rebuild;
-/// - The SystemAccentColor family is also overridden so native controls (buttons/sliders/toggles/nav selection) follow the custom accent;
+/// - The SystemAccentColor family is also overridden so native controls (buttons/sliders/toggles/nav selection) share one accent;
 /// - Light/dark follows the system: registry read + SystemEvents listener.
 /// </summary>
 public static class ThemeManager
@@ -45,14 +33,9 @@ public static class ThemeManager
     /// <summary>User preference (including the follow-system semantics)</summary>
     public static Core.Settings.ThemePref Current { get; private set; } = Core.Settings.ThemePref.FollowSystem;
 
-    /// <summary>Current palette Id</summary>
-    public static string PaletteId { get; private set; } = "salmon";
-
-    /// <summary>Current accent Id</summary>
-    public static string AccentId { get; private set; } = "coral";
-
-    /// <summary>Wallpaper attached to the current theme (absolute path); null means no wallpaper.</summary>
-    public static string? BackgroundImage { get; private set; }
+    /// <summary>Accent used by every control (no user-facing palette choices anymore).</summary>
+    private static readonly Color AccentDark = Parse("#FA8072");
+    private static readonly Color AccentLight = Parse("#E2604B");
 
     /// <summary>Raised after the theme actually takes effect (the root element's RequestedTheme must be refreshed accordingly).</summary>
     public static event Action? ThemeChanged;
@@ -104,182 +87,16 @@ public static class ThemeManager
         ["Brush.Overlay"] = "#66000000",
     };
 
-    // ---------------------------------------------------------- Color schemes (override the salmon base palette)
-
-    private static readonly ThemePalette[] BuiltIn =
-    [
-        new("salmon", "鲑鱼暖橙", "中性灰底 + 珊瑚强调,默认配色",
-            new Dictionary<string, string>(),
-            new Dictionary<string, string>()),
-        new("ink", "墨蓝", "冷色蓝灰底,适合夜间长时间使用",
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#0E151C", ["Brush.PanelBg"] = "#0B1117",
-                ["Brush.Card"] = "#16212B", ["Brush.CardHover"] = "#1D2A36", ["Brush.CardPress"] = "#131D26",
-                ["Brush.Border"] = "#253442", ["Brush.BorderStrong"] = "#35485A",
-                ["Brush.Fg"] = "#E6EDF3", ["Brush.FgDim"] = "#9BAEBF", ["Brush.FgFaint"] = "#6B8090",
-                ["Brush.WindowTint"] = "#D90B1117", ["Brush.NavBg"] = "#B80B1117",
-                ["Brush.NavItemHover"] = "#14FFFFFF", ["Brush.NavItemChecked"] = "#1F4CC2FF",
-            },
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#EAF0F5", ["Brush.PanelBg"] = "#DFE8EF",
-                ["Brush.Card"] = "#FFFFFF", ["Brush.CardHover"] = "#F2F7FB", ["Brush.CardPress"] = "#E6EDF3",
-                ["Brush.Border"] = "#CFDBE5", ["Brush.BorderStrong"] = "#AFC1D1",
-                ["Brush.Fg"] = "#16232E", ["Brush.FgDim"] = "#55707F", ["Brush.FgFaint"] = "#8AA0AC",
-                ["Brush.WindowTint"] = "#D9EDF3F8", ["Brush.NavBg"] = "#B8E4EDF4",
-                ["Brush.NavItemHover"] = "#0F000000", ["Brush.NavItemChecked"] = "#1F0078D4",
-            }),
-        new("sand", "暖沙", "暖米色纸感底,柔和护眼",
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#191411", ["Brush.PanelBg"] = "#14100D",
-                ["Brush.Card"] = "#241D18", ["Brush.CardHover"] = "#2E251E", ["Brush.CardPress"] = "#1F1915",
-                ["Brush.Border"] = "#3A2F26", ["Brush.BorderStrong"] = "#4E4033",
-                ["Brush.Fg"] = "#F0E8DF", ["Brush.FgDim"] = "#BCAA98", ["Brush.FgFaint"] = "#8C7A68",
-                ["Brush.WindowTint"] = "#D914100D", ["Brush.NavBg"] = "#B814100D",
-                ["Brush.NavItemHover"] = "#14FFFFFF", ["Brush.NavItemChecked"] = "#1FFA8072",
-            },
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#F6F0E7", ["Brush.PanelBg"] = "#EDE4D8",
-                ["Brush.Card"] = "#FFFDFA", ["Brush.CardHover"] = "#FBF5EC", ["Brush.CardPress"] = "#F2EBE0",
-                ["Brush.Border"] = "#DFD2C0", ["Brush.BorderStrong"] = "#C7B69F",
-                ["Brush.Fg"] = "#2B2117", ["Brush.FgDim"] = "#6D5B49", ["Brush.FgFaint"] = "#9C8A76",
-                ["Brush.WindowTint"] = "#D9F6F0E7", ["Brush.NavBg"] = "#B8EFE6DA",
-                ["Brush.NavItemHover"] = "#0F000000", ["Brush.NavItemChecked"] = "#1FBE7A19",
-            }),
-        new("slate", "石板灰", "低饱和中性灰,界面更沉稳",
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#141517", ["Brush.PanelBg"] = "#101113",
-                ["Brush.Card"] = "#1D1F23", ["Brush.CardHover"] = "#26292E", ["Brush.CardPress"] = "#191B1F",
-                ["Brush.Border"] = "#2B2E34", ["Brush.BorderStrong"] = "#3C4148",
-                ["Brush.Fg"] = "#ECEDEF", ["Brush.FgDim"] = "#A3A7AE", ["Brush.FgFaint"] = "#71767D",
-                ["Brush.WindowTint"] = "#D9101113", ["Brush.NavBg"] = "#B8101113",
-                ["Brush.NavItemHover"] = "#14FFFFFF", ["Brush.NavItemChecked"] = "#1FB68CFF",
-            },
-            new Dictionary<string, string>
-            {
-                ["Brush.PageBg"] = "#F1F2F4", ["Brush.PanelBg"] = "#E7E9EC",
-                ["Brush.Card"] = "#FFFFFF", ["Brush.CardHover"] = "#F6F7F9", ["Brush.CardPress"] = "#ECEEF1",
-                ["Brush.Border"] = "#D6D9DE", ["Brush.BorderStrong"] = "#B5BAC2",
-                ["Brush.Fg"] = "#1E2126", ["Brush.FgDim"] = "#5C626B", ["Brush.FgFaint"] = "#9298A1",
-                ["Brush.WindowTint"] = "#D9F1F2F4", ["Brush.NavBg"] = "#B8EAECEF",
-                ["Brush.NavItemHover"] = "#0F000000", ["Brush.NavItemChecked"] = "#1F0078D4",
-            }),
-    ];
-
-    /// <summary>Palettes generated by the theme workshop (registered on demand, persisted in themes.json).</summary>
-    private static readonly List<ThemePalette> Custom = [];
-
-    /// <summary>All palettes (built-in + workshop-generated).</summary>
-    public static IReadOnlyList<ThemePalette> Palettes => [.. BuiltIn, .. Custom];
-
-    /// <summary>Register (or overwrite) a custom palette.</summary>
-    public static void RegisterPalette(ThemePalette palette)
-    {
-        Custom.RemoveAll(p => p.Id == palette.Id);
-        Custom.Add(palette);
-    }
-
-    /// <summary>Three representative colors for palette previews (background / card / border).</summary>
-    public static IReadOnlyList<string> PreviewColors(ThemePalette palette)
-    {
-        string Pick(string key)
-        {
-            if (palette.Dark.TryGetValue(key, out var v))
-                return v;
-            return BaseDark.TryGetValue(key, out var b) ? b : "#7A7A7A";
-        }
-        return [Pick("Brush.PageBg"), Pick("Brush.Card"), Pick("Brush.BorderStrong")];
-    }
-
-    private static string CustomPath(string root) => Path.Combine(root, "themes.json");
-
-    /// <summary>On-disk structure for workshop themes.</summary>
-    private sealed record ThemeCache(List<ThemePalette> Palettes, List<AccentChoice> Accents);
-
-    /// <summary>Restore workshop-generated themes from disk (called at startup; failures are silent).</summary>
-    public static void LoadCustom(string root)
-    {
-        try
-        {
-            var path = CustomPath(root);
-            if (!File.Exists(path))
-                return;
-            var cache = System.Text.Json.JsonSerializer.Deserialize<ThemeCache>(File.ReadAllText(path));
-            if (cache is null)
-                return;
-            foreach (var p in cache.Palettes ?? [])
-            {
-                if (string.IsNullOrWhiteSpace(p.Id) || p.Dark.Count == 0)
-                    continue;
-                RegisterPalette(p);
-            }
-            foreach (var a in cache.Accents ?? [])
-            {
-                if (!string.IsNullOrWhiteSpace(a.Id))
-                    RegisterAccent(a);
-            }
-        }
-        catch
-        {
-            // A corrupted theme cache does not affect startup
-        }
-    }
-
-    /// <summary>Write workshop-generated themes back to disk.</summary>
-    public static void SaveCustom(string root)
-    {
-        try
-        {
-            var path = CustomPath(root);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            var cache = new ThemeCache([.. Custom], [.. CustomAccents]);
-            File.WriteAllText(path, System.Text.Json.JsonSerializer.Serialize(cache));
-        }
-        catch
-        {
-            // A write failure does not interrupt usage
-        }
-    }
-
-    private static readonly AccentChoice[] BuiltInAccents =
-    [
-        new("coral", "珊瑚橙", "#FA8072", "#E2604B"),
-        new("ocean", "海洋蓝", "#4CC2FF", "#0078D4"),
-        new("forest", "森林绿", "#55C97F", "#107C41"),
-        new("violet", "薰衣紫", "#B68CFF", "#7B3FE4"),
-        new("amber", "琥珀金", "#E8B14C", "#B7791F"),
-    ];
-
-    private static readonly List<AccentChoice> CustomAccents = [];
-
-    public static IReadOnlyList<AccentChoice> Accents => [.. BuiltInAccents, .. CustomAccents];
-
-    /// <summary>Register (or overwrite) an accent generated by the theme workshop.</summary>
-    public static void RegisterAccent(AccentChoice accent)
-    {
-        CustomAccents.RemoveAll(a => a.Id == accent.Id);
-        CustomAccents.Add(accent);
-    }
-
     // ---------------------------------------------------------- Apply
 
-    public static void Apply(Core.Settings.ThemePref pref, string paletteId, string accentId)
+    public static void Apply(Core.Settings.ThemePref pref)
     {
         Current = pref;
-        PaletteId = Palettes.Any(p => p.Id == paletteId) ? paletteId : "salmon";
-        AccentId = Accents.Any(a => a.Id == accentId) ? accentId : "coral";
-        var palette = Palettes.FirstOrDefault(p => p.Id == PaletteId);
-        BackgroundImage = palette?.Background is { Length: > 0 } path && File.Exists(path) ? path : null;
         HookSystemEvents();
         ApplyTokens();
     }
 
-    public static void ApplyFromPref(Core.Settings.ThemePref pref)
-        => Apply(pref, PaletteId, AccentId);
+    public static void ApplyFromPref(Core.Settings.ThemePref pref) => Apply(pref);
 
     public static bool IsOsDark()
     {
@@ -326,20 +143,15 @@ public static class ThemeManager
 
         var (light, dark) = EnsureThemeDictionaries(app);
 
-        var palette = Palettes.FirstOrDefault(p => p.Id == PaletteId) ?? Palettes[0];
-        var darkSrc = Merge(BaseDark, StatusDark, palette.Dark);
-        var lightSrc = Merge(BaseLight, StatusLight, palette.Light);
-
-        var accent = Accents.FirstOrDefault(a => a.Id == AccentId) ?? Accents[0];
-        var accentDark = Parse(accent.Dark);
-        var accentLight = Parse(accent.Light);
+        var darkSrc = Merge(BaseDark, StatusDark);
+        var lightSrc = Merge(BaseLight, StatusLight);
 
         Fill(dark, darkSrc);
         Fill(light, lightSrc);
 
         // Native control surfaces follow the palette so buttons, inputs and lists share one visual language
-        ApplyControlTokens(dark, darkSrc, accentDark);
-        ApplyControlTokens(light, lightSrc, accentLight);
+        ApplyControlTokens(dark, darkSrc, AccentDark);
+        ApplyControlTokens(light, lightSrc, AccentLight);
 
         // When a wallpaper is present the page background stays mostly transparent; the scrim and
         // translucent cards carry readability so the theme image remains visible.
@@ -369,22 +181,22 @@ public static class ThemeManager
         Put(light, "Brush.PanelGlass", WithAlpha(panelLight, 0xC4));
 
         // Accent family (written into both dictionaries, with values depending on the theme variant)
-        Put(dark, "Brush.Accent", accentDark);
-        Put(dark, "Brush.AccentHover", Lighten(accentDark, 0.14));
-        Put(dark, "Brush.AccentPress", Darken(accentDark, 0.10));
-        Put(dark, "Brush.AccentSoft", WithAlpha(accentDark, 0x2E));
+        Put(dark, "Brush.Accent", AccentDark);
+        Put(dark, "Brush.AccentHover", Lighten(AccentDark, 0.14));
+        Put(dark, "Brush.AccentPress", Darken(AccentDark, 0.10));
+        Put(dark, "Brush.AccentSoft", WithAlpha(AccentDark, 0x2E));
         Put(dark, "Brush.AccentFg", Rgb(0x0B, 0x0F, 0x12));
-        Put(light, "Brush.Accent", accentLight);
-        Put(light, "Brush.AccentHover", Darken(accentLight, 0.10));
-        Put(light, "Brush.AccentPress", Darken(accentLight, 0.20));
-        Put(light, "Brush.AccentSoft", WithAlpha(accentLight, 0x30));
+        Put(light, "Brush.Accent", AccentLight);
+        Put(light, "Brush.AccentHover", Darken(AccentLight, 0.10));
+        Put(light, "Brush.AccentPress", Darken(AccentLight, 0.20));
+        Put(light, "Brush.AccentSoft", WithAlpha(AccentLight, 0x30));
         Put(light, "Brush.AccentFg", Rgb(0xFF, 0xFF, 0xFF));
 
         // Header band gradient (page hero); Color resources consumed by LinearGradientBrush stops
-        Put(dark, "AccentBandStart", WithAlpha(accentDark, 0x7A));
-        Put(dark, "AccentBandEnd", WithAlpha(accentDark, 0x14));
-        Put(light, "AccentBandStart", WithAlpha(accentLight, 0x59));
-        Put(light, "AccentBandEnd", WithAlpha(accentLight, 0x0D));
+        Put(dark, "AccentBandStart", WithAlpha(AccentDark, 0x7A));
+        Put(dark, "AccentBandEnd", WithAlpha(AccentDark, 0x14));
+        Put(light, "AccentBandStart", WithAlpha(AccentLight, 0x59));
+        Put(light, "AccentBandEnd", WithAlpha(AccentLight, 0x0D));
 
         // Soft "shadow" layer behind hero cards (a blurred offset rectangle, no ThemeShadow dependency)
         Put(dark, "Shadow.Hero", WithAlpha(Rgb(0x00, 0x00, 0x00), 0x59));
@@ -392,13 +204,13 @@ public static class ThemeManager
 
         // Nav selection background follows the accent (unless the palette explicitly overrides it)
         if (!darkSrc.ContainsKey("Brush.NavItemChecked"))
-            Put(dark, "Brush.NavItemChecked", WithAlpha(accentDark, 0x1F));
+            Put(dark, "Brush.NavItemChecked", WithAlpha(AccentDark, 0x1F));
         if (!lightSrc.ContainsKey("Brush.NavItemChecked"))
-            Put(light, "Brush.NavItemChecked", WithAlpha(accentLight, 0x1F));
+            Put(light, "Brush.NavItemChecked", WithAlpha(AccentLight, 0x1F));
 
         // Override the SystemAccentColor family -> native controls follow the custom accent
-        WriteSystemAccent(dark, accentDark);
-        WriteSystemAccent(light, accentLight);
+        WriteSystemAccent(dark, AccentDark);
+        WriteSystemAccent(light, AccentLight);
 
         ThemeChanged?.Invoke();
     }
@@ -445,13 +257,10 @@ public static class ThemeManager
 
     private static Dictionary<string, string> Merge(
         Dictionary<string, string> baseMap,
-        Dictionary<string, string> status,
-        IReadOnlyDictionary<string, string> palette)
+        Dictionary<string, string> status)
     {
         var merged = new Dictionary<string, string>(baseMap);
         foreach (var kv in status)
-            merged[kv.Key] = kv.Value;
-        foreach (var kv in palette)
             merged[kv.Key] = kv.Value;
         return merged;
     }

@@ -357,99 +357,42 @@
                                                    Visibility="Collapsed" />
                                     </StackPanel>
 
-                                    <!-- Page 4: Choose a theme (Theme Workshop · skippable) -->
-                                    <StackPanel x:Name="PanelTheme" Spacing="12" Visibility="Collapsed">
+                                    <!-- Page 4: 深浅色（只有浅色 / 深色 / 跟随系统） -->
+                                    <StackPanel x:Name="PanelTheme" Spacing="14" Visibility="Collapsed">
                                         <StackPanel Spacing="4">
-                                            <TextBlock Text="选择主题"
+                                            <TextBlock Text="选择深浅色"
                                                        FontSize="19"
                                                        FontWeight="SemiBold"
                                                        Foreground="{ThemeResource Brush.Fg}" />
-                                            <TextBlock Text="用游戏画面做壁纸，配色自动从画面里取；本页可跳过，之后可在「主题工坊」换。"
+                                            <TextBlock Text="只保留浅色与深色两套；默认跟随系统，之后随时可在「外观与设置」里改。"
                                                        FontSize="12.5"
                                                        Foreground="{ThemeResource Brush.FgDim}"
                                                        TextWrapping="Wrap" />
                                         </StackPanel>
 
-                                        <Grid ColumnSpacing="12">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock x:Name="ThemeStatusText"
-                                                       FontSize="12"
-                                                       VerticalAlignment="Center"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       Foreground="{ThemeResource Brush.FgFaint}" />
-                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                                                <Button Click="OnThemePickImage">
-                                                    <StackPanel Orientation="Horizontal" Spacing="7">
-                                                        <FontIcon Glyph="&#xE722;" FontSize="13" />
-                                                        <TextBlock Text="选择图片" />
-                                                    </StackPanel>
-                                                </Button>
-                                                <Button Click="OnThemeClear">
-                                                    <StackPanel Orientation="Horizontal" Spacing="7">
-                                                        <FontIcon Glyph="&#xE72C;" FontSize="13" />
-                                                        <TextBlock Text="清除壁纸" />
-                                                    </StackPanel>
-                                                </Button>
-                                            </StackPanel>
-                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <Button Tag="system" Click="OnThemeModeClick" Height="42" MinWidth="132" CornerRadius="9">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE770;" FontSize="14" />
+                                                    <TextBlock Text="跟随系统" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Tag="light" Click="OnThemeModeClick" Height="42" MinWidth="112" CornerRadius="9">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE706;" FontSize="14" />
+                                                    <TextBlock Text="浅色" />
+                                                </StackPanel>
+                                            </Button>
+                                            <Button Tag="dark" Click="OnThemeModeClick" Height="42" MinWidth="112" CornerRadius="9">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE708;" FontSize="14" />
+                                                    <TextBlock Text="深色" />
+                                                </StackPanel>
+                                            </Button>
+                                        </StackPanel>
 
-                                        <TextBlock Text="内置场景" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" Margin="0,2,0,-6" />
-
-                                        <GridView x:Name="ThemeSceneGrid"
-                                                  SelectionMode="None"
-                                                  IsItemClickEnabled="True"
-                                                  ItemClick="OnThemeSceneClick"
-                                                  Padding="0"
-                                                  ScrollViewer.HorizontalScrollMode="Enabled"
-                                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                                  ScrollViewer.IsHorizontalRailEnabled="True"
-                                                  ScrollViewer.VerticalScrollMode="Disabled"
-                                                  ScrollViewer.VerticalScrollBarVisibility="Disabled">
-                                            <GridView.ItemsPanel>
-                                                <ItemsPanelTemplate>
-                                                    <StackPanel Orientation="Horizontal" Spacing="10" />
-                                                </ItemsPanelTemplate>
-                                            </GridView.ItemsPanel>
-                                            <GridView.ItemTemplate>
-                                                <DataTemplate x:DataType="themes:WallpaperCard">
-                                                    <Border Background="{ThemeResource Brush.Card}"
-                                                            BorderBrush="{ThemeResource Brush.Border}"
-                                                            BorderThickness="1"
-                                                            CornerRadius="10"
-                                                            Padding="7"
-                                                            Width="148"
-                                                            controls:Motion.Lift="3">
-                                                        <StackPanel Spacing="6">
-                                                            <Border CornerRadius="7"
-                                                                    Height="80"
-                                                                    Background="{ThemeResource Brush.PageBg}">
-                                                                <Image Source="{x:Bind Thumb, Mode=OneWay}"
-                                                                       Stretch="UniformToFill" />
-                                                            </Border>
-                                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                                <Border Width="10" Height="10" CornerRadius="5"
-                                                                        Background="{x:Bind Dot, Mode=OneWay}" />
-                                                                <TextBlock Text="{x:Bind Name}"
-                                                                           FontSize="12"
-                                                                           FontWeight="SemiBold"
-                                                                           TextTrimming="CharacterEllipsis"
-                                                                           Foreground="{ThemeResource Brush.Fg}" />
-                                                            </StackPanel>
-                                                            <TextBlock Text="{x:Bind Hex, Mode=OneWay}"
-                                                                       FontSize="10.5"
-                                                                       Foreground="{ThemeResource Brush.FgFaint}" />
-                                                        </StackPanel>
-                                                    </Border>
-                                                </DataTemplate>
-                                            </GridView.ItemTemplate>
-                                        </GridView>
-
-                                        <TextBlock Text="点击任意场景即可套用壁纸与配色；也可以「选择图片」，配色会从图片里自动取。"
-                                                   FontSize="11.5"
-                                                   TextWrapping="Wrap"
+                                        <TextBlock x:Name="ThemeStatusText"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
 

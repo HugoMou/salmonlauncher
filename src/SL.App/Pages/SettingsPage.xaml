@@ -204,7 +204,7 @@
                         <TextBlock Text="窗口背景" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                             <TextBlock Text="云母材质 (Mica)" Foreground="{ThemeResource Brush.Fg}" />
-                            <TextBlock Text="Windows 11 半透明云母背景，默认开启；关闭后使用不透明配色背景。套用壁纸时以壁纸为准。"
+                            <TextBlock Text="Windows 11 半透明云母背景，默认开启；关闭后使用不透明背景。"
                                        FontSize="11.5"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
@@ -238,91 +238,6 @@
                                       Toggled="OnAnimToggled" />
                     </Grid>
 
-                    <!-- Color schemes: skinnable cards -->
-                    <StackPanel Spacing="10">
-                        <TextBlock Text="配色方案" Foreground="{ThemeResource Brush.FgDim}" />
-                        <GridView x:Name="PaletteGrid"
-                                  SelectionMode="None"
-                                  IsItemClickEnabled="True"
-                                  ItemClick="OnPaletteClick"
-                                  ScrollViewer.VerticalScrollMode="Disabled"
-                                  ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                                  ScrollViewer.HorizontalScrollMode="Disabled"
-                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                  ScrollViewer.IsVerticalRailEnabled="False"
-                                  Padding="0">
-                            <GridView.ItemTemplate>
-                                <DataTemplate x:DataType="local:PaletteCardVM">
-                                    <Border Background="{ThemeResource Brush.Card}"
-                                            BorderBrush="{ThemeResource Brush.Border}"
-                                            BorderThickness="1"
-                                            CornerRadius="10"
-                                            Padding="11,10"
-                                            Width="158">
-                                        <StackPanel Spacing="9">
-                                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                                <Border Width="34" Height="9" CornerRadius="4.5" Background="{x:Bind Swatch1}" />
-                                                <Border Width="34" Height="9" CornerRadius="4.5" Background="{x:Bind Swatch2}" />
-                                                <Border Width="34" Height="9" CornerRadius="4.5" Background="{x:Bind Swatch3}" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <TextBlock Text="{x:Bind Name}"
-                                                           FontSize="12"
-                                                           TextTrimming="CharacterEllipsis"
-                                                           Foreground="{ThemeResource Brush.Fg}" />
-                                                <FontIcon Glyph="&#xE73E;"
-                                                          FontSize="11"
-                                                          Foreground="{ThemeResource Brush.Accent}"
-                                                          Visibility="{x:Bind CheckVisibility}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </GridView.ItemTemplate>
-                        </GridView>
-                    </StackPanel>
-
-                    <!-- Accent color -->
-                    <StackPanel Spacing="10">
-                        <TextBlock Text="强调色" Foreground="{ThemeResource Brush.FgDim}" />
-                        <ItemsControl x:Name="AccentList">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="local:AccentCardVM">
-                                    <StackPanel Tapped="OnAccentTapped"
-                                                ToolTipService.ToolTip="{x:Bind Name}"
-                                                Spacing="5"
-                                                Width="56">
-                                        <Grid Width="34" Height="34" HorizontalAlignment="Center">
-                                            <Border CornerRadius="17"
-                                                    BorderThickness="2"
-                                                    BorderBrush="{ThemeResource Brush.Accent}"
-                                                    Visibility="{x:Bind RingVisibility}" />
-                                            <Border Width="22" Height="22"
-                                                    CornerRadius="11"
-                                                    Background="{x:Bind Fill}"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center" />
-                                        </Grid>
-                                        <TextBlock Text="{x:Bind Name}"
-                                                   FontSize="10.5"
-                                                   TextAlignment="Center"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   Foreground="{ThemeResource Brush.FgFaint}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-
-                    <HyperlinkButton Content="用方块纹理生成新配色 →"
-                                     Style="{StaticResource Style.Link}"
-                                     Click="OnOpenWorkshop"
-                                     HorizontalAlignment="Left" />
                 </StackPanel>
             </Border>
 

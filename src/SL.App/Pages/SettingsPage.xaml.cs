@@ -27,53 +27,7 @@ using SL.App.Themes;
 namespace SL.App.Pages;
 
 /// <summary>Color scheme card.</summary>
-public sealed class PaletteCardVM
-{
-    public PaletteCardVM(ThemePalette palette, string currentId)
-    {
-        Palette = palette;
-        var colors = ThemeManager.PreviewColors(palette);
-        Swatch1 = Solid(colors[0]);
-        Swatch2 = Solid(colors[1]);
-        Swatch3 = Solid(colors[2]);
-        CheckVisibility = palette.Id == currentId ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    public ThemePalette Palette { get; }
-
-    public string Name => Loc.T(Palette.Name);
-
-    public Brush Swatch1 { get; }
-
-    public Brush Swatch2 { get; }
-
-    public Brush Swatch3 { get; }
-
-    public Visibility CheckVisibility { get; }
-
-    private static Brush Solid(string hex) => new SolidColorBrush(ThemeManager.FromHex(hex));
-}
-
-/// <summary>Accent color dot.</summary>
-public sealed class AccentCardVM
-{
-    public AccentCardVM(AccentChoice accent, string currentId)
-    {
-        Accent = accent;
-        Fill = new SolidColorBrush(ThemeManager.FromHex(accent.Dark));
-        RingVisibility = accent.Id == currentId ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    public AccentChoice Accent { get; }
-
-    public string Name => Loc.T(Accent.Name);
-
-    public Brush Fill { get; }
-
-    public Visibility RingVisibility { get; }
-}
-
-/// <summary>Appearance and settings: account, theme (light / dark / color scheme / accent), download concurrency, and policy status.</summary>
+/// <summary>Appearance and settings: account, light/dark theme, download concurrency, and policy status.</summary>
 public sealed partial class SettingsPage : Page
 {
     private readonly AccountVM _account = new();
@@ -100,14 +54,6 @@ public sealed partial class SettingsPage : Page
         ModeSystem.IsChecked = c.Theme == SL.Core.Settings.ThemePref.FollowSystem;
         ModeLight.IsChecked = c.Theme == SL.Core.Settings.ThemePref.Light;
         ModeDark.IsChecked = c.Theme == SL.Core.Settings.ThemePref.Dark;
-
-        PaletteGrid.ItemsSource = ThemeManager.Palettes
-            .Select(p => new PaletteCardVM(p, c.Palette))
-            .ToList();
-
-        AccentList.ItemsSource = ThemeManager.Accents
-            .Select(a => new AccentCardVM(a, c.Accent))
-            .ToList();
 
         MicaToggle.IsOn = c.UseMicaBackdrop;
         AnimToggle.IsOn = c.EnableCardAnimation;
@@ -151,15 +97,13 @@ public sealed partial class SettingsPage : Page
     /// <summary>Shows the currently active theme combination to confirm the switch result.</summary>
     private void UpdateThemeSummary(SL.Core.Settings.AppConfig c)
     {
-        var palette = ThemeManager.Palettes.FirstOrDefault(p => p.Id == c.Palette) is { } p ? Loc.T(p.Name) : Loc.T("默认");
-        var accent = ThemeManager.Accents.FirstOrDefault(a => a.Id == c.Accent) is { } a ? Loc.T(a.Name) : Loc.T("默认");
         var mode = c.Theme switch
         {
             SL.Core.Settings.ThemePref.Light => Loc.T("浅色"),
             SL.Core.Settings.ThemePref.Dark => Loc.T("深色"),
             _ => Loc.T("跟随系统"),
         };
-        ThemeCurrentText.Text = string.Format(Loc.T("当前:{0} · {1} · {2}"), palette, accent, mode);
+        ThemeCurrentText.Text = string.Format(Loc.T("当前主题：{0}"), mode);
     }
 
     private void OnModeChecked(object sender, RoutedEventArgs e)
@@ -173,42 +117,6 @@ public sealed partial class SettingsPage : Page
         UpdateThemeSummary(AppServices.Settings.Current);
     }
 
-    private void OnPaletteClick(object sender, ItemClickEventArgs e)
-    {
-        if (e.ClickedItem is not PaletteCardVM card)
-            return;
-        ApplyPalette(card.Palette.Id);
-    }
-
-    private void OnAccentTapped(object sender, TappedRoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement { DataContext: AccentCardVM card })
-            return;
-        AppServices.Settings.Update(c => c.Accent = card.Accent.Id);
-        Rebuild();
-    }
-
-    private void ApplyPalette(string paletteId)
-    {
-        if (AppServices.Settings.Current.Palette == paletteId)
-            return;
-        AppServices.Settings.Update(c => c.Palette = paletteId);
-        Rebuild();
-    }
-
-    /// <summary>Refresh the card selection state after a color scheme change (keeps list data and theme in sync).</summary>
-    private void Rebuild()
-    {
-        var c = AppServices.Settings.Current;
-        PaletteGrid.ItemsSource = ThemeManager.Palettes
-            .Select(p => new PaletteCardVM(p, c.Palette))
-            .ToList();
-        AccentList.ItemsSource = ThemeManager.Accents
-            .Select(a => new AccentCardVM(a, c.Accent))
-            .ToList();
-        UpdateThemeSummary(c);
-    }
-
     private void OnConcurrencyChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)
     {
         if (_loading || double.IsNaN(args.NewValue))
@@ -216,7 +124,6 @@ public sealed partial class SettingsPage : Page
         AppServices.Settings.Update(c => c.TransferConcurrency = (int)Math.Clamp(args.NewValue, 2, 16));
     }
 
-    private void OnOpenWorkshop(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("st.theme");
     private void OnOpenTerms(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("st.terms");
 
     private void OnMicaToggled(object sender, RoutedEventArgs e)

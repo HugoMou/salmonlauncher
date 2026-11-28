@@ -33,8 +33,6 @@ namespace SL.Core.Capabilities.Executors;
 /// </summary>
 public sealed class ThemeCapabilities : IExecutor
 {
-    private static readonly string[] Palettes = { "ocean", "forest", "sunset", "mono", "candy", "slate" };
-    private static readonly string[] Accents = { "blue", "teal", "green", "orange", "pink", "purple" };
     private static readonly string[] Modes = { "light", "dark", "system" };
     private static readonly string[] Densities = { "compact", "standard", "comfortable" };
     private static readonly string[] Corners = { "0", "4", "8", "12", "16" };
@@ -48,28 +46,6 @@ public sealed class ThemeCapabilities : IExecutor
     public IEnumerable<CapabilityDescriptor> Describe()
     {
         yield return new CapabilityDescriptor(
-            "theme.setPalette",
-            Group,
-            "切换配色方案",
-            "把界面配色切换为指定方案。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("palette", Palettes, "ocean", "配色方案"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "theme.setAccent",
-            Group,
-            "切换强调色",
-            "单独替换按钮与选中态使用的强调色。",
-            CapabilityRisk.Safe,
-            new[]
-            {
-                CapabilityParam.Choice("accent", Accents, "blue", "强调色"),
-            });
-
-        yield return new CapabilityDescriptor(
             "theme.setMode",
             Group,
             "切换明暗模式",
@@ -79,25 +55,6 @@ public sealed class ThemeCapabilities : IExecutor
             {
                 CapabilityParam.Choice("mode", Modes, "system", "明暗模式"),
             });
-
-        yield return new CapabilityDescriptor(
-            "theme.setWallpaper",
-            Group,
-            "设置壁纸",
-            "用指定图片作为窗口壁纸（由界面层持有并刷新背景）。",
-            CapabilityRisk.Confirm,
-            new[]
-            {
-                CapabilityParam.Text("path", true, "壁纸图片路径"),
-            });
-
-        yield return new CapabilityDescriptor(
-            "theme.clearWallpaper",
-            Group,
-            "清除壁纸",
-            "移除当前壁纸，恢复纯色 / Mica 背景。",
-            CapabilityRisk.Safe,
-            Array.Empty<CapabilityParam>());
 
         yield return new CapabilityDescriptor(
             "theme.setDensity",
@@ -190,11 +147,7 @@ public sealed class ThemeCapabilities : IExecutor
     {
         return Task.FromResult(context.CapabilityId.ToLowerInvariant() switch
         {
-            "theme.setpalette" => SetPalette(context),
-            "theme.setaccent" => SetAccent(context),
             "theme.setmode" => SetMode(context),
-            "theme.setwallpaper" => SetWallpaper(context),
-            "theme.clearwallpaper" => ClearWallpaper(context),
             "theme.setdensity" => SetDensity(context),
             "theme.setcorner" => SetCorner(context),
             "theme.setfont" => SetFont(context),
@@ -208,24 +161,6 @@ public sealed class ThemeCapabilities : IExecutor
     }
 
     // ---------------------------------------------------------------- 设置类（可经界面层挂载的服务落盘）
-
-    private static CapabilityResult SetPalette(CapabilityContext context)
-    {
-        var palette = context.Get("palette", "ocean").Trim().ToLowerInvariant();
-        if (!SettingsGuard.InOptions(palette, Palettes))
-            return SettingsGuard.BadArg("palette", palette, Palettes);
-
-        return SettingsBridge.Apply("切换配色为 " + palette, cfg => cfg.Palette = palette, context.DryRun);
-    }
-
-    private static CapabilityResult SetAccent(CapabilityContext context)
-    {
-        var accent = context.Get("accent", "blue").Trim().ToLowerInvariant();
-        if (!SettingsGuard.InOptions(accent, Accents))
-            return SettingsGuard.BadArg("accent", accent, Accents);
-
-        return SettingsBridge.Apply("切换强调色为 " + accent, cfg => cfg.Accent = accent, context.DryRun);
-    }
 
     private static CapabilityResult SetMode(CapabilityContext context)
     {
@@ -253,46 +188,12 @@ public sealed class ThemeCapabilities : IExecutor
             cfg =>
             {
                 cfg.Theme = SettingsDefaults.Theme;
-                cfg.Palette = SettingsDefaults.Palette;
-                cfg.Accent = SettingsDefaults.Accent;
                 cfg.UseMicaBackdrop = SettingsDefaults.UseMicaBackdrop;
             },
             context.DryRun);
     }
 
     // ---------------------------------------------------------------- 仅界面层可落地（AppConfig 无对应字段）
-
-    private static CapabilityResult SetWallpaper(CapabilityContext context)
-    {
-        var raw = context.Get("path").Trim();
-        if (raw.Length == 0)
-            return CapabilityResult.Fail("THEME_NO_PATH", "缺少壁纸文件路径");
-
-        string full;
-        try
-        {
-            full = Path.GetFullPath(raw);
-        }
-        catch (Exception ex)
-        {
-            return CapabilityResult.Fail("THEME_BAD_PATH", "壁纸路径不可用：" + ex.Message);
-        }
-
-        if (!File.Exists(full))
-            return CapabilityResult.Fail("THEME_NO_FILE", "壁纸文件不存在：" + full);
-
-        if (context.DryRun)
-            return CapabilityResult.Planned("将把壁纸设置为 " + full);
-
-        // AppConfig 没有壁纸字段：壁纸由界面层 ThemeManager.BackgroundImage 持有并刷新窗口背景
-        return SettingsGuard.UiRequired();
-    }
-
-    private static CapabilityResult ClearWallpaper(CapabilityContext context)
-    {
-        var planned = SettingsGuard.PlanOrNull(context.DryRun, "清除当前壁纸");
-        return planned ?? SettingsGuard.UiRequired();
-    }
 
     private static CapabilityResult SetDensity(CapabilityContext context)
     {
@@ -368,8 +269,6 @@ public sealed class ThemeCapabilities : IExecutor
                 writer.WriteStartObject();
                 writer.WriteString("format", document.Format);
                 writer.WriteString("mode", document.Mode);
-                writer.WriteString("palette", document.Palette);
-                writer.WriteString("accent", document.Accent);
                 writer.WriteBoolean("mica", document.Mica);
                 writer.WriteString("exportedAt", document.ExportedAt);
                 writer.WriteEndObject();
@@ -407,8 +306,7 @@ public sealed class ThemeCapabilities : IExecutor
             return CapabilityResult.Fail("THEME_NO_FILE", "主题文件不存在：" + full);
 
         string modeRaw;
-        string paletteRaw;
-        string accentRaw;
+
         bool mica;
 
         try
@@ -419,12 +317,10 @@ public sealed class ThemeCapabilities : IExecutor
                 return CapabilityResult.Fail("THEME_BAD_FILE", "主题文件格式不对：需要一个 JSON 对象");
 
             modeRaw = ReadText(root, "mode", "");
-            paletteRaw = ReadText(root, "palette", "");
-            accentRaw = ReadText(root, "accent", "");
             mica = ReadBool(root, "mica", SettingsDefaults.UseMicaBackdrop);
 
-            if (modeRaw.Length == 0 && paletteRaw.Length == 0 && accentRaw.Length == 0)
-                return CapabilityResult.Fail("THEME_BAD_FILE", "主题文件里没有 mode / palette / accent 字段");
+            if (modeRaw.Length == 0)
+                return CapabilityResult.Fail("THEME_BAD_FILE", "主题文件里没有 mode 字段");
         }
         catch (Exception ex)
         {
@@ -435,16 +331,6 @@ public sealed class ThemeCapabilities : IExecutor
         if (!SettingsGuard.InOptions(mode, Modes))
             return SettingsGuard.BadArg("mode", mode, Modes);
 
-        // 配色与强调色按 Id 透传：界面层 ThemeManager 对未知 Id 会回落到默认方案，
-        // 所以这里只要求非空，允许导入界面层自带但在能力清单里没出现的方案
-        var palette = paletteRaw.Trim();
-        if (palette.Length == 0)
-            palette = SettingsDefaults.Palette;
-
-        var accent = accentRaw.Trim();
-        if (accent.Length == 0)
-            accent = SettingsDefaults.Accent;
-
         var pref = ToPref(mode);
 
         return SettingsBridge.Apply(
@@ -452,8 +338,6 @@ public sealed class ThemeCapabilities : IExecutor
             cfg =>
             {
                 cfg.Theme = pref;
-                cfg.Palette = palette;
-                cfg.Accent = accent;
                 cfg.UseMicaBackdrop = mica;
             },
             context.DryRun);
@@ -470,8 +354,6 @@ public sealed class ThemeCapabilities : IExecutor
             return new ThemeDocument(
                 "theme-v1",
                 ToMode(current.Theme),
-                current.Palette,
-                current.Accent,
                 current.UseMicaBackdrop,
                 exportedAt);
         }
@@ -480,8 +362,6 @@ public sealed class ThemeCapabilities : IExecutor
         return new ThemeDocument(
             "theme-v1",
             string.IsNullOrWhiteSpace(stored.ThemeMode) ? "system" : stored.ThemeMode,
-            string.IsNullOrWhiteSpace(stored.ThemePalette) ? SettingsDefaults.Palette : stored.ThemePalette,
-            string.IsNullOrWhiteSpace(stored.AccentColor) ? SettingsDefaults.Accent : stored.AccentColor,
             stored.UseMicaBackdrop,
             exportedAt);
     }
@@ -536,11 +416,9 @@ public sealed class ThemeCapabilities : IExecutor
     };
 }
 
-/// <summary>主题导出文件的结构（导入时只认 mode / palette / accent / mica）。</summary>
+/// <summary>主题导出文件的结构（导入时只认 mode / mica）。</summary>
 internal sealed record ThemeDocument(
     string Format,
     string Mode,
-    string Palette,
-    string Accent,
     bool Mica,
     string ExportedAt);

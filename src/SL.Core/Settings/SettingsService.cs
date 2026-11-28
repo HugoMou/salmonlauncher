@@ -67,8 +67,6 @@ public sealed class SettingsService : ISettingsService
         TransferConcurrency = Math.Clamp(s.TransferConcurrency, 2, 16),
         AccountName = string.IsNullOrWhiteSpace(s.AccountName) ? "Rio" : s.AccountName,
         AccountType = s.AccountType == "msa" ? "msa" : "offline",
-        Palette = string.IsNullOrWhiteSpace(s.ThemePalette) ? "salmon" : s.ThemePalette,
-        Accent = string.IsNullOrWhiteSpace(s.AccentColor) ? "coral" : s.AccentColor,
         MemoryMb = Math.Clamp(s.MemoryMb, 512, 32768),
         JvmExtraArgs = s.JvmExtraArgs ?? "",
         JavaHome = s.JavaHome ?? "",
@@ -99,8 +97,6 @@ public sealed class SettingsService : ISettingsService
         TransferConcurrency = Math.Clamp(c.TransferConcurrency, 2, 16),
         AccountName = c.AccountName,
         AccountType = c.AccountType,
-        ThemePalette = c.Palette,
-        AccentColor = c.Accent,
         MemoryMb = Math.Clamp(c.MemoryMb, 512, 32768),
         JvmExtraArgs = c.JvmExtraArgs,
         JavaHome = c.JavaHome,
@@ -126,8 +122,6 @@ public sealed class SettingsService : ISettingsService
         TransferConcurrency = c.TransferConcurrency,
         AccountName = c.AccountName,
         AccountType = c.AccountType,
-        Palette = c.Palette,
-        Accent = c.Accent,
         ActiveAccountId = c.ActiveAccountId,
         MemoryMb = c.MemoryMb,
         JvmExtraArgs = c.JvmExtraArgs,
@@ -153,8 +147,6 @@ public sealed class SettingsService : ISettingsService
            && a.TransferConcurrency == b.TransferConcurrency
            && a.AccountName == b.AccountName
            && a.AccountType == b.AccountType
-           && a.Palette == b.Palette
-           && a.Accent == b.Accent
            && a.ActiveAccountId == b.ActiveAccountId
            && a.MemoryMb == b.MemoryMb
            && a.JvmExtraArgs == b.JvmExtraArgs

@@ -175,8 +175,6 @@ public sealed class SettingsCapabilities : IExecutor
             {
                 // 只重置偏好项：账号、条款同意、引导完成与最近版本提示不在重置范围
                 cfg.Theme = SettingsDefaults.Theme;
-                cfg.Palette = SettingsDefaults.Palette;
-                cfg.Accent = SettingsDefaults.Accent;
                 cfg.MemoryMb = SettingsDefaults.MemoryMb;
                 cfg.Language = SettingsDefaults.Language;
                 cfg.TransferConcurrency = SettingsDefaults.TransferConcurrency;

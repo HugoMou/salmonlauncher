@@ -110,8 +110,7 @@ public partial class App : Application
 
         var cfg = AppServices.Settings.Current;
         Loc.Initialize(cfg.Language);
-        ThemeManager.LoadCustom(Core.Boot.Runtime.Root);
-        ThemeManager.Apply(cfg.Theme, cfg.Palette, cfg.Accent);
+        ThemeManager.Apply(cfg.Theme);
         Core.Logging.AppLog.Info("Boot", "3 主题已应用");
 
         Window = new MainWindow();

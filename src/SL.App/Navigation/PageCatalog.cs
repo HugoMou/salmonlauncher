@@ -38,7 +38,6 @@ public static class PageCatalog
         ["dl.modpacks"] = new("dl.modpacks", "整合包仓库", "Modrinth modpack 检索与下载,支持一键导入到实例。", typeof(SL.App.Pages.RepoPage)),
         ["st.launch"] = new("st.launch", "外观与设置", "账户(设备码正版登录/离线切换)、深浅色(含跟随系统)、4 套配色、5 种强调色与下载并发设置。", typeof(SL.App.Pages.SettingsPage)),
         ["st.global"] = new("st.global", "全局偏好", "内存分配、窗口尺寸、JVM 参数、下载源与数据目录位置。", typeof(SL.App.Pages.GlobalSettingsPage)),
-        ["st.theme"] = new("st.theme", "主题工坊", "从 Minecraft 方块纹理取色,生成并应用整套界面配色。", typeof(SL.App.Pages.ThemeWorkshopPage)),
         ["st.terms"] = new("st.terms", "用户协议", "使用条款、隐私说明与免责声明。", typeof(SL.App.Pages.TermsPage)),
         ["st.about"] = new("st.about", "关于", "版本信息、运行环境、能力概览与致谢。", typeof(SL.App.Pages.AboutPage)),
         ["tools.online"] = new("tools.online", "联机", "启动随附的 Campfire 与好友联机,并可在线检查与更新它的版本。", typeof(SL.App.Pages.MultiplayerPage)),
@@ -120,7 +119,6 @@ public static class NavGroups
         ]),
         new("设置", [
             new("st.launch", "外观与设置", "\uE713"),
-            new("st.theme", "主题工坊", "\uE790"),
             new("nav.more.settings", "更多", "\uE712", [
                 new("st.global", "全局偏好", "\uE90F"),
                 new("st.terms", "用户协议", "\uE8A5"),
