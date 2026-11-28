@@ -50,8 +50,10 @@
                 BorderBrush="{ThemeResource Brush.Border}"
                 BorderThickness="0,0,1,0" />
 
-        <!-- Title bar drag area (ExtendsContentIntoTitleBar): brand stays in the pane, the bar carries the page context -->
-        <Grid x:Name="AppTitleBar" Height="44" Background="Transparent">
+        <!-- Title bar drag area (ExtendsContentIntoTitleBar): brand stays in the pane, the bar carries the page context.
+             The search button sits in a sibling overlay so it stays a normal client-side control and clicks work. -->
+        <Grid Height="44" VerticalAlignment="Top">
+            <Grid x:Name="AppTitleBar" Background="Transparent">
             <StackPanel Orientation="Horizontal"
                         Margin="222,0,0,0"
                         Spacing="12"
@@ -68,6 +70,29 @@
                            FontWeight="SemiBold"
                            FontSize="13.5" />
             </StackPanel>
+            </Grid>
+
+            <!-- 全局搜索入口：点这里等同 Ctrl+K，省得记快捷键 -->
+            <Button x:Name="SearchButton"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,150,0"
+                    Padding="10,5,7,5"
+                    Click="OnSearchClick"
+                    ToolTipService.ToolTip="搜索页面与全部功能（Ctrl+K）">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <FontIcon Glyph="&#xE721;" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
+                    <TextBlock Text="搜索页面或功能" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
+                    <Border Background="{ThemeResource Brush.PanelGlass}"
+                            BorderBrush="{ThemeResource Brush.Border}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="5,1">
+                        <TextBlock Text="Ctrl+K" FontSize="10" FontFamily="Consolas"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </Border>
+                </StackPanel>
+            </Button>
         </Grid>
 
         <NavigationView x:Name="NavView"

@@ -174,6 +174,9 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>标题栏的搜索按钮：等同 Ctrl+K。</summary>
+    private async void OnSearchClick(object sender, RoutedEventArgs e) => await ShowCommandPaletteAsync();
+
     /// <summary>打开命令面板。</summary>
     private async Task ShowCommandPaletteAsync()
     {
