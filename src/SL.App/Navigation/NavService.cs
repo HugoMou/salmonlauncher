@@ -27,12 +27,9 @@ public sealed class NavService
 
     public string CurrentKey { get; private set; } = ResolveStartKey();
 
-    /// <summary>启动落点：环境变量 &gt; 上次停留页面 &gt; 启动面板。</summary>
+    /// <summary>启动落点：上次停留页面 &gt; 启动面板。</summary>
     private static string ResolveStartKey()
     {
-        if (Environment.GetEnvironmentVariable("SL_START_PAGE") is { Length: > 0 } forced)
-            return forced;
-
         try
         {
             var saved = SL.Core.Capabilities.Executors.SettingsBridge.Host?.Current?.LastPageKey;
@@ -64,9 +61,6 @@ public sealed class NavService
     /// </summary>
     private void ApplySavedStartPage()
     {
-        if (Environment.GetEnvironmentVariable("SL_START_PAGE") is { Length: > 0 })
-            return;
-
         try
         {
             var saved = SL.Core.Capabilities.Executors.SettingsBridge.Host?.Current?.LastPageKey;
@@ -100,12 +94,10 @@ public sealed class NavService
 
     /// <summary>
     /// 记住上次停留的页面（PCL 也这么做）：下次打开直接回到原地，不用每次从启动面板重新点。
-    /// 环境变量 SL_START_PAGE 优先，忽略记忆值。
+    /// 协议 / 主题这类一次性页面不记。
     /// </summary>
     private static void Remember(string key)
     {
-        if (Environment.GetEnvironmentVariable("SL_START_PAGE") is not null)
-            return;
         if (key is "st.terms" or "st.theme")
             return;
 
