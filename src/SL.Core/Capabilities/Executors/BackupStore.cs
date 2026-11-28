@@ -33,7 +33,7 @@ namespace SL.Core.Capabilities.Executors;
 /// <param name="CreatedAt">创建时间（优先取文件名里的时间戳）</param>
 /// <param name="SizeBytes">归档体积</param>
 /// <param name="Encrypted">是否是口令加密的 .slbe 文件</param>
-internal sealed record BackupEntry(
+public sealed record BackupEntry(
     string FullPath,
     string FileName,
     string InstanceId,
@@ -46,7 +46,7 @@ internal sealed record BackupEntry(
 /// 备份目录布局与归档读写。所有备份文件统一落在 <c>数据目录/backups</c>，
 /// 文件名形如 <c>{实例id}-{yyyyMMdd-HHmmss}[-{标签}].zip</c>，加密后扩展名为 <c>.slbe</c>。
 /// </summary>
-internal static class BackupStore
+public static class BackupStore
 {
     /// <summary>备份根目录。</summary>
     public static string Root => Path.Combine(Boot.Runtime.Root, "backups");

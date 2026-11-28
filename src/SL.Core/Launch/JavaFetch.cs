@@ -30,6 +30,11 @@ public static class JavaFetch
 
     public static async Task<string?> EnsureJavaAsync(int minMajor, CancellationToken cancellation)
     {
+        // 0. 用户手动指定的 JAVA_HOME 优先（版本不足时忽略）
+        var preferred = PreferredHome(minMajor);
+        if (preferred is not null)
+            return preferred;
+
         // 1. Already available locally
         var list = await SL.Core.Java.JavaScan.ScanAsync(cancellation).ConfigureAwait(false);
         var usable = list
@@ -41,6 +46,59 @@ public static class JavaFetch
 
         // 2. Download the Temurin JDK (Adoptium API)
         return await DownloadTemurinAsync(minMajor, cancellation).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// 读取用户在设置里指定的 JAVA_HOME；目录无效或主版本低于 <paramref name="minMajor"/> 时返回 null，
+    /// 让调用方回落到自动探测。
+    /// </summary>
+    private static string? PreferredHome(int minMajor)
+    {
+        string? home;
+        try
+        {
+            home = SL.Core.Capabilities.Executors.SettingsBridge.Host?.Current?.JavaHome;
+        }
+        catch
+        {
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(home))
+            return null;
+
+        if (!File.Exists(Path.Combine(home, "bin", "java.exe")))
+            return null;
+
+        var major = ReadMajor(home);
+        return major <= 0 || major >= minMajor ? home : null;
+    }
+
+    /// <summary>从 JDK 的 release 文件里读 JAVA_VERSION 的主版本；读不到返回 0。</summary>
+    private static int ReadMajor(string home)
+    {
+        try
+        {
+            var release = Path.Combine(home, "release");
+            if (!File.Exists(release))
+                return 0;
+
+            foreach (var line in File.ReadAllLines(release))
+            {
+                if (!line.StartsWith("JAVA_VERSION=", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                var value = line["JAVA_VERSION=".Length..].Trim().Trim('"');
+                var head = value.Split('.', '+', '-')[0];
+                return int.TryParse(head, out var major) ? major : 0;
+            }
+        }
+        catch
+        {
+            // 读不到就当未知版本，交给调用方决定
+        }
+
+        return 0;
     }
 
     private static string JavaRoot => Path.Combine(Boot.Runtime.Root, "java");

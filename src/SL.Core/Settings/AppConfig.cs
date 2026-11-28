@@ -51,6 +51,9 @@ public sealed class AppConfig
     /// <summary>Extra JVM arguments (space-separated, inserted before the main class)</summary>
     public string JvmExtraArgs { get; set; } = "";
 
+    /// <summary>用户手动指定的 JAVA_HOME；为空时自动探测（见 JavaFetch.EnsureJavaAsync）</summary>
+    public string JavaHome { get; set; } = "";
+
     /// <summary>Game window width (pixels)</summary>
     public int GameWidth { get; set; } = 854;
 

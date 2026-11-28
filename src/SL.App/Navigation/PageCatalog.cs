@@ -46,6 +46,8 @@ public static class PageCatalog
         ["tools.skins"] = new("tools.skins", "皮肤站", "按用户分栏查看已保存皮肤,并提供可旋转的 3D 方块模型预览。", typeof(SL.App.Pages.SkinStationPage)),
         ["tools.diag"] = new("tools.diag", "崩溃诊断", "崩溃报告解析、特征匹配与修复建议。", typeof(SL.App.Pages.CrashDiagPage)),
         ["tools.log"] = new("tools.log", "应用日志", "尾部读取、关键词过滤与日志目录直达。", typeof(SL.App.Pages.AppLogPage)),
+        ["tools.java"] = new("tools.java", "Java 运行环境", "扫描本机 Java、指定默认运行时与一键下载缺失版本。", typeof(SL.App.Pages.JavaPage)),
+        ["tools.backups"] = new("tools.backups", "备份中心", "把实例打包成归档，出问题随时回滚；支持整包、存档、模组、配置四种范围。", typeof(SL.App.Pages.BackupsPage)),
         ["inst.overview"] = new("inst.overview", "实例概览", "实例信息、模组与存档计数、快捷启动与维护入口。", typeof(SL.App.Pages.InstanceOverviewPage)),
         ["inst.mods"] = new("inst.mods", "模组管理", "启停(改 .disabled 后缀)、删除与从本地导入。", typeof(SL.App.Pages.InstanceModsPage)),
         ["inst.packs"] = new("inst.packs", "资源包", "实例内 resourcepacks 列表与删除。", typeof(SL.App.Pages.InstanceFilesPage)),
@@ -98,6 +100,8 @@ public static class NavGroups
             new("st.global", "全局偏好", "\uE90F"),
             new("tools.diag", "崩溃诊断", "\uE7BA"),
             new("tools.log", "应用日志", "\uE8A5"),
+            new("tools.backups", "备份中心", "\uE7B8"),
+            new("tools.java", "Java 环境", "\uE943"),
             new("tools.features", "功能中心", "\uE8B9"),
         ]),
         new("设置", [
