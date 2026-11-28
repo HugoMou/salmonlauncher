@@ -14,6 +14,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Windows.Graphics.Imaging;
+using Windows.Storage.Streams;
 using Windows.Storage;
 
 namespace SL.App.Themes;
@@ -100,17 +101,30 @@ public static class WallpaperFactory
 
     private static async Task WritePngAsync(string path, byte[] bgra, int width, int height)
     {
-        if (!File.Exists(path))
-            await File.WriteAllBytesAsync(path, []);
+        // 关键：不能走 StorageFile.GetFileFromPathAsync。数据目录允许被改到任意位置（SL_DATA_DIR），
+        // 一旦不在应用可访问范围，WinRT 会直接抛「拒绝访问」，导致所有内置场景都只剩 0 字节文件。
+        // 改成内存里编码，再用普通文件 API 落盘。
+        byte[] png;
+        using (var memory = new InMemoryRandomAccessStream())
+        {
+            var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, memory);
+            // PNG 编码器不接受 Premultiplied，传了会抛 0x88982F80；内置场景全是不透明像素，用 Ignore。
+            encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore,
+                (uint)width, (uint)height, 96, 96, bgra);
+            await encoder.FlushAsync();
 
-        var file = await StorageFile.GetFileFromPathAsync(path);
-        using var stream = await file.OpenAsync(FileAccessMode.ReadWrite);
-        stream.Size = 0;
+            memory.Seek(0);
+            png = new byte[memory.Size];
+            using var reader = new DataReader(memory.GetInputStreamAt(0));
+            await reader.LoadAsync((uint)memory.Size);
+            reader.ReadBytes(png);
+        }
 
-        var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
-        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied,
-            (uint)width, (uint)height, 96, 96, bgra);
-        await encoder.FlushAsync();
+        var dir = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(dir))
+            Directory.CreateDirectory(dir);
+
+        await File.WriteAllBytesAsync(path, png);
     }
 
     // ============================================================ Pixel canvas

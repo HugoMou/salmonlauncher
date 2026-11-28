@@ -18,7 +18,9 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using SL.App.Infrastructure;
 using SL.App.Localization;
 using SL.App.Notify;
+using SL.Core.Logging;
 using Windows.Storage;
+using Windows.Storage.Streams;
 using Windows.Storage.Pickers;
 using Windows.UI;
 
@@ -48,8 +50,9 @@ public static class ThemeApplier
             card.Dot = new SolidColorBrush(Color.FromArgb(255, r, g, b));
             card.Ready = true;
         }
-        catch
+        catch (Exception ex)
         {
+            AppLog.Warn("Theme", "场景准备失败(" + card.Scene.Id + "):" + ex.Message);
             card.Hex = "—";
         }
     }
@@ -152,14 +155,26 @@ public static class ThemeApplier
     {
         try
         {
-            var file = await StorageFile.GetFileFromPathAsync(path);
-            using var stream = await file.OpenAsync(FileAccessMode.Read);
+            // 同上：不要用 StorageFile，数据目录可能在应用可访问范围之外。
+            var bytes = await File.ReadAllBytesAsync(path);
+            var stream = new InMemoryRandomAccessStream();
+            // 注意：不能让 DataWriter 用 using 包住 —— 它 Dispose 时会把底层流一起关掉，
+            // 后面 SetSourceAsync 就会抛 "Cannot access a disposed object"（缩略图一直是空白就是这个原因）。
+            var writer = new DataWriter(stream);
+            writer.WriteBytes(bytes);
+            await writer.StoreAsync();
+            await writer.FlushAsync();
+            writer.DetachStream();
+            writer.Dispose();
+
+            stream.Seek(0);
             var image = new BitmapImage();
             await image.SetSourceAsync(stream);
             return image;
         }
-        catch
+        catch (Exception ex)
         {
+            AppLog.Warn("Theme", "缩略图加载失败(" + path + "):" + ex.Message);
             return null;
         }
     }
