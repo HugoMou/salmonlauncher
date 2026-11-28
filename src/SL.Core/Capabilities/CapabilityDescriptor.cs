@@ -13,6 +13,8 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
+
 namespace SL.Core.Capabilities;
 
 /// <summary>一个可穷举的参数定义。</summary>
@@ -33,9 +35,34 @@ public sealed record CapabilityParam(
     public static CapabilityParam Choice(string name, IReadOnlyList<string> options, string defaultValue, string description)
         => new(name, CapabilityParamKind.Choice, false, options, defaultValue, description);
 
-    /// <summary>整数参数（不参与穷举）。</summary>
+    /// <summary>整数参数（未提供取样，不参与穷举）。</summary>
     public static CapabilityParam Integer(string name, string defaultValue, string description)
-        => new(name, CapabilityParamKind.Integer, false, Array.Empty<string>(), defaultValue, description);
+        => Integer(name, defaultValue, description, Array.Empty<int>());
+
+    /// <summary>
+    /// 整数参数，并给出界面与功能清单常用的取样值。
+    /// samples 是“常用取值”（例如 limit = 10/20/50），用于功能清单穷举与界面预设，
+    /// 不代表取值范围只有这些；去重后写入 Options，并保证默认值也在其中。
+    /// 传空 samples 时 Options 为空，保持“不参与穷举”的旧行为。
+    /// </summary>
+    public static CapabilityParam Integer(string name, string defaultValue, string description, params int[] samples)
+    {
+        var values = new List<string>();
+        if (samples is { Length: > 0 })
+        {
+            foreach (var sample in samples)
+            {
+                var text = sample.ToString(CultureInfo.InvariantCulture);
+                if (!values.Contains(text, StringComparer.Ordinal))
+                    values.Add(text);
+            }
+
+            if (!values.Contains(defaultValue, StringComparer.Ordinal))
+                values.Add(defaultValue);
+        }
+
+        return new(name, CapabilityParamKind.Integer, false, values, defaultValue, description);
+    }
 
     /// <summary>自由文本参数（不参与穷举）。</summary>
     public static CapabilityParam Text(string name, bool required, string description)
@@ -48,6 +75,7 @@ public sealed record CapabilityParam(
         {
             CapabilityParamKind.Bool => new[] { "true", "false" },
             CapabilityParamKind.Choice => Options,
+            CapabilityParamKind.Integer => Options,
             _ => Array.Empty<string>(),
         };
     }

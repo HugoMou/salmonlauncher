@@ -133,7 +133,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("text", false, "直接传一段日志文本（最长 256KB）"),
                 CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "只匹配该级别以上"),
                 CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-                CapabilityParam.Integer("limit", "20", "最多返回多少条命中"),
+                CapabilityParam.Integer("limit", "20", "最多返回多少条命中", 10, 20, 50),
             });
 
 yield return new CapabilityDescriptor(

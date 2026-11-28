@@ -26,10 +26,8 @@ public enum ThemePref
 /// <summary>Business-layer configuration model (the only config shape visible to the presentation layer).</summary>
 public sealed class AppConfig
 {
+    /// <summary>Black/white theme: FollowSystem (default) / Light / Dark.</summary>
     public ThemePref Theme { get; set; } = ThemePref.FollowSystem;
-
-    /// <summary>Color scheme Id: salmon / ink / sand / slate</summary>
-
 
     public int TransferConcurrency { get; set; } = 6;
 

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.RulesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SL.App.Controls"
+    Background="{ThemeResource Brush.PageBg}">
+
+    <ScrollViewer Padding="30,20,30,28" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1120"
+                    HorizontalAlignment="Center"
+                    Spacing="16"
+                    controls:Motion.Enter="True">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="崩溃规则库" Style="{StaticResource Style.PageTitle}" />
+                    <TextBlock Text="崩溃诊断就是按这里的正则去扫日志；可以加自己的规则，也能导出来给别人用。"
+                               Style="{StaticResource Style.PageSubtitle}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                    <ComboBox x:Name="ScopeBox"
+                              MinWidth="132"
+                              SelectionChanged="OnScopeChanged"
+                              VerticalAlignment="Center" />
+                    <Button Content="导入" Click="OnImport" />
+                    <Button Content="导出" Click="OnExport" />
+                    <Button x:Name="CreateButton"
+                            Content="新建规则"
+                            Style="{ThemeResource AccentButtonStyle}"
+                            Click="OnCreate" />
+                </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource Style.SubCard}" Padding="14,10">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="SearchBox"
+                             PlaceholderText="搜索标题、正则或分类"
+                             TextChanged="OnSearchChanged" />
+
+                    <TextBlock x:Name="CountText"
+                               Grid.Column="1"
+                               VerticalAlignment="Center"
+                               FontSize="11.5"
+                               Foreground="{ThemeResource Brush.FgDim}" />
+
+                    <Button Grid.Column="2"
+                            Content="重置内置规则"
+                            Click="OnResetBuiltin"
+                            VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="EmptyState"
+                    Style="{StaticResource Style.Card}"
+                    Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" Spacing="10" Padding="0,28">
+                    <FontIcon Glyph="&#xE9D5;"
+                              FontSize="30"
+                              Foreground="{ThemeResource Brush.FgFaint}" />
+                    <TextBlock Text="这个范围里还没有规则"
+                               HorizontalAlignment="Center"
+                               FontSize="15"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="点「新建规则」写一条自己的正则，或者点「重置内置规则」把内置规则恢复回来。"
+                               HorizontalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{ThemeResource Brush.FgDim}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <ItemsControl x:Name="RuleList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Style.SubCard}" Padding="14,10" Margin="0,0,0,8">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Background="{ThemeResource Brush.PanelGlass}"
+                                        CornerRadius="6"
+                                        Padding="8,3"
+                                        MinWidth="52"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SeverityText}"
+                                               FontSize="10.5"
+                                               HorizontalAlignment="Center"
+                                               Foreground="{Binding SeverityBrush}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Detail}"
+                                               FontFamily="Consolas"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource Brush.FgDim}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding CategoryText}"
+                                           VerticalAlignment="Center"
+                                           FontSize="11"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+
+                                <TextBlock Grid.Column="3"
+                                           Text="{Binding HitsText}"
+                                           VerticalAlignment="Center"
+                                           FontSize="11"
+                                           Foreground="{ThemeResource Brush.FgFaint}" />
+
+                                <ToggleSwitch Grid.Column="4"
+                                              IsOn="{Binding Enabled, Mode=OneWay}"
+                                              OnContent="启用"
+                                              OffContent="停用"
+                                              MinWidth="0"
+                                              Tag="{Binding}"
+                                              Toggled="OnToggleRule" />
+
+                                <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6">
+                                    <Button Width="34"
+                                            Height="32"
+                                            Padding="0"
+                                            Tag="{Binding}"
+                                            Click="OnEdit"
+                                            ToolTipService.ToolTip="编辑">
+                                        <FontIcon Glyph="&#xE70F;" FontSize="13" />
+                                    </Button>
+                                    <Button Width="34"
+                                            Height="32"
+                                            Padding="0"
+                                            Tag="{Binding}"
+                                            Click="OnDelete"
+                                            ToolTipService.ToolTip="删除">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="规则改完立即保存到数据目录的 rules 文件夹；内置规则不能改正则，只能停用。"
+                       FontSize="11"
+                       Foreground="{ThemeResource Brush.FgFaint}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

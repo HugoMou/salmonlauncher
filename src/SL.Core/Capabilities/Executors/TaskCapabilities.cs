@@ -47,7 +47,7 @@ public sealed class TaskCapabilities : IExecutor
                 CapabilityParam.Choice("dedupe", new[] { "skip", "replace" }, "skip", "遇到同名待运行任务时：跳过或替换"),
                 CapabilityParam.Bool("force", false, "忽略同名查重，强制入队"),
                 CapabilityParam.Text("title", false, "任务标题（留空按类型生成）"),
-                CapabilityParam.Integer("count", "1", "入队条数（1~50）"),
+                CapabilityParam.Integer("count", "1", "入队条数（1~50）", 1, 5, 10, 20, 30, 50),
             });
 
         yield return new CapabilityDescriptor(
@@ -194,7 +194,7 @@ public sealed class TaskCapabilities : IExecutor
                 CapabilityParam.Choice("scope", new[] { "global", "group", "all" }, "global", "作用范围"),
                 CapabilityParam.Bool("burst", false, "允许突发（桶容量翻倍）"),
                 CapabilityParam.Bool("persist", true, "写入落盘快照"),
-                CapabilityParam.Integer("rate", "60", "每个单位允许的次数"),
+                CapabilityParam.Integer("rate", "60", "每个单位允许的次数", 10, 30, 60, 120, 240, 480),
                 CapabilityParam.Text("group", false, "分组名（scope 含分组时使用）"),
             });
 

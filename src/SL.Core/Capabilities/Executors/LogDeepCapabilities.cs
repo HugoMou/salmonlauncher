@@ -135,7 +135,7 @@ yield return new CapabilityDescriptor(
             new[]
             {
                 CapabilityParam.Text("instanceId", false, "实例 id"),
-                CapabilityParam.Integer("maxTokens", "8000", "目标 token 上限"),
+                CapabilityParam.Integer("maxTokens", "8000", "目标 token 上限", 2000, 4000, 8000),
                 CapabilityParam.Bool("redact", true, "是否脱敏路径/UUID/令牌"),
                 CapabilityParam.Choice("format", new[] { "json", "txt" }, "json", "输出格式"),
             });

@@ -21,23 +21,40 @@
     x:Class="SL.App.Pages.FeatureCenterPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:SL.App.Controls">
+    xmlns:controls="using:SL.App.Controls"
+    Background="{ThemeResource Brush.PageBg}">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
+    <ScrollViewer Padding="30,20,30,28"
+                  VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Margin="30,20,30,28" Spacing="16" MaxWidth="1120" HorizontalAlignment="Left">
+        <StackPanel MaxWidth="1120"
+                    HorizontalAlignment="Left"
+                    Spacing="16"
+                    controls:Motion.Enter="True">
 
-            <StackPanel Spacing="3">
-                <TextBlock Text="功能中心"
-                           FontSize="{StaticResource PageTitleSize}"
-                           FontWeight="SemiBold"
-                           Foreground="{ThemeResource Brush.Fg}" />
-                <TextBlock Text="全部可执行能力都在这里：搜索、查看参数、直接执行。"
-                           Style="{ThemeResource Style.PageSubtitle}" />
-            </StackPanel>
+            <!-- 标题区 -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="功能中心"
+                               Style="{StaticResource Style.PageTitle}" />
+                    <TextBlock Style="{StaticResource Style.PageSubtitle}"
+                               Text="按分组进入，每个功能都有独立界面：参数可编辑、可试运行、可撤销。" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Top">
+                    <Button x:Name="RefreshButton" Content="刷新" Click="OnRefresh" />
+                    <Button x:Name="UndoButton" Content="撤销上一步" Click="OnUndo" />
+                </StackPanel>
+            </Grid>
 
             <!-- 统计 -->
-            <Border Style="{ThemeResource Style.Card}" Padding="22,18"
+            <Border Style="{StaticResource Style.Card}" Padding="22,18"
                     controls:HoverAnim.Enabled="True">
                 <Grid ColumnSpacing="24">
                     <Grid.ColumnDefinitions>
@@ -49,49 +66,63 @@
                     <StackPanel Spacing="3">
                         <TextBlock x:Name="ExecutorCountText" Text="0" FontSize="26" FontWeight="Bold"
                                    Foreground="{ThemeResource Brush.Accent}" />
-                        <TextBlock Text="执行器" Style="{ThemeResource Style.SectionTitle}" />
+                        <TextBlock Text="执行器" Style="{StaticResource Style.SectionTitle}" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Spacing="3">
                         <TextBlock x:Name="AbilityCountText" Text="0" FontSize="26" FontWeight="Bold"
                                    Foreground="{ThemeResource Brush.Accent}" />
-                        <TextBlock Text="能力" Style="{ThemeResource Style.SectionTitle}" />
+                        <TextBlock Text="能力" Style="{StaticResource Style.SectionTitle}" />
                     </StackPanel>
 
                     <StackPanel Grid.Column="2" Spacing="3">
                         <TextBlock x:Name="FeatureCountText" Text="0" FontSize="26" FontWeight="Bold"
                                    Foreground="{ThemeResource Brush.Accent}" />
-                        <TextBlock Text="功能点（参数组合）" Style="{ThemeResource Style.SectionTitle}" />
+                        <TextBlock Text="功能点（参数组合）" Style="{StaticResource Style.SectionTitle}" />
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- 搜索 -->
-            <Grid ColumnSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="SearchBox"
-                         PlaceholderText="搜索能力 id / 名称 / 分组（如 inst、java、模组）"
-                         TextChanged="OnSearchChanged" />
-                <Button Grid.Column="1" Content="刷新" Click="OnRefresh" />
-                <Button Grid.Column="2" Content="撤销上一步" Click="OnUndo" />
-            </Grid>
+            <!-- 全局搜索 -->
+            <Border Style="{StaticResource Style.SubCard}" Padding="14,10">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-            <TextBlock x:Name="StatusText"
-                       Style="{ThemeResource Style.PageSubtitle}" />
+                    <TextBox x:Name="SearchBox"
+                             Grid.Column="0"
+                             PlaceholderText="全局搜索能力：名称 / id / 分组（如 世界、mods、java）"
+                             TextChanged="OnSearchChanged"
+                             Padding="12,9"
+                             CornerRadius="8" />
 
-            <!-- 能力列表 -->
-            <Border Style="{ThemeResource Style.Card}" Padding="8">
-                <ListView x:Name="AbilityList" SelectionMode="None" IsItemClickEnabled="False">
+                    <TextBlock x:Name="StatusText"
+                               Grid.Column="1"
+                               VerticalAlignment="Center"
+                               FontSize="11.5"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                </Grid>
+            </Border>
+
+            <!-- 搜索结果 -->
+            <Border x:Name="SearchResultCard"
+                    Style="{StaticResource Style.Card}"
+                    Padding="10"
+                    Visibility="Collapsed">
+                <ListView x:Name="AbilityList"
+                          MaxHeight="440"
+                          SelectionMode="None"
+                          IsItemClickEnabled="True"
+                          ItemClick="OnSearchItemClick">
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <Grid ColumnSpacing="12" Padding="0,7">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
@@ -112,16 +143,44 @@
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
 
-                                <Border Grid.Column="2" Style="{ThemeResource Style.Badge}"
+                                <!-- 风险徽章：安全 -->
+                                <Border Grid.Column="2"
+                                        Style="{StaticResource Style.Badge}"
+                                        Background="{ThemeResource Brush.SuccessSoft}"
+                                        Visibility="{Binding SafeVisibility}">
+                                    <TextBlock Text="安全" FontSize="10.5"
+                                               Foreground="{ThemeResource Brush.Success}" />
+                                </Border>
+
+                                <!-- 风险徽章：需确认 -->
+                                <Border Grid.Column="2"
+                                        Style="{StaticResource Style.Badge}"
+                                        Background="{ThemeResource Brush.WarningSoft}"
+                                        Visibility="{Binding ConfirmVisibility}">
+                                    <TextBlock Text="需确认" FontSize="10.5"
+                                               Foreground="{ThemeResource Brush.Warning}" />
+                                </Border>
+
+                                <!-- 风险徽章：危险 -->
+                                <Border Grid.Column="2"
+                                        Style="{StaticResource Style.Badge}"
+                                        Background="{ThemeResource Brush.DangerSoft}"
+                                        Visibility="{Binding DestructiveVisibility}">
+                                    <TextBlock Text="危险" FontSize="10.5"
+                                               Foreground="{ThemeResource Brush.Danger}" />
+                                </Border>
+
+                                <Border Grid.Column="3"
+                                        Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.PanelGlass}">
                                     <TextBlock Text="{Binding VariantText}" FontSize="10.5"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
-                                <Button Grid.Column="3"
-                                        Content="{Binding ActionText}"
+                                <Button Grid.Column="4"
+                                        Content="打开"
                                         Tag="{Binding}"
-                                        Click="OnRunAbility"
+                                        Click="OnOpenAbility"
                                         VerticalAlignment="Center"
                                         Padding="12,4" />
                             </Grid>
@@ -129,6 +188,62 @@
                     </ListView.ItemTemplate>
                 </ListView>
             </Border>
+
+            <!-- 分组目录 -->
+            <StackPanel x:Name="GroupSection" Spacing="10">
+                <TextBlock Text="按分组进入" Style="{StaticResource Style.SectionTitle}" />
+
+                <ItemsControl x:Name="GroupList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsWrapGrid Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource Style.Tile}"
+                                    Width="246"
+                                    Height="92"
+                                    Margin="0,0,10,10"
+                                    Tag="{Binding Group}"
+                                    Click="OnOpenGroup">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="38" Height="38" CornerRadius="10"
+                                            Background="{ThemeResource Brush.AccentSoft}"
+                                            VerticalAlignment="Center">
+                                        <FontIcon Glyph="{Binding Glyph}" FontSize="15"
+                                                  Foreground="{ThemeResource Brush.Accent}" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{ThemeResource Brush.Fg}" />
+                                        <TextBlock Text="{Binding Subtitle}" FontSize="10.5"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                                    </StackPanel>
+
+                                    <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="11"
+                                              VerticalAlignment="Center"
+                                              Foreground="{ThemeResource Brush.FgFaint}" />
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock FontSize="11.5"
+                           TextWrapping="Wrap"
+                           Foreground="{ThemeResource Brush.FgFaint}"
+                           Text="分组只是目录：如果知道名字，也可以直接在上面的搜索框里找到任意能力并打开它的独立界面。" />
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </Page>

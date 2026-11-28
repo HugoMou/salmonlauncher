@@ -105,13 +105,23 @@
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
-                                <Button Grid.Column="2"
-                                        Content="{Binding ActionText}"
-                                        Tag="{Binding}"
-                                        Click="OnRowAction"
-                                        Visibility="{Binding ActionVisibility}"
-                                        Padding="12,4"
-                                        VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="2"
+                                            Orientation="Horizontal"
+                                            Spacing="6"
+                                            VerticalAlignment="Center">
+                                    <Button Content="详情"
+                                            Tag="{Binding}"
+                                            Click="OnOpenDetail"
+                                            Visibility="{Binding DetailVisibility}"
+                                            Padding="12,4"
+                                            VerticalAlignment="Center" />
+                                    <Button Content="{Binding ActionText}"
+                                            Tag="{Binding}"
+                                            Click="OnRowAction"
+                                            Visibility="{Binding ActionVisibility}"
+                                            Padding="12,4"
+                                            VerticalAlignment="Center" />
+                                </StackPanel>
                             </Grid>
                         </DataTemplate>
                     </ListView.ItemTemplate>

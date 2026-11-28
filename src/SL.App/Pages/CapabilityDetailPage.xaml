@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.CapabilityDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SL.App.Controls"
+    Background="{ThemeResource Brush.PageBg}">
+
+    <ScrollViewer Padding="30,20,30,28"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1120"
+                    HorizontalAlignment="Left"
+                    Spacing="16"
+                    controls:Motion.Enter="True">
+
+            <Button x:Name="BackButton"
+                    Content="← 返回分组"
+                    Style="{StaticResource Style.Ghost}"
+                    HorizontalAlignment="Left"
+                    Click="OnBack" />
+
+            <!-- 标题区 -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="TitleText" Text="能力" Style="{StaticResource Style.PageTitle}" />
+
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                    <Border Style="{StaticResource Style.Badge}"
+                            Background="{ThemeResource Brush.AccentSoft}">
+                        <TextBlock x:Name="GroupBadgeText" Text="分组" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.Accent}" />
+                    </Border>
+
+                    <Border x:Name="RiskSafeBadge" Style="{StaticResource Style.Badge}"
+                            Background="{ThemeResource Brush.SuccessSoft}">
+                        <TextBlock Text="安全" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.Success}" />
+                    </Border>
+
+                    <Border x:Name="RiskConfirmBadge" Style="{StaticResource Style.Badge}"
+                            Background="{ThemeResource Brush.WarningSoft}"
+                            Visibility="Collapsed">
+                        <TextBlock Text="需确认" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.Warning}" />
+                    </Border>
+
+                    <Border x:Name="RiskDangerBadge" Style="{StaticResource Style.Badge}"
+                            Background="{ThemeResource Brush.DangerSoft}"
+                            Visibility="Collapsed">
+                        <TextBlock Text="危险" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.Danger}" />
+                    </Border>
+
+                    <Border Style="{StaticResource Style.Badge}"
+                            Background="{ThemeResource Brush.PanelGlass}">
+                        <TextBlock x:Name="VariantText" Text="1 变体" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
+                    </Border>
+                </StackPanel>
+
+                <TextBlock x:Name="IdText" FontSize="11" FontFamily="Consolas"
+                           Foreground="{ThemeResource Brush.FgFaint}"
+                           TextWrapping="Wrap" />
+
+                <TextBlock x:Name="DescText"
+                           Style="{StaticResource Style.PageSubtitle}"
+                           Text=""
+                           Margin="0,6,0,0" />
+            </StackPanel>
+
+            <!-- 参数编辑 -->
+            <Border x:Name="ParamCard" Style="{StaticResource Style.Card}" Padding="22,18">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="参数" Style="{StaticResource Style.SectionTitle}" />
+
+                    <TextBlock x:Name="ParamHintText"
+                               FontSize="11.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               Text="" />
+
+                    <StackPanel x:Name="ParamPanel" Spacing="14" />
+                </StackPanel>
+            </Border>
+
+            <!-- 操作区 -->
+            <Border x:Name="ActionCard" Style="{StaticResource Style.Card}" Padding="18,14">
+                <StackPanel Spacing="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="RunButton"
+                                Content="执行"
+                                Style="{StaticResource AccentButtonStyle}"
+                                Click="OnRun" />
+
+                        <Button x:Name="DryRunButton"
+                                Grid.Column="1"
+                                Content="试运行"
+                                Click="OnDryRun" />
+
+                        <Button x:Name="ResetButton"
+                                Grid.Column="2"
+                                Content="重置为默认"
+                                Click="OnReset" />
+
+                        <Button x:Name="UndoButton"
+                                Grid.Column="3"
+                                Content="撤销上一步"
+                                Click="OnUndo" />
+
+                        <ProgressRing x:Name="BusyRing"
+                                      Grid.Column="5"
+                                      Width="20"
+                                      Height="20"
+                                      IsActive="False"
+                                      Visibility="Collapsed" />
+                    </Grid>
+
+                    <TextBlock x:Name="ActionStatusText"
+                               FontSize="11.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               Text="试运行只计算结果，不会真实写入；「撤销上一步」回滚最近一次可撤销的操作。" />
+                </StackPanel>
+            </Border>
+
+            <!-- 结果 -->
+            <Border x:Name="ResultCard"
+                    Style="{StaticResource Style.SubCard}"
+                    Padding="20,16"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="执行结果"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <Border x:Name="ResultCodeBadge"
+                                Style="{StaticResource Style.Badge}"
+                                Background="{ThemeResource Brush.PanelGlass}">
+                            <TextBlock x:Name="ResultCodeText" Text="OK" FontSize="10.5"
+                                       Foreground="{ThemeResource Brush.FgDim}" />
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ResultMessageText"
+                               FontSize="12.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.Fg}"
+                               Text="" />
+
+                    <TextBlock x:Name="ResultPathsLabel"
+                               Text="改动的文件"
+                               Style="{StaticResource Style.SectionTitle}"
+                               Visibility="Collapsed" />
+
+                    <TextBlock x:Name="ResultPathsText"
+                               FontSize="10.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgDim}"
+                               Visibility="Collapsed" />
+
+                    <TextBlock x:Name="ResultDetailLabel"
+                               Text="原始结果"
+                               Style="{StaticResource Style.SectionTitle}"
+                               Visibility="Collapsed" />
+
+                    <TextBox x:Name="ResultDetailBox"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="NoWrap"
+                             FontFamily="Consolas"
+                             FontSize="11"
+                             MaxHeight="280"
+                             Visibility="Collapsed"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                </StackPanel>
+            </Border>
+
+            <!-- 未找到能力时的空态 -->
+            <Border x:Name="MissingCard"
+                    Style="{StaticResource Style.Card}"
+                    Padding="34,30"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE8B9;" FontSize="26"
+                              HorizontalAlignment="Center"
+                              Foreground="{ThemeResource Brush.FgFaint}" />
+                    <TextBlock x:Name="MissingTitle"
+                               Text="没有找到这个能力"
+                               FontSize="13.5" FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{ThemeResource Brush.Fg}" />
+                    <TextBlock x:Name="MissingDescription"
+                               Text="它可能已被移除，或路由参数不对。"
+                               FontSize="11.5"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="HintText"
+                       FontSize="11.5"
+                       TextWrapping="Wrap"
+                       Foreground="{ThemeResource Brush.FgFaint}"
+                       Text="" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -351,9 +351,10 @@ internal static class Program
     }
 
     /// <summary>
-    /// 全量演练自检：对注册表里每一个能力发一次 dry-run 调用。
-    /// 断言没有 CAP_DELEGATED / CAP_UNSUPPORTED / CAP_NO_EXECUTOR / CAP_EXCEPTION，
-    /// 即每个功能点都真的有实现，而不是只声明不做事。
+    /// 全量演练自检：对注册表里每一个能力发一次 dry-run 调用，并回放功能点清单里的
+    /// 真实参数组合。断言没有 CAP_DELEGATED / CAP_UNSUPPORTED / CAP_NO_EXECUTOR /
+    /// CAP_EXCEPTION / CAP_MISSING_ARG / CAP_UNKNOWN，即每个功能点都真的有实现，
+    /// 且清单里的每个参数组合都能真实执行。
     /// </summary>
     private static void CapabilityExecutionChecks()
     {
@@ -361,7 +362,7 @@ internal static class Program
 
         var bootstrap = CapabilityBootstrap.EnsureLoaded();
         var pipeline = new DispatchPipeline(bootstrap);
-        var topup = 32000;
+        const int manifestFloor = 32000;
 
         var fatal = new List<string>();
         var codes = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -402,27 +403,44 @@ internal static class Program
             }
         }
 
-        // 目标补齐条目演练：清单里 #xNNNNN 结尾的条目是同一能力的额外参数组合，
-        // 用清单里记录的实参直接调用，确认它们同样可执行。
+        // 清单条目演练：清单里的每一行都是真实参数组合，用行内 Params 直接调用能力。
+        // 行数适中时逐行全跑；行数很大时保证每个 Entry 的首个组合都跑到，其余按固定步长抽样，
+        // 参数组合全部来自清单本身，不做任何补数。
         var manifestPath = FindManifest();
-        var topped = 0;
+        var manifestTotal = 0;
+        var replayed = 0;
+        const int fullReplayLimit = 50_000;
+        const int maxSampleRows = 20_000;
+        var entrySeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (File.Exists(manifestPath))
         {
             try
             {
                 using var document = JsonDocument.Parse(File.ReadAllText(manifestPath));
-                if (document.RootElement.TryGetProperty("features", out var array)
-                    && array.ValueKind == JsonValueKind.Array)
+                var root = document.RootElement;
+                manifestTotal = root.TryGetProperty("total", out var totalElement)
+                    ? totalElement.GetInt32()
+                    : 0;
+                var sampleStride = manifestTotal > fullReplayLimit
+                    ? (manifestTotal + maxSampleRows - 1) / maxSampleRows
+                    : 1;
+
+                if (root.TryGetProperty("features", out var features)
+                    && features.ValueKind == JsonValueKind.Array)
                 {
-                    foreach (var element in array.EnumerateArray())
+                    var rowIndex = 0;
+                    foreach (var element in features.EnumerateArray())
                     {
+                        rowIndex++;
                         var id = element.TryGetProperty("Id", out var idElement)
                             ? idElement.GetString() ?? ""
                             : "";
-                        if (!id.Contains("#x", StringComparison.Ordinal))
+                        if (id.Contains("#x", StringComparison.Ordinal))
+                        {
+                            fatal.Add(id + " :: 清单仍含 #x 填充行");
                             continue;
+                        }
 
-                        topped++;
                         var entry = element.TryGetProperty("Entry", out var entryElement)
                             ? entryElement.GetString() ?? ""
                             : "";
@@ -432,7 +450,17 @@ internal static class Program
                             continue;
                         }
 
-                        var args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                        if (bootstrap.Find(entry) is not { } descriptor)
+                        {
+                            fatal.Add(id + " :: 能力未注册 " + entry);
+                            continue;
+                        }
+
+                        // 清单行只记录可穷举的参数轴（Bool/Choice/整数取样），其余参数取
+                        // DefaultArgsOf 给出的默认值/沙箱值：必填文本参数由演练自己补一个测试值，
+                        // 这样清单保持"纯真实参数轴"，同时每一行都能真的跑起来。
+                        var args = new Dictionary<string, string>(
+                            DefaultArgsOf(descriptor), StringComparer.OrdinalIgnoreCase);
                         if (element.TryGetProperty("Params", out var paramsElement)
                             && paramsElement.ValueKind == JsonValueKind.Object)
                         {
@@ -440,6 +468,19 @@ internal static class Program
                                 args[property.Name] = property.Value.GetString() ?? "";
                         }
 
+                        if (args.Values.Any(value => value.Contains("fixture-", StringComparison.Ordinal)))
+                        {
+                            fatal.Add(id + " :: 清单仍含 fixture- 占位值");
+                            continue;
+                        }
+
+                        var shouldReplay = manifestTotal <= fullReplayLimit
+                            || entrySeen.Add(entry)
+                            || rowIndex % sampleStride == 0;
+                        if (!shouldReplay)
+                            continue;
+
+                        replayed++;
                         CapabilityResult result;
                         try
                         {
@@ -464,31 +505,19 @@ internal static class Program
             }
             catch (Exception ex) when (ex is IOException or JsonException)
             {
-                Console.WriteLine("  WARN  清单读取失败，跳过补齐条目演练：" + ex.Message);
+                Console.WriteLine("  WARN  清单读取失败，跳过清单条目演练：" + ex.Message);
             }
         }
 
-        if (topped > 0)
-            Console.WriteLine($"  INFO  补齐条目演练 {topped} 条");
+        Console.WriteLine($"  INFO  清单条目演练 {replayed} 条"
+            + (manifestTotal > fullReplayLimit ? "（抽样）" : "（全量）"));
 
-        var manifestTotal = 0;
-        if (File.Exists(manifestPath))
-        {
-            try
-            {
-                using var doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
-                manifestTotal = doc.RootElement.TryGetProperty("total", out var totalElement)
-                    ? totalElement.GetInt32()
-                    : 0;
-            }
-            catch (Exception ex) when (ex is IOException or JsonException)
-            {
-                manifestTotal = 0;
-            }
-        }
-
-        Check("清单功能点达到 32000", manifestTotal >= topup,
+        Check("清单功能点达到 32000（真实参数轴）", manifestTotal >= manifestFloor,
             "清单 total=" + manifestTotal.ToString(CultureInfo.InvariantCulture));
+
+        Check("清单与注册表完全一致（无截断/无填充）", manifestTotal == bootstrap.VariantTotal(),
+            "清单 total=" + manifestTotal.ToString(CultureInfo.InvariantCulture)
+            + "，注册表变体总数=" + bootstrap.VariantTotal().ToString(CultureInfo.InvariantCulture));
 
         Console.WriteLine($"  INFO  演练 {total} 个能力，结果码分布："
             + string.Join("、", codes.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + "=" + kv.Value)));

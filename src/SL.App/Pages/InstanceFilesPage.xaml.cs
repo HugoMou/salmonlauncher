@@ -34,7 +34,7 @@ namespace SL.App.Pages;
 public sealed class InstanceFileRow
 {
     public InstanceFileRow(string name, string detail, string glyph, string actionText, string path,
-        ImageSource? icon = null)
+        ImageSource? icon = null, bool canOpenDetail = false)
     {
         Name = name;
         Detail = detail;
@@ -42,6 +42,7 @@ public sealed class InstanceFileRow
         ActionText = actionText;
         Path = path;
         Icon = icon;
+        CanOpenDetail = canOpenDetail;
     }
 
     public string Name { get; }
@@ -49,6 +50,12 @@ public sealed class InstanceFileRow
     public string Glyph { get; }
     public string ActionText { get; }
     public string Path { get; }
+
+    /// <summary>存档行可以跳到「世界详情」页；其它行不显示那个按钮。</summary>
+    public bool CanOpenDetail { get; }
+
+    public Visibility DetailVisibility
+        => CanOpenDetail ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>资源包 / 光影包 / 世界自带的缩略图；没有时为 null，界面回退到字形图标。</summary>
     public ImageSource? Icon { get; }
@@ -119,21 +126,35 @@ public sealed partial class InstanceFilesPage : Page
             LoadFiles();
     }
 
-    private void LoadSaves()
+    private async void LoadSaves()
     {
         var saves = InstanceRegistry.ListSaves(InstanceContext.CurrentId);
         foreach (var save in saves)
         {
+            var dir = System.IO.Path.Combine(InstanceRegistry.InstanceDirOf(InstanceContext.CurrentId), "saves", save.Name);
+            var icon = await LoadPackThumbnailAsync(dir, true).ConfigureAwait(true);
             _rows.Add(new InstanceFileRow(save.Name,
                 string.Format(Loc.T("最近游玩 {0} · {1} MB"), save.LastPlayed.ToString("yyyy-MM-dd HH:mm"), save.SizeMb),
                 "\uE74E",
                 Loc.T("打开"),
-                System.IO.Path.Combine(InstanceRegistry.InstanceDirOf(InstanceContext.CurrentId), "saves", save.Name)));
+                dir,
+                icon,
+                canOpenDetail: true));
         }
 
         StatusText.Text = saves.Count == 0
             ? string.Format(Loc.T("实例 {0} 暂无存档 · 进入游戏创建世界后会出现在这里"), InstanceContext.CurrentId)
             : string.Format(Loc.T("实例 {0} · 共 {1} 个存档"), InstanceContext.CurrentId, saves.Count);
+    }
+
+    /// <summary>存档行 → 世界详情页（带上实例 id 与存档目录名）。</summary>
+    private void OnOpenDetail(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not InstanceFileRow row)
+            return;
+
+        WorldDetailContext.Select(InstanceContext.CurrentId, row.Name);
+        AppServices.Nav.Navigate("inst.world");
     }
 
     /// <summary>

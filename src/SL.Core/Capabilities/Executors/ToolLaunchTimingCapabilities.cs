@@ -41,7 +41,7 @@ public sealed class ToolLaunchTimingCapabilities : IExecutor
             {
                 CapabilityParam.Text("instanceId", false, "实例 id，留空用最近实例"),
                 CapabilityParam.Choice("format", new[] { "json", "csv" }, "json", "输出格式"),
-                CapabilityParam.Integer("limit", "50", "最多返回多少条记录"),
+                CapabilityParam.Integer("limit", "50", "最多返回多少条记录", 20, 50, 100),
             });
     }
 

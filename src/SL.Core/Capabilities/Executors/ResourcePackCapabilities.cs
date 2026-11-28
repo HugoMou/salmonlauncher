@@ -70,7 +70,7 @@ public sealed partial class ResourcePackCapabilities : IExecutor
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Text("packName", true, "资源包文件/目录名"),
                 CapabilityParam.Choice("priority", new[] { "first", "last", "index" }, "last", "优先级位置"),
-                CapabilityParam.Integer("index", "0", "当 priority=index 时的位置"),
+                CapabilityParam.Integer("index", "0", "当 priority=index 时的位置", 0, 1, 2),
                 CapabilityParam.Bool("force", false, "忽略冲突直接启用"),
             });
 
@@ -99,7 +99,7 @@ public sealed partial class ResourcePackCapabilities : IExecutor
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Text("packName", true, "资源包文件/目录名"),
                 CapabilityParam.Choice("action", new[] { "up", "down", "top", "bottom", "index" }, "up", "移动方向"),
-                CapabilityParam.Integer("index", "0", "目标位置"),
+                CapabilityParam.Integer("index", "0", "目标位置", 0, 1, 2),
             });
 
         yield return new CapabilityDescriptor(

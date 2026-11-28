@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.DownloadSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SL.App.Pages">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  HorizontalScrollMode="Disabled">
+        <StackPanel Margin="36,28,36,32" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+            <TextBlock Text="下载设置"
+                       Style="{ThemeResource TitleLargeTextBlockStyle}"
+                       Foreground="{ThemeResource Brush.Fg}" />
+            <TextBlock Text="下载并发与镜像源;所有改动立即生效并自动保存。"
+                       Foreground="{ThemeResource Brush.FgDim}"
+                       Margin="0,-12,0,4" />
+
+            <!-- Downloads -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon Glyph="&#xE896;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" />
+                        <TextBlock Text="下载" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <TextBlock Text="下载并发" Width="88" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
+                        <NumberBox x:Name="ConcurrencyBox"
+                                   Minimum="2"
+                                   Maximum="16"
+                                   SmallChange="1"
+                                   SpinButtonPlacementMode="Compact"
+                                   Width="140"
+                                   ValueChanged="OnConcurrencyChanged" />
+                        <TextBlock Text="同时进行的下载数(2–16)"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </StackPanel>
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="模组镜像" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Modrinth 使用国内镜像"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="检索与文件下载优先走镜像,失败时自动回退官方源;国内网络建议开启。"
+                                       FontSize="11.5"
+                                       TextWrapping="Wrap"
+                                       Foreground="{ThemeResource Brush.FgFaint}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="MirrorToggle"
+                                      Grid.Column="2"
+                                      OnContent="开"
+                                      OffContent="关"
+                                      Toggled="OnMirrorToggled" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

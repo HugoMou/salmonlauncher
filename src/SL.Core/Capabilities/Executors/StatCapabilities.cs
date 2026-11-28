@@ -253,7 +253,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("sortBy", new[] { "loads", "errors", "time", "enabled" }, "loads", "排序依据"),
                 CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-                CapabilityParam.Integer("limit", "50", "最多显示多少个"),
+                CapabilityParam.Integer("limit", "50", "最多显示多少个", 20, 50, 100),
             });
 
         yield return new CapabilityDescriptor(

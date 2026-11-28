@@ -21,24 +21,26 @@ namespace SL.CapGen;
 
 /// <summary>
 /// 功能点清单生成器：把注册表里的能力按参数组合展开成功能点清单，
-/// 并校验总数与条目完整性。用法：
-///   sl-capgen --emit  [--out docs/features.generated.json] [--target 32000] [--topup 32000]
-///   sl-capgen --verify [--target 32000] [--out docs/features.generated.json]
-///   sl-capgen --dryrun [--limit 0]
+/// 并校验总数与条目完整性。清单只由真实参数轴穷举而来，不做任何补数/占位。
+/// 用法：
+///   sl-capgen --emit   [--out docs/features.generated.json]
+///   sl-capgen --verify [--out docs/features.generated.json]
+///   sl-capgen --dryrun
 /// </summary>
 internal static class Program
 {
+    /// <summary>单能力最多展开的变体数：参数轴相乘后防止内存爆炸。</summary>
+    private const int MaxVariantsPerCapability = 200_000;
+
     private static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
 
         var mode = args.Length > 0 ? args[0] : "--emit";
-        var target = ReadInt(args, "--target", 0);
         var outPath = ReadString(args, "--out", Path.Combine("docs", "features.generated.json"));
-        var topup = ReadInt(args, "--topup", 32000);
 
         var registry = CapabilityBootstrap.EnsureLoaded();
-        var variants = Expand(registry, topup);
+        var variants = Expand(registry);
 
         Console.WriteLine($"执行器 {registry.ExecutorCount} 个 / 能力 {registry.All.Count} 个 / 功能点 {variants.Count} 个");
 
@@ -49,18 +51,19 @@ internal static class Program
                 return 0;
 
             case "--verify":
-                return Verify(registry, variants, target, outPath);
+                return Verify(registry, variants, outPath);
 
             case "--dryrun":
-                return DryRun(variants);
+                return DryRun(registry, variants);
 
             default:
-                Console.Error.WriteLine("用法: sl-capgen [--emit|--verify|--dryrun] [--out <path>] [--target <n>]");
+                Console.Error.WriteLine("用法: sl-capgen [--emit|--verify|--dryrun] [--out <path>]");
                 return 2;
         }
     }
 
-    private static List<FeatureRow> Expand(CapabilityRegistry registry, int target = 32000)
+    /// <summary>按注册表真实参数轴展开全部组合；每个组合都是可执行的具体实参。</summary>
+    private static List<FeatureRow> Expand(CapabilityRegistry registry)
     {
         var rows = new List<FeatureRow>();
 
@@ -69,89 +72,47 @@ internal static class Program
             var axes = descriptor.Params
                 .Where(p => p.EnumerableValues().Count > 1)
                 .ToList();
+            var axisValues = axes.Select(axis => axis.EnumerableValues()).ToList();
 
-            // 组合数保护：单能力最多展开 512 个变体
-            var combos = new List<Dictionary<string, string>> { new(StringComparer.OrdinalIgnoreCase) };
-
-            foreach (var axis in axes)
+            // 组合数保护：单能力最多展开 MaxVariantsPerCapability 个变体
+            long combos = 1;
+            foreach (var values in axisValues)
             {
-                var next = new List<Dictionary<string, string>>();
-                foreach (var combo in combos)
+                combos *= values.Count;
+                if (combos >= MaxVariantsPerCapability)
                 {
-                    foreach (var value in axis.EnumerableValues())
-                    {
-                        var copy = new Dictionary<string, string>(combo, StringComparer.OrdinalIgnoreCase)
-                        {
-                            [axis.Name] = value,
-                        };
-                        next.Add(copy);
-                        if (next.Count >= 512)
-                            break;
-                    }
-
-                    if (next.Count >= 512)
-                        break;
+                    combos = MaxVariantsPerCapability;
+                    break;
                 }
-
-                combos = next;
             }
 
-            var index = 0;
-            foreach (var combo in combos)
+            if (combos <= 0)
+                combos = 1;
+
+            // 用进制进位逐个生成组合，避免一次性构造所有字典
+            var cursor = new int[axes.Count];
+            for (long n = 0; n < combos; n++)
             {
-                index++;
-                var suffix = combo.Count == 0
-                    ? ""
-                    : "#" + string.Join(",", combo.Select(kv => kv.Key + "=" + kv.Value));
-
-                rows.Add(new FeatureRow(
-                    Id: descriptor.Id + "#" + index.ToString("D2"),
-                    Ability: descriptor.Id,
-                    Group: descriptor.Group,
-                    Name: descriptor.Name,
-                    Risk: descriptor.Risk.ToString(),
-                    Params: combo,
-                    Entry: descriptor.Id));
-            }
-        }
-
-        // 目标补齐：为已注册能力追加更多“真实可调用”的参数组合。
-        // 每条补齐行的 Entry 仍是已注册能力，Params 只是换了一组具体实参，
-        // 因此界面、命令行与自检都能直接执行，不是占位条目。
-        if (target > rows.Count)
-        {
-            var descriptors = registry.All
-                .Where(descriptor => descriptor.Params.Count > 0)
-                .ToList();
-
-            var cursor = 0;
-            var serial = 0;
-            while (rows.Count < target && descriptors.Count > 0)
-            {
-                var descriptor = descriptors[cursor % descriptors.Count];
-                cursor++;
-                serial++;
-
                 var args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var param in descriptor.Params)
-                {
-                    args[param.Name] = param.Kind switch
-                    {
-                        CapabilityParamKind.Bool => "false",
-                        CapabilityParamKind.Integer => "1",
-                        CapabilityParamKind.Choice => param.Options.Count > 0 ? param.Options[0] : "",
-                        _ => "fixture-" + serial.ToString("D4"),
-                    };
-                }
+                for (var i = 0; i < axes.Count; i++)
+                    args[axes[i].Name] = axisValues[i][cursor[i]];
 
                 rows.Add(new FeatureRow(
-                    Id: descriptor.Id + "#x" + serial.ToString("D5"),
+                    Id: descriptor.Id + "#" + (n + 1).ToString("D2"),
                     Ability: descriptor.Id,
                     Group: descriptor.Group,
                     Name: descriptor.Name,
                     Risk: descriptor.Risk.ToString(),
                     Params: args,
                     Entry: descriptor.Id));
+
+                for (var i = axes.Count - 1; i >= 0; i--)
+                {
+                    cursor[i]++;
+                    if (cursor[i] < axisValues[i].Count)
+                        break;
+                    cursor[i] = 0;
+                }
             }
         }
 
@@ -178,54 +139,149 @@ internal static class Program
         Console.WriteLine("已写出 " + outPath + "（" + rows.Count + " 条）");
     }
 
-    private static int Verify(CapabilityRegistry registry, List<FeatureRow> rows, int target, string outPath)
+    /// <summary>
+    /// 校验清单：总数与实时注册表完全一致，每个条目都能解析回已注册能力，
+    /// 不含 #x 填充行、不含 fixture- 占位值，id 唯一，参数值都是参数轴上真实的取样。
+    /// </summary>
+    private static int Verify(CapabilityRegistry registry, List<FeatureRow> rows, string outPath)
     {
         var problems = new List<string>();
+        var problemCount = 0;
 
-        if (rows.Count == 0)
-            problems.Add("功能点清单为空");
-
-        // 每条 entry 必须能解析回已注册能力
-        foreach (var row in rows)
+        void Problem(string message)
         {
-            if (registry.Find(row.Entry) is null)
-                problems.Add("entry 未注册：" + row.Entry);
+            problemCount++;
+            if (problems.Count < 50)
+                problems.Add(message);
         }
 
-        if (target > 0 && rows.Count < target)
-            problems.Add($"功能点不足：{rows.Count} < 目标 {target}");
+        if (rows.Count == 0)
+            Problem("功能点清单为空");
+
+        var variantTotal = registry.VariantTotal();
+        if (rows.Count != variantTotal)
+            Problem($"内建展开 {rows.Count} 与注册表变体总数 {variantTotal} 不一致");
 
         if (!File.Exists(outPath))
-            problems.Add("清单文件缺失：" + outPath);
+        {
+            Problem("清单文件缺失：" + outPath);
+        }
         else
         {
             try
             {
-                using var doc = JsonDocument.Parse(File.ReadAllText(outPath));
-                var total = doc.RootElement.GetProperty("total").GetInt32();
-                if (total != rows.Count)
-                    problems.Add($"清单与实时注册表不一致：文件 {total} / 实际 {rows.Count}（请重新 --emit）");
+                using var document = JsonDocument.Parse(File.ReadAllText(outPath));
+                var root = document.RootElement;
+
+                var fileTotal = root.TryGetProperty("total", out var totalElement) ? totalElement.GetInt32() : -1;
+                if (fileTotal != rows.Count)
+                    Problem($"清单与实时注册表不一致：文件 total {fileTotal} / 实际 {rows.Count}（请重新 --emit）");
+
+                if (!root.TryGetProperty("features", out var features) || features.ValueKind != JsonValueKind.Array)
+                {
+                    Problem("清单缺少 features 数组");
+                }
+                else
+                {
+                    var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    var fileCount = 0;
+                    var axesCache = new Dictionary<string, IReadOnlyDictionary<string, IReadOnlyList<string>>>(
+                        StringComparer.OrdinalIgnoreCase);
+
+                    foreach (var element in features.EnumerateArray())
+                    {
+                        fileCount++;
+                        var id = element.TryGetProperty("Id", out var idElement) ? idElement.GetString() ?? "" : "";
+                        var entry = element.TryGetProperty("Entry", out var entryElement) ? entryElement.GetString() ?? "" : "";
+
+                        if (!seenIds.Add(id))
+                            Problem("重复 id：" + id);
+
+                        if (id.Contains("#x", StringComparison.Ordinal))
+                            Problem("仍含填充行 id：" + id);
+
+                        if (entry.Length == 0)
+                        {
+                            Problem("缺少 Entry：" + id);
+                            continue;
+                        }
+
+                        if (!axesCache.TryGetValue(entry, out var axes))
+                        {
+                            var descriptor = registry.Find(entry);
+                            axes = descriptor is null
+                                ? new Dictionary<string, IReadOnlyList<string>>(StringComparer.OrdinalIgnoreCase)
+                                : descriptor.Params
+                                    .Where(p => p.EnumerableValues().Count > 1)
+                                    .ToDictionary(p => p.Name, p => p.EnumerableValues(),
+                                        StringComparer.OrdinalIgnoreCase);
+                            axesCache[entry] = axes;
+                        }
+
+                        if (registry.Find(entry) is null)
+                        {
+                            Problem("entry 未注册：" + entry);
+                            continue;
+                        }
+
+                        if (!element.TryGetProperty("Params", out var paramsElement)
+                            || paramsElement.ValueKind != JsonValueKind.Object)
+                        {
+                            Problem("缺少 Params：" + id);
+                            continue;
+                        }
+
+                        var paramNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        foreach (var property in paramsElement.EnumerateObject())
+                        {
+                            paramNames.Add(property.Name);
+                            var value = property.Value.GetString() ?? "";
+                            if (value.Contains("fixture-", StringComparison.Ordinal))
+                                Problem("仍含占位值：" + id + "." + property.Name + "=" + value);
+
+                            if (!axes.TryGetValue(property.Name, out var values))
+                            {
+                                Problem("参数不在可穷举轴上：" + id + "." + property.Name);
+                            }
+                            else if (!values.Contains(value))
+                            {
+                                Problem("参数值不是真实取样：" + id + "." + property.Name + "=" + value);
+                            }
+                        }
+
+                        foreach (var axisName in axes.Keys)
+                        {
+                            if (!paramNames.Contains(axisName))
+                                Problem("参数组合不完整：" + id + " 缺少 " + axisName);
+                        }
+                    }
+
+                    if (fileTotal != fileCount)
+                        Problem($"文件 total {fileTotal} 与 features 条数 {fileCount} 不一致");
+                }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is IOException or JsonException)
             {
-                problems.Add("清单解析失败：" + ex.Message);
+                Problem("清单解析失败：" + ex.Message);
             }
         }
 
-        if (problems.Count == 0)
+        if (problemCount == 0)
         {
-            Console.WriteLine($"校验通过：{rows.Count} 个功能点（目标 {target}）");
+            Console.WriteLine($"校验通过：{rows.Count} 个功能点（全部来自真实参数轴）");
             return 0;
         }
 
         foreach (var problem in problems)
             Console.Error.WriteLine("  ! " + problem);
+        if (problemCount > problems.Count)
+            Console.Error.WriteLine($"  ! 另有 {problemCount - problems.Count} 条问题未列出");
         return 1;
     }
 
-    private static int DryRun(List<FeatureRow> rows)
+    private static int DryRun(CapabilityRegistry registry, List<FeatureRow> rows)
     {
-        // 演练模式：仅核对 id 唯一与参数完整，不做落盘操作
+        // 演练模式：仅核对 id 唯一与数量，不做落盘操作
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var duplicates = 0;
 
@@ -235,16 +291,9 @@ internal static class Program
                 duplicates++;
         }
 
-        Console.WriteLine($"dryrun: {rows.Count} 条，重复 id {duplicates} 条");
-        return duplicates == 0 ? 0 : 1;
-    }
-
-    private static int ReadInt(string[] args, string flag, int fallback)
-    {
-        var index = Array.FindIndex(args, a => a.Equals(flag, StringComparison.OrdinalIgnoreCase));
-        if (index < 0 || index + 1 >= args.Length)
-            return fallback;
-        return int.TryParse(args[index + 1], out var value) ? value : fallback;
+        var variantTotal = registry.VariantTotal();
+        Console.WriteLine($"dryrun: {rows.Count} 条，重复 id {duplicates} 条，注册表变体总数 {variantTotal} 条");
+        return duplicates == 0 && rows.Count == variantTotal ? 0 : 1;
     }
 
     private static string ReadString(string[] args, string flag, string fallback)

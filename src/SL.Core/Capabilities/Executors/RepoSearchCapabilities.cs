@@ -199,8 +199,8 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("loader", false, "加载器"),
                 CapabilityParam.Text("gameVersion", false, "游戏版本"),
                 CapabilityParam.Choice("sort", new[] { "relevance", "downloads", "updated", "created" }, "relevance", "排序方式"),
-                CapabilityParam.Integer("limit", "20", "最多返回多少条"),
-                CapabilityParam.Integer("offset", "0", "偏移量"),
+                CapabilityParam.Integer("limit", "20", "最多返回多少条", 10, 20, 50),
+                CapabilityParam.Integer("offset", "0", "偏移量", 0, 20, 50),
             });
 
         yield return new CapabilityDescriptor(
@@ -215,7 +215,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Choice("type", new[] { "mod", "resourcepack", "shader" }, "mod", "类型"),
                 CapabilityParam.Text("loader", false, "加载器"),
                 CapabilityParam.Text("gameVersion", false, "游戏版本"),
-                CapabilityParam.Integer("limit", "20", "最多返回多少条"),
+                CapabilityParam.Integer("limit", "20", "最多返回多少条", 10, 20, 50),
             });
 
         yield return new CapabilityDescriptor(
@@ -230,7 +230,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Choice("type", new[] { "mod", "resourcepack", "shader" }, "mod", "类型"),
                 CapabilityParam.Text("loader", false, "加载器"),
                 CapabilityParam.Text("gameVersion", false, "游戏版本"),
-                CapabilityParam.Integer("limit", "20", "最多返回多少条"),
+                CapabilityParam.Integer("limit", "20", "最多返回多少条", 10, 20, 50),
             });
 
         yield return new CapabilityDescriptor(

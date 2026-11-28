@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.KeysPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SL.App.Controls"
+    Background="{ThemeResource Brush.PageBg}">
+
+    <ScrollViewer Padding="30,20,30,28" VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1120"
+                    HorizontalAlignment="Center"
+                    Spacing="16"
+                    controls:Motion.Enter="True">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Text="快捷键" Style="{StaticResource Style.PageTitle}" />
+                    <TextBlock Text="一个组合键对应一个动作；重复的组合键会在这里直接标出来。"
+                               Style="{StaticResource Style.PageSubtitle}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                    <Button x:Name="ConflictButton" Content="检测冲突" Click="OnConflicts" />
+                    <Button x:Name="PresetButton" Content="应用预设" Click="OnPreset" />
+                    <Button x:Name="ResetButton" Content="恢复默认" Click="OnReset" />
+                    <Button x:Name="ExportButton"
+                            Content="导出键位表"
+                            Style="{ThemeResource AccentButtonStyle}"
+                            Click="OnExport" />
+                </StackPanel>
+            </Grid>
+
+            <Border Style="{StaticResource Style.SubCard}" Padding="14,10">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="SearchBox"
+                             PlaceholderText="搜索组合键或动作"
+                             TextChanged="OnSearchChanged" />
+
+                    <TextBlock x:Name="CountText"
+                               Grid.Column="1"
+                               VerticalAlignment="Center"
+                               FontSize="11.5"
+                               Foreground="{ThemeResource Brush.FgDim}" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="EmptyState"
+                    Style="{StaticResource Style.Card}"
+                    Visibility="Collapsed">
+                <StackPanel HorizontalAlignment="Center" Spacing="10" Padding="0,28">
+                    <FontIcon Glyph="&#xE765;"
+                              FontSize="30"
+                              Foreground="{ThemeResource Brush.FgFaint}" />
+                    <TextBlock Text="还没有任何键位绑定"
+                               HorizontalAlignment="Center"
+                               FontSize="15"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="点「恢复默认」装上一套启动器默认键位，或直接应用 VS Code / PCL 风格预设。"
+                               HorizontalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{ThemeResource Brush.FgDim}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <ItemsControl x:Name="KeyList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Style.SubCard}" Padding="14,10" Margin="0,0,0,8">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Background="{ThemeResource Brush.PanelGlass}"
+                                        BorderBrush="{ThemeResource Brush.Border}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="10,5"
+                                        MinWidth="96"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Chord}"
+                                               FontFamily="Consolas"
+                                               FontSize="12"
+                                               HorizontalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding ActionName}" FontSize="13.5" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Detail}"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource Brush.FgDim}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <Border Grid.Column="2"
+                                        Background="{ThemeResource Brush.PanelGlass}"
+                                        CornerRadius="5"
+                                        Padding="8,3"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding ScopeText}"
+                                               FontSize="10.5"
+                                               Foreground="{ThemeResource Brush.FgDim}" />
+                                </Border>
+
+                                <Button Grid.Column="3"
+                                        Width="34"
+                                        Height="32"
+                                        Padding="0"
+                                        Tag="{Binding}"
+                                        Click="OnDelete"
+                                        ToolTipService.ToolTip="删除这条绑定">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="绑定表保存在数据目录的 keys/bindings.json；删掉某条后按「恢复默认」可以拿回启动器预设。"
+                       FontSize="11"
+                       Foreground="{ThemeResource Brush.FgFaint}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

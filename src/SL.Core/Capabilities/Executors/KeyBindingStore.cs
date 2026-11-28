@@ -21,7 +21,7 @@ using SL.Core.Logging;
 namespace SL.Core.Capabilities.Executors;
 
 /// <summary>一条快捷键绑定：组合键 → 目标动作，并带上所属作用域通道。</summary>
-internal sealed record KeyBinding(
+public sealed record KeyBinding(
     string Chord,
     string Action,
     string Scope,
@@ -34,7 +34,7 @@ internal sealed record KeyBinding(
 }
 
 /// <summary>一处键位冲突：同一通道里同一个组合键指向了多个动作。</summary>
-internal sealed record KeyConflict(
+public sealed record KeyConflict(
     string Channel,
     string Chord,
     IReadOnlyList<string> Actions,
@@ -47,47 +47,47 @@ internal sealed record KeyConflict(
 /// <see cref="SettingsBridge"/>），所以这里自己持有静态表；写盘一律先写 .tmp 再整体替换，
 /// dry-run 由能力执行器在调用写入前拦截，本类不感知 dry-run。
 /// </summary>
-internal static class KeyBindingStore
+public static class KeyBindingStore
 {
     /// <summary>可用的绑定作用域。</summary>
-    internal static readonly string[] Scopes = { "global", "page", "instance" };
+    public static readonly string[] Scopes = { "global", "page", "instance" };
 
     /// <summary>可用的输出格式。</summary>
-    internal static readonly string[] Formats = { "txt", "json", "md" };
+    public static readonly string[] Formats = { "txt", "json", "md" };
 
     /// <summary>安全 / 强制两种写入姿态。</summary>
-    internal static readonly string[] Modes = { "safe", "force" };
+    public static readonly string[] Modes = { "safe", "force" };
 
     /// <summary>风险过滤档位（从最严格到不过滤）。</summary>
-    internal static readonly string[] Risks = { "safe", "confirm", "destructive", "all" };
+    public static readonly string[] Risks = { "safe", "confirm", "destructive", "all" };
 
     /// <summary>排序维度。</summary>
-    internal static readonly string[] Sorts = { "id", "name", "risk" };
+    public static readonly string[] Sorts = { "id", "name", "risk" };
 
     /// <summary>数量上限档位。</summary>
-    internal static readonly string[] Limits = { "20", "50", "200" };
+    public static readonly string[] Limits = { "20", "50", "200" };
 
     /// <summary>校验级别。</summary>
-    internal static readonly string[] Levels = { "basic", "strict", "full" };
+    public static readonly string[] Levels = { "basic", "strict", "full" };
 
     /// <summary>描述详细度。</summary>
-    internal static readonly string[] Details = { "brief", "normal", "full" };
+    public static readonly string[] Details = { "brief", "normal", "full" };
 
     /// <summary>统计分组维度。</summary>
-    internal static readonly string[] Groups = { "page", "action", "custom", "all" };
+    public static readonly string[] Groups = { "page", "action", "custom", "all" };
 
     private static readonly object Gate = new();
 
     private static List<KeyBinding>? _cache;
 
     /// <summary>绑定表落盘路径。</summary>
-    internal static string BindingsPath => Path.Combine(Boot.Runtime.Root, "keys", "bindings.json");
+    public static string BindingsPath => Path.Combine(Boot.Runtime.Root, "keys", "bindings.json");
 
     /// <summary>清空前的备份路径。</summary>
-    internal static string BackupPath => Path.Combine(Boot.Runtime.Root, "keys", "bindings.backup.json");
+    public static string BackupPath => Path.Combine(Boot.Runtime.Root, "keys", "bindings.backup.json");
 
     /// <summary>作用域 + 页面 → 通道名。</summary>
-    internal static string ChannelOf(string? scope, string? page)
+    public static string ChannelOf(string? scope, string? page)
     {
         var value = (scope ?? "").Trim().ToLowerInvariant();
         if (value.Length == 0 || value == "global")
@@ -101,14 +101,14 @@ internal static class KeyBindingStore
     }
 
     /// <summary>当前绑定表快照；首次访问时从磁盘读取，文件缺失则用启动器默认预设。</summary>
-    internal static IReadOnlyList<KeyBinding> Snapshot()
+    public static IReadOnlyList<KeyBinding> Snapshot()
     {
         lock (Gate)
             return LoadLocked().ToArray();
     }
 
     /// <summary>整体替换内存表（不落盘）。</summary>
-    internal static void ReplaceAll(IEnumerable<KeyBinding> bindings)
+    public static void ReplaceAll(IEnumerable<KeyBinding> bindings)
     {
         lock (Gate)
         {
@@ -119,7 +119,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>在通道内新增一条绑定；overwrite 为 true 时先移除同组合键的旧项。</summary>
-    internal static void Upsert(KeyBinding binding, bool overwrite)
+    public static void Upsert(KeyBinding binding, bool overwrite)
     {
         lock (Gate)
         {
@@ -137,7 +137,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>按通道 + 组合键移除；cascade 为 true 时跨全部通道清理。返回移除条数。</summary>
-    internal static int Remove(string chord, string channel, bool cascade, bool enabledOnly)
+    public static int Remove(string chord, string channel, bool cascade, bool enabledOnly)
     {
         lock (Gate)
         {
@@ -150,7 +150,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>移除通道内指向指定动作的绑定；返回移除条数。</summary>
-    internal static int RemoveAction(string action, string channel, bool cascade)
+    public static int RemoveAction(string action, string channel, bool cascade)
     {
         lock (Gate)
         {
@@ -161,11 +161,11 @@ internal static class KeyBindingStore
     }
 
     /// <summary>把内存表落盘到 bindings.json。</summary>
-    internal static bool TrySave(out string? problem)
+    public static bool TrySave(out string? problem)
         => TryWriteBindings(BindingsPath, Snapshot(), true, out problem);
 
     /// <summary>把指定绑定行写成 JSON 文件（先写临时文件再替换）。</summary>
-    internal static bool TryWriteBindings(string path, IReadOnlyList<KeyBinding> rows, bool indented, out string? problem)
+    public static bool TryWriteBindings(string path, IReadOnlyList<KeyBinding> rows, bool indented, out string? problem)
     {
         problem = null;
         try
@@ -216,7 +216,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>把纯文本写入文件（同样走临时文件替换）。</summary>
-    internal static bool TryWriteText(string path, string text, out string? problem)
+    public static bool TryWriteText(string path, string text, out string? problem)
     {
         problem = null;
         try
@@ -240,7 +240,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>解析绑定表 JSON；problem 非空表示整份文件不可用。</summary>
-    internal static List<KeyBinding> Parse(string text, out string? problem)
+    public static List<KeyBinding> Parse(string text, out string? problem)
     {
         problem = null;
         var rows = new List<KeyBinding>();
@@ -298,7 +298,7 @@ internal static class KeyBindingStore
     }
 
     /// <summary>找出同一通道里重复使用同一组合键的绑定。</summary>
-    internal static IReadOnlyList<KeyConflict> Conflicts(IReadOnlyList<KeyBinding> rows)
+    public static IReadOnlyList<KeyConflict> Conflicts(IReadOnlyList<KeyBinding> rows)
     {
         var buckets = new Dictionary<string, List<KeyBinding>>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in rows)
@@ -411,16 +411,16 @@ internal static class KeyBindingStore
 }
 
 /// <summary>一个可绑定动作：页面跳转或启动器操作。</summary>
-internal sealed record KeyActionSpec(string Id, string Name, string Risk, string Category);
+public sealed record KeyActionSpec(string Id, string Name, string Risk, string Category);
 
 /// <summary>可绑定动作目录（页面 id 与 PageCatalog 的路由保持一致，避免绑到不存在的页面）。</summary>
-internal static class KeyActions
+public static class KeyActions
 {
     /// <summary>页面级绑定的默认页面。</summary>
     internal const string FallbackPage = "launch.home";
 
     /// <summary>全部可绑定动作。</summary>
-    internal static readonly IReadOnlyList<KeyActionSpec> All = new[]
+    public static readonly IReadOnlyList<KeyActionSpec> All = new[]
     {
         new KeyActionSpec("page.launch.home", "打开启动面板", "safe", "page"),
         new KeyActionSpec("page.launch.tasks", "打开任务中心", "safe", "page"),
@@ -434,8 +434,8 @@ internal static class KeyActions
         new KeyActionSpec("page.tools.log", "打开应用日志", "safe", "page"),
         new KeyActionSpec("page.tools.features", "打开功能中心", "safe", "page"),
         new KeyActionSpec("page.st.global", "打开全局偏好", "safe", "page"),
-        new KeyActionSpec("page.st.launch", "打开外观与设置", "safe", "page"),
-        new KeyActionSpec("page.st.theme", "打开主题工坊", "safe", "page"),
+        new KeyActionSpec("page.st.account", "打开账户", "safe", "page"),
+        new KeyActionSpec("page.st.appearance", "打开外观主题", "safe", "page"),
         new KeyActionSpec("page.st.about", "打开关于", "safe", "page"),
         new KeyActionSpec("action.launch.start", "启动当前实例", "confirm", "action"),
         new KeyActionSpec("action.palette.open", "打开命令面板", "safe", "action"),
@@ -446,7 +446,7 @@ internal static class KeyActions
     };
 
     /// <summary>按 id 查动作；未知返回 null。</summary>
-    internal static KeyActionSpec? Find(string id)
+    public static KeyActionSpec? Find(string id)
     {
         var target = (id ?? "").Trim();
         foreach (var item in All)
@@ -459,19 +459,19 @@ internal static class KeyActions
     }
 
     /// <summary>动作是否存在。</summary>
-    internal static bool Exists(string id) => Find(id) is not null;
+    public static bool Exists(string id) => Find(id) is not null;
 
     /// <summary>动作风险；未知动作按 unknown 处理。</summary>
-    internal static string RiskOf(string id) => Find(id)?.Risk ?? "unknown";
+    public static string RiskOf(string id) => Find(id)?.Risk ?? "unknown";
 
     /// <summary>动作显示名；未知动作回退到 id。</summary>
-    internal static string NameOf(string id) => Find(id)?.Name ?? id;
+    public static string NameOf(string id) => Find(id)?.Name ?? id;
 
     /// <summary>动作归类：page / action / 其它记为 custom。</summary>
-    internal static string CategoryOf(string id) => Find(id)?.Category ?? "custom";
+    public static string CategoryOf(string id) => Find(id)?.Category ?? "custom";
 
     /// <summary>把任意输入折成三个作用域之一。</summary>
-    internal static string CanonicalScope(string? scope)
+    public static string CanonicalScope(string? scope)
     {
         var value = (scope ?? "").Trim().ToLowerInvariant();
         return value switch
@@ -483,7 +483,7 @@ internal static class KeyActions
     }
 
     /// <summary>动作 id 是否像页面跳转。</summary>
-    internal static bool IsPage(string id) => CategoryOf(id) == "page";
+    public static bool IsPage(string id) => CategoryOf(id) == "page";
 }
 
 /// <summary>组合键规范化：统一修饰键顺序、主键大写，并拒绝系统保留组合。</summary>
@@ -500,7 +500,7 @@ internal static class KeyChord
     };
 
     /// <summary>规范化组合键；失败时给出中文原因。</summary>
-    internal static bool TryNormalize(string? raw, out string chord, out string reason)
+    public static bool TryNormalize(string? raw, out string chord, out string reason)
     {
         chord = "";
         reason = "";
@@ -579,7 +579,7 @@ internal static class KeyChord
     }
 
     /// <summary>尽量规范化；失败时保留原样（用于展示导入的脏数据）。</summary>
-    internal static string NormalizeOrRaw(string? raw)
+    public static string NormalizeOrRaw(string? raw)
         => TryNormalize(raw, out var chord, out _) ? chord : (raw ?? "").Trim();
 
     private static bool IsFunctionKey(string key)
@@ -636,13 +636,13 @@ internal static class KeyChord
 }
 
 /// <summary>内置键位预设：默认 / VS Code 风格 / PCL 风格。</summary>
-internal static class KeyPresets
+public static class KeyPresets
 {
     /// <summary>可用预设 id。</summary>
-    internal static readonly string[] Ids = { "default", "vscode", "pcl" };
+    public static readonly string[] Ids = { "default", "vscode", "pcl" };
 
     /// <summary>预设显示名。</summary>
-    internal static string NameOf(string preset) => preset.Trim().ToLowerInvariant() switch
+    public static string NameOf(string preset) => preset.Trim().ToLowerInvariant() switch
     {
         "vscode" => "VS Code 风格",
         "pcl" => "PCL 启动器风格",
@@ -650,7 +650,7 @@ internal static class KeyPresets
     };
 
     /// <summary>按目标作用域构造一套预设绑定。</summary>
-    internal static IReadOnlyList<KeyBinding> Build(string preset, string scope)
+    public static IReadOnlyList<KeyBinding> Build(string preset, string scope)
     {
         var id = preset.Trim().ToLowerInvariant();
         if (!KeyPresetsInternal.Contains(id))
@@ -701,7 +701,7 @@ internal static class KeyPresets
     /// <summary>预设 id 是否合法（忽略大小写）。</summary>
     private static class KeyPresetsInternal
     {
-        internal static bool Contains(string preset)
+        public static bool Contains(string preset)
         {
             foreach (var item in KeyPresets.Ids)
             {

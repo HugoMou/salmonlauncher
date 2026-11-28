@@ -124,14 +124,8 @@ internal static class SettingsGuard
 /// <summary>AppConfig 的业务层默认值，供 theme.reset / set.resetAll 复原。</summary>
 internal static class SettingsDefaults
 {
-    /// <summary>默认明暗模式（跟随系统）。</summary>
+    /// <summary>默认主题模式（跟随系统）。</summary>
     internal const ThemePref Theme = ThemePref.FollowSystem;
-
-    /// <summary>默认配色方案。</summary>
-    internal const string Palette = "salmon";
-
-    /// <summary>默认强调色。</summary>
-    internal const string Accent = "coral";
 
     /// <summary>默认界面语言（跟随系统）。</summary>
     internal const string Language = "auto";

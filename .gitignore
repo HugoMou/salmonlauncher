@@ -54,5 +54,6 @@ dist/
 # ---------- Local sandbox data + scratch dev scripts ----------
 .trial-data/
 .trial-data-*/
+.cap*/
 tools/_*.py
 tools/_*.ps1

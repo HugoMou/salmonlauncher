@@ -95,7 +95,7 @@ public static class ScreenCapture
             "dl.pack", "dl.shaders", "dl.packs",
             "inst.packs", "inst.shaders",
             "tools.online", "tools.skins", "tools.diag", "tools.log",
-            "st.global", "st.launch", "st.theme", "st.about", "st.terms",
+            "st.global", "st.account", "st.appearance", "st.about", "st.terms",
         };
 
         var index = 0;

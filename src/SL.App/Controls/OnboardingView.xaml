@@ -79,7 +79,7 @@
                                        CharacterSpacing="-10"
                                        Foreground="{ThemeResource Brush.Fg}"
                                        TextWrapping="NoWrap" />
-                            <TextBlock Text="几分钟完成设置，之后随时可在「外观与设置」里修改。"
+                            <TextBlock Text="几分钟完成设置，之后随时可在「账户」「外观主题」等页面里修改。"
                                        FontSize="12"
                                        Foreground="{ThemeResource Brush.FgDim}"
                                        TextWrapping="NoWrap"
@@ -226,7 +226,7 @@
                                                        FontWeight="SemiBold"
                                                        Foreground="{ThemeResource Brush.Fg}"
                                                        TextWrapping="Wrap" />
-                                            <TextBlock Text="选好立即生效，之后可在「外观与设置」中更改。"
+                                            <TextBlock Text="选好立即生效，之后可在「外观主题」页中更改。"
                                                        FontSize="12.5"
                                                        Foreground="{ThemeResource Brush.FgDim}"
                                                        TextWrapping="Wrap" />
@@ -364,7 +364,7 @@
                                                        FontSize="19"
                                                        FontWeight="SemiBold"
                                                        Foreground="{ThemeResource Brush.Fg}" />
-                                            <TextBlock Text="只保留浅色与深色两套；默认跟随系统，之后随时可在「外观与设置」里改。"
+                                            <TextBlock Text="只保留浅色与深色两套；默认跟随系统，之后随时可在「外观主题」页里改。"
                                                        FontSize="12.5"
                                                        Foreground="{ThemeResource Brush.FgDim}"
                                                        TextWrapping="Wrap" />

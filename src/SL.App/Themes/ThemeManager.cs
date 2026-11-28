@@ -153,15 +153,10 @@ public static class ThemeManager
         ApplyControlTokens(dark, darkSrc, AccentDark);
         ApplyControlTokens(light, lightSrc, AccentLight);
 
-        // When a wallpaper is present the page background stays mostly transparent; the scrim and
-        // translucent cards carry readability so the theme image remains visible.
-        var pageDark = Parse(darkSrc.TryGetValue("Brush.PageBg", out var pd) ? pd : "#13191D");
-        var pageLight = Parse(lightSrc.TryGetValue("Brush.PageBg", out var pl) ? pl : "#EDF1F2");
-        Put(dark, "Brush.PageBgTrans", WithAlpha(pageDark, 0x7D));
-        Put(light, "Brush.PageBgTrans", WithAlpha(pageLight, 0x8C));
-
         // No wallpaper: keep the page surface mostly transparent so the Mica backdrop shows through,
         // while a light tint still keeps text readable over whatever desktop sits behind the window.
+        var pageDark = Parse(darkSrc.TryGetValue("Brush.PageBg", out var pd) ? pd : "#13191D");
+        var pageLight = Parse(lightSrc.TryGetValue("Brush.PageBg", out var pl) ? pl : "#EDF1F2");
         Put(dark, "Brush.PageBgMica", WithAlpha(pageDark, 0x59));
         Put(light, "Brush.PageBgMica", WithAlpha(pageLight, 0x66));
 

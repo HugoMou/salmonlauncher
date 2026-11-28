@@ -41,7 +41,7 @@ public sealed partial class RuleCatalogCapabilities : IExecutor
                 CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "读全局规则库还是最新实例的规则库"),
                 CapabilityParam.Choice("sort", RuleLibrary.SortValues, "severity", "排序依据"),
                 CapabilityParam.Choice("state", new[] { "all", "enabled" }, "all", "是否只列启用的规则"),
-                CapabilityParam.Integer("limit", "50", "最多列出多少条"),
+                CapabilityParam.Integer("limit", "50", "最多列出多少条", 10, 20, 50, 100, 200, 500),
                 CapabilityParam.Text("instanceId", false, "实例 id，留空使用最近使用的实例"),
             });
 
@@ -74,7 +74,7 @@ public sealed partial class RuleCatalogCapabilities : IExecutor
                 CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "按级别筛选"),
                 CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "搜索哪个规则库"),
                 CapabilityParam.Bool("caseSensitive", false, "区分大小写"),
-                CapabilityParam.Integer("limit", "50", "最多返回多少条"),
+                CapabilityParam.Integer("limit", "50", "最多返回多少条", 10, 20, 50, 100, 200, 500),
             });
 
         yield return new CapabilityDescriptor(
@@ -90,7 +90,7 @@ public sealed partial class RuleCatalogCapabilities : IExecutor
                 CapabilityParam.Choice("category", RuleLibrary.CategoryFilterValues, "all", "按分类筛选"),
                 CapabilityParam.Choice("severity", RuleLibrary.SeverityFilterValues, "all", "按级别筛选"),
                 CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "排序哪个规则库"),
-                CapabilityParam.Integer("limit", "50", "最多列出多少条"),
+                CapabilityParam.Integer("limit", "50", "最多列出多少条", 10, 20, 50, 100, 200, 500),
                 CapabilityParam.Text("keyword", false, "可选关键字过滤"),
             });
 
@@ -108,7 +108,7 @@ public sealed partial class RuleCatalogCapabilities : IExecutor
                 CapabilityParam.Choice("format", RuleLibrary.FormatValues, "txt", "输出格式"),
                 CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "统计哪个规则库"),
                 CapabilityParam.Bool("includeEmpty", false, "把 0 条的维度也列出来"),
-                CapabilityParam.Integer("limit", "100", "最多输出多少行"),
+                CapabilityParam.Integer("limit", "100", "最多输出多少行", 20, 50, 100, 200, 500, 1000),
             });
 yield return new CapabilityDescriptor(
             "rule.category",
@@ -121,7 +121,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Choice("category", RuleLibrary.CategoryFilterValues, "all", "分类"),
                 CapabilityParam.Choice("scope", RuleLibrary.ScopeValues, "global", "规则库范围"),
                 CapabilityParam.Choice("sort", RuleLibrary.SortValues, "severity", "排序依据"),
-                CapabilityParam.Integer("limit", "50", "每组最多条数"),
+                CapabilityParam.Integer("limit", "50", "每组最多条数", 10, 20, 50, 100, 200, 500),
             });
 
         yield return new CapabilityDescriptor(
@@ -221,7 +221,7 @@ yield return new CapabilityDescriptor(
             new[]
             {
                 CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-                CapabilityParam.Integer("minCount", "1", "最小使用计数"),
+                CapabilityParam.Integer("minCount", "1", "最小使用计数", 1, 2, 5),
             });
 
         yield return new CapabilityDescriptor(

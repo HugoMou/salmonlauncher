@@ -213,7 +213,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("worldName", true, "存档名称"),
                 CapabilityParam.Choice("format", new[] { "zip", "tar.gz", "tar.zst" }, "zip", "压缩格式"),
                 CapabilityParam.Choice("verify", new[] { "sha256", "md5", "none" }, "sha256", "校验方式"),
-                CapabilityParam.Integer("level", "6", "压缩级别 1-22"),
+                CapabilityParam.Integer("level", "6", "压缩级别 1-22", 1, 6, 9, 22),
             });
 
         yield return new CapabilityDescriptor(
@@ -338,7 +338,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Text("worldName", true, "存档名称"),
                 CapabilityParam.Choice("interval", new[] { "1h", "6h", "12h", "daily", "weekly" }, "daily", "备份间隔"),
-                CapabilityParam.Integer("keep", "7", "保留份数"),
+                CapabilityParam.Integer("keep", "7", "保留份数", 3, 7, 14),
                 CapabilityParam.Choice("format", new[] { "zip", "tar.gz" }, "zip", "压缩格式"),
             });
     }

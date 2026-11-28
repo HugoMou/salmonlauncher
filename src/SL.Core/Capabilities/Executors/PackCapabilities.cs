@@ -160,7 +160,7 @@ public sealed class PackCapabilities : IExecutor
             CapabilityRisk.Safe,
             new[]
             {
-                CapabilityParam.Integer("limit", "10", "最多显示多少条"),
+                CapabilityParam.Integer("limit", "10", "最多显示多少条", 5, 10, 20),
             });
 
         yield return new CapabilityDescriptor(

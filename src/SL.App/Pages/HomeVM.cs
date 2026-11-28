@@ -99,7 +99,7 @@ public sealed class HomeVM : VmBase
         OpenMultiplayerCommand = new RelayCommand(() => AppServices.Nav.Navigate("tools.online"));
         OpenDiagCommand = new RelayCommand(() => AppServices.Nav.Navigate("tools.diag"));
         OpenLogsCommand = new RelayCommand(() => AppServices.Nav.Navigate("tools.log"));
-        OpenAccountCommand = new RelayCommand(() => AppServices.Nav.Navigate("st.launch"));
+        OpenAccountCommand = new RelayCommand(() => AppServices.Nav.Navigate("st.account"));
         // After creating / signing in to an account in the welcome page, the home card must update immediately (the user has not left home yet, so re-entry refresh will not run)
         AppServices.Settings.Changed += _ => RefreshAccount();
         Refresh();
@@ -227,7 +227,7 @@ public sealed class HomeVM : VmBase
         {
             AccountGlyph = "\uE77B";
             AccountName = AppServices.Settings.Current.AccountName;
-            AccountDetail = Loc.T("离线名 · 前往「外观与设置」管理账户");
+            AccountDetail = Loc.T("离线名 · 前往「账户」页管理账户");
         }
         else
         {
@@ -260,7 +260,7 @@ public sealed class HomeVM : VmBase
                         Loc.T("去登录"),
                         Loc.T("取消")).ConfigureAwait(true);
                     if (relogin)
-                        AppServices.Nav.Navigate("st.launch");
+                        AppServices.Nav.Navigate("st.account");
                     return;
                 }
                 StatusText = Loc.T("正在准备正版会话…");

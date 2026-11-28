@@ -148,7 +148,7 @@ public sealed partial class ServerCapabilities : IExecutor
             CapabilityRisk.Safe,
             new[]
             {
-                CapabilityParam.Integer("limit", "5", "返回条目数上限"),
+                CapabilityParam.Integer("limit", "5", "返回条目数上限", 5, 10, 20),
             });
 
         yield return new CapabilityDescriptor(

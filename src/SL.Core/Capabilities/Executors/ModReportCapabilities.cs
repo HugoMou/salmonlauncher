@@ -137,7 +137,7 @@ yield return new CapabilityDescriptor(
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("source", new[] { "modrinth", "curseforge", "both" }, "both", "更新来源"),
                 CapabilityParam.Choice("format", new[] { "txt", "json", "csv" }, "txt", "输出格式"),
-                CapabilityParam.Integer("limit", "50", "最多显示多少个"),
+                CapabilityParam.Integer("limit", "50", "最多显示多少个", 20, 50, 100),
             });
 
         yield return new CapabilityDescriptor(

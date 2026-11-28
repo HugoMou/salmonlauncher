@@ -438,7 +438,7 @@ public sealed partial class MainWindow : Window
     }
 
     private void OnAccountClick(object sender, RoutedEventArgs e)
-        => AppServices.Nav.Navigate("st.launch");
+        => AppServices.Nav.Navigate("st.account");
 
     /// <summary>Fill the pane footer with the active account and build version.</summary>
     private void RefreshPaneAccount()

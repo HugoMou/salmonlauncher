@@ -98,7 +98,7 @@ public sealed class NavService
     /// </summary>
     private static void Remember(string key)
     {
-        if (key is "st.terms" or "st.theme")
+        if (key is "st.terms")
             return;
 
         try

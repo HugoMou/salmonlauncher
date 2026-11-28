@@ -194,7 +194,7 @@ yield return new CapabilityDescriptor(
             CapabilityRisk.Confirm,
             new[]
             {
-                CapabilityParam.Integer("maxRetries", "3", "最大重试次数"),
+                CapabilityParam.Integer("maxRetries", "3", "最大重试次数", 1, 3, 5),
             });
 
         yield return new CapabilityDescriptor(
@@ -217,7 +217,7 @@ yield return new CapabilityDescriptor(
             new[]
             {
                 CapabilityParam.Text("taskId", true, "任务 id"),
-                CapabilityParam.Integer("steps", "1", "上移步数"),
+                CapabilityParam.Integer("steps", "1", "上移步数", 1, 2, 3),
             });
 
         yield return new CapabilityDescriptor(
@@ -229,7 +229,7 @@ yield return new CapabilityDescriptor(
             new[]
             {
                 CapabilityParam.Text("taskId", true, "任务 id"),
-                CapabilityParam.Integer("steps", "1", "下移步数"),
+                CapabilityParam.Integer("steps", "1", "下移步数", 1, 2, 3),
             });
 
         yield return new CapabilityDescriptor(

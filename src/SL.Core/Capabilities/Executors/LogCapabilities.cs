@@ -127,7 +127,7 @@ public sealed partial class LogCapabilities : IExecutor
             {
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("format", new[] { "txt", "json", "md" }, "txt", "输出格式"),
-                CapabilityParam.Integer("topN", "10", "Top N 关键字"),
+                CapabilityParam.Integer("topN", "10", "Top N 关键字", 5, 10, 20),
             });
 
         yield return new CapabilityDescriptor(
@@ -140,7 +140,7 @@ public sealed partial class LogCapabilities : IExecutor
             {
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("groupBy", new[] { "type", "thread", "mod" }, "type", "归类方式"),
-                CapabilityParam.Integer("limit", "20", "最多列出多少类"),
+                CapabilityParam.Integer("limit", "20", "最多列出多少类", 10, 20, 50),
             });
 
         yield return new CapabilityDescriptor(
@@ -265,7 +265,7 @@ yield return new CapabilityDescriptor(
             {
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("groupBy", new[] { "type", "message", "thread" }, "type", "分组方式"),
-                CapabilityParam.Integer("limit", "20", "最多显示多少类"),
+                CapabilityParam.Integer("limit", "20", "最多显示多少类", 10, 20, 50),
             });
     }
 

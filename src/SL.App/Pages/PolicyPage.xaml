@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.PolicyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SL.App.Pages">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  HorizontalScrollMode="Disabled">
+        <StackPanel Margin="36,28,36,32" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+            <TextBlock Text="政策与协议"
+                       Style="{ThemeResource TitleLargeTextBlockStyle}"
+                       Foreground="{ThemeResource Brush.Fg}" />
+            <TextBlock Text="使用条款、隐私说明与免责声明均收录在同一份用户协议中。"
+                       Foreground="{ThemeResource Brush.FgDim}"
+                       Margin="0,-12,0,4" />
+
+            <!-- Terms -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE8A5;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Text="用户协议与免责声明" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock x:Name="TermsStateText" FontSize="11.5" Foreground="{ThemeResource Brush.FgDim}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Click="OnOpenTerms" VerticalAlignment="Center">
+                        <TextBlock Text="查看协议" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Privacy -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE72E;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Text="隐私与本地数据" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock FontSize="11.5"
+                                   TextWrapping="Wrap"
+                                   Foreground="{ThemeResource Brush.FgDim}"
+                                   Text="不含统计、埋点与广告;设置、账户令牌、日志、实例与存档只保存在本机,不提供云同步。详见用户协议第十条。" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Click="OnOpenTerms" VerticalAlignment="Center">
+                        <TextBlock Text="查看条款" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Open source licenses -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE8F1;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Text="开源许可与第三方组件" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock FontSize="11.5"
+                                   TextWrapping="Wrap"
+                                   Foreground="{ThemeResource Brush.FgDim}"
+                                   Text="本软件以 GPL-3.0-or-later 发布;使用的开源组件与第三方程序各自遵循其原有许可。详见用户协议第二条与第十二条。" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Click="OnOpenTerms" VerticalAlignment="Center">
+                        <TextBlock Text="查看条款" />
+                    </Button>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

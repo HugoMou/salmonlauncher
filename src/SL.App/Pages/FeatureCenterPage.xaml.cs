@@ -20,13 +20,13 @@ using Microsoft.UI.Xaml.Navigation;
 using SL.App.Capabilities;
 using SL.App.Infrastructure;
 using SL.App.Localization;
+using SL.App.Navigation;
 using SL.App.Notify;
 using SL.Core.Capabilities;
-using SL.Core.Instances;
 
 namespace SL.App.Pages;
 
-/// <summary>功能中心里的一行能力。</summary>
+/// <summary>功能中心搜索结果里的一行能力。</summary>
 public sealed class AbilityRow
 {
     public AbilityRow(CapabilityDescriptor descriptor)
@@ -51,28 +51,59 @@ public sealed class AbilityRow
         get
         {
             var paramText = Descriptor.Params.Count == 0
-                ? "无参数"
+                ? Loc.T("无参数")
                 : string.Join(" · ", Descriptor.Params.Select(p => p.Name));
-            return Descriptor.Group + " / " + Descriptor.Id + " · " + paramText;
+            var groupName = CapabilityGroups.NameOf(Descriptor.Group);
+            return groupName + " · " + Descriptor.Id + " · " + paramText;
         }
     }
 
     public string VariantText => Descriptor.VariantCount() + " 变体";
 
-    public string ActionText => Descriptor.Risk == CapabilityRisk.Safe
-        ? Loc.T("执行")
-        : Loc.T("确认执行");
+    public Visibility SafeVisibility => Descriptor.Risk == CapabilityRisk.Safe
+        ? Visibility.Visible
+        : Visibility.Collapsed;
+
+    public Visibility ConfirmVisibility => Descriptor.Risk == CapabilityRisk.Confirm
+        ? Visibility.Visible
+        : Visibility.Collapsed;
+
+    public Visibility DestructiveVisibility => Descriptor.Risk == CapabilityRisk.Destructive
+        ? Visibility.Visible
+        : Visibility.Collapsed;
 }
 
-/// <summary>功能中心：浏览与执行全部注册能力。</summary>
+/// <summary>功能中心里的一个分组入口卡片。</summary>
+public sealed class GroupCard
+{
+    public GroupCard(string group, int abilities, int features)
+    {
+        Group = group;
+        Name = CapabilityGroups.NameOf(group);
+        Glyph = CapabilityGroups.GlyphOf(group);
+        Subtitle = group + " · " + abilities + " 个能力 · " + features + " 个功能点";
+    }
+
+    public string Group { get; }
+    public string Name { get; }
+    public string Glyph { get; }
+    public string Subtitle { get; }
+}
+
+/// <summary>
+/// 功能中心 Hub：只做目录、统计与全局搜索，不再平铺全部能力。
+/// 每个分组进入 <see cref="CapabilityGroupPage"/>，每个能力进入 <see cref="CapabilityDetailPage"/>。
+/// </summary>
 public sealed partial class FeatureCenterPage : Page
 {
     private readonly ObservableCollection<AbilityRow> _rows = [];
+    private readonly ObservableCollection<GroupCard> _groups = [];
 
     public FeatureCenterPage()
     {
         InitializeComponent();
         AbilityList.ItemsSource = _rows;
+        GroupList.ItemsSource = _groups;
         Loaded += (_, _) => Reload();
     }
 
@@ -96,16 +127,54 @@ public sealed partial class FeatureCenterPage : Page
             Core.Logging.AppLog.Warn("FeatureCenter", "读取能力统计失败:" + ex.Message);
         }
 
-        RefreshList(SearchBox.Text);
+        RebuildGroups();
+        RefreshSearch(SearchBox.Text);
     }
 
-    private void RefreshList(string keyword)
+    private void RebuildGroups()
     {
+        _groups.Clear();
+
+        try
+        {
+            var groups = CapabilityBridge.Registry.ByGroup()
+                .Select(g => new
+                {
+                    Group = g.Key,
+                    Abilities = g.Count(),
+                    Features = g.Sum(d => d.VariantCount()),
+                })
+                .OrderBy(g => CapabilityGroups.OrderOf(g.Group))
+                .ThenBy(g => CapabilityGroups.NameOf(g.Group), StringComparer.CurrentCulture)
+                .ToList();
+
+            foreach (var group in groups)
+                _groups.Add(new GroupCard(group.Group, group.Abilities, group.Features));
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("FeatureCenter", "读取能力分组失败:" + ex.Message);
+        }
+    }
+
+    private void RefreshSearch(string keyword)
+    {
+        var text = keyword.Trim();
+
+        if (text.Length == 0)
+        {
+            _rows.Clear();
+            SearchResultCard.Visibility = Visibility.Collapsed;
+            GroupSection.Visibility = Visibility.Visible;
+            StatusText.Text = string.Format(Loc.T("共 {0} 个分组"), _groups.Count);
+            return;
+        }
+
         _rows.Clear();
 
         try
         {
-            foreach (var descriptor in CapabilityBridge.Search(keyword, 400))
+            foreach (var descriptor in CapabilityBridge.Search(text, 100))
                 _rows.Add(new AbilityRow(descriptor));
         }
         catch (Exception ex)
@@ -113,55 +182,53 @@ public sealed partial class FeatureCenterPage : Page
             Core.Logging.AppLog.Warn("FeatureCenter", "搜索能力失败:" + ex.Message);
         }
 
+        SearchResultCard.Visibility = Visibility.Visible;
+        GroupSection.Visibility = Visibility.Collapsed;
         StatusText.Text = _rows.Count == 0
-            ? Loc.T("没有匹配的能力 · 换个关键字试试")
-            : string.Format(Loc.T("当前显示 {0} 个能力 · 点击右侧按钮直接执行"), _rows.Count);
+            ? Loc.T("没有匹配的能力")
+            : string.Format(Loc.T("找到 {0} 个能力"), _rows.Count);
     }
 
     private void OnSearchChanged(object sender, TextChangedEventArgs e)
-        => RefreshList(SearchBox.Text);
+        => RefreshSearch(SearchBox.Text);
 
     private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
 
     private async void OnUndo(object sender, RoutedEventArgs e)
-        => await CapabilityBridge.UndoLastAsync().ConfigureAwait(true);
-
-    private async void OnRunAbility(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button button || button.Tag is not AbilityRow row)
-            return;
-
-        var descriptor = row.Descriptor;
+        UndoButton.IsEnabled = false;
 
         try
         {
-            // 需要实例作用域的能力：自动补当前实例
-            var args = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var param in descriptor.Params)
-            {
-                if (param.Name.Equals("instanceId", StringComparison.OrdinalIgnoreCase)
-                    && param.DefaultValue.Length == 0)
-                {
-                    var instanceId = SL.App.Instances.InstanceContext.CurrentId;
-                    if (instanceId.Length == 0)
-                        instanceId = InstanceRegistry.Latest()?.InstanceId ?? "";
-                    if (instanceId.Length > 0)
-                        args["instanceId"] = instanceId;
-                }
-            }
-
-            var result = await CapabilityBridge.RunAsync(descriptor, args).ConfigureAwait(true);
-
-            if (!result.Ok && result.Code is "CAP_MISSING_ARG" or "INST_NO_SOURCE")
-            {
-                AppServices.Notify.Publish(NotifyKind.Info,
-                    Loc.T("该能力需要更多参数，请在命令面板或对应页面执行。"));
-            }
+            // CapabilityBridge 内部已经给出成功/无操作的通知
+            await CapabilityBridge.UndoLastAsync().ConfigureAwait(true);
         }
         catch (Exception ex)
         {
             Core.Logging.AppLog.Error("FeatureCenter", ex);
             AppServices.Notify.Publish(NotifyKind.Error, ex.Message);
         }
+        finally
+        {
+            UndoButton.IsEnabled = true;
+        }
+    }
+
+    private void OnOpenGroup(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string group } && group.Length > 0)
+            AppServices.Nav.Navigate(PageCatalog.GroupRoutePrefix + group);
+    }
+
+    private void OnOpenAbility(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: AbilityRow row })
+            AppServices.Nav.Navigate(PageCatalog.AbilityRoutePrefix + row.Id);
+    }
+
+    private void OnSearchItemClick(object sender, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is AbilityRow row)
+            AppServices.Nav.Navigate(PageCatalog.AbilityRoutePrefix + row.Id);
     }
 }

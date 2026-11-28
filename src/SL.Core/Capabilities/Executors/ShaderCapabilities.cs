@@ -48,7 +48,7 @@ public sealed partial class ShaderCapabilities : IExecutor
                 CapabilityParam.Bool("includeDisabled", true, "把已停用的光影包也列出来"),
                 CapabilityParam.Bool("includeNested", false, "连子目录里的光影包一起列出"),
                 CapabilityParam.Choice("scope", new[] { "instance", "global" }, "instance", "只处理一个实例或全部实例"),
-                CapabilityParam.Integer("limit", "50", "最多显示多少条"),
+                CapabilityParam.Integer("limit", "50", "最多显示多少条", 10, 20, 50, 100, 200, 500),
             });
 
         yield return new CapabilityDescriptor(

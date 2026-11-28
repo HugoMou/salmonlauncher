@@ -137,7 +137,7 @@
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
                                    Text="3. 本软件使用的开源组件各自遵循其原有许可:.NET 与 Windows App SDK(WinUI 3)为 MIT,Tomlyn、CommunityToolkit 等项目按其声明许可使用。组件清单与许可摘要见 THIRD-PARTY-NOTICES.md。" />
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
-                                   Text="4. 除 GPL 明确授予的权利外,作者保留本软件名称、标识与自绘壁纸的署名权;Minecraft 的名称、纹理与相关资源归 Mojang Studios 所有,本软件不主张任何权利。" />
+                                   Text="4. 除 GPL 明确授予的权利外,作者保留本软件名称、标识与自绘图标的署名权;Minecraft 的名称、纹理与相关资源归 Mojang Studios 所有,本软件不主张任何权利。" />
                     </StackPanel>
 
                     <StackPanel Spacing="6">
@@ -147,7 +147,7 @@
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
                                    Text="2. 令牌仅用于向 Mojang / Microsoft 请求游戏档案、皮肤与下载授权,不用于其它目的,也不会被转发给任何第三方。" />
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
-                                   Text="3. 全部账户数据保存在本机数据目录。你可以随时在「外观与设置」中移除账户,或直接删除数据目录以彻底清除。" />
+                                   Text="3. 全部账户数据保存在本机数据目录。你可以随时在「账户」页移除账户,或直接删除数据目录以彻底清除。" />
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
                                    Text="4. 离线账户只用于本地游戏,不具备正版身份,无法进入开启正版验证的服务器;使用离线账户产生的后果由你自行承担。" />
                     </StackPanel>
@@ -217,7 +217,7 @@
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
                                    Text="2. 第三方服务的域名、接口与返回格式可能随时调整,可能导致安装、搜索或更新暂时失败;本软件会尽力适配,但不作保证。" />
                         <TextBlock Style="{ThemeResource Style.TermsBody}"
-                                   Text="3. 因第三方服务中断、限流或校验失败导致的失败,你可以稍后重试,或在「外观与设置」中切换下载源与镜像。" />
+                                   Text="3. 因第三方服务中断、限流或校验失败导致的失败,你可以稍后重试,或在「下载设置」页切换下载源与镜像。" />
                     </StackPanel>
 
                     <StackPanel Spacing="6">

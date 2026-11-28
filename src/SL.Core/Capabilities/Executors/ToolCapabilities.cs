@@ -213,7 +213,7 @@ public sealed partial class ToolCapabilities : IExecutor
                 CapabilityParam.Text("source", true, "源路径"),
                 CapabilityParam.Text("output", true, "输出路径"),
                 CapabilityParam.Choice("format", new[] { "zip", "tar.gz" }, "zip", "压缩格式"),
-                CapabilityParam.Integer("level", "6", "压缩级别 0-9"),
+                CapabilityParam.Integer("level", "6", "压缩级别 0-9", 1, 6, 9),
             });
 
         yield return new CapabilityDescriptor(
@@ -333,7 +333,7 @@ public sealed partial class ToolCapabilities : IExecutor
                 CapabilityParam.Text("instanceId", false, "实例 id"),
                 CapabilityParam.Choice("name", new[] { "cleanup", "backup", "report" }, "cleanup", "任务名称"),
                 CapabilityParam.Choice("interval", new[] { "daily", "weekly", "monthly" }, "daily", "周期"),
-                CapabilityParam.Integer("hour", "2", "执行小时（0-23）"),
+                CapabilityParam.Integer("hour", "2", "执行小时（0-23）", 2, 12, 22),
                 CapabilityParam.Choice("weekdays", new[] { "mon", "tue", "wed", "thu", "fri", "sat", "sun" }, "mon", "执行日期"),
             });
     }

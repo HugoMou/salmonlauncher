@@ -62,7 +62,7 @@ public sealed class WorldMaintenanceCapabilities : IExecutor
                 CapabilityParam.Text("instanceId", false, "实例 id（留空取最近安装的实例）"),
                 CapabilityParam.Choice("retention", new[] { "keep-1", "keep-3", "keep-5", "keep-10" }, "keep-3", "最多保留几份"),
                 CapabilityParam.Bool("byAge", false, "同时按天数筛选"),
-                CapabilityParam.Integer("olderThanDays", "30", "超过多少天算旧存档"),
+                CapabilityParam.Integer("olderThanDays", "30", "超过多少天算旧存档", 1, 7, 30, 90, 180, 365),
                 CapabilityParam.Choice("sortBy", new[] { "lastPlayed", "size" }, "lastPlayed", "按时间还是体积排序"),
                 CapabilityParam.Bool("backupFirst", true, "删除前先打快照"),
                 CapabilityParam.Choice("trash", new[] { "move", "permanent" }, "move", "挪进回收站或永久删除"),

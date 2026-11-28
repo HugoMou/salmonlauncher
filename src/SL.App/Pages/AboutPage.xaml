@@ -157,9 +157,9 @@
                     Padding="22">
                 <StackPanel Spacing="12">
                     <TextBlock Text="数据与隐私" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
-                    <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 所有设置、账户令牌、日志、实例、存档与壁纸都保存在上面的数据目录里,不会上传到任何服务器。" />
+                    <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 所有设置、账户令牌、日志、实例与存档都保存在上面的数据目录里,不会上传到任何服务器。" />
                     <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 不含统计、埋点与广告组件,不收集设备信息、游戏行为或个人信息。" />
-                    <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 卸载软件不会自动删除数据目录;需要清理时可在「外观与设置」页底部的「清除全部数据」中选择范围。" />
+                    <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 卸载软件不会自动删除数据目录;需要清理时可在「数据管理」页的「清除全部数据」中选择范围。" />
                     <TextBlock Style="{ThemeResource Style.TermsBody}" Text="· 迁移到新电脑时,复制整个数据目录即可带走全部设置与实例。" />
                 </StackPanel>
             </Border>
@@ -201,7 +201,7 @@
                         <TextBlock Grid.Row="1" Grid.Column="0" Style="{ThemeResource Style.TermsBody}" Text="· 内容仓库:模组 / 光影 / 资源包检索并安装到对应实例" />
                         <TextBlock Grid.Row="1" Grid.Column="1" Style="{ThemeResource Style.TermsBody}" Text="· 账户:微软正版三种登录方式 + 无限量离线账户切换" />
                         <TextBlock Grid.Row="2" Grid.Column="0" Style="{ThemeResource Style.TermsBody}" Text="· 联机:随包分发 Campfire,一键启动并支持在线更新" />
-                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{ThemeResource Style.TermsBody}" Text="· 排障:崩溃诊断建议、日志检索与主题工坊换肤" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{ThemeResource Style.TermsBody}" Text="· 排障:崩溃诊断建议、日志检索与运行统计" />
                     </Grid>
                 </StackPanel>
             </Border>
