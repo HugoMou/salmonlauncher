@@ -23,7 +23,7 @@ using SL.Core.Capabilities;
 
 namespace SL.App.Controls;
 
-/// <summary>命令面板里的一条能力（供列表绑定）。</summary>
+/// <summary>命令面板里的一条结果：要么是页面跳转，要么是可执行能力。</summary>
 public sealed class PaletteRow
 {
     public PaletteRow(CapabilityDescriptor descriptor)
@@ -37,12 +37,24 @@ public sealed class PaletteRow
         };
     }
 
-    public CapabilityDescriptor Descriptor { get; }
+    /// <summary>页面跳转行。</summary>
+    public PaletteRow(SL.App.Navigation.PageSpec page, string glyph)
+    {
+        PageKey = page.Key;
+        PageTitle = page.Title;
+        PageDetail = "页面 · " + page.Key + " · " + page.Description;
+        Glyph = glyph;
+    }
+
+    public CapabilityDescriptor? Descriptor { get; }
+    public string? PageKey { get; }
+    public string? PageTitle { get; }
+    public string? PageDetail { get; }
     public string Glyph { get; }
 
-    public string Name => Descriptor.Name;
-    public string Detail => Descriptor.Group + " / " + Descriptor.Id;
-    public string VariantText => Descriptor.VariantCount().ToString();
+    public string Name => Descriptor?.Name ?? PageTitle ?? "";
+    public string Detail => Descriptor is null ? PageDetail ?? "" : Descriptor.Group + " / " + Descriptor.Id;
+    public string VariantText => Descriptor?.VariantCount().ToString() ?? "";
 }
 
 /// <summary>
@@ -70,6 +82,9 @@ public sealed partial class CommandPaletteDialog : ContentDialog
 
         try
         {
+            foreach (var page in CommandPalettePages(keyword))
+                _rows.Add(new PaletteRow(page.Spec, page.Glyph));
+
             foreach (var descriptor in CommandPaletteSearch(keyword))
                 _rows.Add(new PaletteRow(descriptor));
         }
@@ -79,11 +94,33 @@ public sealed partial class CommandPaletteDialog : ContentDialog
         }
 
         HintText.Text = _rows.Count == 0
-            ? Loc.T("没有匹配的能力 · 换个关键字")
-            : string.Format(Loc.T("共 {0} 个能力 · 回车或双击执行第一项"), _rows.Count);
+            ? Loc.T("没有匹配的页面或能力 · 换个关键字")
+            : string.Format(Loc.T("共 {0} 个结果 · 回车或双击执行第一项"), _rows.Count);
 
         if (_rows.Count > 0)
             ResultList.SelectedIndex = 0;
+    }
+
+    /// <summary>标题或描述命中关键字的页面，最多 8 条，排在能力前面。</summary>
+    private static IReadOnlyList<(SL.App.Navigation.PageSpec Spec, string Glyph)> CommandPalettePages(string keyword)
+    {
+        var hit = new List<(SL.App.Navigation.PageSpec, string)>();
+        var query = keyword.Trim();
+
+        foreach (var spec in SL.App.Navigation.PageCatalog.All.Values)
+        {
+            if (query.Length > 0
+                && spec.Title.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                && spec.Description.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0
+                && spec.Key.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0)
+                continue;
+
+            hit.Add((spec, "\uE8A7"));
+            if (hit.Count >= 8)
+                break;
+        }
+
+        return hit;
     }
 
     private static IReadOnlyList<CapabilityDescriptor> CommandPaletteSearch(string keyword)
@@ -125,7 +162,15 @@ public sealed partial class CommandPaletteDialog : ContentDialog
         try
         {
             Hide();
-            await CapabilityBridge.RunAsync(row.Descriptor).ConfigureAwait(true);
+
+            if (row.PageKey is { Length: > 0 } key)
+            {
+                Infrastructure.AppServices.Nav.Navigate(key);
+                return;
+            }
+
+            if (row.Descriptor is { } descriptor)
+                await CapabilityBridge.RunAsync(descriptor).ConfigureAwait(true);
         }
         catch (Exception ex)
         {
