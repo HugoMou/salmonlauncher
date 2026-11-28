@@ -56,7 +56,31 @@ public sealed partial class HomePage : Page
     private void OnInstanceSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_vm.SelectedInstance is { } row)
+        {
             SL.App.Instances.InstanceContext.Select(row.Id);
+            VersionBadgeBox.Text = row.Badge;
+        }
+        else
+        {
+            VersionBadgeBox.Text = "MC";
+        }
+
+        SyncStatusDot();
+    }
+
+    /// <summary>版本方块右侧的齿轮：直接跳到当前实例的设置页。</summary>
+    private void OnOpenInstanceSettings(object sender, RoutedEventArgs e)
+        => Infrastructure.AppServices.Nav.Navigate("inst.cfg");
+
+    /// <summary>点「全部实例」里的卡片：切到那个实例（不自动启动，避免误触）。</summary>
+    private void OnPickInstance(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: InstanceRow row })
+            return;
+
+        _vm.SelectedInstance = row;
+        SL.App.Instances.InstanceContext.Select(row.Id);
+        VersionBadgeBox.Text = row.Badge;
         SyncStatusDot();
     }
 

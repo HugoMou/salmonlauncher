@@ -34,9 +34,10 @@
         <Grid x:Name="Root"
               MaxWidth="1120"
               HorizontalAlignment="Center"
-              RowSpacing="18">
+              RowSpacing="16">
 
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -104,36 +105,48 @@
                 </StackPanel>
             </Grid>
 
-            <!-- ==================== 主操作区 ==================== -->
-            <Grid Grid.Row="1" ColumnSpacing="16">
+            <!-- ==================== 主操作区（仿 PCL：版本行 + 大按钮） ==================== -->
+            <Grid Grid.Row="1" ColumnSpacing="14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="316" />
+                    <ColumnDefinition Width="300" />
                 </Grid.ColumnDefinitions>
 
-                <!-- 启动卡片 -->
-                <Border Style="{ThemeResource Style.Card}" Padding="20,18">
-                    <StackPanel Spacing="12">
-                        <Grid ColumnSpacing="10">
+                <Border Style="{ThemeResource Style.Card}" Padding="18,16">
+                    <StackPanel Spacing="14">
+
+                        <!-- 版本行：图标方块 + 版本名 + 齿轮 -->
+                        <Grid ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
-                            <StackPanel Spacing="6">
-                                <TextBlock Text="游戏版本"
-                                           FontSize="11"
-                                           FontWeight="SemiBold"
-                                           CharacterSpacing="60"
-                                           Foreground="{ThemeResource Brush.FgFaint}" />
+                            <Border Width="42"
+                                    Height="42"
+                                    CornerRadius="9"
+                                    Background="{ThemeResource Brush.AccentSoft}"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="VersionBadgeBox"
+                                           Text="MC"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           FontFamily="Consolas"
+                                           Foreground="{ThemeResource Brush.Accent}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                                 <ComboBox x:Name="InstanceBox"
                                           ItemsSource="{Binding Instances}"
                                           SelectedItem="{Binding SelectedInstance, Mode=TwoWay}"
                                           SelectionChanged="OnInstanceSelectionChanged"
                                           PlaceholderText="尚无实例 · 先去下载"
                                           HorizontalAlignment="Stretch"
-                                          FontSize="14"
-                                          Padding="12,9"
+                                          FontSize="14.5"
+                                          Padding="11,8"
                                           CornerRadius="8">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
@@ -150,45 +163,57 @@
                                 </ComboBox>
                             </StackPanel>
 
-                            <Button x:Name="InstanceFolderButton"
-                                    Grid.Column="1"
-                                    Click="OnOpenInstanceFolder"
-                                    VerticalAlignment="Bottom"
-                                    Height="38"
-                                    MinWidth="38"
-                                    Padding="10,0"
-                                    CornerRadius="8"
-                                    ToolTipService.ToolTip="打开游戏目录">
-                                <FontIcon Glyph="&#xE8B7;" FontSize="14" />
-                            </Button>
+                            <StackPanel Grid.Column="2"
+                                        Orientation="Horizontal"
+                                        Spacing="6"
+                                        VerticalAlignment="Center">
+                                <Button x:Name="InstanceSettingsButton"
+                                        Click="OnOpenInstanceSettings"
+                                        Height="38"
+                                        MinWidth="38"
+                                        Padding="10,0"
+                                        CornerRadius="8"
+                                        ToolTipService.ToolTip="实例设置（内存、窗口、JVM 参数）">
+                                    <FontIcon Glyph="&#xE713;" FontSize="14" />
+                                </Button>
+                                <Button x:Name="InstanceFolderButton"
+                                        Click="OnOpenInstanceFolder"
+                                        Height="38"
+                                        MinWidth="38"
+                                        Padding="10,0"
+                                        CornerRadius="8"
+                                        ToolTipService.ToolTip="打开游戏目录">
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                                </Button>
+                            </StackPanel>
                         </Grid>
 
                         <!-- 主按钮 -->
                         <Button x:Name="LaunchButton"
                                 Command="{Binding LaunchCommand}"
                                 Style="{ThemeResource Style.LaunchCard}"
-                                Height="60"
-                                CornerRadius="10">
+                                Height="58"
+                                CornerRadius="8">
                             <Grid ColumnSpacing="12">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <FontIcon Glyph="&#xE768;"
-                                          FontSize="17"
+                                          FontSize="18"
                                           Foreground="{ThemeResource Brush.AccentFg}"
                                           VerticalAlignment="Center" />
                                 <StackPanel Grid.Column="1"
                                             VerticalAlignment="Center"
                                             Spacing="1"
                                             HorizontalAlignment="Left">
-                                    <TextBlock Text="启动 Minecraft"
-                                               FontSize="16.5"
+                                    <TextBlock Text="启动游戏"
+                                               FontSize="17"
                                                FontWeight="SemiBold"
                                                Foreground="{ThemeResource Brush.AccentFg}" />
                                     <TextBlock x:Name="LaunchHintText"
                                                Text="{Binding LaunchHint}"
-                                               FontSize="11"
+                                               FontSize="10.5"
                                                Opacity="0.9"
                                                Foreground="{ThemeResource Brush.AccentFg}"
                                                TextTrimming="CharacterEllipsis" />
@@ -222,7 +247,7 @@
                 </Border>
 
                 <!-- 账户卡片 -->
-                <Border Grid.Column="1" Style="{ThemeResource Style.Card}" Padding="20,18">
+                <Border Grid.Column="1" Style="{ThemeResource Style.Card}" Padding="18,16">
                     <StackPanel Spacing="12">
                         <TextBlock Text="账户"
                                    FontSize="11"
@@ -278,8 +303,75 @@
                 </Border>
             </Grid>
 
-            <!-- ==================== 快捷入口 ==================== -->
+            <!-- ==================== 全部实例（仿 PCL 的版本列表：点一下就切过去） ==================== -->
             <StackPanel Grid.Row="2" Spacing="10">
+                <TextBlock Text="全部实例"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           CharacterSpacing="60"
+                           Foreground="{ThemeResource Brush.FgFaint}" />
+
+                <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled"
+                              HorizontalScrollMode="Auto"
+                              VerticalScrollMode="Disabled">
+                    <ItemsControl x:Name="InstanceStrip" ItemsSource="{Binding Instances}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Tag="{Binding}"
+                                        Click="OnPickInstance"
+                                        Style="{ThemeResource Style.Tile}"
+                                        Height="66"
+                                        MinWidth="212"
+                                        Padding="12,0"
+                                        CornerRadius="10"
+                                        HorizontalContentAlignment="Left">
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="34"
+                                                Height="34"
+                                                CornerRadius="8"
+                                                Background="{ThemeResource Brush.AccentSoft}"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Badge}"
+                                                       FontSize="11.5"
+                                                       FontWeight="Bold"
+                                                       FontFamily="Consolas"
+                                                       Foreground="{ThemeResource Brush.Accent}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="1">
+                                            <TextBlock Text="{Binding Id}"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Foreground="{ThemeResource Brush.Fg}" />
+                                            <TextBlock Text="{Binding Detail}"
+                                                       FontSize="10"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Foreground="{ThemeResource Brush.FgDim}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+
+            <!-- ==================== 快捷入口（仿 PCL：方形磁贴） ==================== -->
+            <StackPanel Grid.Row="3" Spacing="10">
                 <TextBlock Text="快捷入口"
                            FontSize="11"
                            FontWeight="SemiBold"
@@ -296,125 +388,89 @@
 
                     <Button Command="{Binding OpenDownloadCommand}"
                             Style="{ThemeResource Style.Tile}"
-                            MinHeight="64"
-                            Padding="14,0"
+                            Height="96"
                             CornerRadius="10">
-                        <Grid ColumnSpacing="11">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <FontIcon Glyph="&#xE896;"
-                                      FontSize="18"
+                                      FontSize="22"
                                       Foreground="{ThemeResource Brush.Accent}"
-                                      VerticalAlignment="Center" />
-                            <StackPanel Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Left"
-                                        Spacing="1">
-                                <TextBlock Text="下载游戏"
-                                           FontSize="13.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Brush.Fg}" />
-                                <TextBlock Text="安装新版本"
-                                           FontSize="10.5"
-                                           Foreground="{ThemeResource Brush.FgDim}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
-                            </StackPanel>
-                        </Grid>
+                                      HorizontalAlignment="Center" />
+                            <TextBlock Text="下载游戏"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="安装新版本"
+                                       FontSize="10.5"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgDim}" />
+                        </StackPanel>
                     </Button>
 
                     <Button Grid.Column="1"
                             Command="{Binding OpenMultiplayerCommand}"
                             Style="{ThemeResource Style.Tile}"
-                            MinHeight="64"
-                            Padding="14,0"
+                            Height="96"
                             CornerRadius="10">
-                        <Grid ColumnSpacing="11">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <FontIcon Glyph="&#xE709;"
-                                      FontSize="18"
+                                      FontSize="22"
                                       Foreground="{ThemeResource Brush.Accent}"
-                                      VerticalAlignment="Center" />
-                            <StackPanel Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Left"
-                                        Spacing="1">
-                                <TextBlock Text="联机"
-                                           FontSize="13.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Brush.Fg}" />
-                                <TextBlock Text="与好友开玩"
-                                           FontSize="10.5"
-                                           Foreground="{ThemeResource Brush.FgDim}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
-                            </StackPanel>
-                        </Grid>
+                                      HorizontalAlignment="Center" />
+                            <TextBlock Text="联机"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="与好友开玩"
+                                       FontSize="10.5"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgDim}" />
+                        </StackPanel>
                     </Button>
 
                     <Button Grid.Column="2"
                             Command="{Binding OpenDiagCommand}"
                             Style="{ThemeResource Style.Tile}"
-                            MinHeight="64"
-                            Padding="14,0"
+                            Height="96"
                             CornerRadius="10">
-                        <Grid ColumnSpacing="11">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <FontIcon Glyph="&#xE9D9;"
-                                      FontSize="18"
+                                      FontSize="22"
                                       Foreground="{ThemeResource Brush.Accent}"
-                                      VerticalAlignment="Center" />
-                            <StackPanel Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Left"
-                                        Spacing="1">
-                                <TextBlock Text="崩溃诊断"
-                                           FontSize="13.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Brush.Fg}" />
-                                <TextBlock Text="自动分析日志"
-                                           FontSize="10.5"
-                                           Foreground="{ThemeResource Brush.FgDim}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
-                            </StackPanel>
-                        </Grid>
+                                      HorizontalAlignment="Center" />
+                            <TextBlock Text="崩溃诊断"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="自动分析日志"
+                                       FontSize="10.5"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgDim}" />
+                        </StackPanel>
                     </Button>
 
                     <Button Grid.Column="3"
                             Command="{Binding OpenLogsCommand}"
                             Style="{ThemeResource Style.Tile}"
-                            MinHeight="64"
-                            Padding="14,0"
+                            Height="96"
                             CornerRadius="10">
-                        <Grid ColumnSpacing="11">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <FontIcon Glyph="&#xE7BA;"
-                                      FontSize="18"
+                                      FontSize="22"
                                       Foreground="{ThemeResource Brush.Accent}"
-                                      VerticalAlignment="Center" />
-                            <StackPanel Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Left"
-                                        Spacing="1">
-                                <TextBlock Text="应用日志"
-                                           FontSize="13.5"
-                                           FontWeight="SemiBold"
-                                           Foreground="{ThemeResource Brush.Fg}" />
-                                <TextBlock Text="运行记录"
-                                           FontSize="10.5"
-                                           Foreground="{ThemeResource Brush.FgDim}"
-                                           TextTrimming="CharacterEllipsis" MaxLines="1" />
-                            </StackPanel>
-                        </Grid>
+                                      HorizontalAlignment="Center" />
+                            <TextBlock Text="应用日志"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="运行记录"
+                                       FontSize="10.5"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{ThemeResource Brush.FgDim}" />
+                        </StackPanel>
                     </Button>
                 </Grid>
             </StackPanel>

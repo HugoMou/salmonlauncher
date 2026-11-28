@@ -34,10 +34,30 @@ public sealed class InstanceRow
     {
         Id = info.InstanceId;
         Detail = string.Format(Loc.T("安装于 {0} · {1} MB"), info.InstalledAt.ToString("yyyy-MM-dd HH:mm"), info.SizeMb);
+        Badge = BadgeOf(info.InstanceId);
     }
 
     public string Id { get; }
     public string Detail { get; }
+
+    /// <summary>版本方块上的短标签（仿 PCL 的版本图标）：fabric/forge/neoforge/quilt/原版。</summary>
+    public string Badge { get; }
+
+    private static string BadgeOf(string id)
+    {
+        var text = id.ToLowerInvariant();
+        if (text.Contains("neoforge"))
+            return "NF";
+        if (text.Contains("fabric"))
+            return "FA";
+        if (text.Contains("quilt"))
+            return "QU";
+        if (text.Contains("forge"))
+            return "FO";
+        if (text.Contains("optifine"))
+            return "OF";
+        return "MC";
+    }
 
     public override string ToString() => Id;
 }
