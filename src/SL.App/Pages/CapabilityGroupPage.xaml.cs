@@ -42,7 +42,7 @@ public sealed class GroupAbilityRow
     public CapabilityDescriptor Descriptor { get; }
     public string Glyph { get; }
 
-    public string Name => Descriptor.Name;
+    public string Name => Loc.T(Descriptor.Name);
     public string Id => Descriptor.Id;
 
     public string Detail => Descriptor.Id + " · " + ParamSummary;

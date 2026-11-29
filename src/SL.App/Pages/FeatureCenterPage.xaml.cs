@@ -43,7 +43,7 @@ public sealed class AbilityRow
     public CapabilityDescriptor Descriptor { get; }
     public string Glyph { get; }
 
-    public string Name => Descriptor.Name;
+    public string Name => Loc.T(Descriptor.Name);
     public string Id => Descriptor.Id;
 
     public string Detail

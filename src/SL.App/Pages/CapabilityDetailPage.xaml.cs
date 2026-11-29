@@ -122,9 +122,11 @@ public sealed partial class CapabilityDetailPage : Page
         ParamCard.Visibility = Visibility.Visible;
         ActionCard.Visibility = Visibility.Visible;
 
-        TitleText.Text = descriptor.Name;
+        TitleText.Text = Loc.T(descriptor.Name);
         IdText.Text = descriptor.Id;
-        GroupBadgeText.Text = CapabilityGroups.NameOf(descriptor.Group) + " · " + descriptor.Group;
+        GroupBadgeText.Text = string.Equals(CapabilityGroups.NameOf(descriptor.Group), descriptor.Group, System.StringComparison.OrdinalIgnoreCase)
+            ? descriptor.Group
+            : CapabilityGroups.NameOf(descriptor.Group) + " · " + descriptor.Group;
         VariantText.Text = Loc.Count(descriptor.VariantCount(), "变体");
         DescText.Text = descriptor.Description;
 

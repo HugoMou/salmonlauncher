@@ -36,7 +36,7 @@ public sealed class HistoryRow
 
     public CapabilityRunRecord Record { get; }
 
-    public string Name => string.IsNullOrWhiteSpace(Record.Name) ? Record.AbilityId : Record.Name;
+    public string Name => string.IsNullOrWhiteSpace(Record.Name) ? Record.AbilityId : Loc.T(Record.Name);
 
     public string Detail
     {

@@ -26,6 +26,7 @@ namespace SL.CapGen;
 ///   sl-capgen --emit   [--out docs/features.generated.json]
 ///   sl-capgen --verify [--out docs/features.generated.json]
 ///   sl-capgen --dryrun
+///   sl-capgen --names  导出能力 id / 名称 / 分组（供本地化脚本使用）
 /// </summary>
 internal static class Program
 {
@@ -55,6 +56,12 @@ internal static class Program
 
             case "--dryrun":
                 return DryRun(registry, variants);
+
+            case "--names":
+                // 供本地化脚本使用：导出能力 id / 中文名 / 分组，名称去重后按 id 排序。
+                foreach (var descriptor in registry.All.OrderBy(d => d.Id, StringComparer.Ordinal))
+                    Console.WriteLine(descriptor.Id + "\t" + descriptor.Name + "\t" + descriptor.Group);
+                return 0;
 
             default:
                 Console.Error.WriteLine("用法: sl-capgen [--emit|--verify|--dryrun] [--out <path>]");
