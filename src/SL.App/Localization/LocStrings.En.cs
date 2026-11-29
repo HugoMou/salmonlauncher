@@ -1171,5 +1171,19 @@ public static partial class Loc
     ["确定删除预设「{0}」吗？"] = "Delete preset \"{0}\"?",
     ["已删除预设「{0}」。"] = "Deleted preset \"{0}\".",
     ["预设名称"] = "Preset name",
+
+    // —— 收藏页 ——
+    ["个收藏"] = "favorites",
+    ["个分组"] = "groups",
+    ["在收藏里搜索：名称 / id / 分组"] = "Search favorites: name / id / group",
+    ["清空收藏"] = "Clear favorites",
+    ["收藏的能力"] = "Favorite abilities",
+    ["常驻入口：收藏的能力集中在这里，随时打开、执行或取消收藏。"] = "A permanent shortcut: your favorite abilities live here — open, run or unfavorite any time.",
+    ["还没有收藏"] = "No favorites yet",
+    ["在能力详情页点「收藏」，它就会出现在这里。"] = "Press \"Favorite\" on an ability detail page and it shows up here.",
+    ["没有匹配的收藏"] = "No matching favorites",
+    ["换个关键字试试，或清空搜索框。"] = "Try another keyword, or clear the search box.",
+    ["提示：收藏最多 50 个，保存在本机设置里，重装启动器后仍会保留。"] = "Tip: up to 50 favorites, stored in local settings and kept across launcher reinstalls.",
+    ["全部收藏"] = "All favorites",
     };
 }

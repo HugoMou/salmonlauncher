@@ -158,6 +158,8 @@ public sealed partial class FeatureCenterPage : Page
             : string.Format(Loc.T("{0} / {1} 项"), _favorites.Count, CapabilityBridge.MaxFavorite);
     }
 
+    private void OnOpenFavorites(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.favorites");
+
     private void OnClearFavorites(object sender, RoutedEventArgs e)
     {
         CapabilityBridge.ClearFavorites();
