@@ -1648,5 +1648,6 @@ public static partial class Loc
         ["最近导入记录"] = "Recent imports",
         ["最近连接"] = "Last connected",
         ["最近使用"] = "Recently used",
+        ["共 1 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"] = "1 parameter; required ones are marked with *; optional parameters left blank use the capability's own defaults.",
     };
 }

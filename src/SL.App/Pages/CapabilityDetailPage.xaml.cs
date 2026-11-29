@@ -145,10 +145,13 @@ public sealed partial class CapabilityDetailPage : Page
         RefreshPresets();
         RefreshLastRun(descriptor.Id);
 
-        ParamHintText.Text = descriptor.Params.Count == 0
+        var paramCount = descriptor.Params.Count;
+        ParamHintText.Text = paramCount == 0
             ? Loc.T("该能力没有参数，直接执行即可。")
-            : string.Format(Loc.T("共 {0} 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"),
-                descriptor.Params.Count);
+            : string.Format(Loc.T(paramCount == 1
+                    ? "共 1 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"
+                    : "共 {0} 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"),
+                paramCount);
 
         foreach (var param in descriptor.Params)
             AddParamEditor(param);
