@@ -58,7 +58,7 @@ public sealed class AbilityRow
         }
     }
 
-    public string VariantText => Descriptor.VariantCount() + " " + Loc.T("变体");
+    public string VariantText => Loc.Count(Descriptor.VariantCount(), "变体");
 
     public Visibility SafeVisibility => Descriptor.Risk == CapabilityRisk.Safe
         ? Visibility.Visible
@@ -81,7 +81,7 @@ public sealed class GroupCard
         Group = group;
         Name = CapabilityGroups.NameOf(group);
         Glyph = CapabilityGroups.GlyphOf(group);
-        Subtitle = abilities + " " + Loc.T("个能力") + " · " + features + " " + Loc.T("个功能点");
+        Subtitle = Loc.Count(abilities, "个能力") + " · " + Loc.Count(features, "个功能点");
     }
 
     public string Group { get; }

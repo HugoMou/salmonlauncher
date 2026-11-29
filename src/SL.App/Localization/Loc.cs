@@ -134,6 +134,24 @@ public static partial class Loc
         return map is not null && map.TryGetValue(source, out var text) ? text : source;
     }
 
+    // ---------------------------------------------------------------- Counting units
+
+    /// <summary>
+    /// Formats a count with its unit, using the singular form when the count is exactly 1
+    /// (English says "1 variant", not "1 variants"; Chinese/Japanese keep the same word).
+    /// </summary>
+    public static string Count(int count, string unit)
+    {
+        if (count == 1)
+        {
+            var singular = T("1 " + unit);
+            if (!string.Equals(singular, "1 " + unit, StringComparison.Ordinal))
+                return singular;
+        }
+
+        return count + " " + T(unit);
+    }
+
     // ---------------------------------------------------------------- In-place visual tree replacement
 
     /// <summary>Apply the current language to a loaded visual tree.</summary>

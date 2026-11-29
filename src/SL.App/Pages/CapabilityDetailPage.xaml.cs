@@ -125,7 +125,7 @@ public sealed partial class CapabilityDetailPage : Page
         TitleText.Text = descriptor.Name;
         IdText.Text = descriptor.Id;
         GroupBadgeText.Text = CapabilityGroups.NameOf(descriptor.Group) + " · " + descriptor.Group;
-        VariantText.Text = descriptor.VariantCount() + " " + Loc.T("变体");
+        VariantText.Text = Loc.Count(descriptor.VariantCount(), "变体");
         DescText.Text = descriptor.Description;
 
         RiskSafeBadge.Visibility = descriptor.Risk == CapabilityRisk.Safe
@@ -163,7 +163,7 @@ public sealed partial class CapabilityDetailPage : Page
         IdText.Text = string.Empty;
         GroupBadgeText.Text = Loc.T("未知分组");
         DescText.Text = description;
-        VariantText.Text = "0 " + Loc.T("变体");
+        VariantText.Text = Loc.Count(0, "变体");
         RiskSafeBadge.Visibility = Visibility.Collapsed;
         RiskConfirmBadge.Visibility = Visibility.Collapsed;
         RiskDangerBadge.Visibility = Visibility.Collapsed;

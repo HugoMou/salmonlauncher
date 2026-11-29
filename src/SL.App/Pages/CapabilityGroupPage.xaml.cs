@@ -51,7 +51,7 @@ public sealed class GroupAbilityRow
         ? Loc.T("无参数")
         : string.Join(" · ", Descriptor.Params.Select(p => p.Required ? p.Name + "*" : p.Name));
 
-    public string VariantText => Descriptor.VariantCount() + " " + Loc.T("变体");
+    public string VariantText => Loc.Count(Descriptor.VariantCount(), "变体");
 
     public Visibility SafeVisibility => Descriptor.Risk == CapabilityRisk.Safe
         ? Visibility.Visible
@@ -114,8 +114,8 @@ public sealed partial class CapabilityGroupPage : Page
         {
             TitleText.Text = Loc.T("能力分组");
             GroupIdText.Text = Loc.T("未指定分组");
-            CountText.Text = "0 " + Loc.T("个能力");
-            FeatureText.Text = "0 " + Loc.T("个功能点");
+            CountText.Text = Loc.Count(0, "个能力");
+            FeatureText.Text = Loc.Count(0, "个功能点");
             SubtitleText.Text = Loc.T("没有拿到分组参数，请从功能中心的分组卡片进入。");
             ShowEmpty(Loc.T("没有指定分组"), Loc.T("回到功能中心，点一个分组卡片再进来。"));
             FilterStatusText.Text = string.Empty;
@@ -141,8 +141,8 @@ public sealed partial class CapabilityGroupPage : Page
 
         if (found is null)
         {
-            CountText.Text = "0 " + Loc.T("个能力");
-            FeatureText.Text = "0 " + Loc.T("个功能点");
+            CountText.Text = Loc.Count(0, "个能力");
+            FeatureText.Text = Loc.Count(0, "个功能点");
             ShowEmpty(
                 string.Format(Loc.T("没有找到分组「{0}」"), groupName),
                 Loc.T("这个分组可能还没注册能力，回到功能中心看看其它分组。"));
@@ -153,8 +153,8 @@ public sealed partial class CapabilityGroupPage : Page
         foreach (var descriptor in found.OrderBy(d => d.Name, StringComparer.CurrentCulture))
             _all.Add(new GroupAbilityRow(descriptor));
 
-        CountText.Text = _all.Count + " " + Loc.T("个能力");
-        FeatureText.Text = _all.Sum(r => r.Descriptor.VariantCount()) + " " + Loc.T("个功能点");
+        CountText.Text = Loc.Count(_all.Count, "个能力");
+        FeatureText.Text = Loc.Count(_all.Sum(r => r.Descriptor.VariantCount()), "个功能点");
 
         ApplyFilter(SearchBox.Text);
     }

@@ -1197,5 +1197,14 @@ public static partial class Loc
     ["平均耗时"] = "Avg. duration",
     ["涉及能力"] = "Abilities",
     ["最近一次"] = "Latest",
+
+    // —— 单数计数 ——
+    ["1 个能力"] = "1 ability",
+    ["1 个功能点"] = "1 feature point",
+    ["1 条记录"] = "1 record",
+    ["1 条成功"] = "1 success",
+    ["1 条失败"] = "1 failure",
+    ["1 个收藏"] = "1 favorite",
+    ["1 个分组"] = "1 group",
     };
 }

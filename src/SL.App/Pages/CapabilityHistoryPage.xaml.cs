@@ -141,9 +141,9 @@ public sealed partial class CapabilityHistoryPage : Page
 
         var failed = _records.Count(record => !record.Ok);
 
-        TotalText.Text = _rows.Count + " " + Loc.T("条记录");
-        OkText.Text = (_records.Count - failed) + " " + Loc.T("条成功");
-        FailText.Text = failed + " " + Loc.T("条失败");
+        TotalText.Text = Loc.Count(_rows.Count, "条记录");
+        OkText.Text = Loc.Count(_records.Count - failed, "条成功");
+        FailText.Text = Loc.Count(failed, "条失败");
         HintText.Text = string.Format(Loc.T("最多保留 {0} 条。"), CapabilityHistory.MaxRecords);
 
         var abilities = _records

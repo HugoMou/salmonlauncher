@@ -84,8 +84,8 @@ public sealed partial class FavoritesPage : Page
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Count();
 
-        CountText.Text = _all.Count + " " + Loc.T("个收藏");
-        GroupCountText.Text = groups + " " + Loc.T("个分组");
+        CountText.Text = Loc.Count(_all.Count, "个收藏");
+        GroupCountText.Text = Loc.Count(groups, "个分组");
 
         if (_all.Count == 0)
         {
