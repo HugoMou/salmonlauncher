@@ -1185,5 +1185,17 @@ public static partial class Loc
     ["换个关键字试试，或清空搜索框。"] = "Try another keyword, or clear the search box.",
     ["提示：收藏最多 50 个，保存在本机设置里，重装启动器后仍会保留。"] = "Tip: up to 50 favorites, stored in local settings and kept across launcher reinstalls.",
     ["全部收藏"] = "All favorites",
+
+    // —— 执行历史筛选与统计 ——
+    ["没有符合条件的记录"] = "No records match the filter",
+    ["换个筛选条件试试。"] = "Try a different filter.",
+    ["在能力详情页点「执行」或「试运行」，记录会出现在这里。"] = "Press \"Run\" or \"Dry run\" on an ability page and the record shows up here.",
+    ["全部记录"] = "All records",
+    ["仅失败"] = "Failures only",
+    ["仅成功"] = "Successes only",
+    ["仅试运行"] = "Dry runs only",
+    ["平均耗时"] = "Avg. duration",
+    ["涉及能力"] = "Abilities",
+    ["最近一次"] = "Latest",
     };
 }

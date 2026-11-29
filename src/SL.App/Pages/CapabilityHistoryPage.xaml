@@ -63,8 +63,50 @@
                 </StackPanel>
             </StackPanel>
 
+            <!-- 统计 -->
+            <Border Style="{StaticResource Style.SubCard}" Padding="16,12">
+                <Grid ColumnSpacing="28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Name="AvgCostText" Text="—" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock Text="平均耗时" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock x:Name="AbilityCountText" Text="0" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock Text="涉及能力" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Spacing="2">
+                        <TextBlock x:Name="LastTimeText" Text="—" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock Text="最近一次" FontSize="10.5"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
             <!-- 操作行 -->
             <StackPanel Orientation="Horizontal" Spacing="8">
+                <ComboBox x:Name="FilterBox"
+                          MinWidth="150"
+                          SelectionChanged="OnFilterChanged"
+                          VerticalAlignment="Center">
+                    <ComboBoxItem Content="全部记录" />
+                    <ComboBoxItem Content="仅失败" />
+                    <ComboBoxItem Content="仅成功" />
+                    <ComboBoxItem Content="仅试运行" />
+                </ComboBox>
                 <Button Content="刷新" Click="OnRefresh" Padding="14,6" />
                 <Button Content="清空历史" Click="OnClear" Padding="14,6" />
                 <TextBlock x:Name="HintText"
@@ -165,11 +207,13 @@
                     <FontIcon Glyph="&#xE81C;" FontSize="26"
                               HorizontalAlignment="Center"
                               Foreground="{ThemeResource Brush.FgFaint}" />
-                    <TextBlock Text="还没有执行记录"
+                    <TextBlock x:Name="EmptyTitle"
+                               Text="还没有执行记录"
                                FontSize="13.5" FontWeight="SemiBold"
                                HorizontalAlignment="Center"
                                Foreground="{ThemeResource Brush.Fg}" />
-                    <TextBlock Text="去功能中心挑一个能力执行一次，这里就会出现记录。"
+                    <TextBlock x:Name="EmptyDescription"
+                               Text="去功能中心挑一个能力执行一次，这里就会出现记录。"
                                FontSize="11.5"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"

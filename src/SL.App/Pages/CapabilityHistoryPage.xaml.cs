@@ -76,6 +76,8 @@ public sealed class HistoryRow
 public sealed partial class CapabilityHistoryPage : Page
 {
     private readonly ObservableCollection<HistoryRow> _rows = [];
+    private readonly List<CapabilityRunRecord> _records = [];
+    private bool _loaded;
 
     public CapabilityHistoryPage()
     {
@@ -86,35 +88,95 @@ public sealed partial class CapabilityHistoryPage : Page
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+
+        if (!_loaded)
+            FilterBox.SelectedIndex = 0;
+
         Reload();
     }
 
     private void Reload()
     {
+        _records.Clear();
         _rows.Clear();
-
-        var failed = 0;
 
         try
         {
-            foreach (var record in CapabilityHistory.Load())
-            {
-                _rows.Add(new HistoryRow(record));
-
-                if (!record.Ok)
-                    failed++;
-            }
+            _records.AddRange(CapabilityHistory.Load());
         }
         catch (Exception ex)
         {
             SL.Core.Logging.AppLog.Warn("CapabilityHistoryPage", "读取执行历史失败:" + ex.Message);
         }
 
+        ApplyFilter();
+        _loaded = true;
+    }
+
+    private void ApplyFilter()
+    {
+        _rows.Clear();
+
+        var filter = FilterBox.SelectedIndex switch
+        {
+            1 => 1,
+            2 => 2,
+            3 => 3,
+            _ => 0,
+        };
+
+        foreach (var record in _records)
+        {
+            if (filter == 1 && record.Ok)
+                continue;
+
+            if (filter == 2 && !record.Ok)
+                continue;
+
+            if (filter == 3 && !record.DryRun)
+                continue;
+
+            _rows.Add(new HistoryRow(record));
+        }
+
+        var failed = _records.Count(record => !record.Ok);
+
         TotalText.Text = _rows.Count + " " + Loc.T("条记录");
-        OkText.Text = (_rows.Count - failed) + " " + Loc.T("条成功");
+        OkText.Text = (_records.Count - failed) + " " + Loc.T("条成功");
         FailText.Text = failed + " " + Loc.T("条失败");
         HintText.Text = string.Format(Loc.T("最多保留 {0} 条。"), CapabilityHistory.MaxRecords);
+
+        var abilities = _records
+            .Select(record => record.AbilityId)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count();
+
+        AvgCostText.Text = _records.Count == 0
+            ? "—"
+            : Math.Round(_records.Average(record => record.DurationMs)) + " ms";
+
+        AbilityCountText.Text = abilities.ToString();
+
+        LastTimeText.Text = _records.Count == 0
+            ? "—"
+            : _records
+                .OrderByDescending(record => record.At)
+                .First()
+                .At
+                .ToLocalTime()
+                .ToString("MM-dd HH:mm");
+
         EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyTitle.Text = _records.Count == 0 ? Loc.T("还没有执行记录") : Loc.T("没有符合条件的记录");
+        EmptyDescription.Text = _records.Count == 0
+            ? Loc.T("在能力详情页点「执行」或「试运行」，记录会出现在这里。")
+            : Loc.T("换个筛选条件试试。");
+    }
+
+    private void OnFilterChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loaded)
+            ApplyFilter();
     }
 
     private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
