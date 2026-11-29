@@ -21,6 +21,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using SL.App.Capabilities;
+using SL.App.Dialogs;
 using SL.App.Infrastructure;
 using SL.App.Localization;
 using SL.App.Navigation;
@@ -42,6 +43,7 @@ public sealed partial class CapabilityDetailPage : Page
 
     private readonly List<ParamEditor> _editors = [];
     private CapabilityDescriptor? _descriptor;
+    private readonly List<CapabilityPreset> _presets = [];
     private bool _busy;
 
     public CapabilityDetailPage()
@@ -138,6 +140,7 @@ public sealed partial class CapabilityDetailPage : Page
 
         BackButton.Content = "← " + CapabilityGroups.NameOf(descriptor.Group);
         UpdateFavoriteButton();
+        RefreshPresets();
 
         ParamHintText.Text = descriptor.Params.Count == 0
             ? Loc.T("该能力没有参数，直接执行即可。")
@@ -510,6 +513,7 @@ public sealed partial class CapabilityDetailPage : Page
 
         var favorite = CapabilityBridge.ToggleFavorite(_descriptor.Id);
         UpdateFavoriteButton();
+        RefreshPresets();
         AppServices.Notify.Publish(
             NotifyKind.Info,
             favorite ? Loc.T("已加入收藏") : Loc.T("已取消收藏"));
@@ -556,6 +560,197 @@ public sealed partial class CapabilityDetailPage : Page
         }
 
         AppServices.Nav.Navigate(PageCatalog.GroupRoutePrefix + _descriptor.Group);
+    }
+
+    // ---------------------------------------------------------------- 参数预设
+
+    private void RefreshPresets()
+    {
+        _presets.Clear();
+        PresetBox.ItemsSource = null;
+
+        if (_descriptor is null)
+        {
+            PresetCard.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        PresetCard.Visibility = Visibility.Visible;
+
+        if (_descriptor.Params.Count == 0)
+        {
+            PresetBox.IsEnabled = false;
+            PresetStatusText.Text = Loc.T("该能力没有参数，不需要参数预设。");
+            return;
+        }
+
+        PresetBox.IsEnabled = true;
+
+        try
+        {
+            _presets.AddRange(CapabilityPresets.Load(_descriptor.Id));
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("CapabilityDetail", "读取参数预设失败:" + ex.Message);
+        }
+
+        PresetBox.ItemsSource = _presets.Select(p => p.Name).ToList();
+
+        PresetStatusText.Text = _presets.Count == 0
+            ? Loc.T("还没有预设：填好参数后点「保存当前」即可存一份。")
+            : string.Format(Loc.T("已保存 {0} 份预设（最多 {1} 份）。"), _presets.Count, CapabilityPresets.MaxPerAbility);
+    }
+
+    private void OnPresetSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        var preset = SelectedPreset();
+
+        if (preset is null)
+            return;
+
+        PresetStatusText.Text = string.Format(
+            Loc.T("预设「{0}」保存于 {1}。"),
+            preset.Name,
+            preset.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"));
+    }
+
+    private CapabilityPreset? SelectedPreset()
+    {
+        if (PresetBox.SelectedItem is not string name)
+            return null;
+
+        return _presets.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private void OnLoadPreset(object sender, RoutedEventArgs e)
+    {
+        var preset = SelectedPreset();
+
+        if (preset is null)
+        {
+            ActionStatusText.Text = Loc.T("先在预设下拉框里选一份要载入的预设。");
+            return;
+        }
+
+        foreach (var item in _editors)
+        {
+            if (preset.Args.TryGetValue(item.Param.Name, out var value) && !string.IsNullOrEmpty(value))
+                ApplyValue(item.Param, item.Editor, value);
+        }
+
+        ActionStatusText.Text = string.Format(Loc.T("已载入预设「{0}」。"), preset.Name);
+    }
+
+    private async void OnSavePreset(object sender, RoutedEventArgs e)
+    {
+        if (_descriptor is null)
+            return;
+
+        if (_descriptor.Params.Count == 0)
+        {
+            ActionStatusText.Text = Loc.T("该能力没有参数，不需要参数预设。");
+            return;
+        }
+
+        var suggested = SelectedPreset()?.Name
+            ?? string.Format(Loc.T("预设 {0}"), DateTime.Now.ToString("MM-dd HH:mm"));
+
+        var name = await AskPresetNameAsync(suggested).ConfigureAwait(true);
+
+        if (string.IsNullOrWhiteSpace(name))
+            return;
+
+        if (!CapabilityPresets.Save(_descriptor.Id, name, CollectArgs()))
+        {
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("保存参数预设失败，请检查配置目录是否可写。"));
+            return;
+        }
+
+        RefreshPresets();
+        PresetBox.SelectedItem = name;
+        ActionStatusText.Text = string.Format(Loc.T("已保存预设「{0}」。"), name);
+    }
+
+    private async void OnDeletePreset(object sender, RoutedEventArgs e)
+    {
+        if (_descriptor is null)
+            return;
+
+        var preset = SelectedPreset();
+
+        if (preset is null)
+        {
+            ActionStatusText.Text = Loc.T("先在预设下拉框里选一份要删除的预设。");
+            return;
+        }
+
+        var confirmed = await AppServices.Dialogs
+            .ConfirmAsync(
+                Loc.T("删除参数预设"),
+                string.Format(Loc.T("确定删除预设「{0}」吗？"), preset.Name),
+                MsgMark.Warning)
+            .ConfigureAwait(true);
+
+        if (!confirmed)
+            return;
+
+        CapabilityPresets.Delete(_descriptor.Id, preset.Name);
+        RefreshPresets();
+        ActionStatusText.Text = string.Format(Loc.T("已删除预设「{0}」。"), preset.Name);
+    }
+
+    private async Task<string?> AskPresetNameAsync(string suggested)
+    {
+        var box = new TextBox
+        {
+            Text = suggested,
+            PlaceholderText = Loc.T("预设名称"),
+            MaxLength = CapabilityPresets.MaxNameLength,
+        };
+
+        var dialog = new ContentDialog
+        {
+            Title = Loc.T("保存参数预设"),
+            Content = box,
+            PrimaryButtonText = Loc.T("保存"),
+            CloseButtonText = Loc.T("取消"),
+            DefaultButton = ContentDialogButton.Primary,
+        };
+
+        if (XamlRoot is not null)
+            dialog.XamlRoot = XamlRoot;
+
+        var result = await dialog.ShowAsync();
+
+        return result == ContentDialogResult.Primary ? box.Text.Trim() : null;
+    }
+
+    /// <summary>把一条字符串值写回对应参数的编辑器。</summary>
+    private static void ApplyValue(CapabilityParam param, FrameworkElement editor, string value)
+    {
+        switch (param.Kind)
+        {
+            case CapabilityParamKind.Bool when editor is ToggleSwitch toggle:
+                toggle.IsOn = ParseBool(value);
+                break;
+
+            case CapabilityParamKind.Choice when editor is ComboBox combo:
+            {
+                var match = param.Options.FirstOrDefault(o => string.Equals(o, value, StringComparison.OrdinalIgnoreCase));
+                if (match is not null)
+                    combo.SelectedItem = match;
+                break;
+            }
+
+            case CapabilityParamKind.Integer when editor is NumberBox number:
+                number.Value = ParseInteger(value);
+                break;
+
+            case CapabilityParamKind.Text when editor is TextBox text:
+                text.Text = value;
+                break;
+        }
     }
 
     /// <summary>一个参数对应的编辑器及其读写器。</summary>

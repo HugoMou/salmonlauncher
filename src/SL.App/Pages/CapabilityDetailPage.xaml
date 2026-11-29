@@ -101,6 +101,53 @@
                 </StackPanel>
             </Border>
 
+            <!-- 参数预设 -->
+            <Border x:Name="PresetCard" Style="{StaticResource Style.SubCard}" Padding="18,14">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="参数预设"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource Brush.Fg}" />
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox x:Name="PresetBox"
+                                  Grid.Column="0"
+                                  HorizontalAlignment="Stretch"
+                                  MinWidth="220"
+                                  PlaceholderText="选择已保存的预设"
+                                  SelectionChanged="OnPresetSelectionChanged" />
+
+                        <Button Grid.Column="1"
+                                Content="载入"
+                                Padding="12,6"
+                                Click="OnLoadPreset" />
+
+                        <Button Grid.Column="2"
+                                Content="保存当前"
+                                Padding="12,6"
+                                Click="OnSavePreset" />
+
+                        <Button Grid.Column="3"
+                                Content="删除"
+                                Padding="12,6"
+                                Click="OnDeletePreset" />
+                    </Grid>
+
+                    <TextBlock x:Name="PresetStatusText"
+                               FontSize="11.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               Text="把当前参数存成一份带名字的预设，下次直接载入。" />
+                </StackPanel>
+            </Border>
+
             <!-- 操作区 -->
             <Border x:Name="ActionCard" Style="{StaticResource Style.Card}" Padding="18,14">
                 <StackPanel Spacing="10">

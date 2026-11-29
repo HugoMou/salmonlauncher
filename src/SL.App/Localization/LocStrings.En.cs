@@ -1150,5 +1150,26 @@ public static partial class Loc
     ["清空后这次记录无法恢复，确定继续？"] = "This cannot be undone. Continue?",
     ["已清空执行历史"] = "Run history cleared.",
     ["最近执行过的能力记录：结果、返回码、耗时与失败原因。"] = "Recently run capabilities with result, code, duration and failure reason.",
+
+    // —— 参数预设（CapabilityDetailPage） ——
+    ["参数预设"] = "Parameter presets",
+    ["选择已保存的预设"] = "Pick a saved preset",
+    ["载入"] = "Load",
+    ["保存当前"] = "Save current",
+    ["把当前参数存成一份带名字的预设，下次直接载入。"] = "Save the current parameters under a name and load them next time.",
+    ["该能力没有参数，不需要参数预设。"] = "This capability has no parameters, so presets are not needed.",
+    ["还没有预设：填好参数后点「保存当前」即可存一份。"] = "No presets yet: fill in the parameters and click \"Save current\".",
+    ["已保存 {0} 份预设（最多 {1} 份）。"] = "{0} presets saved (at most {1}).",
+    ["预设「{0}」保存于 {1}。"] = "Preset \"{0}\" saved at {1}.",
+    ["先在预设下拉框里选一份要载入的预设。"] = "Choose a preset from the list first.",
+    ["已载入预设「{0}」。"] = "Loaded preset \"{0}\".",
+    ["预设 {0}"] = "Preset {0}",
+    ["保存参数预设失败，请检查配置目录是否可写。"] = "Could not save the preset. Check that the config directory is writable.",
+    ["已保存预设「{0}」。"] = "Saved preset \"{0}\".",
+    ["先在预设下拉框里选一份要删除的预设。"] = "Choose a preset to delete first.",
+    ["删除参数预设"] = "Delete parameter preset",
+    ["确定删除预设「{0}」吗？"] = "Delete preset \"{0}\"?",
+    ["已删除预设「{0}」。"] = "Deleted preset \"{0}\".",
+    ["预设名称"] = "Preset name",
     };
 }
