@@ -188,6 +188,8 @@ public sealed partial class FeatureCenterPage : Page
             : string.Format(Loc.T("{0} / {1} 项"), _recent.Count, CapabilityBridge.MaxRecent);
     }
 
+    private void OnOpenRecent(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.recent");
+
     private void OnClearRecent(object sender, RoutedEventArgs e)
     {
         CapabilityBridge.ClearRecent();

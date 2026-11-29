@@ -1210,5 +1210,17 @@ public static partial class Loc
     // —— 能力详情最近执行 ——
     ["最近一次执行"] = "Last run",
     ["实际执行"] = "Real run",
+
+    // —— 最近执行页 ——
+    ["项"] = "items",
+    ["1 项"] = "1 item",
+    ["最近用过的能力放在一起，复用参数、再执行一次，或直接收藏成常用入口。"] = "Your recently used abilities in one place — reuse the parameters, run again or favorite them.",
+    ["在最近执行里搜索：名称 / id / 分组"] = "Search recent runs: name / id / group",
+    ["清空最近"] = "Clear recent",
+    ["还没有最近执行"] = "No recent runs yet",
+    ["在能力详情页执行一次，这里就会记下它。"] = "Run an ability once and it is recorded here.",
+    ["没有匹配的记录"] = "No matching records",
+    ["提示：最近执行最多保留 12 项，只记录成功的真实执行；完整的记录与失败原因在执行历史里。"] = "Tip: up to 12 recent items, only successful real runs; full records and failures live in Run history.",
+    ["全部最近"] = "All recent",
     };
 }

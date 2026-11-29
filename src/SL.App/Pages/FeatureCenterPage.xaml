@@ -332,10 +332,15 @@
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
 
-                        <Button Grid.Column="1"
-                                Content="清空"
-                                Click="OnClearRecent"
-                                Padding="10,3" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button Content="全部最近"
+                                    Click="OnOpenRecent"
+                                    Style="{StaticResource Style.Ghost}"
+                                    Padding="10,3" />
+                            <Button Content="清空"
+                                    Click="OnClearRecent"
+                                    Padding="10,3" />
+                        </StackPanel>
                     </Grid>
 
                     <ListView x:Name="RecentList"

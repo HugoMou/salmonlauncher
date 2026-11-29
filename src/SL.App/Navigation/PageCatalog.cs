@@ -81,6 +81,7 @@ public static class PageCatalog
             ["tools.features"] = new("tools.features", "功能中心", "全部能力的目录入口：按分组进入，每个功能都有独立界面与参数编辑器。", typeof(FeatureCenterPage)),
             ["tools.history"] = new("tools.history", "执行历史", "最近执行过的能力记录：结果、返回码、耗时与失败原因。", typeof(CapabilityHistoryPage)),
             ["tools.favorites"] = new("tools.favorites", "收藏", "收藏过的能力常驻入口：可搜索、打开与取消收藏。", typeof(FavoritesPage)),
+            ["tools.recent"] = new("tools.recent", "最近执行", "最近用过的能力入口：复用参数、再执行一次或收藏成常用入口。", typeof(RecentPage)),
 
             // —— 实例 ——
             ["inst.shots"] = new("inst.shots", "截图", "浏览实例下的游戏截图,缩略图预览、打开原图与清理。", typeof(ScreenshotsPage)),
@@ -188,6 +189,7 @@ public static class NavGroups
             new("tools.features", "功能中心", "\uE8B9"),
             new("tools.history", "执行历史", "\uE81C"),
             new("tools.favorites", "收藏", "\uE734"),
+            new("tools.recent", "最近执行", "\uE81C"),
             new("tools.keys", "快捷键", "\uE765"),
             new("tools.rules", "崩溃规则库", "\uE9D5"),
             new("tools.backups", "备份中心", "\uE7B8"),
