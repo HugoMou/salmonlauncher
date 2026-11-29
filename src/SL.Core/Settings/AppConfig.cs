@@ -102,6 +102,12 @@ public sealed class AppConfig
 
     /// <summary>收藏的能力 id（最多 50 条），功能中心与能力详情页据此显示「收藏」。</summary>
     public List<string> FavoriteAbilities { get; set; } = [];
+
+    /// <summary>自定义导航栏设置：用户固定/隐藏/重排的页面 key 列表（顺序即优先级）。</summary>
+    public List<string> CustomNavOrder { get; set; } = [];
+
+    /// <summary>隐藏的导航项 key 列表。</summary>
+    public List<string> HiddenNavItems { get; set; } = [];
 }
 
 public interface ISettingsService

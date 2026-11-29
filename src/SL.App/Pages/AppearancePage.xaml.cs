@@ -38,6 +38,23 @@ public sealed partial class AppearancePage : Page
         LoadConfig();
     }
 
+    private void OnRootLoaded(object sender, RoutedEventArgs e)
+    {
+        SubtitleText.Text = Loc.T("只提供黑、白两种主题,默认跟随系统;所有改动立即生效并自动保存。");
+        ThemeTitleText.Text = Loc.T("主题");
+        ThemeModeLabel.Text = Loc.T("主题模式");
+        ModeSystem.Content = Loc.T("跟随系统");
+        ModeLight.Content = Loc.T("浅色");
+        ModeDark.Content = Loc.T("深色");
+        ThemeHintText.Text = Loc.T("浅色即白色主题,深色即黑色主题;选「跟随系统」时随 Windows 的浅色/深色设置切换。");
+        WindowBackdropLabel.Text = Loc.T("窗口背景");
+        MicaTitleText.Text = Loc.T("云母材质 (Mica)");
+        MicaDescText.Text = Loc.T("Windows 11 半透明云母背景，默认开启；关闭后使用不透明背景。");
+        AnimationLabel.Text = Loc.T("界面动效");
+        AnimTitleText.Text = Loc.T("卡片动效与页面转场");
+        AnimDescText.Text = Loc.T("卡片悬停反馈与页面切换动画，默认开启；关闭后界面切换更直接。");
+    }
+
     private void LoadConfig()
     {
         _loading = true;

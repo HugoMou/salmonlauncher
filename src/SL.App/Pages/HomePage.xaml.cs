@@ -16,6 +16,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using SL.App.Localization;
 
 namespace SL.App.Pages;
 
@@ -31,6 +32,23 @@ public sealed partial class HomePage : Page
         VersionBadgeText.Text = $"v{SL.Core.Boot.Runtime.AppVersion}";
         _vm.PropertyChanged += (_, _) => SyncStatusDot();
         SyncStatusDot();
+        ApplyLocalization();
+    }
+
+    private void ApplyLocalization()
+    {
+        PageTitleText.Text = Loc.T("启动面板");
+        PageSubtitleText.Text = Loc.T("选好实例与账户，一键进入世界。");
+        AllInstancesHeaderText.Text = Loc.T("全部实例");
+        QuickAccessHeaderText.Text = Loc.T("快捷入口");
+        DownloadGameText.Text = Loc.T("下载游戏");
+        InstallVersionText.Text = Loc.T("安装新版本");
+        MultiplayerText.Text = Loc.T("联机");
+        PlayWithFriendsText.Text = Loc.T("与好友开玩");
+        CrashDiagText.Text = Loc.T("崩溃诊断");
+        AutoAnalyzeLogsText.Text = Loc.T("自动分析日志");
+        AppLogsText.Text = Loc.T("应用日志");
+        RunHistoryText.Text = Loc.T("运行记录");
     }
 
     /// <summary>状态点语义：选中实例=就绪（绿），未选=待配置（灰）。</summary>

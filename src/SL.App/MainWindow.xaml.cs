@@ -390,8 +390,42 @@ public sealed partial class MainWindow : Window
     private void BuildMenu()
     {
         NavView.MenuItems.Clear();
+        var cfg = AppServices.Settings.Current;
+        var customOrder = cfg.CustomNavOrder ?? [];
+        var hidden = cfg.HiddenNavItems ?? [];
+
+        // Build a flat list of all nav items with their group titles
+        var allItems = new List<(string GroupTitle, NavGroups.Item Item)>();
         foreach (var group in NavGroups.All)
         {
+            foreach (var item in group.Items)
+            {
+                allItems.Add((group.Title, item));
+                if (item.Children != null)
+                {
+                    foreach (var child in item.Children)
+                        allItems.Add((group.Title, child));
+                }
+            }
+        }
+
+        // Filter out hidden items
+        var visibleItems = allItems.Where(x => !hidden.Contains(x.Item.Key)).ToList();
+
+        // Sort: custom order first (pinned), then remaining in original order
+        var ordered = visibleItems
+            .OrderBy(x => customOrder.IndexOf(x.Item.Key) >= 0 ? customOrder.IndexOf(x.Item.Key) : int.MaxValue)
+            .ThenBy(x => Array.IndexOf(allItems.Select(a => a.Item.Key).ToArray(), x.Item.Key))
+            .ToList();
+
+        // Group by group title and build menu
+        var grouped = ordered.GroupBy(x => x.GroupTitle).ToDictionary(g => g.Key, g => g.Select(x => x.Item).ToList());
+
+        foreach (var group in NavGroups.All)
+        {
+            if (!grouped.TryGetValue(group.Title, out var items) || items.Count == 0)
+                continue;
+
             NavView.MenuItems.Add(new NavigationViewItemHeader
             {
                 Content = Loc.T(group.Title),
@@ -400,7 +434,7 @@ public sealed partial class MainWindow : Window
                 Margin = new Thickness(14, 8, 0, 2),
                 Opacity = 0.75,
             });
-            foreach (var item in group.Items)
+            foreach (var item in items)
                 NavView.MenuItems.Add(BuildNavItem(item));
         }
     }

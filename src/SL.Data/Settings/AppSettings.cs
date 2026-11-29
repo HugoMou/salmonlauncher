@@ -99,6 +99,12 @@ public class AppSettings
 
     /// <summary>Use Windows 11 Mica window backdrop when available; on by default for the modern look.</summary>
     public bool UseMicaBackdrop { get; set; } = true;
+
+    /// <summary>自定义导航栏设置：用户固定/隐藏/重排的页面 key 列表（顺序即优先级）。</summary>
+    public List<string> CustomNavOrder { get; set; } = [];
+
+    /// <summary>隐藏的导航项 key 列表。</summary>
+    public List<string> HiddenNavItems { get; set; } = [];
 }
 
 /// <summary>Read/write entry point for the settings file (atomic persistence).</summary>

@@ -88,6 +88,8 @@ public sealed class SettingsService : ISettingsService
         UseMicaBackdrop = s.UseMicaBackdrop,
         RecentAbilities = (s.RecentAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(12).ToList(),
         FavoriteAbilities = (s.FavoriteAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(50).ToList(),
+        CustomNavOrder = (s.CustomNavOrder ?? []).Select(id => id ?? "").Where(id => id.Length > 0).ToList(),
+        HiddenNavItems = (s.HiddenNavItems ?? []).Select(id => id ?? "").Where(id => id.Length > 0).ToList(),
     };
 
     private static Data.Settings.AppSettings Map(AppConfig c) => new()
@@ -122,6 +124,8 @@ public sealed class SettingsService : ISettingsService
         UseMicaBackdrop = c.UseMicaBackdrop,
         RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
         FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
+        CustomNavOrder = c.CustomNavOrder,
+        HiddenNavItems = c.HiddenNavItems,
     };
 
     private static AppConfig Clone(AppConfig c) => new()
@@ -151,6 +155,8 @@ public sealed class SettingsService : ISettingsService
         UseMicaBackdrop = c.UseMicaBackdrop,
         RecentAbilities = (c.RecentAbilities ?? []).Take(12).ToList(),
         FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
+        CustomNavOrder = c.CustomNavOrder,
+        HiddenNavItems = c.HiddenNavItems,
     };
 
     private static bool ConfigEquals(AppConfig a, AppConfig b)
@@ -177,5 +183,7 @@ public sealed class SettingsService : ISettingsService
            && a.ActiveInstanceId == b.ActiveInstanceId
            && a.ActiveAccountId == b.ActiveAccountId
            && a.EnableCardAnimation == b.EnableCardAnimation
-           && a.UseMicaBackdrop == b.UseMicaBackdrop;
+           && a.UseMicaBackdrop == b.UseMicaBackdrop
+           && Enumerable.SequenceEqual(a.CustomNavOrder ?? [], b.CustomNavOrder ?? [])
+           && Enumerable.SequenceEqual(a.HiddenNavItems ?? [], b.HiddenNavItems ?? []);
 }

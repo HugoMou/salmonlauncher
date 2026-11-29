@@ -26,11 +26,11 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled"
                   HorizontalScrollMode="Disabled">
-        <StackPanel Margin="36,28,36,32" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+        <StackPanel Margin="36,28,36,32" Spacing="16" MaxWidth="980" HorizontalAlignment="Left" x:Name="RootPanel" Loaded="OnRootLoaded">
             <TextBlock Text="外观主题"
                        Style="{ThemeResource TitleLargeTextBlockStyle}"
                        Foreground="{ThemeResource Brush.Fg}" />
-            <TextBlock Text="只提供黑、白两种主题,默认跟随系统;所有改动立即生效并自动保存。"
+            <TextBlock x:Name="SubtitleText"
                        Foreground="{ThemeResource Brush.FgDim}"
                        Margin="0,-12,0,4" />
 
@@ -49,7 +49,10 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE790;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" />
-                        <TextBlock Grid.Column="1" Text="主题" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ThemeTitleText"
+                                   Grid.Column="1"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
                         <TextBlock x:Name="ThemeCurrentText"
                                    Grid.Column="2"
                                    FontSize="11.5"
@@ -63,29 +66,28 @@
                             <ColumnDefinition Width="88" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="主题模式" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
+                        <TextBlock x:Name="ThemeModeLabel"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
                         <Border Grid.Column="1" Style="{StaticResource Style.SegmentHost}">
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <RadioButton x:Name="ModeSystem"
                                              GroupName="ThemeMode"
-                                             Content="跟随系统"
                                              Style="{StaticResource Style.Segment}"
                                              Checked="OnModeChecked" />
                                 <RadioButton x:Name="ModeLight"
                                              GroupName="ThemeMode"
-                                             Content="浅色"
                                              Style="{StaticResource Style.Segment}"
                                              Checked="OnModeChecked" />
                                 <RadioButton x:Name="ModeDark"
                                              GroupName="ThemeMode"
-                                             Content="深色"
                                              Style="{StaticResource Style.Segment}"
                                              Checked="OnModeChecked" />
                             </StackPanel>
                         </Border>
                     </Grid>
 
-                    <TextBlock Text="浅色即白色主题,深色即黑色主题;选「跟随系统」时随 Windows 的浅色/深色设置切换。"
+                    <TextBlock x:Name="ThemeHintText"
                                FontSize="11.5"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
@@ -97,10 +99,13 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="窗口背景" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
+                        <TextBlock x:Name="WindowBackdropLabel"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                            <TextBlock Text="云母材质 (Mica)" Foreground="{ThemeResource Brush.Fg}" />
-                            <TextBlock Text="Windows 11 半透明云母背景，默认开启；关闭后使用不透明背景。"
+                            <TextBlock x:Name="MicaTitleText"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock x:Name="MicaDescText"
                                        FontSize="11.5"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
@@ -119,10 +124,13 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="界面动效" VerticalAlignment="Center" Foreground="{ThemeResource Brush.FgDim}" />
+                        <TextBlock x:Name="AnimationLabel"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                            <TextBlock Text="卡片动效与页面转场" Foreground="{ThemeResource Brush.Fg}" />
-                            <TextBlock Text="卡片悬停反馈与页面切换动画，默认开启；关闭后界面切换更直接。"
+                            <TextBlock x:Name="AnimTitleText"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock x:Name="AnimDescText"
                                        FontSize="11.5"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />

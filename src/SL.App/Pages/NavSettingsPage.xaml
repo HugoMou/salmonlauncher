@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.NavSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SL.App.Pages">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  HorizontalScrollMode="Disabled">
+        <StackPanel Margin="36,28,36,32" Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+            <TextBlock Text="导航栏自定义"
+                       Style="{ThemeResource TitleLargeTextBlockStyle}"
+                       Foreground="{ThemeResource Brush.Fg}" />
+            <TextBlock Text="拖拽调整顺序、固定常用页面、隐藏不需要的项。更改立即生效并自动保存。"
+                       Foreground="{ThemeResource Brush.FgDim}"
+                       Margin="0,-12,0,4" />
+
+            <!-- Navigation List -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <StackPanel Spacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon Glyph="&#xE70D;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" />
+                        <TextBlock Text="导航项管理" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <TextBlock Text="拖拽左侧把手调整顺序；点击「固定」将其移到顶部常用区；点击「隐藏」从侧栏移除。"
+                               FontSize="11.5"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               TextWrapping="Wrap" />
+
+                    <ListView x:Name="NavList"
+                              SelectionMode="None"
+                              IsItemClickEnabled="False"
+                              MaxHeight="480"
+                              CanReorderItems="True"
+                              AllowDrop="True">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="12" Height="56" Background="Transparent">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Drag handle -->
+                                    <FontIcon Grid.Column="0"
+                                              Glyph="&#xE75E;"
+                                              FontSize="14"
+                                              Foreground="{ThemeResource Brush.FgFaint}"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,8,0" />
+
+                                    <!-- Icon -->
+                                    <FontIcon Grid.Column="1"
+                                              Glyph="{Binding Glyph}"
+                                              FontSize="16"
+                                              Foreground="{ThemeResource Brush.Accent}"
+                                              VerticalAlignment="Center"
+                                              Width="32"
+                                              HorizontalAlignment="Center" />
+
+                                    <!-- Label & Key -->
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{Binding Label}"
+                                                   FontSize="13.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource Brush.Fg}" />
+                                        <TextBlock Text="{Binding Key}"
+                                                   FontSize="10.5"
+                                                   FontFamily="Consolas"
+                                                   Foreground="{ThemeResource Brush.FgDim}" />
+                                    </StackPanel>
+
+                                    <!-- Pin button -->
+                                    <Button Grid.Column="3"
+                                            Content="固定"
+                                            Tag="{Binding}"
+                                            Click="OnPinClick"
+                                            Style="{StaticResource Style.Ghost}"
+                                            Padding="10,4"
+                                            CornerRadius="6"
+                                            FontSize="11"
+                                            Visibility="{Binding CanPin, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                    <!-- Hide button -->
+                                    <Button Grid.Column="4"
+                                            Content="隐藏"
+                                            Tag="{Binding}"
+                                            Click="OnHideClick"
+                                            Style="{StaticResource Style.Ghost}"
+                                            Padding="10,4"
+                                            CornerRadius="6"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource Brush.FgDim}"
+                                            Visibility="{Binding CanHide, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock x:Name="NavEmptyText"
+                               Text="没有可管理的导航项"
+                               FontSize="12"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               HorizontalAlignment="Center"
+                               Margin="0,8,0,0"
+                               Visibility="Collapsed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Hidden items section -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon Glyph="&#xE72A;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" />
+                        <TextBlock Text="已隐藏的项目" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <ListView x:Name="HiddenList"
+                              SelectionMode="None"
+                              MaxHeight="200">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnSpacing="12" Height="44" Background="Transparent">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <FontIcon Grid.Column="0"
+                                              Glyph="{Binding Glyph}"
+                                              FontSize="16"
+                                              Foreground="{ThemeResource Brush.FgDim}"
+                                              VerticalAlignment="Center"
+                                              Width="32"
+                                              HorizontalAlignment="Center" />
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{Binding Label}"
+                                                   FontSize="13"
+                                                   Foreground="{ThemeResource Brush.FgDim}" />
+                                        <TextBlock Text="{Binding Key}"
+                                                   FontSize="10"
+                                                   FontFamily="Consolas"
+                                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2"
+                                            Content="恢复显示"
+                                            Tag="{Binding}"
+                                            Click="OnRestoreClick"
+                                            Style="{StaticResource Style.Ghost}"
+                                            Padding="10,4"
+                                            CornerRadius="6"
+                                            FontSize="11" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock x:Name="HiddenEmptyText"
+                               Text="没有隐藏的项目"
+                               FontSize="12"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               HorizontalAlignment="Center"
+                               Margin="0,8,0,0"
+                               Visibility="Collapsed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Reset button -->
+            <Button Content="重置为默认导航"
+                    Click="OnResetClick"
+                    Style="{StaticResource Style.Ghost}"
+                    HorizontalAlignment="Left"
+                    Padding="14,6"
+                    Foreground="{ThemeResource Brush.FgDim}" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
