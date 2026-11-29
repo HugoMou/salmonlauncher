@@ -1134,5 +1134,21 @@ public static partial class Loc
         ["已加入收藏"] = "Added to favorites",
         ["已取消收藏"] = "Removed from favorites",
         ["已清空收藏"] = "Favorites cleared",
+
+    // —— 执行历史（CapabilityHistoryPage） ——
+    ["执行历史"] = "Run history",
+    ["每一次真正执行（含试运行）都会留一条记录，方便回头确认改动与失败原因。"] = "Every real run (dry runs included) leaves a record, so you can check later what changed and why it failed.",
+    ["条记录"] = "records",
+    ["条成功"] = "succeeded",
+    ["条失败"] = "failed",
+    ["最多保留 {0} 条。"] = "Keeps at most {0} records.",
+    ["清空历史"] = "Clear history",
+    ["还没有执行记录"] = "No runs yet",
+    ["去功能中心挑一个能力执行一次，这里就会出现记录。"] = "Run any capability from the feature center and it will show up here.",
+    ["提示：记录只写在本机的配置文件里，清空后无法恢复。"] = "Note: records are stored in the local config file; clearing cannot be undone.",
+    ["清空执行历史"] = "Clear run history",
+    ["清空后这次记录无法恢复，确定继续？"] = "This cannot be undone. Continue?",
+    ["已清空执行历史"] = "Run history cleared.",
+    ["最近执行过的能力记录：结果、返回码、耗时与失败原因。"] = "Recently run capabilities with result, code, duration and failure reason.",
     };
 }

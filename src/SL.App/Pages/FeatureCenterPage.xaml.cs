@@ -256,6 +256,8 @@ public sealed partial class FeatureCenterPage : Page
 
     private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
 
+    private void OnOpenHistory(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.history");
+
     private async void OnUndo(object sender, RoutedEventArgs e)
     {
         UndoButton.IsEnabled = false;

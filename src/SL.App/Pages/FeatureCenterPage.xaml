@@ -122,6 +122,7 @@
                             VerticalAlignment="Top">
                     <Button x:Name="RefreshButton" Content="刷新" Click="OnRefresh" />
                     <Button x:Name="UndoButton" Content="撤销上一步" Click="OnUndo" />
+                    <Button x:Name="HistoryButton" Content="执行历史" Style="{StaticResource Style.Ghost}" Click="OnOpenHistory" />
                 </StackPanel>
             </Grid>
 

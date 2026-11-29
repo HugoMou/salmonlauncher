@@ -96,7 +96,12 @@ public static class CapabilityBridge
                 return CapabilityResult.Fail("USER_CANCELLED", Loc.T("已取消"));
         }
 
+        var startedAt = DateTimeOffset.Now;
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         var result = await Pipeline.InvokeAsync(descriptor.Id, args, dryRun).ConfigureAwait(true);
+        stopwatch.Stop();
+
+        RecordHistory(descriptor, result, dryRun, startedAt, (int)stopwatch.ElapsedMilliseconds);
 
         if (result.Ok && !dryRun)
             RememberRecent(descriptor.Id);
@@ -133,6 +138,35 @@ public static class CapabilityBridge
         catch (Exception ex)
         {
             AppLog.Warn("CapabilityBridge", "记录最近执行失败:" + ex.Message);
+        }
+    }
+
+    /// <summary>把这次执行写进「执行历史」，失败也不影响能力本身的结果。</summary>
+    private static void RecordHistory(
+        CapabilityDescriptor descriptor,
+        CapabilityResult result,
+        bool dryRun,
+        DateTimeOffset at,
+        int durationMs)
+    {
+        try
+        {
+            CapabilityHistory.Append(new CapabilityRunRecord
+            {
+                AbilityId = descriptor.Id,
+                Name = descriptor.Name,
+                Group = descriptor.Group,
+                Ok = result.Ok,
+                DryRun = dryRun,
+                Code = result.Code ?? "",
+                Message = result.Message ?? "",
+                At = at,
+                DurationMs = Math.Max(0, durationMs),
+            });
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("CapabilityBridge", "记录执行历史失败:" + ex.Message);
         }
     }
 
