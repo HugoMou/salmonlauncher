@@ -1206,5 +1206,9 @@ public static partial class Loc
     ["1 条失败"] = "1 failure",
     ["1 个收藏"] = "1 favorite",
     ["1 个分组"] = "1 group",
+
+    // —— 能力详情最近执行 ——
+    ["最近一次执行"] = "Last run",
+    ["实际执行"] = "Real run",
     };
 }

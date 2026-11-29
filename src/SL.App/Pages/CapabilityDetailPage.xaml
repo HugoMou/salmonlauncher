@@ -148,6 +148,36 @@
                 </StackPanel>
             </Border>
 
+            <!-- 最近一次执行 -->
+            <Border x:Name="LastRunCard"
+                    Style="{StaticResource Style.SubCard}"
+                    Padding="18,12"
+                    Visibility="Collapsed">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="最近一次执行"
+                                   FontSize="11.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <TextBlock x:Name="LastRunText"
+                                   FontSize="10.5"
+                                   TextWrapping="Wrap"
+                                   Foreground="{ThemeResource Brush.FgFaint}" />
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="执行历史"
+                            Style="{StaticResource Style.Ghost}"
+                            VerticalAlignment="Center"
+                            Click="OnOpenHistory" />
+                </Grid>
+            </Border>
+
             <!-- 操作区 -->
             <Border x:Name="ActionCard" Style="{StaticResource Style.Card}" Padding="18,14">
                 <StackPanel Spacing="10">

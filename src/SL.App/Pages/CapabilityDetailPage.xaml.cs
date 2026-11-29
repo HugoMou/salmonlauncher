@@ -141,6 +141,7 @@ public sealed partial class CapabilityDetailPage : Page
         BackButton.Content = "← " + CapabilityGroups.NameOf(descriptor.Group);
         UpdateFavoriteButton();
         RefreshPresets();
+        RefreshLastRun(descriptor.Id);
 
         ParamHintText.Text = descriptor.Params.Count == 0
             ? Loc.T("该能力没有参数，直接执行即可。")
@@ -169,6 +170,7 @@ public sealed partial class CapabilityDetailPage : Page
         RiskDangerBadge.Visibility = Visibility.Collapsed;
         HintText.Text = string.Empty;
         BackButton.Content = "← 功能中心";
+        LastRunCard.Visibility = Visibility.Collapsed;
 
         MissingTitle.Text = title;
         MissingDescription.Text = description;
@@ -425,6 +427,45 @@ public sealed partial class CapabilityDetailPage : Page
         UndoButton.IsEnabled = !busy;
     }
 
+    /// <summary>「最近一次执行」只在有历史记录时出现，给这个能力的上一次结果一个锚点。</summary>
+    private void RefreshLastRun(string abilityId)
+    {
+        LastRunCard.Visibility = Visibility.Collapsed;
+        LastRunText.Text = string.Empty;
+
+        try
+        {
+            var record = CapabilityHistory.Load()
+                .FirstOrDefault(item => string.Equals(item.AbilityId, abilityId, StringComparison.OrdinalIgnoreCase));
+
+            if (record is null)
+                return;
+
+            var parts = new List<string>
+            {
+                record.Ok ? Loc.T("成功") : Loc.T("失败"),
+                record.DryRun ? Loc.T("试运行") : Loc.T("实际执行"),
+                record.DurationMs + " ms",
+                record.At.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
+            };
+
+            if (!string.IsNullOrWhiteSpace(record.Code))
+                parts.Add(record.Code);
+
+            if (!string.IsNullOrWhiteSpace(record.Message))
+                parts.Add(record.Message);
+
+            LastRunText.Text = string.Join(" · ", parts);
+            LastRunCard.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            Core.Logging.AppLog.Warn("CapabilityDetail", "读取最近执行失败:" + ex.Message);
+        }
+    }
+
+    private void OnOpenHistory(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.history");
+
     private async Task ExecuteAsync(bool dryRun)
     {
         if (_descriptor is null || _busy)
@@ -441,6 +482,7 @@ public sealed partial class CapabilityDetailPage : Page
             var result = await CapabilityBridge.RunAsync(descriptor, CollectArgs(), dryRun)
                 .ConfigureAwait(true);
             ShowResult(result, dryRun);
+            RefreshLastRun(descriptor.Id);
         }
         catch (Exception ex)
         {
