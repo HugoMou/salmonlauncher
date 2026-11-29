@@ -82,6 +82,7 @@ public static class PageCatalog
             ["tools.history"] = new("tools.history", "执行历史", "最近执行过的能力记录：结果、返回码、耗时与失败原因。", typeof(CapabilityHistoryPage)),
             ["tools.favorites"] = new("tools.favorites", "收藏", "收藏过的能力常驻入口：可搜索、打开与取消收藏。", typeof(FavoritesPage)),
             ["tools.recent"] = new("tools.recent", "最近执行", "最近用过的能力入口：复用参数、再执行一次或收藏成常用入口。", typeof(RecentPage)),
+        ["tools.batch"] = new("tools.batch", "批量执行", "把收藏或最近用过的能力按顺序逐个执行：默认参数、可先试运行、失败可停下。", typeof(CapabilityBatchPage)),
 
             // —— 实例 ——
             ["inst.shots"] = new("inst.shots", "截图", "浏览实例下的游戏截图,缩略图预览、打开原图与清理。", typeof(ScreenshotsPage)),
@@ -190,6 +191,7 @@ public static class NavGroups
             new("tools.history", "执行历史", "\uE81C"),
             new("tools.favorites", "收藏", "\uE734"),
             new("tools.recent", "最近执行", "\uE81C"),
+            new("tools.batch", "批量执行", "\uE895"),
             new("tools.keys", "快捷键", "\uE765"),
             new("tools.rules", "崩溃规则库", "\uE9D5"),
             new("tools.backups", "备份中心", "\uE7B8"),

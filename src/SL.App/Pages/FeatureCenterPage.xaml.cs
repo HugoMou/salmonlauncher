@@ -190,6 +190,8 @@ public sealed partial class FeatureCenterPage : Page
 
     private void OnOpenRecent(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.recent");
 
+    private void OnOpenBatch(object sender, RoutedEventArgs e) => AppServices.Nav.Navigate("tools.batch");
+
     private void OnClearRecent(object sender, RoutedEventArgs e)
     {
         CapabilityBridge.ClearRecent();

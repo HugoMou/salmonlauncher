@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Page
+    x:Class="SL.App.Pages.CapabilityBatchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SL.App.Controls"
+    Background="{ThemeResource Brush.PageBg}">
+
+    <ScrollViewer Padding="30,20,30,28"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="1120"
+                    HorizontalAlignment="Left"
+                    Spacing="16"
+                    controls:Motion.Enter="True">
+
+            <Button Content="← 功能中心"
+                    Style="{StaticResource Style.Ghost}"
+                    HorizontalAlignment="Left"
+                    Click="OnBack" />
+
+            <!-- 标题区 -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="批量执行"
+                           Style="{StaticResource Style.PageTitle}" />
+                <TextBlock Style="{StaticResource Style.PageSubtitle}"
+                           Text="把收藏或最近用过的能力按顺序逐个跑一遍：只用默认参数，可先全程试运行。" />
+            </StackPanel>
+
+            <!-- 执行设置 -->
+            <Border Style="{StaticResource Style.Card}" Padding="18,15">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="执行设置"
+                               Style="{StaticResource Style.SectionTitle}" />
+
+                    <Grid ColumnSpacing="14" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="来源"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                            <ComboBox x:Name="SourceBox"
+                                      MinWidth="220"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnSourceChanged">
+                                <ComboBoxItem Content="收藏的能力" />
+                                <ComboBoxItem Content="最近执行过的能力" />
+                            </ComboBox>
+                            <TextBlock x:Name="SourceStatusText"
+                                       VerticalAlignment="Center"
+                                       FontSize="11.5"
+                                       Foreground="{ThemeResource Brush.FgFaint}" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                   Text="选项"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
+
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="18">
+                            <ToggleSwitch x:Name="DryRunSwitch"
+                                          OnContent="仅试运行"
+                                          OffContent="仅试运行"
+                                          IsOn="True" />
+                            <ToggleSwitch x:Name="ContinueSwitch"
+                                          OnContent="失败后继续"
+                                          OffContent="失败后继续"
+                                          IsOn="False" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0"
+                                   Text="操作"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="{ThemeResource Brush.FgDim}" />
+
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button Content="全选" Click="OnSelectAll" Padding="14,6" />
+                            <Button Content="全不选" Click="OnSelectNone" Padding="14,6" />
+                            <Button Content="刷新列表" Click="OnReload" Padding="14,6" />
+                            <Button Content="开始执行"
+                                    Click="OnStart"
+                                    Padding="18,6"
+                                    Style="{StaticResource AccentButtonStyle}" />
+                            <Button x:Name="StopButton"
+                                    Content="停止"
+                                    Click="OnStop"
+                                    IsEnabled="False"
+                                    Padding="14,6" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" />
+                        <TextBlock x:Name="StatusText"
+                                   VerticalAlignment="Center"
+                                   FontSize="11.5"
+                                   Foreground="{ThemeResource Brush.FgFaint}"
+                                   Text="还没有开始执行。" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 汇总 -->
+            <Border x:Name="SummaryCard"
+                    Style="{StaticResource Style.SubCard}"
+                    Padding="18,14"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="本次结果"
+                               Style="{StaticResource Style.SectionTitle}" />
+                    <TextBlock x:Name="SummaryText"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource Brush.Fg}" />
+                    <TextBlock x:Name="SummaryDetailText"
+                               FontSize="11.5"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                </StackPanel>
+            </Border>
+
+            <!-- 待执行列表 -->
+            <ItemsControl x:Name="BatchList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Style.SubCard}"
+                                Padding="16,12"
+                                Margin="0,0,0,8">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                          VerticalAlignment="Center"
+                                          MinWidth="0" />
+
+                                <Border Grid.Column="1" Width="34" Height="34" CornerRadius="9"
+                                        Background="{ThemeResource Brush.AccentSoft}"
+                                        VerticalAlignment="Center">
+                                    <FontIcon Glyph="{Binding Glyph}" FontSize="14"
+                                              Foreground="{ThemeResource Brush.Accent}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                    <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource Brush.Fg}" />
+                                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource Brush.FgFaint}" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="3"
+                                           Text="{Binding PresetText}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,10,0"
+                                           FontSize="11"
+                                           Foreground="{ThemeResource Brush.FgFaint}" />
+
+                                <Border Grid.Column="4"
+                                        Style="{StaticResource Style.Badge}"
+                                        Background="{ThemeResource Brush.PanelGlass}">
+                                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                                               Foreground="{ThemeResource Brush.FgDim}" />
+                                </Border>
+
+                                <TextBlock Grid.Column="5"
+                                           Text="{Binding StatusText}"
+                                           MinWidth="64"
+                                           TextAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           FontSize="11.5"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- 空态 -->
+            <Border x:Name="EmptyState"
+                    Style="{StaticResource Style.Card}"
+                    Padding="34,30"
+                    Visibility="Collapsed">
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <FontIcon Glyph="&#xE81C;" FontSize="26"
+                              HorizontalAlignment="Center"
+                              Foreground="{ThemeResource Brush.FgFaint}" />
+                    <TextBlock x:Name="EmptyTitle"
+                               Text="没有可批量执行的能力"
+                               FontSize="13.5" FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{ThemeResource Brush.Fg}" />
+                    <TextBlock x:Name="EmptyDescription"
+                               Text="先去功能中心收藏几个能力，或正常用过几个能力后再回来。"
+                               FontSize="11.5"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock FontSize="11.5"
+                       TextWrapping="Wrap"
+                       Foreground="{ThemeResource Brush.FgFaint}"
+                       Text="提示：保存过参数预设的能力会用最新一份预设执行；需要必填参数又没有预设的能力会被跳过。批量执行按列表顺序逐个调用，最多 50 项；试运行只计算不写数据。" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
