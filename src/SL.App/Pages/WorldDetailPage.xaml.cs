@@ -27,6 +27,7 @@ using Microsoft.UI.Xaml.Navigation;
 using SL.App.Dialogs;
 using SL.App.Capabilities;
 using SL.App.Infrastructure;
+using SL.App.Localization;
 using SL.App.Instances;
 using SL.App.Notify;
 using SL.Core.Capabilities;
@@ -94,7 +95,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         catch (Exception ex)
         {
             AppLog.Error("WorldDetail", ex);
-            await AppServices.Dialogs.AlertAsync("打开世界详情失败", ex.Message, MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("打开世界详情失败"), ex.Message, MsgMark.Warning);
         }
     }
 
@@ -125,7 +126,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         catch (Exception ex)
         {
             AppLog.Error("WorldDetail", ex);
-            PickerHint.Text = "读取存档列表失败：" + ex.Message;
+            PickerHint.Text = string.Format(Loc.T("读取存档列表失败：{0}"), ex.Message);
             PickerEmpty.Visibility = Visibility.Visible;
             WorldListCard.Visibility = Visibility.Collapsed;
             return;
@@ -139,10 +140,10 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
                 Name = entry.Name,
                 Title = entry.LevelName.Length > 0 ? entry.LevelName : entry.Name,
                 Detail = string.Format(
-                    "目录名 {0} · {1}{2} · 最近写入 {3:yyyy-MM-dd HH:mm}",
+                    Loc.T("目录名 {0} · {1}{2} · 最近写入 {3}"),
                     entry.Name,
                     WorldFiles.Human(entry.SizeBytes),
-                    entry.LevelDatOk ? "" : " · level.dat 异常",
+                    entry.LevelDatOk ? "" : Loc.T(" · level.dat 异常"),
                     entry.LastPlayed),
                 Icon = icon,
                 IconVisibility = icon is null ? Visibility.Collapsed : Visibility.Visible,
@@ -151,7 +152,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         }
 
         PickerHint.Text = string.Format(
-            "请从存档页选一个世界，或直接点下面列表里的一项 · 实例 {0} · 共 {1} 个存档",
+            Loc.T("请从存档页选一个世界，或直接点下面列表里的一项 · 实例 {0} · 共 {1} 个存档"),
             instanceId,
             _worlds.Count);
         PickerEmpty.Visibility = _worlds.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -183,7 +184,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         if (result.Snapshot is null)
         {
             AppLog.Warn("WorldDetail", "读取世界失败：" + result.Error);
-            await AppServices.Dialogs.AlertAsync("无法打开这个存档", result.Error, MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("无法打开这个存档"), result.Error, MsgMark.Warning);
             return false;
         }
 
@@ -220,8 +221,8 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
                         {
                             Name = prefix + "/" + info.Name,
                             SizeText = WorldFiles.Human(info.SizeBytes),
-                            ChunksText = string.Format("{0} 个区块", info.Chunks),
-                            StatusText = info.Ok ? "正常" : info.Problem ?? "异常",
+                            ChunksText = string.Format(Loc.T("{0} 个区块"), info.Chunks),
+                            StatusText = info.Ok ? Loc.T("正常") : info.Problem ?? Loc.T("异常"),
                         });
                     }
                 }
@@ -317,12 +318,12 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         var meta = snapshot.Meta;
 
         NameText.Text = level.Ok && level.LevelName.Length > 0 ? level.LevelName : snapshot.WorldName;
-        SubText.Text = string.Format("实例 {0} · 目录名 {1} · {2}", snapshot.InstanceId, snapshot.WorldName, snapshot.Dir);
+        SubText.Text = string.Format(Loc.T("实例 {0} · 目录名 {1} · {2}"), snapshot.InstanceId, snapshot.WorldName, snapshot.Dir);
 
         LockBadge.Visibility = meta.Locked ? Visibility.Visible : Visibility.Collapsed;
 
-        var tagText = meta.Tags.Count > 0 ? "标签 " + string.Join(" · ", meta.Tags) : "";
-        var noteText = string.IsNullOrWhiteSpace(meta.Note) ? "" : "备注 " + meta.Note;
+        var tagText = meta.Tags.Count > 0 ? string.Format(Loc.T("标签：{0}"), string.Join(" · ", meta.Tags)) : "";
+        var noteText = string.IsNullOrWhiteSpace(meta.Note) ? "" : string.Format(Loc.T("备注：{0}"), meta.Note);
         TagsText.Text = string.Join("    ", new[] { tagText, noteText }.Where(s => s.Length > 0));
         TagsText.Visibility = TagsText.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -337,28 +338,28 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
 
         // 基本信息
         _info.Clear();
-        _info.Add(new DetailRow("目录路径", snapshot.Dir));
-        _info.Add(new DetailRow("level.dat",
+        _info.Add(new DetailRow(Loc.T("目录路径"), snapshot.Dir));
+        _info.Add(new DetailRow(Loc.T("level.dat"),
             level.Ok
-                ? (level.Compressed ? "已压缩（gzip）" : "未压缩") + " · NBT 载荷 " + WorldFiles.Human(level.PayloadBytes)
-                : "读取失败：" + (level.Error ?? "未知原因")));
-        _info.Add(new DetailRow("游戏版本",
+                ? (level.Compressed ? Loc.T("已压缩（gzip）") : Loc.T("未压缩")) + string.Format(Loc.T(" · NBT 载荷 {0}"), WorldFiles.Human(level.PayloadBytes))
+                : string.Format(Loc.T("读取失败：{0}"), level.Error ?? Loc.T("未知原因"))));
+        _info.Add(new DetailRow(Loc.T("游戏版本"),
             level.Ok && level.VersionName.Length > 0
                 ? level.VersionName + " · DataVersion " + level.DataVersion
-                : "未知（level.dat 不可用）"));
-        _info.Add(new DetailRow("最后写入", DateText.Short(snapshot.LastWrite)));
-        _info.Add(new DetailRow("体积", WorldFiles.Human(snapshot.SizeBytes) + " · " + snapshot.FileCount + " 个文件"));
-        _info.Add(new DetailRow("区域文件",
-            string.Format("{0} 个 · 共 {1}", snapshot.Regions.Count, WorldFiles.Human(snapshot.RegionBytes))));
-        _info.Add(new DetailRow("玩家数据", snapshot.Players.Count + " 个 playerdata 文件"));
-        _info.Add(new DetailRow("会话锁",
+                : Loc.T("未知（level.dat 不可用）")));
+        _info.Add(new DetailRow(Loc.T("最后写入"), DateText.Short(snapshot.LastWrite)));
+        _info.Add(new DetailRow(Loc.T("体积"), WorldFiles.Human(snapshot.SizeBytes) + " · " + snapshot.FileCount + " " + Loc.T("个文件")));
+        _info.Add(new DetailRow(Loc.T("区域文件"),
+            string.Format(Loc.T("{0} 个 · 共 {1}"), snapshot.Regions.Count, WorldFiles.Human(snapshot.RegionBytes))));
+        _info.Add(new DetailRow(Loc.T("玩家数据"), string.Format(Loc.T("{0} 个 playerdata 文件"), snapshot.Players.Count)));
+        _info.Add(new DetailRow(Loc.T("会话锁"),
             snapshot.SessionLock is { } lockAt
-                ? DateText.Short(lockAt) + " 写入 session.lock"
-                : "没有 session.lock"));
-        _info.Add(new DetailRow("启动器锁定", meta.Locked ? "已锁定" : "未锁定"));
-        _info.Add(new DetailRow("标签", meta.Tags.Count > 0 ? string.Join(" · ", meta.Tags) : "无"));
-        _info.Add(new DetailRow("备注", string.IsNullOrWhiteSpace(meta.Note) ? "无" : meta.Note));
-        _info.Add(new DetailRow("元数据更新时间", meta.UpdatedAt == default
+                ? DateText.Short(lockAt) + " " + Loc.T("写入 session.lock")
+                : Loc.T("没有 session.lock")));
+        _info.Add(new DetailRow(Loc.T("启动器锁定"), meta.Locked ? Loc.T("已锁定") : Loc.T("未锁定")));
+        _info.Add(new DetailRow(Loc.T("标签"), meta.Tags.Count > 0 ? string.Join(" · ", meta.Tags) : Loc.T("无")));
+        _info.Add(new DetailRow(Loc.T("备注"), string.IsNullOrWhiteSpace(meta.Note) ? Loc.T("无") : meta.Note));
+        _info.Add(new DetailRow(Loc.T("元数据更新时间"), meta.UpdatedAt == default
             ? "无"
             : DateText.Short(meta.UpdatedAt)));
 
@@ -366,7 +367,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         _regions.Clear();
         foreach (var row in snapshot.Regions)
             _regions.Add(row);
-        RegionSummary.Text = string.Format("{0} 个 · 共 {1}", snapshot.Regions.Count, WorldFiles.Human(snapshot.RegionBytes));
+        RegionSummary.Text = string.Format(Loc.T("{0} 个 · 共 {1}"), snapshot.Regions.Count, WorldFiles.Human(snapshot.RegionBytes));
         RegionEmpty.Visibility = snapshot.Regions.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         // 玩家数据
@@ -374,10 +375,10 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         foreach (var row in snapshot.Players)
             _players.Add(row);
         PlayerSummary.Text = snapshot.Players.Count == 0
-            ? "还没有 playerdata · 进入世界并被保存一次后才会生成"
-            : string.Format("共 {0} 个玩家数据文件（最多显示 200 个）", snapshot.Players.Count);
+            ? Loc.T("还没有 playerdata · 进入世界并被保存一次后才会生成")
+            : string.Format(Loc.T("共 {0} 个玩家数据文件（最多显示 200 个）"), snapshot.Players.Count);
 
-        StatusText.Text = "数据读自本地文件 · 刷新可重新读取（改动会实时反映）";
+        StatusText.Text = Loc.T("数据读自本地文件 · 刷新可重新读取（改动会实时反映）");
 
         PickerPane.Visibility = Visibility.Collapsed;
         DetailPane.Visibility = Visibility.Visible;

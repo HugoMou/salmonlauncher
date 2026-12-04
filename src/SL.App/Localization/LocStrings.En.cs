@@ -1833,5 +1833,75 @@ public static partial class Loc
     ["删除失败"] = "Failed to delete",
     // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
     ["指定失败"] = "Failed to apply",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["打开世界详情失败"] = "Failed to open world details",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["读取存档列表失败：{0}"] = "Failed to read save list: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["目录名 {0} · {1}{2} · 最近写入 {3}"] = "Directory {0} · {1}{2} · last written {3}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    [" · level.dat 异常"] = " · level.dat issue",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["请从存档页选一个世界，或直接点下面列表里的一项 · 实例 {0} · 共 {1} 个存档"] = "Pick a world from the saves page, or tap an item below · instance {0} · {1} saves",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["无法打开这个存档"] = "Failed to open this save",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["{0} 个区块"] = "{0} chunks",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["正常"] = "Normal",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["异常"] = "Issue",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["实例 {0} · 目录名 {1} · {2}"] = "Instance {0} · directory {1} · {2}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["标签：{0}"] = "Tags: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["备注：{0}"] = "Note: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["目录路径"] = "Directory path",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["最后写入"] = "Last written",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["体积"] = "Size",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["会话锁"] = "Session lock",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["启动器锁定"] = "Launcher lock",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["标签"] = "Tags",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["备注"] = "Note",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["元数据更新时间"] = "Metadata updated",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已压缩（gzip）"] = "Compressed (gzip)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["未压缩"] = "Uncompressed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    [" · NBT 载荷 {0}"] = " · NBT payload {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["读取失败：{0}"] = "Read failed: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["未知（level.dat 不可用）"] = "Unknown (level.dat unavailable)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["{0} 个 · 共 {1}"] = "{0} · {1} total",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["{0} 个 playerdata 文件"] = "{0} playerdata files",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["写入 session.lock"] = "wrote session.lock",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["没有 session.lock"] = "no session.lock",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["未锁定"] = "Unlocked",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["无"] = "None",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["还没有 playerdata · 进入世界并被保存一次后才会生成"] = "No playerdata yet · it appears after you enter the world and it saves once",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["共 {0} 个玩家数据文件（最多显示 200 个）"] = "{0} player data files (up to 200 shown)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["数据读自本地文件 · 刷新可重新读取（改动会实时反映）"] = "Data read from local files · refresh to re-read (changes show immediately)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["个文件"] = "files",
     };
 }
