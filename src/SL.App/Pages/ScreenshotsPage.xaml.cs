@@ -44,7 +44,7 @@ public sealed partial class ScreenshotsPage : Page
 
         if (instances.Count == 0)
         {
-            CountText.Text = "还没有安装任何实例";
+            CountText.Text = Loc.T("还没有安装任何实例");
             EmptyState.Visibility = Visibility.Visible;
             _rows.Clear();
             InstanceBox.SelectionChanged += OnInstanceChanged;
@@ -78,14 +78,14 @@ public sealed partial class ScreenshotsPage : Page
         var dir = ShotsDir();
         if (dir.Length == 0)
         {
-            CountText.Text = "还没有安装任何实例";
+            CountText.Text = Loc.T("还没有安装任何实例");
             EmptyState.Visibility = Visibility.Visible;
             return;
         }
 
         if (!Directory.Exists(dir))
         {
-            CountText.Text = "这个实例还没有截图";
+            CountText.Text = Loc.T("这个实例还没有截图");
             EmptyState.Visibility = Visibility.Visible;
             return;
         }
@@ -102,7 +102,7 @@ public sealed partial class ScreenshotsPage : Page
         catch (Exception ex)
         {
             AppLog.Warn("Shots", "枚举截图失败:" + ex.Message);
-            CountText.Text = "读取截图目录失败";
+            CountText.Text = Loc.T("读取截图目录失败");
             EmptyState.Visibility = Visibility.Visible;
             return;
         }
@@ -112,7 +112,7 @@ public sealed partial class ScreenshotsPage : Page
 
         EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         CountText.Text = _rows.Count == 0
-            ? "这个实例还没有截图"
+            ? Loc.T("这个实例还没有截图")
             : string.Format(Loc.T("共 {0} 张截图 · 合计 {1}"), _rows.Count, Human(_rows.Sum(r => r.SizeBytes)));
     }
 
@@ -131,7 +131,7 @@ public sealed partial class ScreenshotsPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Shots", ex);
-            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, "打开截图目录失败:" + ex.Message);
+            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, string.Format(Loc.T("打开截图目录失败：{0}"), ex.Message));
         }
     }
 
@@ -146,7 +146,7 @@ public sealed partial class ScreenshotsPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Shots", ex);
-            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, "打开截图失败:" + ex.Message);
+            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, string.Format(Loc.T("打开截图失败：{0}"), ex.Message));
         }
     }
 
@@ -160,13 +160,13 @@ public sealed partial class ScreenshotsPage : Page
             _rows.Remove(row);
             EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             CountText.Text = _rows.Count == 0
-                ? "这个实例还没有截图"
+                ? Loc.T("这个实例还没有截图")
                 : string.Format(Loc.T("共 {0} 张截图 · 合计 {1}"), _rows.Count, Human(_rows.Sum(r => r.SizeBytes)));
         }
         catch (Exception ex)
         {
             AppLog.Error("Shots", ex);
-            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, "删除失败:" + ex.Message);
+            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Error, string.Format(Loc.T("删除失败：{0}"), ex.Message));
         }
     }
 
@@ -178,10 +178,10 @@ public sealed partial class ScreenshotsPage : Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "清空截图",
-            Content = "将删除实例「" + _instanceId + "」下的全部 " + _rows.Count + " 张截图，无法恢复。",
-            PrimaryButtonText = "全部删除",
-            CloseButtonText = "取消",
+            Title = Loc.T("清空截图"),
+            Content = string.Format(Loc.T("将删除实例「{0}」下的全部 {1} 张截图，无法恢复。"), _instanceId, _rows.Count),
+            PrimaryButtonText = Loc.T("全部删除"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
 
@@ -204,7 +204,7 @@ public sealed partial class ScreenshotsPage : Page
         Reload();
         AppServices.Notify.Publish(
             failed == 0 ? SL.App.Notify.NotifyKind.Success : SL.App.Notify.NotifyKind.Info,
-            failed == 0 ? "截图已清空" : "有 " + failed + " 张没能删除");
+            failed == 0 ? Loc.T("截图已清空") : string.Format(Loc.T("有 {0} 张没能删除"), failed));
     }
 
     private static string Human(long bytes)

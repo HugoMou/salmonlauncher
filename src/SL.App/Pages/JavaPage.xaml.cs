@@ -25,6 +25,7 @@ using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using SL.App.Infrastructure;
+using SL.App.Localization;
 using SL.App.Notify;
 using SL.Core.Java;
 using SL.Core.Launch;
@@ -92,7 +93,7 @@ public sealed partial class JavaPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Java", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "扫描 Java 失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("扫描 Java 失败：{0}"), ex.Message));
         }
         finally
         {
@@ -106,14 +107,14 @@ public sealed partial class JavaPage : Page
         var home = AppServices.Settings.Current.JavaHome;
         if (!string.IsNullOrWhiteSpace(home))
         {
-            PreferredText.Text = "手动指定：" + home;
+            PreferredText.Text = string.Format(Loc.T("手动指定：{0}"), home);
             return;
         }
 
         var best = _rows.FirstOrDefault();
         PreferredText.Text = best is null
-            ? "自动选择：当前没有可用 Java"
-            : "自动选择：Java " + best.MajorText + "（" + best.Path + "）";
+            ? Loc.T("自动选择：当前没有可用 Java")
+            : string.Format(Loc.T("自动选择：Java {0}（{1}）"), best.MajorText, best.Path);
     }
 
     // ------------------------------------------------------------ 选择 / 清理
@@ -130,7 +131,7 @@ public sealed partial class JavaPage : Page
             item.SetPreferred(string.Equals(item.Install.HomePath, row.Install.HomePath, StringComparison.OrdinalIgnoreCase));
 
         RefreshPreferredText();
-        AppServices.Notify.Publish(NotifyKind.Success, "已把 Java " + row.Install.MajorVersion.ToString(CultureInfo.InvariantCulture) + " 设为默认");
+        AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已把 Java {0} 设为默认"), row.Install.MajorVersion.ToString(CultureInfo.InvariantCulture)));
     }
 
     private void OnClearPreferred(object sender, RoutedEventArgs e)
@@ -142,7 +143,7 @@ public sealed partial class JavaPage : Page
             item.SetPreferred(false);
 
         RefreshPreferredText();
-        AppServices.Notify.Publish(NotifyKind.Info, "已恢复自动选择 Java");
+        AppServices.Notify.Publish(NotifyKind.Info, Loc.T("已恢复自动选择 Java"));
     }
 
     private void OnReveal(object sender, RoutedEventArgs e)
@@ -183,7 +184,7 @@ public sealed partial class JavaPage : Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "手动指定 JAVA_HOME",
+            Title = Loc.T("手动指定 JAVA_HOME"),
             Content = new StackPanel
             {
                 Spacing = 8,
@@ -192,15 +193,15 @@ public sealed partial class JavaPage : Page
                 {
                     new TextBlock
                     {
-                        Text = "填 java.exe 所在目录的上一层（该目录下应有 bin\\java.exe）。留空表示恢复自动扫描。",
+                        Text = Loc.T("填 java.exe 所在目录的上一层（该目录下应有 bin\\java.exe）。留空表示恢复自动扫描"),
                         FontSize = 12,
                         TextWrapping = TextWrapping.Wrap,
                     },
                     box,
                 },
             },
-            PrimaryButtonText = "保存",
-            CloseButtonText = "取消",
+            PrimaryButtonText = Loc.T("保存"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 
@@ -216,14 +217,14 @@ public sealed partial class JavaPage : Page
 
         if (!File.Exists(System.IO.Path.Combine(home, "bin", "java.exe")))
         {
-            AppServices.Notify.Publish(NotifyKind.Error, "这个目录下没有 bin\\java.exe，检查一下路径");
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("这个目录下没有 bin\\java.exe，检查一下路径"));
             return;
         }
 
         AppServices.Settings.Update(config => config.JavaHome = home);
         JavaRuntime.Invalidate();
         await ScanAsync();
-        AppServices.Notify.Publish(NotifyKind.Success, "已把 " + home + " 设为默认 Java");
+        AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已把 {0} 设为默认 Java"), home));
     }
 
     // ------------------------------------------------------------ 下载
@@ -238,7 +239,7 @@ public sealed partial class JavaPage : Page
 
         try
         {
-            AppServices.Notify.Publish(NotifyKind.Info, "开始下载 Java 21（Adoptium Temurin），首次可能要几分钟…");
+            AppServices.Notify.Publish(NotifyKind.Info, Loc.T("开始下载 Java 21（Adoptium Temurin），首次可能要几分钟…"));
             var path = await JavaRuntime.EnsureAsync(21, JavaRuntime.RuntimeRoot, CancellationToken.None);
             if (string.IsNullOrEmpty(path))
                 AppServices.Notify.Publish(NotifyKind.Error, "下载失败，检查网络后重试");

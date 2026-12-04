@@ -41,10 +41,10 @@ public sealed partial class BackupsPage : Page
 {
     private static readonly (string Id, string Name)[] Scopes =
     [
-        ("all", "整包（存档 + 模组 + 配置）"),
-        ("saves", "只备份存档"),
-        ("mods", "只备份模组"),
-        ("config", "只备份配置"),
+        ("all", Loc.T("整包（存档 + 模组 + 配置）")),
+        ("saves", Loc.T("只备份存档")),
+        ("mods", Loc.T("只备份模组")),
+        ("config", Loc.T("只备份配置")),
     ];
 
     private readonly ObservableCollection<BackupRow> _rows = [];
@@ -70,7 +70,7 @@ public sealed partial class BackupsPage : Page
         {
             AppLog.Error("Backups", ex);
             _all = [];
-            AppServices.Notify.Publish(NotifyKind.Error, "读取备份目录失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("读取备份目录失败：{0}"), ex.Message));
         }
 
         ApplyFilter();
@@ -117,7 +117,7 @@ public sealed partial class BackupsPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Backups", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "打不开备份目录：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("打不开备份目录：{0}"), ex.Message));
         }
     }
 
@@ -137,7 +137,7 @@ public sealed partial class BackupsPage : Page
         var instances = InstanceRegistry.List();
         if (instances.Count == 0)
         {
-            AppServices.Notify.Publish(NotifyKind.Error, "还没有实例，先去「资源 → 游戏版本」安装一个");
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("还没有实例，先去「资源 → 游戏版本」安装一个"));
             return;
         }
 
@@ -157,25 +157,25 @@ public sealed partial class BackupsPage : Page
 
         var labelBox = new TextBox
         {
-            PlaceholderText = "标签（可空），例如 before-shaders",
+            PlaceholderText = Loc.T("标签（可空），例如 before-shaders"),
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
         var panel = new StackPanel { Spacing = 10, Width = 360 };
-        panel.Children.Add(new TextBlock { Text = "实例", FontSize = 12 });
+        panel.Children.Add(new TextBlock { Text = Loc.T("实例"), FontSize = 12 });
         panel.Children.Add(instanceBox);
-        panel.Children.Add(new TextBlock { Text = "范围", FontSize = 12 });
+        panel.Children.Add(new TextBlock { Text = Loc.T("范围"), FontSize = 12 });
         panel.Children.Add(scopeBox);
-        panel.Children.Add(new TextBlock { Text = "标签", FontSize = 12 });
+        panel.Children.Add(new TextBlock { Text = Loc.T("标签"), FontSize = 12 });
         panel.Children.Add(labelBox);
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "新建备份",
+            Title = Loc.T("新建备份"),
             Content = panel,
-            PrimaryButtonText = "开始打包",
-            CloseButtonText = "取消",
+            PrimaryButtonText = Loc.T("开始打包"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 
@@ -257,7 +257,7 @@ public sealed partial class BackupsPage : Page
             Content = "将把 " + row.Entry.FileName + " 解压回实例「" + row.Entry.InstanceId
                 + "」，同名文件会被覆盖。还原前会自动给当前状态再存一份。",
             PrimaryButtonText = "还原",
-            CloseButtonText = "取消",
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
 
@@ -329,7 +329,7 @@ public sealed partial class BackupsPage : Page
             Title = "删除备份",
             Content = "确定删除 " + row.Entry.FileName + " 吗？此操作不可撤销。",
             PrimaryButtonText = "删除",
-            CloseButtonText = "取消",
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
 

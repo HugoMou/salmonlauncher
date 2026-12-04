@@ -1903,5 +1903,141 @@ public static partial class Loc
     ["数据读自本地文件 · 刷新可重新读取（改动会实时反映）"] = "Data read from local files · refresh to re-read (changes show immediately)",
     // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
     ["个文件"] = "files",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["整包（存档 + 模组 + 配置）"] = "Whole (saves + mods + config)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["只备份存档"] = "Saves only",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["只备份模组"] = "Mods only",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["只备份配置"] = "Config only",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["读取备份目录失败：{0}"] = "Failed to read backup directory: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["打不开备份目录：{0}"] = "Cannot open backup folder: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["还没有实例，先去「资源 → 游戏版本」安装一个"] = "No instances yet — install one under Resources → Game versions",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["标签（可空），例如 before-shaders"] = "Label (optional), e.g. before-shaders",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["范围"] = "Scope",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["开始打包"] = "Start archiving",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["确认删除"] = "Confirm deletion",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["扫描 Java 失败：{0}"] = "Java scan failed: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["手动指定：{0}"] = "Manual: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["自动选择：当前没有可用 Java"] = "Automatic: no usable Java",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["自动选择：Java {0}（{1}）"] = "Automatic: Java {0} ({1})",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已把 Java {0} 设为默认"] = "Set Java {0} as default",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已恢复自动选择 Java"] = "Restored automatic Java selection",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["手动指定 JAVA_HOME"] = "Set JAVA_HOME manually",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["填 java.exe 所在目录的上一层（该目录下应有 bin\\java.exe）。留空表示恢复自动扫描。"] = "Enter the folder above java.exe's directory (bin\\java.exe should sit inside it). Leave empty to restore auto-scan.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["保存"] = "Save",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["这个目录下没有 bin\\java.exe，检查一下路径"] = "No bin\\java.exe in that folder — check the path",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已把 {0} 设为默认 Java"] = "Set {0} as default Java",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["开始下载 Java 21（Adoptium Temurin），首次可能要几分钟…"] = "Downloading Java 21 (Adoptium Temurin); the first run may take a few minutes…",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["还没有安装任何实例"] = "No instances installed yet",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["这个实例还没有截图"] = "This instance has no screenshots yet",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["读取截图目录失败"] = "Failed to read screenshot folder",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["打开截图目录失败：{0}"] = "Failed to open screenshot folder: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["打开截图失败：{0}"] = "Failed to open screenshot: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["删除失败：{0}"] = "Delete failed: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["清空截图"] = "Clear screenshots",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["将删除实例「{0}」下的全部 {1} 张截图，无法恢复。"] = "Deletes all {1} screenshots under instance \"{0}\". This cannot be undone.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["全部删除"] = "Delete all",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["截图已清空"] = "Screenshots cleared",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["有 {0} 张没能删除"] = "{0} screenshots could not be deleted",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["健康"] = "Healthy",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["注意"] = "Attention",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["配置"] = "Config",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["{0} 错 / {1} 警"] = "{0} errors / {1} warnings",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已重新检测 Java"] = "Rescanned Java",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["正在准备 Java {0}…"] = "Preparing Java {0}…",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["Java 获取失败"] = "Java acquisition failed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["自动下载未成功，可手动安装 Java {0} 后重试。"] = "Auto download failed; install Java {0} manually and retry.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["Java {0} 已就绪"] = "Java {0} is ready",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["克隆失败"] = "Clone failed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["未能创建副本,请确认磁盘空间是否充足。"] = "Could not create the copy — check free disk space.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已创建副本:{0}"] = "Created copy: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["导出失败"] = "Export failed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["未能生成备份文件,请确认实例目录存在且可读。"] = "Could not create the backup file — check that the instance folder exists and is readable.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["备份已生成:{0}"] = "Backup created: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["全局规则"] = "Global rules",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["当前实例"] = "Current instance",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["要删除「{0}」吗？"] = "Delete \"{0}\"?",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["会把被停用的内置规则重新启用，自定义规则不动。"] = "Re-enables disabled built-in rules; custom rules stay untouched.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["检测失败"] = "Conflict check failed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["没有冲突"] = "No conflicts",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["每一条组合键在它所在的通道里都是唯一的。"] = "Every chord is unique within its channel.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["组合键重复"] = "Chord duplicated",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["恢复默认键位"] = "Restore default keys",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["会把当前绑定表换成启动器默认预设，自定义的绑定会丢失。"] = "Replaces the binding table with the launcher default; custom bindings are lost.",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["应用失败"] = "Apply failed",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["读取服务器清单失败：{0}"] = "Failed to read server list: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["显示名称（留空则用地址）"] = "Display name (leave empty to use the address)",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["地址不能为空"] = "Address is required",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["地址无效：{0}"] = "Invalid address: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已存在同名服务器：{0}"] = "A server with this name already exists: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["该地址已在清单里：{0}"] = "This address is already in the list: {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["已添加 {0}"] = "Added {0}",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["添加失败：{0}"] = "Add failed: {0}",
     };
 }

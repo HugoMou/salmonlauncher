@@ -50,8 +50,8 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
         InitializeComponent();
         RuleList.ItemsSource = _rows;
 
-        ScopeBox.Items.Add(new ComboBoxItem { Content = "全局规则", Tag = "global" });
-        ScopeBox.Items.Add(new ComboBoxItem { Content = "当前实例", Tag = "instance" });
+        ScopeBox.Items.Add(new ComboBoxItem { Content = Loc.T("全局规则"), Tag = "global" });
+        ScopeBox.Items.Add(new ComboBoxItem { Content = Loc.T("当前实例"), Tag = "instance" });
         ScopeBox.SelectedIndex = 0;
 
         Loaded += (_, _) => Reload();
@@ -136,7 +136,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
     private async Task OnCreateAsync()
     {
         var draft = new RuleEntry { Enabled = true, Severity = "warn", Category = "other" };
-        if (!await EditAsync("新建规则", draft, isNew: true))
+        if (!await EditAsync(Loc.T("新建规则"), draft, isNew: true))
             return;
 
         SaveStore(store =>
@@ -160,7 +160,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
 
         if (row.Builtin)
         {
-            await ShowAsync("内置规则不可编辑", "内置规则的正则由程序维护，只能在这里停用它。");
+            await ShowAsync(Loc.T("内置规则不可编辑"), Loc.T("内置规则的正则由程序维护，只能在这里停用它。"));
             return;
         }
 
@@ -180,7 +180,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
             CreatedAt = target.CreatedAt,
         };
 
-        if (!await EditAsync("编辑规则", draft, isNew: false))
+        if (!await EditAsync(Loc.T("编辑规则"), draft, isNew: false))
             return;
 
         SaveStore(store =>
@@ -210,17 +210,17 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
 
         if (row.Builtin)
         {
-            await ShowAsync("内置规则不可删除", "内置规则只能停用，这样升级后还能恢复。");
+            await ShowAsync(Loc.T("内置规则不可删除"), Loc.T("内置规则只能停用，这样升级后还能恢复。"));
             return;
         }
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "删除规则",
-            Content = "要删除「" + row.Title + "」吗？",
-            PrimaryButtonText = "删除",
-            CloseButtonText = "取消",
+            Title = Loc.T("删除规则"),
+            Content = string.Format(Loc.T("要删除「{0}」吗？"), row.Title),
+            PrimaryButtonText = Loc.T("删除"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
 
@@ -261,10 +261,10 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "重置内置规则",
-            Content = "会把被停用的内置规则重新启用，自定义规则不动。",
-            PrimaryButtonText = "重置",
-            CloseButtonText = "取消",
+            Title = Loc.T("重置内置规则"),
+            Content = Loc.T("会把被停用的内置规则重新启用，自定义规则不动。"),
+            PrimaryButtonText = Loc.T("重置"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 
@@ -445,7 +445,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
             Title = title,
             Content = panel,
             PrimaryButtonText = "保存",
-            CloseButtonText = "取消",
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 

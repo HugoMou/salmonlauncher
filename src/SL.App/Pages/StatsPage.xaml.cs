@@ -149,8 +149,8 @@ public sealed class StatRow
     public string SessionText => string.Format(Loc.T("{0} 次会话"), SessionCount);
 
     public string HealthText => HealthScore >= 85
-        ? "健康 " + HealthScore.ToString(CultureInfo.InvariantCulture)
-        : "注意 " + HealthScore.ToString(CultureInfo.InvariantCulture);
+        ? string.Format(Loc.T("健康 {0}"), HealthScore.ToString(CultureInfo.InvariantCulture))
+        : string.Format(Loc.T("注意 {0}"), HealthScore.ToString(CultureInfo.InvariantCulture));
 
     public string Breakdown
     {
@@ -158,17 +158,17 @@ public sealed class StatRow
         {
             var parts = new List<string>
             {
-                "模组 " + StatStore.SizeText(Sizes.Mods, true),
-                "存档 " + StatStore.SizeText(Sizes.Saves, true),
-                "配置 " + StatStore.SizeText(Sizes.Config, true),
-                "日志 " + StatStore.SizeText(Sizes.Logs, true),
-                "备份 " + StatStore.SizeText(Sizes.Backups, true),
+                string.Format(Loc.T("模组 {0}"), StatStore.SizeText(Sizes.Mods, true)),
+                string.Format(Loc.T("存档 {0}"), StatStore.SizeText(Sizes.Saves, true)),
+                string.Format(Loc.T("配置 {0}"), StatStore.SizeText(Sizes.Config, true)),
+                string.Format(Loc.T("日志 {0}"), StatStore.SizeText(Sizes.Logs, true)),
+                string.Format(Loc.T("备份 {0}"), StatStore.SizeText(Sizes.Backups, true)),
             };
 
             if (Errors > 0 || Warnings > 0)
             {
-                parts.Add("日志 " + Errors.ToString(CultureInfo.InvariantCulture) + " 错 / "
-                    + Warnings.ToString(CultureInfo.InvariantCulture) + " 警");
+                parts.Add(string.Format(Loc.T("{0} 错 / {1} 警"), Errors.ToString(CultureInfo.InvariantCulture),
+                    Warnings.ToString(CultureInfo.InvariantCulture)));
             }
 
             return string.Join(" · ", parts);

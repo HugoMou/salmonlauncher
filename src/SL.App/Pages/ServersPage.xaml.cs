@@ -78,7 +78,7 @@ public sealed partial class ServersPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Servers", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "读取服务器清单失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("读取服务器清单失败：{0}"), ex.Message));
         }
     }
 
@@ -112,7 +112,7 @@ public sealed partial class ServersPage : Page
     {
         try
         {
-            var name = new TextBox { PlaceholderText = "显示名称（留空则用地址）", CornerRadius = new CornerRadius(6) };
+            var name = new TextBox { PlaceholderText = Loc.T("显示名称（留空则用地址）"), CornerRadius = new CornerRadius(6) };
             var address = new TextBox { PlaceholderText = "play.example.com 或 play.example.com:25565", CornerRadius = new CornerRadius(6) };
             var hint = new TextBlock
             {
@@ -130,10 +130,10 @@ public sealed partial class ServersPage : Page
             var dialog = new ContentDialog
             {
                 XamlRoot = XamlRoot,
-                Title = "添加服务器",
+                Title = Loc.T("添加服务器"),
                 Content = body,
-                PrimaryButtonText = "保存",
-                CloseButtonText = "取消",
+                PrimaryButtonText = Loc.T("保存"),
+                CloseButtonText = Loc.T("取消"),
                 DefaultButton = ContentDialogButton.Primary,
             };
 
@@ -144,13 +144,13 @@ public sealed partial class ServersPage : Page
             var rawAddress = address.Text?.Trim() ?? "";
             if (rawAddress.Length == 0)
             {
-                AppServices.Notify.Publish(NotifyKind.Error, "地址不能为空");
+                AppServices.Notify.Publish(NotifyKind.Error, Loc.T("地址不能为空"));
                 return;
             }
 
             if (!ServerAddress.TryParse(rawAddress, out var endpoint, out var addressError))
             {
-                AppServices.Notify.Publish(NotifyKind.Error, "地址无效：" + addressError);
+                AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("地址无效：{0}"), addressError));
                 return;
             }
 
@@ -161,10 +161,10 @@ public sealed partial class ServersPage : Page
             var save = ServerStore.Update(servers =>
             {
                 if (ServerStore.Find(servers, display) is not null)
-                    return CapabilityResult.Fail("SRV_SAME_NAME", "已存在同名服务器：" + display);
+                    return CapabilityResult.Fail("SRV_SAME_NAME", string.Format(Loc.T("已存在同名服务器：{0}"), display));
 
                 if (ServerStore.FindByAddress(servers, endpoint.Text) is not null)
-                    return CapabilityResult.Fail("SRV_SAME_ADDRESS", "该地址已在清单里：" + endpoint.Text);
+                    return CapabilityResult.Fail("SRV_SAME_ADDRESS", string.Format(Loc.T("该地址已在清单里：{0}"), endpoint.Text));
 
                 servers.Add(new ServerEntry
                 {
@@ -173,7 +173,7 @@ public sealed partial class ServersPage : Page
                     AddedAt = DateTimeOffset.Now,
                 });
 
-                return CapabilityResult.Success("已添加 " + display);
+                return CapabilityResult.Success(string.Format(Loc.T("已添加 {0}"), display));
             });
 
             if (!save.Ok)
@@ -189,7 +189,7 @@ public sealed partial class ServersPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Servers", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "添加失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("添加失败：{0}"), ex.Message));
         }
     }
 
@@ -204,9 +204,9 @@ public sealed partial class ServersPage : Page
             var address = new TextBox { Text = row.Address, CornerRadius = new CornerRadius(6) };
 
             var body = new StackPanel { Spacing = 10 };
-            body.Children.Add(new TextBlock { Text = "名称", FontSize = 12 });
+            body.Children.Add(new TextBlock { Text = Loc.T("名称"), FontSize = 12 });
             body.Children.Add(name);
-            body.Children.Add(new TextBlock { Text = "地址", FontSize = 12 });
+            body.Children.Add(new TextBlock { Text = Loc.T("地址"), FontSize = 12 });
             body.Children.Add(address);
 
             var dialog = new ContentDialog
@@ -214,8 +214,8 @@ public sealed partial class ServersPage : Page
                 XamlRoot = XamlRoot,
                 Title = "编辑服务器",
                 Content = body,
-                PrimaryButtonText = "保存",
-                CloseButtonText = "取消",
+                PrimaryButtonText = Loc.T("保存"),
+                CloseButtonText = Loc.T("取消"),
                 DefaultButton = ContentDialogButton.Primary,
             };
 
@@ -232,7 +232,7 @@ public sealed partial class ServersPage : Page
 
             if (!ServerAddress.TryParse(rawAddress, out var endpoint, out var addressError))
             {
-                AppServices.Notify.Publish(NotifyKind.Error, "地址无效：" + addressError);
+                AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("地址无效：{0}"), addressError));
                 return;
             }
 
@@ -283,7 +283,7 @@ public sealed partial class ServersPage : Page
                 Title = "删除服务器",
                 Content = "确定要从清单里移除「" + row.Name + "」吗？",
                 PrimaryButtonText = "删除",
-                CloseButtonText = "取消",
+                CloseButtonText = Loc.T("取消"),
                 DefaultButton = ContentDialogButton.Close,
             };
 

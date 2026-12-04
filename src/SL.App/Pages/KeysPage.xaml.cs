@@ -80,8 +80,8 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
                 ActionName = NameOf(binding.Action),
                 Detail = binding.Action
                          + (string.IsNullOrWhiteSpace(binding.Source) ? "" : " · 来源 " + binding.Source)
-                         + (conflict ? " · 组合键重复" : ""),
-                ScopeText = binding.Scope == "global" ? "全局" : binding.Scope == "instance" ? "实例" : "页面",
+                         + (conflict ? string.Format(Loc.T(" · 组合键重复")) : ""),
+                ScopeText = binding.Scope == "global" ? Loc.T("全局") : binding.Scope == "instance" ? Loc.T("实例") : Loc.T("页面"),
                 Conflict = conflict,
             });
         }
@@ -136,21 +136,21 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
         catch (Exception ex)
         {
             AppLog.Error("Keys", ex);
-            await ShowAsync("检测失败", ex.Message);
+            await ShowAsync(Loc.T("检测失败"), ex.Message);
             return;
         }
 
         if (conflicts.Count == 0)
         {
-            await ShowAsync("没有冲突", "每一条组合键在它所在的通道里都是唯一的。");
+            await ShowAsync(Loc.T("没有冲突"), Loc.T("每一条组合键在它所在的通道里都是唯一的。"));
             return;
         }
 
         var lines = conflicts
             .Select(c => c.Chord + " → " + string.Join(" / ", c.Actions.Select(NameOf))
-                         + "（" + c.Channel + (c.Hard ? "，强制冲突" : "") + "）")
+                         + string.Format(Loc.T("（{0}{1}）"), c.Channel, c.Hard ? Loc.T("，强制冲突") : ""))
             .Take(20);
-        await ShowAsync("发现 " + conflicts.Count + " 处冲突", string.Join(Environment.NewLine, lines));
+        await ShowAsync(string.Format(Loc.T("发现 {0} 处冲突"), conflicts.Count), string.Join(Environment.NewLine, lines));
     }
 
     private async void OnPreset(object sender, RoutedEventArgs e)
@@ -163,10 +163,10 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "应用键位预设",
+            Title = Loc.T("应用键位预设"),
             Content = picker,
-            PrimaryButtonText = "应用",
-            CloseButtonText = "取消",
+            PrimaryButtonText = Loc.T("应用"),
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 
@@ -180,12 +180,12 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
             KeyBindingStore.ReplaceAll(KeyPresets.Build(preset, "global"));
             KeyBindingStore.TrySave(out var problem);
             if (problem is { Length: > 0 })
-                await ShowAsync("保存失败", problem);
+                await ShowAsync(Loc.T("保存失败"), problem);
         }
         catch (Exception ex)
         {
             AppLog.Error("Keys", ex);
-            await ShowAsync("应用失败", ex.Message);
+            await ShowAsync(Loc.T("应用失败"), ex.Message);
         }
 
         Reload();
@@ -196,10 +196,10 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "恢复默认键位",
-            Content = "会把当前绑定表换成启动器默认预设，自定义的绑定会丢失。",
+            Title = Loc.T("恢复默认键位"),
+            Content = Loc.T("会把当前绑定表换成启动器默认预设，自定义的绑定会丢失。"),
             PrimaryButtonText = "恢复",
-            CloseButtonText = "取消",
+            CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Primary,
         };
 

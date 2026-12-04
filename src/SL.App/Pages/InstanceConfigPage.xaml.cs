@@ -145,7 +145,7 @@ public sealed partial class InstanceConfigPage : Page
     private void OnRescanJava(object sender, RoutedEventArgs e)
     {
         RefreshJavaSummary();
-        AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Info, "已重新检测 Java");
+        AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Info, Loc.T("已重新检测 Java"));
     }
 
     private async void OnDownloadJava(object sender, RoutedEventArgs e)
@@ -156,7 +156,7 @@ public sealed partial class InstanceConfigPage : Page
         try
         {
             AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Info,
-                "正在准备 Java " + major + "…");
+                string.Format(Loc.T("正在准备 Java {0}…"), major));
 
             var exe = await SL.Core.Launch.JavaRuntime.EnsureAsync(major, null, default, text =>
             {
@@ -165,19 +165,19 @@ public sealed partial class InstanceConfigPage : Page
 
             if (exe is null)
             {
-                await AppServices.Dialogs.AlertAsync("Java 获取失败",
-                    "自动下载未成功，可手动安装 Java " + major + " 后重试。",
+                await AppServices.Dialogs.AlertAsync(Loc.T("Java 获取失败"),
+                    string.Format(Loc.T("自动下载未成功，可手动安装 Java {0} 后重试。"), major),
                     MsgMark.Warning).ConfigureAwait(true);
                 return;
             }
 
-            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Success, "Java " + major + " 已就绪");
+            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Success, string.Format(Loc.T("Java {0} 已就绪"), major));
             RefreshJavaSummary();
         }
         catch (Exception ex)
         {
             Core.Logging.AppLog.Error("InstanceCfg", ex);
-            await AppServices.Dialogs.AlertAsync("Java 获取失败", ex.Message, MsgMark.Error)
+            await AppServices.Dialogs.AlertAsync(Loc.T("Java 获取失败"), ex.Message, MsgMark.Error)
                 .ConfigureAwait(true);
         }
     }
@@ -204,18 +204,18 @@ public sealed partial class InstanceConfigPage : Page
 
             if (string.IsNullOrWhiteSpace(newId))
             {
-                await AppServices.Dialogs.AlertAsync("克隆失败",
-                    "未能创建副本,请确认磁盘空间是否充足。", MsgMark.Warning);
+                await AppServices.Dialogs.AlertAsync(Loc.T("克隆失败"),
+                    Loc.T("未能创建副本,请确认磁盘空间是否充足。"), MsgMark.Warning);
                 return;
             }
 
-            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Success, "已创建副本:" + newId);
+            AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Success, string.Format(Loc.T("已创建副本:{0}"), newId));
             SL.App.Instances.InstanceContext.Refresh();
         }
         catch (Exception ex)
         {
             Core.Logging.AppLog.Error("InstanceCfg", ex);
-            await AppServices.Dialogs.AlertAsync("克隆失败", ex.Message, MsgMark.Error);
+            await AppServices.Dialogs.AlertAsync(Loc.T("克隆失败"), ex.Message, MsgMark.Error);
         }
     }
 
@@ -236,13 +236,13 @@ public sealed partial class InstanceConfigPage : Page
 
             if (string.IsNullOrWhiteSpace(zip) || !File.Exists(zip))
             {
-                await AppServices.Dialogs.AlertAsync("导出失败",
-                    "未能生成备份文件,请确认实例目录存在且可读。", MsgMark.Warning);
+                await AppServices.Dialogs.AlertAsync(Loc.T("导出失败"),
+                    Loc.T("未能生成备份文件,请确认实例目录存在且可读。"), MsgMark.Warning);
                 return;
             }
 
             AppServices.Notify.Publish(SL.App.Notify.NotifyKind.Success,
-                "备份已生成:" + Path.GetFileName(zip));
+                string.Format(Loc.T("备份已生成:{0}"), Path.GetFileName(zip)));
 
             // 直接打开所在目录,便于用户取走文件
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
@@ -251,7 +251,7 @@ public sealed partial class InstanceConfigPage : Page
         catch (Exception ex)
         {
             Core.Logging.AppLog.Error("InstanceCfg", ex);
-            await AppServices.Dialogs.AlertAsync("导出失败", ex.Message, MsgMark.Error);
+            await AppServices.Dialogs.AlertAsync(Loc.T("导出失败"), ex.Message, MsgMark.Error);
         }
     }
 
