@@ -23,6 +23,7 @@ using SL.App.Infrastructure;
 using SL.App.Localization;
 using SL.App.Navigation;
 using SL.App.Notify;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -59,7 +60,7 @@ public sealed class HistoryRow
 
     public string Glyph => Record.DryRun ? "\uE9D9" : "\uE73E";
 
-    public string TimeText => Record.At.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+    public string TimeText => DateText.Long(Record.At);
 
     public string CostText => Record.DurationMs + " ms";
 
@@ -159,12 +160,7 @@ public sealed partial class CapabilityHistoryPage : Page
 
         LastTimeText.Text = _records.Count == 0
             ? "—"
-            : _records
-                .OrderByDescending(record => record.At)
-                .First()
-                .At
-                .ToLocalTime()
-                .ToString("MM-dd HH:mm");
+            : DateText.Short(_records.OrderByDescending(record => record.At).First().At);
 
         EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         EmptyTitle.Text = _records.Count == 0 ? Loc.T("还没有执行记录") : Loc.T("没有符合条件的记录");

@@ -24,6 +24,7 @@ using SL.App.Dialogs;
 using SL.App.Localization;
 using SL.App.Infrastructure;
 using SL.App.Notify;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -35,7 +36,7 @@ public sealed class InstanceRow : System.ComponentModel.INotifyPropertyChanged
     public InstanceRow(InstanceInfo info)
     {
         Id = info.InstanceId;
-        Detail = string.Format(Loc.T("安装于 {0} · {1} MB"), info.InstalledAt.ToString("yyyy-MM-dd HH:mm"), info.SizeMb);
+        Detail = string.Format(Loc.T("安装于 {0} · {1} MB"), DateText.Short(info.InstalledAt), info.SizeMb);
         Badge = BadgeOf(info.InstanceId);
     }
 

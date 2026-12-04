@@ -57,3 +57,5 @@ dist/
 .cap*/
 tools/_*.py
 tools/_*.ps1
+
+tools/_*

@@ -13,6 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.Encodings.Web;
@@ -337,7 +338,7 @@ public sealed class AccountCapabilities : IExecutor
             }
 
             AccountStore.UpsertMsa(fresh);
-            var expiry = fresh.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+            var expiry = fresh.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
             return CapabilityResult.Success("已刷新账户 " + fresh.Name + " 的令牌，有效期至 " + expiry,
                 new[] { AccountStore.RepositoryPath() });
         }
@@ -363,15 +364,15 @@ public sealed class AccountCapabilities : IExecutor
                 KindText(a.Kind),
                 a.Id == repo.ActiveId,
                 a.Session is not null,
-                a.Session is null ? "" : a.Session.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
-                a.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))).ToList();
+                a.Session is null ? "" : a.Session.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
+                a.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture))).ToList();
 
             if (context.DryRun)
                 return CapabilityResult.Planned($"将把 {rows.Count} 个账户脱敏导出为 {format}");
 
             var dir = Path.Combine(Boot.Runtime.Root, "accounts", "exports");
             Directory.CreateDirectory(dir);
-            var stamp = DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss");
+            var stamp = DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
             var file = Path.Combine(dir, "accounts-" + stamp + "." + format);
             for (var i = 2; File.Exists(file); i++)
                 file = Path.Combine(dir, "accounts-" + stamp + " (" + i + ")." + format);
@@ -501,7 +502,7 @@ public sealed class AccountCapabilities : IExecutor
         var dir = Path.Combine(Boot.Runtime.Root, "accounts", "backup");
         Directory.CreateDirectory(dir);
 
-        var stamp = DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss");
+        var stamp = DateTimeOffset.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
         var file = Path.Combine(dir, "removed-" + stamp + ".json");
         for (var i = 2; File.Exists(file); i++)
             file = Path.Combine(dir, "removed-" + stamp + " (" + i + ").json");
@@ -515,12 +516,12 @@ public sealed class AccountCapabilities : IExecutor
                 entry.Name,
                 KindText(entry.Kind),
                 entry.Id == repo.ActiveId,
-                entry.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")),
+                entry.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)),
             Session: entry.Session is null
                 ? null
                 : new RemovedSessionRow(
                     MaskId("msa:" + entry.Session.Uuid),
-                    entry.Session.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
+                    entry.Session.MinecraftExpiresAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture),
                     entry.Session.MicrosoftAccessToken.Length > 0,
                     entry.Session.MicrosoftRefreshToken.Length > 0,
                     entry.Session.MinecraftAccessToken.Length > 0));
@@ -533,7 +534,7 @@ public sealed class AccountCapabilities : IExecutor
     {
         var active = repo.Accounts.FirstOrDefault(a => a.Id == repo.ActiveId);
         var payload = new AccountExportDocument(
-            GeneratedAt: DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+            GeneratedAt: DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
             TokensRedacted: true,
             Note: "清单已脱敏：不含访问令牌与刷新令牌，正版账户只保留 UUID 前 8 位。",
             ActiveAccount: active is null ? "(未选择)" : active.Name + " / " + MaskId(active.Id),
@@ -546,7 +547,7 @@ public sealed class AccountCapabilities : IExecutor
     {
         var builder = new StringBuilder();
         builder.AppendLine("SalmonLauncher 账户清单（脱敏）");
-        builder.AppendLine("生成时间：" + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        builder.AppendLine("生成时间：" + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
         builder.AppendLine("说明：不含访问令牌与刷新令牌，正版账户只保留 UUID 前 8 位。");
         builder.AppendLine("账户总数：" + repo.Accounts.Count);
         builder.AppendLine(new string('-', 40));

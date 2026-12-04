@@ -28,6 +28,7 @@ using SL.App.Navigation;
 using SL.App.Notify;
 using SL.App.Themes;
 using SL.Core.Capabilities;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -451,7 +452,7 @@ public sealed partial class CapabilityDetailPage : Page
                 record.Ok ? Loc.T("成功") : Loc.T("失败"),
                 record.DryRun ? Loc.T("试运行") : Loc.T("实际执行"),
                 record.DurationMs + " ms",
-                record.At.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
+                DateText.Long(record.At),
             };
 
             if (!string.IsNullOrWhiteSpace(record.Code))
@@ -659,7 +660,7 @@ public sealed partial class CapabilityDetailPage : Page
         PresetStatusText.Text = string.Format(
             Loc.T("预设「{0}」保存于 {1}。"),
             preset.Name,
-            preset.SavedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm"));
+            DateText.Short(preset.SavedAt));
     }
 
     private CapabilityPreset? SelectedPreset()
@@ -701,7 +702,7 @@ public sealed partial class CapabilityDetailPage : Page
         }
 
         var suggested = SelectedPreset()?.Name
-            ?? string.Format(Loc.T("预设 {0}"), DateTime.Now.ToString("MM-dd HH:mm"));
+            ?? string.Format(Loc.T("预设 {0}"), DateText.Short(DateTime.Now));
 
         var name = await AskPresetNameAsync(suggested).ConfigureAwait(true);
 

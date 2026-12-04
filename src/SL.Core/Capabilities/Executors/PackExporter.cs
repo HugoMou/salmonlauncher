@@ -13,6 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Text;
@@ -62,7 +63,7 @@ internal static class PackExporter
 
         var exportDir = ExportDir();
         var fileName = "modpack-" + PackInspector.SanitizeId(instanceId) + "-"
-                       + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip";
+                       + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".zip";
         var zipPath = Path.Combine(exportDir, fileName);
 
         var mods = 0;
@@ -131,7 +132,7 @@ internal static class PackExporter
         {
             ["formatVersion"] = 1,
             ["game"] = "minecraft",
-            ["versionId"] = DateTime.Now.ToString("yyyy.MM.dd-HHmm"),
+            ["versionId"] = DateTime.Now.ToString("yyyy.MM.dd-HHmm", CultureInfo.InvariantCulture),
             ["name"] = instanceId,
             ["summary"] = "由 SalmonLauncher 从实例 " + instanceId + " 导出的整合包",
             ["files"] = Array.Empty<object>(),

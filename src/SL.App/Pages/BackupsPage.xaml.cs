@@ -28,6 +28,7 @@ using SL.App.Infrastructure;
 using SL.App.Notify;
 using SL.Core.Capabilities.Executors;
 using SL.Core.Instances;
+using SL.App.Localization;
 using SL.Core.Logging;
 
 namespace SL.App.Pages;
@@ -93,7 +94,7 @@ public sealed partial class BackupsPage : Page
             _rows.Add(row);
 
         if (CountText is not null)
-            CountText.Text = "共 " + _rows.Count.ToString(CultureInfo.InvariantCulture) + " 个备份";
+            CountText.Text = string.Format(Loc.T("共 {0} 个备份"), _rows.Count);
 
         if (EmptyState is not null)
             EmptyState.Visibility = _all.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -172,7 +173,7 @@ public sealed partial class BackupsPage : Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         var instanceId = instanceBox.SelectedItem as string ?? "";
@@ -254,7 +255,7 @@ public sealed partial class BackupsPage : Page
             DefaultButton = ContentDialogButton.Close,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         _busy = true;
@@ -326,7 +327,7 @@ public sealed partial class BackupsPage : Page
             DefaultButton = ContentDialogButton.Close,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         try

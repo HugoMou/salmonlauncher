@@ -426,7 +426,7 @@ internal static class PackInspector
         }
 
         var id = builder.ToString().Trim('-', '.', '_');
-        return id.Length == 0 ? "pack-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") : id;
+        return id.Length == 0 ? "pack-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) : id;
     }
 
     // ------------------------------------------------------------ 临时目录与导入记录

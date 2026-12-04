@@ -27,6 +27,7 @@ using SL.App.Dialogs;
 using SL.App.Instances;
 using SL.App.Infrastructure;
 using SL.App.Notify;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -134,7 +135,7 @@ public sealed partial class InstanceFilesPage : Page
             var dir = System.IO.Path.Combine(InstanceRegistry.InstanceDirOf(InstanceContext.CurrentId), "saves", save.Name);
             var icon = await LoadPackThumbnailAsync(dir, true).ConfigureAwait(true);
             _rows.Add(new InstanceFileRow(save.Name,
-                string.Format(Loc.T("最近游玩 {0} · {1} MB"), save.LastPlayed.ToString("yyyy-MM-dd HH:mm"), save.SizeMb),
+                string.Format(Loc.T("最近游玩 {0} · {1} MB"), DateText.Short(save.LastPlayed), save.SizeMb),
                 "\uE74E",
                 Loc.T("打开"),
                 dir,

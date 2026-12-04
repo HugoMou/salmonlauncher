@@ -21,7 +21,9 @@ using System.IO;
 using System.Linq;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using SL.App.Infrastructure;
 using SL.Core.Capabilities.Executors;
+using SL.App.Localization;
 using SL.Core.Logging;
 
 namespace SL.App.Pages;
@@ -118,8 +120,8 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
         EmptyState.Visibility = _all.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var conflicts = _all.Count(r => r.Conflict);
         CountText.Text = conflicts == 0
-            ? string.Format("共 {0} 条绑定", _all.Count)
-            : string.Format("共 {0} 条绑定 · {1} 处冲突", _all.Count, conflicts);
+            ? string.Format(Loc.T("共 {0} 条绑定"), _all.Count)
+            : string.Format(Loc.T("共 {0} 条绑定 · {1} 处冲突"), _all.Count, conflicts);
     }
 
     private void OnSearchChanged(object sender, TextChangedEventArgs e) => ApplyFilter();
@@ -168,7 +170,7 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         var preset = (picker.SelectedItem as ComboBoxItem)?.Tag as string ?? "default";
@@ -201,7 +203,7 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         try
@@ -260,15 +262,10 @@ public sealed partial class KeysPage : Microsoft.UI.Xaml.Controls.Page
         Reload();
     }
 
+    // 统一走对话框服务：WinUI 同一个窗口只允许一个 ContentDialog，直接 ShowAsync 会抛异常。
     private async System.Threading.Tasks.Task ShowAsync(string title, string message)
     {
-        await new ContentDialog
-        {
-            XamlRoot = XamlRoot,
-            Title = title,
-            Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap },
-            CloseButtonText = "知道了",
-        }.ShowAsync();
+        await AppServices.Dialogs.AlertAsync(title, message).ConfigureAwait(true);
     }
 }
 

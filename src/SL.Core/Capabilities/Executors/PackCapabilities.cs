@@ -13,6 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using SL.Core.Instances;
@@ -628,7 +629,7 @@ public sealed class PackCapabilities : IExecutor
         var lines = new List<string>();
         foreach (var entry in entries.Take(limit))
         {
-            lines.Add(entry.At.ToString("yyyy-MM-dd HH:mm") + " · " + entry.Name + " → 实例 " + entry.InstanceId
+            lines.Add(entry.At.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " · " + entry.Name + " → 实例 " + entry.InstanceId
                       + "（" + entry.Format + " · 解压 " + entry.Imported + " / 下载 " + entry.Downloaded
                       + " / 失败 " + entry.Failed + "）");
         }
@@ -707,7 +708,7 @@ public sealed class PackCapabilities : IExecutor
 
         var lines = files.Take(30)
             .Select(f => f.Name + "（" + PackInspector.SizeText(f.Length) + " · "
-                          + f.LastWriteTime.ToString("yyyy-MM-dd HH:mm") + "）")
+                          + f.LastWriteTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + "）")
             .ToList();
 
         var message = "导出目录 " + dir + " 里有 " + files.Count + " 个整合包：\n" + string.Join("\n", lines);

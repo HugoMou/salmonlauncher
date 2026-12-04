@@ -13,6 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -50,7 +51,7 @@ public sealed class ServerEntry
     [JsonIgnore]
     public string LastConnectedText => LastConnectedAt == default
         ? "从未连接"
-        : LastConnectedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+        : LastConnectedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
 }
 
 /// <summary>servers.json 的根结构：带版本号，便于以后平滑升级。</summary>

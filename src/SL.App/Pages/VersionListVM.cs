@@ -22,6 +22,7 @@ using SL.App.Download;
 using SL.App.Infrastructure;
 using SL.App.Notify;
 using SL.App.Localization;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -33,7 +34,7 @@ public sealed class VersionRow
         Entry = entry;
         Id = entry.Id;
         Badge = Loc.T(entry.Badge);
-        Released = entry.ReleaseTime == default ? "" : entry.ReleaseTime.LocalDateTime.ToString("yyyy-MM-dd");
+        Released = entry.ReleaseTime == default ? "" : DateText.DateOnly(entry.ReleaseTime.LocalDateTime);
     }
 
     public MojangMeta.VersionEntry Entry { get; }

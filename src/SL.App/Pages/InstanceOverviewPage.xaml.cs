@@ -27,6 +27,7 @@ using SL.App.Dialogs;
 using SL.App.Instances;
 using SL.App.Infrastructure;
 using SL.App.Notify;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -134,7 +135,7 @@ public sealed partial class InstanceOverviewPage : Page
         }
 
         InstanceId.Text = _current.InstanceId;
-        InstalledText.Text = string.Format(Loc.T("安装于 {0} · 目录 {1}"), _current.InstalledAt.ToString("yyyy-MM-dd HH:mm"), InstanceRegistry.InstanceDirOf(_current.InstanceId));
+        InstalledText.Text = string.Format(Loc.T("安装于 {0} · 目录 {1}"), DateText.Short(_current.InstalledAt), InstanceRegistry.InstanceDirOf(_current.InstanceId));
         var mods = InstanceRegistry.ListMods(_current.InstanceId);
         ModCount.Text = $"{mods.Count(m => m.Enabled)} / {mods.Count}";
         SaveCount.Text = InstanceRegistry.ListSaves(_current.InstanceId).Count.ToString();

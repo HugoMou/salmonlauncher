@@ -24,7 +24,9 @@ using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using SL.App.Infrastructure;
 using SL.Core.Capabilities.Executors;
+using SL.App.Localization;
 using SL.Core.Logging;
 
 namespace SL.App.Pages;
@@ -113,7 +115,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
         var builtin = _all.Count - user;
         var off = _all.Count(r => !r.Enabled);
         CountText.Text = string.Format(
-            "共 {0} 条 · 自定义 {1} · 内置 {2} · 停用 {3}",
+            Loc.T("共 {0} 条 · 自定义 {1} · 内置 {2} · 停用 {3}"),
             _all.Count, user, builtin, off);
     }
 
@@ -204,7 +206,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
             DefaultButton = ContentDialogButton.Close,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         SaveStore(store => store.UserRules.RemoveAll(r => r.Id == row.Id));
@@ -248,7 +250,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         SaveStore(store => store.DisabledBuiltin.Clear());
@@ -429,7 +431,7 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return false;
 
         var pattern = patternBox.Text.Trim();
@@ -447,15 +449,10 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
         return true;
     }
 
+    // 统一走对话框服务：WinUI 同一个窗口只允许一个 ContentDialog，直接 ShowAsync 会抛异常。
     private async Task ShowAsync(string title, string message)
     {
-        await new ContentDialog
-        {
-            XamlRoot = XamlRoot,
-            Title = title,
-            Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap },
-            CloseButtonText = "知道了",
-        }.ShowAsync();
+        await AppServices.Dialogs.AlertAsync(title, message).ConfigureAwait(true);
     }
 
     /// <summary>列表里的一行规则。</summary>

@@ -26,6 +26,7 @@ using SL.App.Notify;
 using SL.Core.Capabilities;
 using SL.Core.Capabilities.Executors;
 using SL.Core.Logging;
+using SL.App.Localization;
 using Windows.ApplicationModel.DataTransfer;
 
 namespace SL.App.Pages;
@@ -97,8 +98,8 @@ public sealed partial class ServersPage : Page
         }
 
         CountText.Text = keyword.Length == 0
-            ? "共 " + _all.Count + " 台服务器"
-            : "匹配 " + _rows.Count + " / " + _all.Count + " 台";
+            ? string.Format(Loc.T("共 {0} 台服务器"), _all.Count)
+            : string.Format(Loc.T("匹配 {0} / {1} 台"), _rows.Count, _all.Count);
 
         EmptyState.Visibility = _all.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
@@ -136,7 +137,7 @@ public sealed partial class ServersPage : Page
                 DefaultButton = ContentDialogButton.Primary,
             };
 
-            var result = await dialog.ShowAsync();
+            var result = await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true);
             if (result != ContentDialogResult.Primary)
                 return;
 
@@ -218,7 +219,7 @@ public sealed partial class ServersPage : Page
                 DefaultButton = ContentDialogButton.Primary,
             };
 
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+            if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
                 return;
 
             var newName = name.Text?.Trim() ?? "";
@@ -286,7 +287,7 @@ public sealed partial class ServersPage : Page
                 DefaultButton = ContentDialogButton.Close,
             };
 
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+            if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
                 return;
 
             var result = ServerStore.Update(servers =>
@@ -412,7 +413,7 @@ public sealed partial class ServersPage : Page
 
         if (!ServerAddress.TryParse(row.Address, out var endpoint, out _))
         {
-            row.SetOffline("地址无效");
+            row.SetOffline(Loc.T("地址无效"));
             return;
         }
 
@@ -425,7 +426,7 @@ public sealed partial class ServersPage : Page
         }
         catch (OperationCanceledException)
         {
-            row.SetOffline("连接超时");
+            row.SetOffline(Loc.T("连接超时"));
         }
         catch (Exception ex)
         {
@@ -442,7 +443,7 @@ public sealed class ServerRow : INotifyPropertyChanged
     private static readonly SolidColorBrush PendingBrush = new(Colors.Goldenrod);
     private static readonly SolidColorBrush UnknownBrush = new(Colors.Gray);
 
-    private string _statusText = "尚未刷新";
+    private string _statusText = Loc.T("尚未刷新");
     private string _playersText = "—";
     private string _latencyText = "";
     private Brush _statusBrush = UnknownBrush;
@@ -514,14 +515,14 @@ public sealed class ServerRow : INotifyPropertyChanged
     public void SetPending()
     {
         StatusBrush = PendingBrush;
-        StatusText = "正在刷新…";
+        StatusText = Loc.T("正在刷新…");
         LatencyText = "";
     }
 
     public void SetOnline(ServerPingResult ping)
     {
         StatusBrush = OnlineBrush;
-        StatusText = ping.Motd.Length > 0 ? ping.Motd : "在线 · " + ping.Version;
+        StatusText = ping.Motd.Length > 0 ? ping.Motd : string.Format(Loc.T("在线 · {0}"), ping.Version);
         PlayersText = ping.Online + " / " + ping.MaxPlayers;
         LatencyText = ping.LatencyMs + " ms";
     }
@@ -529,7 +530,7 @@ public sealed class ServerRow : INotifyPropertyChanged
     public void SetOffline(string reason)
     {
         StatusBrush = OfflineBrush;
-        StatusText = "离线或无法连接 · " + reason;
+        StatusText = string.Format(Loc.T("离线或无法连接 · {0}"), reason);
         PlayersText = "—";
         LatencyText = "";
     }

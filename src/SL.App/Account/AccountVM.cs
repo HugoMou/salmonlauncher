@@ -23,6 +23,7 @@ using SL.App.Dialogs;
 using SL.App.Infrastructure;
 using SL.App.Notify;
 using SL.App.Localization;
+using SL.Core.Text;
 
 namespace SL.App.Account;
 
@@ -46,7 +47,7 @@ public sealed class AccountRowVM : VmBase
     public string KindGlyph => Entry.Kind == "msa" ? "\uE8EA" : "\uE77B";
     public string Detail => Entry.Kind == "msa"
         ? Entry.Session is { } s
-            ? string.Format(Loc.T("令牌有效至 {0}"), s.MinecraftExpiresAt.ToString("MM-dd HH:mm"))
+            ? string.Format(Loc.T("令牌有效至 {0}"), DateText.Short(s.MinecraftExpiresAt))
             : Loc.T("本机缺少完整会话,请重新登录")
         : Loc.T("离线账户 · 无需正版登录");
 
@@ -300,7 +301,7 @@ public sealed class AccountVM : VmBase
         Summary = active.Name;
         Detail = active.Kind == "msa"
             ? active.Session is { } s
-                ? string.Format(Loc.T("正版 · 令牌有效至 {0}"), s.MinecraftExpiresAt.ToString("MM-dd HH:mm"))
+                ? string.Format(Loc.T("正版 · 令牌有效至 {0}"), DateText.Short(s.MinecraftExpiresAt))
                 : Loc.T("正版 · 本机缺少完整会话,请重新登录")
             : Loc.T("离线模式 · 无需正版账户");
     }

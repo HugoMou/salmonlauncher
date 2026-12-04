@@ -11,6 +11,8 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using SL.App.Infrastructure;
 using SL.Core.Instances;
 using SL.Core.Logging;
+using SL.App.Localization;
+using SL.Core.Text;
 
 namespace SL.App.Pages;
 
@@ -111,7 +113,7 @@ public sealed partial class ScreenshotsPage : Page
         EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         CountText.Text = _rows.Count == 0
             ? "这个实例还没有截图"
-            : "共 " + _rows.Count + " 张截图 · 合计 " + Human(_rows.Sum(r => r.SizeBytes));
+            : string.Format(Loc.T("共 {0} 张截图 · 合计 {1}"), _rows.Count, Human(_rows.Sum(r => r.SizeBytes)));
     }
 
     private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
@@ -159,7 +161,7 @@ public sealed partial class ScreenshotsPage : Page
             EmptyState.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             CountText.Text = _rows.Count == 0
                 ? "这个实例还没有截图"
-                : "共 " + _rows.Count + " 张截图 · 合计 " + Human(_rows.Sum(r => r.SizeBytes));
+                : string.Format(Loc.T("共 {0} 张截图 · 合计 {1}"), _rows.Count, Human(_rows.Sum(r => r.SizeBytes)));
         }
         catch (Exception ex)
         {
@@ -223,7 +225,7 @@ public sealed class ShotRow
         FullPath = file.FullName;
         Name = file.Name;
         SizeBytes = file.Length;
-        Detail = file.LastWriteTime.ToString("yyyy-MM-dd HH:mm") + " · " + Human(file.Length);
+        Detail = DateText.Short(file.LastWriteTime) + " · " + Human(file.Length);
         Thumb = Load(file.FullName);
     }
 

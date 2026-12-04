@@ -24,6 +24,7 @@ using Microsoft.UI.Xaml.Controls;
 using SL.App.Infrastructure;
 using SL.App.Notify;
 using SL.Core.Capabilities.Executors;
+using SL.App.Localization;
 using SL.Core.Logging;
 
 namespace SL.App.Pages;
@@ -145,7 +146,7 @@ public sealed class StatRow
 
     public string PlaytimeText => StatStore.HumanSpan(Playtime);
 
-    public string SessionText => SessionCount.ToString(CultureInfo.InvariantCulture) + " 次会话";
+    public string SessionText => string.Format(Loc.T("{0} 次会话"), SessionCount);
 
     public string HealthText => HealthScore >= 85
         ? "健康 " + HealthScore.ToString(CultureInfo.InvariantCulture)

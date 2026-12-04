@@ -32,6 +32,7 @@ using SL.App.Notify;
 using SL.Core.Capabilities;
 using SL.Core.Capabilities.Executors;
 using SL.Core.Logging;
+using SL.Core.Text;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Streams;
 
@@ -345,21 +346,21 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
             level.Ok && level.VersionName.Length > 0
                 ? level.VersionName + " · DataVersion " + level.DataVersion
                 : "未知（level.dat 不可用）"));
-        _info.Add(new DetailRow("最后写入", snapshot.LastWrite.ToLocalTime().ToString("yyyy-MM-dd HH:mm")));
+        _info.Add(new DetailRow("最后写入", DateText.Short(snapshot.LastWrite)));
         _info.Add(new DetailRow("体积", WorldFiles.Human(snapshot.SizeBytes) + " · " + snapshot.FileCount + " 个文件"));
         _info.Add(new DetailRow("区域文件",
             string.Format("{0} 个 · 共 {1}", snapshot.Regions.Count, WorldFiles.Human(snapshot.RegionBytes))));
         _info.Add(new DetailRow("玩家数据", snapshot.Players.Count + " 个 playerdata 文件"));
         _info.Add(new DetailRow("会话锁",
             snapshot.SessionLock is { } lockAt
-                ? lockAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm") + " 写入 session.lock"
+                ? DateText.Short(lockAt) + " 写入 session.lock"
                 : "没有 session.lock"));
         _info.Add(new DetailRow("启动器锁定", meta.Locked ? "已锁定" : "未锁定"));
         _info.Add(new DetailRow("标签", meta.Tags.Count > 0 ? string.Join(" · ", meta.Tags) : "无"));
         _info.Add(new DetailRow("备注", string.IsNullOrWhiteSpace(meta.Note) ? "无" : meta.Note));
         _info.Add(new DetailRow("元数据更新时间", meta.UpdatedAt == default
             ? "无"
-            : meta.UpdatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")));
+            : DateText.Short(meta.UpdatedAt)));
 
         // 区域文件
         _regions.Clear();

@@ -13,6 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Globalization;
 using System.IO;
 using System.Net.Http;
 
@@ -31,7 +32,7 @@ public sealed record SkinItem(string OwnerId, string FileName, string Path, stri
 {
     public string SizeText => $"{Width}×{Height}";
     public string ModelText => Height >= 64 ? "现代皮肤(可含外层)" : "旧版皮肤";
-    public string SavedText => SavedAt.ToString("yyyy-MM-dd HH:mm");
+    public string SavedText => SavedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
     public bool IsSlim => Height >= 64;
 }
 

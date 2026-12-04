@@ -198,7 +198,7 @@ public sealed partial class JavaPage : Page
             DefaultButton = ContentDialogButton.Primary,
         };
 
-        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        if (await AppServices.Dialogs.ShowCustomAsync(dialog).ConfigureAwait(true) != ContentDialogResult.Primary)
             return;
 
         var home = box.Text.Trim().Trim('"');
