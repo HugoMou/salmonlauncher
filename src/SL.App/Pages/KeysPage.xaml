@@ -70,7 +70,7 @@
                     <TextBlock x:Name="CountText"
                                Grid.Column="1"
                                VerticalAlignment="Center"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgDim}" />
                 </Grid>
             </Border>
@@ -122,7 +122,7 @@
                                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding ActionName}" FontSize="13.5" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding Detail}"
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}"
                                                TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
@@ -133,7 +133,7 @@
                                         Padding="8,3"
                                         VerticalAlignment="Center">
                                     <TextBlock Text="{Binding ScopeText}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
@@ -153,7 +153,7 @@
             </ItemsControl>
 
             <TextBlock Text="绑定表保存在数据目录的 keys/bindings.json；删掉某条后按「恢复默认」可以拿回启动器预设。"
-                       FontSize="11"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

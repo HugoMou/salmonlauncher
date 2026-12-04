@@ -79,7 +79,7 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Spacing="2">
                                         <TextBlock Text="{Binding Name}" FontSize="12.5" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                        <TextBlock Text="{Binding Detail}" FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Content="&#xE74D;" FontFamily="Segoe MDL2 Assets"
@@ -93,7 +93,7 @@
             </ItemsControl>
 
             <TextBlock Text="截图目录：instances\&lt;实例&gt;\screenshots。删除只影响本地文件，不会动存档。"
-                       FontSize="11.5" Foreground="{ThemeResource Brush.FgFaint}" Margin="2,0,0,0" />
+                       FontSize="12" Foreground="{ThemeResource Brush.FgFaint}" Margin="2,0,0,0" />
         </StackPanel>
     </ScrollViewer>
 </Page>

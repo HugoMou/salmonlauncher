@@ -183,7 +183,7 @@
                                      Visibility="Collapsed" />
 
                         <TextBlock x:Name="UpdateStatusText"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                     </StackPanel>
@@ -232,17 +232,17 @@
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <StackPanel Spacing="6">
                                 <TextBlock Text="位置"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgFaint}" />
                                 <TextBlock x:Name="PathText"
-                                           FontSize="11"
+                                           FontSize="12"
                                            TextWrapping="Wrap"
                                            MaxLines="2"
                                            TextTrimming="CharacterEllipsis"
                                            Foreground="{ThemeResource Brush.FgDim}"
                                            IsTextSelectionEnabled="True" />
                                 <TextBlock Text="许可证：GPL-3.0 · 源码：https://github.com/Xocio/Campfire"
-                                           FontSize="11"
+                                           FontSize="12"
                                            TextWrapping="Wrap"
                                            Foreground="{ThemeResource Brush.FgFaint}"
                                            IsTextSelectionEnabled="True" />
@@ -266,7 +266,7 @@
                 </Grid>
 
                 <TextBlock Text="Campfire 以 GPL-3.0 发布。启动器随安装包分发其未修改的官方发行版；更新优先经镜像加速，并用官方发布页给出的 SHA-256 校验，更新后的文件仍保持未修改。"
-                           FontSize="11"
+                           FontSize="12"
                            TextWrapping="Wrap"
                            Margin="4,0"
                            Foreground="{ThemeResource Brush.FgFaint}" />

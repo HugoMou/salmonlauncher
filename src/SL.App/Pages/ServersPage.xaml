@@ -138,17 +138,17 @@
                                                    FontWeight="SemiBold"
                                                    TextTrimming="CharacterEllipsis" />
                                         <FontIcon Glyph="{Binding FavoriteGlyph}"
-                                                  FontSize="11"
+                                                  FontSize="12"
                                                   Foreground="{ThemeResource Brush.Accent}"
                                                   VerticalAlignment="Center"
                                                   Visibility="{Binding FavoriteVisibility}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Address}"
                                                FontFamily="Consolas"
-                                               FontSize="11.5"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                     <TextBlock Text="{Binding StatusText}"
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
 
@@ -161,7 +161,7 @@
                                                FontSize="12.5"
                                                HorizontalAlignment="Right" />
                                     <TextBlock Text="{Binding LatencyText}"
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}"
                                                HorizontalAlignment="Right" />
                                 </StackPanel>
@@ -220,7 +220,7 @@
 
             <!-- 底部说明 -->
             <TextBlock Text="提示：地址支持 host 或 host:port，默认端口 25565；刷新会同时 Ping 全部服务器。"
-                       FontSize="11.5"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

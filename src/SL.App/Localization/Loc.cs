@@ -14,6 +14,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 
@@ -254,11 +255,43 @@ public static partial class Loc
                 }
                 break;
             }
+            case ComboBox combo when !string.IsNullOrEmpty(combo.PlaceholderText):
+            {
+                var next = convert(combo.PlaceholderText);
+                if (next != combo.PlaceholderText)
+                    combo.PlaceholderText = next;
+                break;
+            }
+            case AutoSuggestBox suggest when !string.IsNullOrEmpty(suggest.PlaceholderText):
+            {
+                var next = convert(suggest.PlaceholderText);
+                if (next != suggest.PlaceholderText)
+                    suggest.PlaceholderText = next;
+                break;
+            }
             case ContentControl cc when cc.Content is string content && content.Length > 0:
             {
                 var next = convert(content);
                 if (next != content)
                     cc.Content = next;
+                break;
+            }
+            case FrameworkElement element:
+            {
+                // 提示气泡与无障碍名称都是纯字符串附加属性，不会进入 TextBlock/Content 分支
+                if (ToolTipService.GetToolTip(element) is string tip && tip.Length > 0)
+                {
+                    var next = convert(tip);
+                    if (next != tip)
+                        ToolTipService.SetToolTip(element, next);
+                }
+                var name = AutomationProperties.GetName(element);
+                if (!string.IsNullOrEmpty(name))
+                {
+                    var next = convert(name);
+                    if (next != name)
+                        AutomationProperties.SetName(element, next);
+                }
                 break;
             }
         }

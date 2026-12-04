@@ -253,7 +253,7 @@ public sealed partial class OnboardingView : UserControl
                 info.Children.Add(new TextBlock
                 {
                     Text = detailParts.Count > 0 ? string.Join(" · ", detailParts) : Loc.T("数据目录已识别"),
-                    FontSize = 11.5,
+                    FontSize = 12.5,
                     Foreground = (Brush)Application.Current.Resources["Brush.FgFaint"]!,
                 });
                 grid.Children.Add(info);

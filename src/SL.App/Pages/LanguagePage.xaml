@@ -61,7 +61,7 @@
                     </Grid>
 
                     <TextBlock Text="切换后界面立即生效,无需重启。"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                TextWrapping="Wrap" />
                 </StackPanel>

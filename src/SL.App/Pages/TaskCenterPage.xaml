@@ -100,7 +100,7 @@
                                                 Visibility="{Binding RunBadgeVisibility}"
                                                 VerticalAlignment="Center">
                                             <TextBlock Text="{Binding RunBadge}"
-                                                       FontSize="10.5"
+                                                       FontSize="12"
                                                        Foreground="{ThemeResource Brush.Success}" />
                                         </Border>
                                     </StackPanel>
@@ -124,13 +124,13 @@
                                                 Spacing="14"
                                                 VerticalAlignment="Center">
                                         <TextBlock Text="{Binding ProgressText}"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                         <TextBlock Text="{Binding SpeedText}"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.Accent}" />
                                         <TextBlock Text="{Binding RemainText}"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
@@ -146,7 +146,7 @@
                                 </Grid>
 
                                 <TextBlock Text="{Binding ErrorText}"
-                                           FontSize="11.5"
+                                           FontSize="12"
                                            Visibility="{Binding ErrorVisibility}"
                                            Foreground="{ThemeResource Brush.Danger}"
                                            TextWrapping="Wrap" />

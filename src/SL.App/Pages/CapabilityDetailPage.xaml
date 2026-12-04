@@ -45,38 +45,38 @@
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.AccentSoft}">
-                        <TextBlock x:Name="GroupBadgeText" Text="分组" FontSize="10.5"
+                        <TextBlock x:Name="GroupBadgeText" Text="分组" FontSize="12"
                                    Foreground="{ThemeResource Brush.Accent}" />
                     </Border>
 
                     <Border x:Name="RiskSafeBadge" Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.SuccessSoft}">
-                        <TextBlock Text="安全" FontSize="10.5"
+                        <TextBlock Text="安全" FontSize="12"
                                    Foreground="{ThemeResource Brush.Success}" />
                     </Border>
 
                     <Border x:Name="RiskConfirmBadge" Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.WarningSoft}"
                             Visibility="Collapsed">
-                        <TextBlock Text="需确认" FontSize="10.5"
+                        <TextBlock Text="需确认" FontSize="12"
                                    Foreground="{ThemeResource Brush.Warning}" />
                     </Border>
 
                     <Border x:Name="RiskDangerBadge" Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.DangerSoft}"
                             Visibility="Collapsed">
-                        <TextBlock Text="危险" FontSize="10.5"
+                        <TextBlock Text="危险" FontSize="12"
                                    Foreground="{ThemeResource Brush.Danger}" />
                     </Border>
 
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.PanelGlass}">
-                        <TextBlock x:Name="VariantText" Text="1 变体" FontSize="10.5"
+                        <TextBlock x:Name="VariantText" Text="1 变体" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </Border>
                 </StackPanel>
 
-                <TextBlock x:Name="IdText" FontSize="11" FontFamily="Consolas"
+                <TextBlock x:Name="IdText" FontSize="12" FontFamily="Consolas"
                            Foreground="{ThemeResource Brush.FgFaint}"
                            TextWrapping="Wrap" />
 
@@ -92,7 +92,7 @@
                     <TextBlock Text="参数" Style="{StaticResource Style.SectionTitle}" />
 
                     <TextBlock x:Name="ParamHintText"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                Text="" />
@@ -141,7 +141,7 @@
                     </Grid>
 
                     <TextBlock x:Name="PresetStatusText"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                Text="把当前参数存成一份带名字的预设，下次直接载入。" />
@@ -161,11 +161,11 @@
 
                     <StackPanel Spacing="2" VerticalAlignment="Center">
                         <TextBlock Text="最近一次执行"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    FontWeight="SemiBold"
                                    Foreground="{ThemeResource Brush.Fg}" />
                         <TextBlock x:Name="LastRunText"
-                                   FontSize="10.5"
+                                   FontSize="12"
                                    TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                     </StackPanel>
@@ -227,7 +227,7 @@
                     </Grid>
 
                     <TextBlock x:Name="ActionStatusText"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                Text="试运行只计算结果，不会真实写入；「撤销上一步」回滚最近一次可撤销的操作。" />
@@ -249,7 +249,7 @@
                         <Border x:Name="ResultCodeBadge"
                                 Style="{StaticResource Style.Badge}"
                                 Background="{ThemeResource Brush.PanelGlass}">
-                            <TextBlock x:Name="ResultCodeText" Text="OK" FontSize="10.5"
+                            <TextBlock x:Name="ResultCodeText" Text="OK" FontSize="12"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                         </Border>
                     </StackPanel>
@@ -266,7 +266,7 @@
                                Visibility="Collapsed" />
 
                     <TextBlock x:Name="ResultPathsText"
-                               FontSize="10.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgDim}"
                                Visibility="Collapsed" />
@@ -281,7 +281,7 @@
                              AcceptsReturn="True"
                              TextWrapping="NoWrap"
                              FontFamily="Consolas"
-                             FontSize="11"
+                             FontSize="12"
                              MaxHeight="280"
                              Visibility="Collapsed"
                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
@@ -305,7 +305,7 @@
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="MissingDescription"
                                Text="它可能已被移除，或路由参数不对。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
@@ -313,7 +313,7 @@
             </Border>
 
             <TextBlock x:Name="HintText"
-                       FontSize="11.5"
+                       FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Text="" />

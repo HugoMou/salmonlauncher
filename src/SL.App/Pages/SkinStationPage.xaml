@@ -48,7 +48,7 @@
                                FontWeight="SemiBold"
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock Text="点击用户查看其保存的皮肤"
-                               FontSize="10.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
 
@@ -75,7 +75,7 @@
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
                                     <TextBlock Text="{Binding Detail}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
                             </Grid>
@@ -139,7 +139,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <TextBlock Text="已保存的皮肤"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    Margin="8,4,0,0"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                         <ListView x:Name="SkinList"
@@ -155,7 +155,7 @@
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Text="{Binding Detail}"
-                                                   FontSize="10.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -190,7 +190,7 @@
                                            FontWeight="SemiBold"
                                            Foreground="{ThemeResource Brush.Fg}" />
                                 <TextBlock x:Name="SkinMetaText"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgDim}" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">

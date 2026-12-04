@@ -74,7 +74,7 @@
                     <TextBlock x:Name="CountText"
                                Grid.Column="1"
                                VerticalAlignment="Center"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgDim}" />
 
                     <Button Grid.Column="2"
@@ -123,7 +123,7 @@
                                         MinWidth="52"
                                         VerticalAlignment="Center">
                                     <TextBlock Text="{Binding SeverityText}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                HorizontalAlignment="Center"
                                                Foreground="{Binding SeverityBrush}" />
                                 </Border>
@@ -132,7 +132,7 @@
                                     <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding Detail}"
                                                FontFamily="Consolas"
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}"
                                                TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
@@ -140,13 +140,13 @@
                                 <TextBlock Grid.Column="2"
                                            Text="{Binding CategoryText}"
                                            VerticalAlignment="Center"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgDim}" />
 
                                 <TextBlock Grid.Column="3"
                                            Text="{Binding HitsText}"
                                            VerticalAlignment="Center"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgFaint}" />
 
                                 <ToggleSwitch Grid.Column="4"
@@ -171,7 +171,8 @@
                                             Padding="0"
                                             Tag="{Binding}"
                                             Click="OnDelete"
-                                            ToolTipService.ToolTip="删除">
+                                            ToolTipService.ToolTip="删除"
+                                            AutomationProperties.Name="删除这条规则">
                                         <FontIcon Glyph="&#xE74D;" FontSize="13" />
                                     </Button>
                                 </StackPanel>
@@ -182,7 +183,7 @@
             </ItemsControl>
 
             <TextBlock Text="规则改完立即保存到数据目录的 rules 文件夹；内置规则不能改正则，只能停用。"
-                       FontSize="11"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

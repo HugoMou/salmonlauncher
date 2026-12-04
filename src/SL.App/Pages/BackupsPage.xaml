@@ -129,19 +129,19 @@
                                                 VerticalAlignment="Center"
                                                 Visibility="{Binding EncryptedVisibility}">
                                             <TextBlock Text="加密"
-                                                       FontSize="9.5"
+                                                       FontSize="12"
                                                        Foreground="{ThemeResource Brush.Accent}" />
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Detail}"
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}"
                                                TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
 
                                 <TextBlock Grid.Column="2"
                                            Text="{Binding SizeText}"
-                                           FontSize="11.5"
+                                           FontSize="12"
                                            VerticalAlignment="Center"
                                            Foreground="{ThemeResource Brush.FgDim}" />
 
@@ -181,7 +181,7 @@
             </ItemsControl>
 
             <TextBlock Text="备份统一放在数据目录的 backups 文件夹；还原前会先自动给当前状态存一份，误点也能退回去。"
-                       FontSize="11.5"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

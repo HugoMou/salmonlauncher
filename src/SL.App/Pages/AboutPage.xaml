@@ -239,12 +239,12 @@
             </Border>
 
             <TextBlock Text="SalmonLauncher 为第三方免费工具,与 Mojang Studios、Microsoft 无隶属或授权关系;Minecraft 是 Mojang Studios 的商标。"
-                       FontSize="11.5"
+                       FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Margin="0,4,0,0" />
             <TextBlock Text="Copyright (C) 2026 Hugo Mou · SalmonLauncher 以 GNU GPL v3 或更新版本许可发布;源代码与许可证全文见项目仓库。"
-                       FontSize="11.5"
+                       FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}" />
         </StackPanel>

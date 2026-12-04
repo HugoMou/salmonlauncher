@@ -70,7 +70,7 @@
                     <FontIcon Glyph="&#xE74D;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="清除全部数据" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
-                        <TextBlock FontSize="11.5"
+                        <TextBlock FontSize="12"
                                    TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}"
                                    Text="清除启动器数据,并可选择是否顺带清除实例与存档、游戏文件、Java。点击后先选择范围,再经过 10 秒冷静期确认,完成后启动器会自动退出;若游戏正在运行,请先退出游戏。" />

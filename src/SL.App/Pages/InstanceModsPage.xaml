@@ -68,7 +68,7 @@
                     CornerRadius="10"
                     Padding="16,12">
                 <TextBlock Text="启用/停用通过改文件名后缀实现(.disabled 即停用),游戏启动时按文件名加载;删除不可撤销。"
-                           FontSize="11.5"
+                           FontSize="12"
                            TextWrapping="Wrap"
                            Foreground="{ThemeResource Brush.FgFaint}" />
             </Border>
@@ -98,7 +98,7 @@
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
-                                    <TextBlock Text="{Binding Detail}" FontSize="11"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>

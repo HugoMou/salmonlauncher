@@ -70,7 +70,7 @@
                                        FontWeight="Bold"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock x:Name="InstalledText"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                         </StackPanel>
@@ -84,21 +84,21 @@
                         </Grid.ColumnDefinitions>
                         <Border Background="{ThemeResource Brush.AccentSoft}" CornerRadius="10" Padding="14,10">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="模组" FontSize="11" Foreground="{ThemeResource Brush.FgDim}" />
+                                <TextBlock Text="模组" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
                                 <TextBlock x:Name="ModCount" FontSize="17" FontWeight="SemiBold"
                                            Foreground="{ThemeResource Brush.Fg}" />
                             </StackPanel>
                         </Border>
                         <Border Grid.Column="1" Background="{ThemeResource Brush.AccentSoft}" CornerRadius="10" Padding="14,10">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="存档" FontSize="11" Foreground="{ThemeResource Brush.FgDim}" />
+                                <TextBlock Text="存档" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
                                 <TextBlock x:Name="SaveCount" FontSize="17" FontWeight="SemiBold"
                                            Foreground="{ThemeResource Brush.Fg}" />
                             </StackPanel>
                         </Border>
                         <Border Grid.Column="2" Background="{ThemeResource Brush.AccentSoft}" CornerRadius="10" Padding="14,10">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="占用" FontSize="11" Foreground="{ThemeResource Brush.FgDim}" />
+                                <TextBlock Text="占用" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
                                 <TextBlock x:Name="SizeText" FontSize="17" FontWeight="SemiBold"
                                            Foreground="{ThemeResource Brush.Fg}" />
                             </StackPanel>
@@ -142,7 +142,7 @@
                         <FontIcon Glyph="&#xE7B8;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
                         <TextBlock Text="模组管理" FontWeight="SemiBold" />
                         <TextBlock Text="启用 / 停用 / 删除 / 导入"
-                                   FontSize="11" TextWrapping="Wrap"
+                                   FontSize="12" TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>
                 </Button>
@@ -152,7 +152,7 @@
                         <FontIcon Glyph="&#xE8A5;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
                         <TextBlock Text="实例日志" FontWeight="SemiBold" />
                         <TextBlock Text="latest.log 尾部查看"
-                                   FontSize="11" TextWrapping="Wrap"
+                                   FontSize="12" TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>
                 </Button>
@@ -162,7 +162,7 @@
                         <FontIcon Glyph="&#xE713;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
                         <TextBlock Text="实例设置" FontWeight="SemiBold" />
                         <TextBlock Text="内存、窗口与 JVM 参数"
-                                   FontSize="11" TextWrapping="Wrap"
+                                   FontSize="12" TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>
                 </Button>
@@ -172,7 +172,7 @@
                         <FontIcon Glyph="&#xE722;" FontSize="18" Foreground="{ThemeResource Brush.Accent}" />
                         <TextBlock Text="截图" FontWeight="SemiBold" />
                         <TextBlock Text="F2 拍下来的画面"
-                                   FontSize="11" TextWrapping="Wrap"
+                                   FontSize="12" TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>
                 </Button>

@@ -47,12 +47,12 @@
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.AccentSoft}">
-                        <TextBlock x:Name="CountText" Text="0 个收藏" FontSize="10.5"
+                        <TextBlock x:Name="CountText" Text="0 个收藏" FontSize="12"
                                    Foreground="{ThemeResource Brush.Accent}" />
                     </Border>
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.PanelGlass}">
-                        <TextBlock x:Name="GroupCountText" Text="0 个分组" FontSize="10.5"
+                        <TextBlock x:Name="GroupCountText" Text="0 个分组" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </Border>
                 </StackPanel>
@@ -76,7 +76,7 @@
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Name="FilterStatusText"
                                    VerticalAlignment="Center"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                         <Button Content="清空收藏" Click="OnClearFavorites" Padding="12,6" />
                     </StackPanel>
@@ -110,7 +110,7 @@
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
-                                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
@@ -118,7 +118,7 @@
                                 <Border Grid.Column="2"
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.PanelGlass}">
-                                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                                    <TextBlock Text="{Binding VariantText}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
@@ -157,7 +157,7 @@
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="EmptyDescription"
                                Text="在能力详情页点「收藏」，它就会出现在这里。"
-                               FontSize="11.5"
+                               FontSize="12"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
@@ -165,7 +165,7 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock FontSize="11.5"
+            <TextBlock FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Text="提示：收藏最多 50 个，保存在本机设置里，重装启动器后仍会保留。" />

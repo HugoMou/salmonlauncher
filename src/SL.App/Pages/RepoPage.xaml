@@ -75,7 +75,7 @@
                                   VerticalAlignment="Center" />
                     <TextBlock Grid.Column="3"
                                Text="{Binding TargetText}"
-                               FontSize="11.5"
+                               FontSize="12"
                                MaxWidth="260"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
@@ -95,7 +95,7 @@
                                FontWeight="SemiBold"
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock Text="{Binding SectionHint}"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
@@ -131,23 +131,23 @@
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Text="{Binding Downloads}"
-                                                   FontSize="11"
+                                                   FontSize="12"
                                                    VerticalAlignment="Center"
                                                    Foreground="{ThemeResource Brush.Accent}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Description}"
-                                               FontSize="11.5"
+                                               FontSize="12"
                                                TextWrapping="Wrap"
                                                MaxLines="2"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                     <TextBlock Text="{Binding Categories}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
                                     <TextBlock Text="{Binding Author}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                HorizontalAlignment="Right"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                     <Button Command="{Binding InstallCommand}"

@@ -50,7 +50,7 @@
                     <FontIcon Glyph="&#xE8A5;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="用户协议与免责声明" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
-                        <TextBlock x:Name="TermsStateText" FontSize="11.5" Foreground="{ThemeResource Brush.FgDim}" />
+                        <TextBlock x:Name="TermsStateText" FontSize="12" Foreground="{ThemeResource Brush.FgDim}" />
                     </StackPanel>
                     <Button Grid.Column="2" Click="OnOpenTerms" VerticalAlignment="Center">
                         <TextBlock Text="查看协议" />
@@ -74,7 +74,7 @@
                     <FontIcon Glyph="&#xE72E;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="隐私与本地数据" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
-                        <TextBlock FontSize="11.5"
+                        <TextBlock FontSize="12"
                                    TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}"
                                    Text="不含统计、埋点与广告;设置、账户令牌、日志、实例与存档只保存在本机,不提供云同步。详见用户协议第十条。" />
@@ -101,7 +101,7 @@
                     <FontIcon Glyph="&#xE8F1;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="开源许可与第三方组件" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
-                        <TextBlock FontSize="11.5"
+                        <TextBlock FontSize="12"
                                    TextWrapping="Wrap"
                                    Foreground="{ThemeResource Brush.FgDim}"
                                    Text="本软件以 GPL-3.0-or-later 发布;使用的开源组件与第三方程序各自遵循其原有许可。详见用户协议第二条与第十二条。" />

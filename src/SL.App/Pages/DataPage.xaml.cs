@@ -110,7 +110,7 @@ public sealed partial class DataPage : Page
                     Children =
                     {
                         new TextBlock { Text = Loc.T(Scopes[i].Label), FontSize = 13.5 },
-                        new TextBlock { Text = Loc.T(Scopes[i].Detail), FontSize = 11, Opacity = 0.7 },
+                        new TextBlock { Text = Loc.T(Scopes[i].Detail), FontSize = 12, Opacity = 0.7 },
                     },
                 },
             };

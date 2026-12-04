@@ -53,6 +53,11 @@ public sealed partial class AppearancePage : Page
         AnimationLabel.Text = Loc.T("界面动效");
         AnimTitleText.Text = Loc.T("卡片动效与页面转场");
         AnimDescText.Text = Loc.T("卡片悬停反馈与页面切换动画，默认开启；关闭后界面切换更直接。");
+
+        MicaToggle.OnContent = Loc.T("开");
+        MicaToggle.OffContent = Loc.T("关");
+        AnimToggle.OnContent = Loc.T("开");
+        AnimToggle.OffContent = Loc.T("关");
     }
 
     private void LoadConfig()

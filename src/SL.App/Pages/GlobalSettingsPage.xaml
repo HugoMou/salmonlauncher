@@ -92,7 +92,7 @@
                                  PlaceholderText="例:-XX:+UseG1GC -Dfile.encoding=UTF-8"
                                  LostFocus="OnJvmChanged" />
                         <TextBlock Text="会追加在 -Xmx 之后、主类之前;留空表示不附加。"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                     </StackPanel>
                 </StackPanel>
@@ -126,7 +126,7 @@
                     </Border>
 
                     <TextBlock Text="「自动」先走官方源,失败或校验不通过时切到镜像;「镜像优先」则先走镜像。无论走哪条路径,下载完成后都会用官方清单里的 SHA-1 校验文件。"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                TextWrapping="Wrap" />
                 </StackPanel>

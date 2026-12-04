@@ -41,7 +41,7 @@
                         Padding="7,2"
                         VerticalAlignment="Center">
                     <TextBlock x:Name="VersionLineText"
-                               FontSize="11"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.Accent}" />
                 </Border>
                 <TextBlock Grid.Column="1"

@@ -95,7 +95,7 @@
                     </StackPanel>
 
                     <TextBlock Text="这些参数为全局启动参数,对该实例同样生效;可在「全局偏好」里调整默认值。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
@@ -124,7 +124,7 @@
                     </StackPanel>
 
                     <TextBlock Text="删除实例会移除该实例目录(版本 jar、meta、mods、saves、日志);共享的库与资源不会被删除。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
@@ -153,7 +153,7 @@
                     </StackPanel>
 
                     <TextBlock Text="优先使用系统已安装的 Java；缺失时会从 Eclipse Adoptium(Temurin) 下载到数据目录，不修改系统环境变量。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
@@ -182,7 +182,7 @@
                             <TextBlock Text="克隆实例" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock Text="复制一份独立副本,方便试验模组而不影响原实例。"
-                                       FontSize="11"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                             <Button Content="创建副本"
@@ -194,7 +194,7 @@
                             <TextBlock Text="备份为压缩包" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock Text="把模组、配置、存档与元数据打包成 zip 保存到本地。"
-                                       FontSize="11"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                             <CheckBox x:Name="IncludeSavesBox"
@@ -210,7 +210,7 @@
                             <TextBlock Text="从备份恢复" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock Text="选择之前导出的 zip 恢复到当前实例;同名文件会被覆盖。"
-                                       FontSize="11"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                             <Button Content="选择备份文件"
@@ -220,7 +220,7 @@
                     </Grid>
 
                     <TextBlock Text="克隆会占用与源实例相近的磁盘空间;恢复会覆盖同名模组、配置与存档,恢复前建议先导出备份。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>

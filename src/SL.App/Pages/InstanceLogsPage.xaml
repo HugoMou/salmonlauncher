@@ -74,7 +74,7 @@
                          VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1"
                            Text="读取实例 logs/latest.log 尾部 2000 行"
-                           FontSize="11.5"
+                           FontSize="12"
                            VerticalAlignment="Center"
                            TextWrapping="Wrap"
                            Foreground="{ThemeResource Brush.FgFaint}" />

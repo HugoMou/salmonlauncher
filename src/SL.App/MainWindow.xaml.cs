@@ -430,7 +430,7 @@ public sealed partial class MainWindow : Window
             {
                 Content = Loc.T(group.Title),
                 MinHeight = 28,
-                FontSize = 11,
+                FontSize = 12,
                 Margin = new Thickness(14, 8, 0, 2),
                 Opacity = 0.75,
             });

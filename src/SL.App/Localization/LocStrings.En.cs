@@ -1704,5 +1704,22 @@ public static partial class Loc
         ["与好友开玩"] = "Play with Friends",
         ["运行记录"] = "Run History",
         ["自动分析日志"] = "Auto-analyze Logs",
+        // 提示气泡 / 下拉占位文案（12px 字号与对比度修复同步补齐）
+        ["把整个实例（含模组、配置、存档）打包成 zip，可直接换机或分享"] = "Pack the whole instance (mods, config, saves) into a zip you can move or share",
+        ["编辑"] = "Edit",
+        ["打开游戏目录"] = "Open game folder",
+        ["复制地址"] = "Copy path",
+        ["还原这个备份"] = "Restore this backup",
+        ["删除这个备份"] = "Delete this backup",
+        ["删除这条绑定"] = "Delete this key binding",
+        ["删除这张截图"] = "Delete this screenshot",
+        ["实例设置（内存、窗口、JVM 参数）"] = "Instance settings (memory, window, JVM args)",
+        ["收藏 / 取消收藏"] = "Favorite / Unfavorite",
+        ["刷新状态"] = "Refresh status",
+        ["搜索页面与全部功能（Ctrl+K）"] = "Search pages and all features (Ctrl+K)",
+        ["选择一个实例 zip 还原成新实例"] = "Pick an instance zip to restore as a new instance",
+        ["在资源管理器中打开"] = "Open in File Explorer",
+        ["在资源管理器中显示"] = "Show in File Explorer",
+        ["删除这条规则"] = "Delete this rule",
     };
 }

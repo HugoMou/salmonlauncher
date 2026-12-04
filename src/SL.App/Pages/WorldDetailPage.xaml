@@ -71,7 +71,7 @@
                                         <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
-                                        <TextBlock Text="{Binding Detail}" FontSize="11"
+                                        <TextBlock Text="{Binding Detail}" FontSize="12"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
@@ -128,7 +128,7 @@
                                     Style="{StaticResource Style.Badge}"
                                     Visibility="Collapsed">
                                 <TextBlock Text="已锁定"
-                                           FontSize="10.5"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.Accent}" />
                             </Border>
                         </StackPanel>
@@ -137,7 +137,7 @@
                                    Foreground="{ThemeResource Brush.FgDim}"
                                    TextWrapping="Wrap" />
                         <TextBlock x:Name="TagsText"
-                                   FontSize="11"
+                                   FontSize="12"
                                    Foreground="{ThemeResource Brush.FgFaint}"
                                    TextWrapping="Wrap" />
                     </StackPanel>
@@ -198,7 +198,7 @@
                             <TextBlock Text="区域文件" Style="{StaticResource Style.SectionTitle}" />
                             <TextBlock x:Name="RegionSummary"
                                        Grid.Column="1"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                         </Grid>
 
@@ -216,22 +216,22 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding Name}"
                                                    FontFamily="Consolas"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding ChunksText}"
-                                                   FontSize="11"
+                                                   FontSize="12"
                                                    MinWidth="76"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                         <TextBlock Grid.Column="2"
                                                    Text="{Binding SizeText}"
-                                                   FontSize="11"
+                                                   FontSize="12"
                                                    MinWidth="76"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                         <TextBlock Grid.Column="3"
                                                    Text="{Binding StatusText}"
-                                                   FontSize="11"
+                                                   FontSize="12"
                                                    MinWidth="60"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </Grid>
@@ -266,12 +266,12 @@
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding Name}"
                                                    FontFamily="Consolas"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    TextTrimming="CharacterEllipsis"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding SizeText}"
-                                                   FontSize="11"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                     </Grid>
                                 </DataTemplate>
@@ -281,7 +281,7 @@
                 </Border>
 
                 <TextBlock x:Name="StatusText"
-                           FontSize="11"
+                           FontSize="12"
                            Foreground="{ThemeResource Brush.FgFaint}"
                            TextWrapping="Wrap" />
             </StackPanel>

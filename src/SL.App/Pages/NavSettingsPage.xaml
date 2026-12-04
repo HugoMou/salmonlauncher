@@ -48,7 +48,7 @@
                     </StackPanel>
 
                     <TextBlock Text="拖拽左侧把手调整顺序；点击「固定」将其移到顶部常用区；点击「隐藏」从侧栏移除。"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                TextWrapping="Wrap" />
 
@@ -93,7 +93,7 @@
                                                    FontWeight="SemiBold"
                                                    Foreground="{ThemeResource Brush.Fg}" />
                                         <TextBlock Text="{Binding Key}"
-                                                   FontSize="10.5"
+                                                   FontSize="12"
                                                    FontFamily="Consolas"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                     </StackPanel>
@@ -106,7 +106,7 @@
                                             Style="{StaticResource Style.Ghost}"
                                             Padding="10,4"
                                             CornerRadius="6"
-                                            FontSize="11"
+                                            FontSize="12"
                                             Visibility="{Binding CanPin, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                                     <!-- Hide button -->
@@ -117,7 +117,7 @@
                                             Style="{StaticResource Style.Ghost}"
                                             Padding="10,4"
                                             CornerRadius="6"
-                                            FontSize="11"
+                                            FontSize="12"
                                             Foreground="{ThemeResource Brush.FgDim}"
                                             Visibility="{Binding CanHide, Converter={StaticResource BoolToVisibilityConverter}}" />
                                 </Grid>
@@ -173,7 +173,7 @@
                                                    FontSize="13"
                                                    Foreground="{ThemeResource Brush.FgDim}" />
                                         <TextBlock Text="{Binding Key}"
-                                                   FontSize="10"
+                                                   FontSize="12"
                                                    FontFamily="Consolas"
                                                    Foreground="{ThemeResource Brush.FgFaint}" />
                                     </StackPanel>
@@ -185,7 +185,7 @@
                                             Style="{StaticResource Style.Ghost}"
                                             Padding="10,4"
                                             CornerRadius="6"
-                                            FontSize="11" />
+                                            FontSize="12" />
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>

@@ -16,6 +16,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using SL.App.Infrastructure;
+using SL.App.Localization;
 using SL.App.Navigation;
 using SL.Core.Settings;
 
@@ -47,11 +48,11 @@ public sealed partial class NavSettingsPage : Page
         {
             foreach (var item in group.Items)
             {
-                allItems.Add(new NavItemViewModel(item.Key, item.Label, item.Glyph));
+                allItems.Add(new NavItemViewModel(item.Key, Loc.T(item.Label), item.Glyph));
                 if (item.Children != null)
                 {
                     foreach (var child in item.Children)
-                        allItems.Add(new NavItemViewModel(child.Key, child.Label, child.Glyph));
+                        allItems.Add(new NavItemViewModel(child.Key, Loc.T(child.Label), child.Glyph));
                 }
             }
         }
@@ -75,7 +76,7 @@ public sealed partial class NavSettingsPage : Page
         if (pinned.Count > 0 && remaining.Count > 0)
         {
             // Add a separator
-            display.Add(new NavItemViewModel("---", "─────────── 常用区结束 ───────────", "\uE8EF") { CanPin = false, CanHide = false });
+            display.Add(new NavItemViewModel("---", Loc.T("─────────── 常用区结束 ───────────"), "\uE8EF") { CanPin = false, CanHide = false });
         }
         display.AddRange(remaining);
 

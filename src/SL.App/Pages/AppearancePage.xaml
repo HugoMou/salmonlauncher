@@ -55,7 +55,7 @@
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="ThemeCurrentText"
                                    Grid.Column="2"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    VerticalAlignment="Center"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                     </Grid>
@@ -63,11 +63,13 @@
                     <!-- Light / dark: segmented control -->
                     <Grid ColumnSpacing="18">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="Auto" MinWidth="96" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="ThemeModeLabel"
                                    VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="160"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                         <Border Grid.Column="1" Style="{StaticResource Style.SegmentHost}">
                             <StackPanel Orientation="Horizontal" Spacing="2">
@@ -88,25 +90,27 @@
                     </Grid>
 
                     <TextBlock x:Name="ThemeHintText"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
 
                     <!-- Window backdrop -->
                     <Grid ColumnSpacing="18">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="Auto" MinWidth="96" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="WindowBackdropLabel"
                                    VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="160"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                             <TextBlock x:Name="MicaTitleText"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock x:Name="MicaDescText"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
@@ -120,18 +124,20 @@
                     <!-- 卡片动画 -->
                     <Grid ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="132" />
+                            <ColumnDefinition Width="Auto" MinWidth="96" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="AnimationLabel"
                                    VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="160"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                             <TextBlock x:Name="AnimTitleText"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock x:Name="AnimDescText"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>

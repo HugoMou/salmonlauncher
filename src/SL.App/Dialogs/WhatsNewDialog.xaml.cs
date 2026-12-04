@@ -77,7 +77,7 @@ public sealed partial class WhatsNewDialog : ContentDialog
         text.Children.Add(new TextBlock
         {
             Text = item.Detail,
-            FontSize = 11.5,
+            FontSize = 12.5,
             TextWrapping = TextWrapping.Wrap,
             Foreground = ThemedBrush("Brush.FgDim"),
         });

@@ -78,7 +78,7 @@
                             </ComboBox>
                             <TextBlock x:Name="SourceStatusText"
                                        VerticalAlignment="Center"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
 
@@ -125,7 +125,7 @@
                         <ProgressRing x:Name="BusyRing" IsActive="False" Width="20" Height="20" />
                         <TextBlock x:Name="StatusText"
                                    VerticalAlignment="Center"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    Foreground="{ThemeResource Brush.FgFaint}"
                                    Text="还没有开始执行。" />
                     </StackPanel>
@@ -145,7 +145,7 @@
                                FontWeight="SemiBold"
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="SummaryDetailText"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>
@@ -184,7 +184,7 @@
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
-                                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
@@ -193,13 +193,13 @@
                                            Text="{Binding PresetText}"
                                            VerticalAlignment="Center"
                                            Margin="0,0,10,0"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgFaint}" />
 
                                 <Border Grid.Column="4"
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.PanelGlass}">
-                                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                                    <TextBlock Text="{Binding VariantText}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
@@ -208,7 +208,7 @@
                                            MinWidth="64"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center"
-                                           FontSize="11.5"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgDim}" />
                             </Grid>
                         </Border>
@@ -232,7 +232,7 @@
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="EmptyDescription"
                                Text="先去功能中心收藏几个能力，或正常用过几个能力后再回来。"
-                               FontSize="11.5"
+                               FontSize="12"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
@@ -240,7 +240,7 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock FontSize="11.5"
+            <TextBlock FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Text="提示：保存过参数预设的能力会用最新一份预设执行；需要必填参数又没有预设的能力会被跳过。批量执行按列表顺序逐个调用，最多 50 项；试运行只计算不写数据。" />

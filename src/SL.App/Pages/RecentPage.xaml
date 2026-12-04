@@ -47,12 +47,12 @@
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.AccentSoft}">
-                        <TextBlock x:Name="CountText" Text="0 项" FontSize="10.5"
+                        <TextBlock x:Name="CountText" Text="0 项" FontSize="12"
                                    Foreground="{ThemeResource Brush.Accent}" />
                     </Border>
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.PanelGlass}">
-                        <TextBlock x:Name="SlotText" Text="0 / 12" FontSize="10.5"
+                        <TextBlock x:Name="SlotText" Text="0 / 12" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </Border>
                 </StackPanel>
@@ -76,7 +76,7 @@
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                         <TextBlock x:Name="FilterStatusText"
                                    VerticalAlignment="Center"
-                                   FontSize="11.5"
+                                   FontSize="12"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                         <Button Content="清空最近" Click="OnClearRecent" Padding="12,6" />
                         <Button Content="执行历史" Click="OnOpenHistory" Padding="12,6" />
@@ -111,7 +111,7 @@
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
-                                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
@@ -119,7 +119,7 @@
                                 <Border Grid.Column="2"
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.PanelGlass}">
-                                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                                    <TextBlock Text="{Binding VariantText}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
@@ -158,7 +158,7 @@
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="EmptyDescription"
                                Text="在能力详情页执行一次，这里就会记下它。"
-                               FontSize="11.5"
+                               FontSize="12"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
@@ -166,7 +166,7 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock FontSize="11.5"
+            <TextBlock FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Text="提示：最近执行最多保留 12 项，只记录成功的真实执行；完整的记录与失败原因在执行历史里。" />

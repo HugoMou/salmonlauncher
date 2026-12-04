@@ -29,6 +29,8 @@ namespace SL.App.Themes;
 public static class ThemeManager
 {
     private static bool _hooked;
+    private static Windows.UI.ViewManagement.UISettings? _uiSettings;
+    private static Windows.UI.ViewManagement.AccessibilitySettings? _accessibility;
 
     /// <summary>User preference (including the follow-system semantics)</summary>
     public static Core.Settings.ThemePref Current { get; private set; } = Core.Settings.ThemePref.FollowSystem;
@@ -54,7 +56,7 @@ public static class ThemeManager
         ["Brush.PageBg"] = "#13191D", ["Brush.PanelBg"] = "#101519",
         ["Brush.Card"] = "#1C252B", ["Brush.CardHover"] = "#243038", ["Brush.CardPress"] = "#1A2328",
         ["Brush.Border"] = "#29323A", ["Brush.BorderStrong"] = "#3A454F",
-        ["Brush.Fg"] = "#E9EEF0", ["Brush.FgDim"] = "#9FB0B7", ["Brush.FgFaint"] = "#6E7C84",
+        ["Brush.Fg"] = "#E9EEF0", ["Brush.FgDim"] = "#A9B8BF", ["Brush.FgFaint"] = "#87959D",
         ["Brush.WindowTint"] = "#D90F1418", ["Brush.NavBg"] = "#B80F1418",
         ["Brush.NavItemHover"] = "#14FFFFFF", ["Brush.NavItemChecked"] = "#1FFA8072",
     };
@@ -64,7 +66,7 @@ public static class ThemeManager
         ["Brush.PageBg"] = "#EDF1F2", ["Brush.PanelBg"] = "#E2E8EA",
         ["Brush.Card"] = "#FFFFFF", ["Brush.CardHover"] = "#F4F8F9", ["Brush.CardPress"] = "#E9EDEE",
         ["Brush.Border"] = "#D0D8DB", ["Brush.BorderStrong"] = "#AFC0C6",
-        ["Brush.Fg"] = "#1B2A31", ["Brush.FgDim"] = "#5A6E78", ["Brush.FgFaint"] = "#90A2A9",
+        ["Brush.Fg"] = "#1B2A31", ["Brush.FgDim"] = "#4E6169", ["Brush.FgFaint"] = "#566A71",
         ["Brush.WindowTint"] = "#D9F3F6F8", ["Brush.NavBg"] = "#B8E9EEF1",
         ["Brush.NavItemHover"] = "#0F000000", ["Brush.NavItemChecked"] = "#1FE2604B",
     };
@@ -131,6 +133,22 @@ public static class ThemeManager
         catch
         {
             // Ignore follow-system refreshes when SystemEvents is unavailable
+        }
+
+        // 高对比度开关或系统配色变化时立即重刷画刷，避免要重启才生效
+        try
+        {
+            var queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+            _accessibility = new Windows.UI.ViewManagement.AccessibilitySettings();
+            _accessibility.HighContrastChanged += (_, _) =>
+                queue?.TryEnqueue(ApplyTokens);
+            _uiSettings = new Windows.UI.ViewManagement.UISettings();
+            _uiSettings.ColorValuesChanged += (_, _) =>
+                queue?.TryEnqueue(ApplyTokens);
+        }
+        catch
+        {
+            // 系统无障碍接口不可用时忽略：只是少了实时刷新，不影响启动时的配色
         }
     }
 
@@ -207,7 +225,81 @@ public static class ThemeManager
         WriteSystemAccent(dark, AccentDark);
         WriteSystemAccent(light, AccentLight);
 
+        // Windows 高对比度主题下自定义配色会压过系统强制色，文字与背景可能失去对比，
+        // 因此改用系统高对比度前景/背景色覆盖整套画刷（含派生色），而不是继续用自定义调色板。
+        if (TryGetHighContrastColors(out var hcFg, out var hcBg, out var hcAccent))
+            ApplyHighContrastOverrides(light, dark, hcFg, hcBg, hcAccent);
+
         ThemeChanged?.Invoke();
+    }
+
+    /// <summary>Read the system high-contrast palette; returns false when high contrast is off.</summary>
+    private static bool TryGetHighContrastColors(out Color foreground, out Color background, out Color accent)
+    {
+        foreground = background = accent = default;
+        try
+        {
+            var accessibility = new Windows.UI.ViewManagement.AccessibilitySettings();
+            if (!accessibility.HighContrast)
+                return false;
+            var ui = new Windows.UI.ViewManagement.UISettings();
+            foreground = ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Foreground);
+            background = ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Background);
+            accent = ui.GetColorValue(Windows.UI.ViewManagement.UIColorType.Accent);
+            // 全透明说明读取失败，退回系统默认
+            if (foreground.A == 0 || background.A == 0)
+                return false;
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Overwrite both theme dictionaries with system high-contrast colors, keeping every key present.</summary>
+    private static void ApplyHighContrastOverrides(
+        ResourceDictionary light, ResourceDictionary dark, Color fg, Color bg, Color accent)
+    {
+        var solidFg = WithAlpha(fg, 0xFF);
+        var solidBg = WithAlpha(bg, 0xFF);
+        var solidAccent = WithAlpha(accent, 0xFF);
+
+        foreach (var dict in new[] { light, dark })
+        {
+            // 文本与描边：全部使用系统前景色，保证任意高对比度配色下都可读
+            dict["Brush.Fg"] = MakeBrush(solidFg);
+            dict["Brush.FgDim"] = MakeBrush(solidFg);
+            dict["Brush.FgFaint"] = MakeBrush(solidFg);
+            dict["Brush.Border"] = MakeBrush(solidFg);
+            dict["Brush.BorderStrong"] = MakeBrush(solidFg);
+
+            // 表面：全部使用系统背景色，避免半透明画刷叠出灰色
+            foreach (var key in new[]
+                     {
+                         "Brush.PageBg", "Brush.PanelBg", "Brush.Card", "Brush.CardHover", "Brush.CardPress",
+                         "Brush.CardGlass", "Brush.PanelGlass", "Brush.PageBgMica", "Brush.WindowTint",
+                         "Brush.NavBg", "Brush.NavItemHover", "Brush.WallpaperScrim", "Brush.Overlay",
+                         "Brush.SuccessSoft", "Brush.WarningSoft", "Brush.DangerSoft"
+                     })
+                dict[key] = MakeBrush(solidBg);
+
+            // 状态色与强调色：高对比度下只保留前景色区分，不叠加自定义色相
+            dict["Brush.Success"] = MakeBrush(solidFg);
+            dict["Brush.Warning"] = MakeBrush(solidFg);
+            dict["Brush.Danger"] = MakeBrush(solidFg);
+            dict["Brush.NavItemChecked"] = MakeBrush(solidAccent);
+            dict["Brush.Accent"] = MakeBrush(solidAccent);
+            dict["Brush.AccentHover"] = MakeBrush(solidAccent);
+            dict["Brush.AccentPress"] = MakeBrush(solidAccent);
+            dict["Brush.AccentSoft"] = MakeBrush(solidBg);
+            dict["Brush.AccentFg"] = MakeBrush(solidBg);
+            dict["AccentBandStart"] = MakeBrush(WithAlpha(solidAccent, 0x00));
+            dict["AccentBandEnd"] = MakeBrush(WithAlpha(solidAccent, 0x00));
+            dict["Shadow.Hero"] = MakeBrush(WithAlpha(solidBg, 0x00));
+
+            WriteSystemAccent(dict, solidAccent);
+        }
     }
 
     private static void WriteSystemAccent(ResourceDictionary dict, Color accent)

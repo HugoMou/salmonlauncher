@@ -66,7 +66,7 @@
 
                     <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
                         <TextBlock Text="启动时使用的 Java" FontSize="13" FontWeight="SemiBold" />
-                        <TextBlock x:Name="PreferredText" FontSize="11.5"
+                        <TextBlock x:Name="PreferredText" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}"
                                    TextWrapping="Wrap"
                                    Text="自动选择最合适的一个" />
@@ -121,20 +121,20 @@
                                     <StackPanel Orientation="Horizontal" Spacing="7">
                                         <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="SemiBold"
                                                    TextTrimming="CharacterEllipsis" />
-                                        <FontIcon Glyph="{Binding PreferredGlyph}" FontSize="11"
+                                        <FontIcon Glyph="{Binding PreferredGlyph}" FontSize="12"
                                                   VerticalAlignment="Center"
                                                   Foreground="{ThemeResource Brush.Accent}" />
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Detail}" FontSize="11"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}"
                                                TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{Binding Path}" FontSize="10.5"
+                                    <TextBlock Text="{Binding Path}" FontSize="12"
                                                FontFamily="Consolas"
                                                Foreground="{ThemeResource Brush.FgFaint}"
                                                TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
 
-                                <TextBlock Grid.Column="2" Text="{Binding Badge}" FontSize="11"
+                                <TextBlock Grid.Column="2" Text="{Binding Badge}" FontSize="12"
                                            VerticalAlignment="Center"
                                            Foreground="{ThemeResource Brush.FgDim}" />
 
@@ -154,7 +154,7 @@
             </ItemsControl>
 
             <TextBlock Text="版本对照：1.16.5 及更早要 Java 8，1.17~1.20.4 要 Java 17，1.20.5 之后要 Java 21。版本不够会启动失败。"
-                       FontSize="11.5"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

@@ -55,14 +55,14 @@
                                FontWeight="SemiBold"
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock Text="升级只会替换程序文件。设置、账户、实例、存档、日志与模组都保存在独立的数据目录中，不会因为更新被删除。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgDim}" />
                 </StackPanel>
             </Border>
 
             <TextBlock x:Name="FootnoteText"
-                       FontSize="11"
+                       FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}" />
         </StackPanel>

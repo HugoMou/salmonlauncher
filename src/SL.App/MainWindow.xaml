@@ -88,7 +88,7 @@
                             BorderThickness="1"
                             CornerRadius="4"
                             Padding="5,1">
-                        <TextBlock Text="Ctrl+K" FontSize="10" FontFamily="Consolas"
+                        <TextBlock Text="Ctrl+K" FontSize="12" FontFamily="Consolas"
                                    Foreground="{ThemeResource Brush.FgFaint}" />
                     </Border>
                 </StackPanel>
@@ -124,7 +124,7 @@
                                        CharacterSpacing="-10"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock Text="Minecraft Java Edition"
-                                       FontSize="10.5"
+                                       FontSize="12"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
                     </StackPanel>
@@ -161,14 +161,14 @@
                                            Foreground="{ThemeResource Brush.Fg}"
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock x:Name="PaneAccountDetail"
-                                           FontSize="10.5"
+                                           FontSize="12"
                                            Foreground="{ThemeResource Brush.FgFaint}"
                                            TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <TextBlock x:Name="PaneVersionText"
-                               FontSize="10"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}"
                                HorizontalAlignment="Center" />
                 </StackPanel>

@@ -105,7 +105,7 @@
                                                         Padding="6,1"
                                                         VerticalAlignment="Center">
                                                     <TextBlock Text="{Binding KindText}"
-                                                               FontSize="10.5"
+                                                               FontSize="12"
                                                                Foreground="{ThemeResource Brush.Accent}" />
                                                 </Border>
                                                 <FontIcon Glyph="&#xE73E;"
@@ -115,7 +115,7 @@
                                                           VerticalAlignment="Center" />
                                             </StackPanel>
                                             <TextBlock Text="{Binding Detail}"
-                                                       FontSize="11.5"
+                                                       FontSize="12"
                                                        Foreground="{ThemeResource Brush.FgDim}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
@@ -136,7 +136,7 @@
                     </ItemsControl>
 
                     <TextBlock Foreground="{ThemeResource Brush.FgFaint}"
-                               FontSize="11.5"
+                               FontSize="12"
                                LineHeight="19"
                                TextWrapping="Wrap"
                                Text="支持保存多个正版与离线账户并随时切换。点击「正版授权登录」可选择三种方式:内置浏览器授权、设备码登录、系统浏览器登录;令牌只保存在本机。" />

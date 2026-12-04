@@ -73,7 +73,7 @@
                             <TextBlock Text="Modrinth 使用国内镜像"
                                        Foreground="{ThemeResource Brush.Fg}" />
                             <TextBlock Text="检索与文件下载优先走镜像,失败时自动回退官方源;国内网络建议开启。"
-                                       FontSize="11.5"
+                                       FontSize="12"
                                        TextWrapping="Wrap"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>

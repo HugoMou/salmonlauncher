@@ -142,12 +142,12 @@
                                         Visibility="{Binding BadgeVisibility}"
                                         VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Badge}"
-                                               FontSize="10.5"
+                                               FontSize="12"
                                                Foreground="{ThemeResource Brush.Accent}" />
                                 </Border>
                                 <TextBlock Grid.Column="2"
                                            Text="{Binding Released}"
-                                           FontSize="11.5"
+                                           FontSize="12"
                                            Width="92"
                                            TextAlignment="Right"
                                            Foreground="{ThemeResource Brush.FgFaint}"

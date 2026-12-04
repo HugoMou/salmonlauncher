@@ -207,7 +207,7 @@ public sealed partial class CapabilityDetailPage : Page
         labels.Children.Add(new TextBlock
         {
             Text = KindText(param.Kind) + (param.Required ? Loc.T(" · 必填") : Loc.T(" · 可选")),
-            FontSize = 10.5,
+            FontSize = 12,
             Foreground = ThemeBrush("Brush.FgFaint"),
         });
 
@@ -216,7 +216,7 @@ public sealed partial class CapabilityDetailPage : Page
             labels.Children.Add(new TextBlock
             {
                 Text = param.Description,
-                FontSize = 10.5,
+                FontSize = 12,
                 TextWrapping = TextWrapping.Wrap,
                 Foreground = ThemeBrush("Brush.FgFaint"),
             });

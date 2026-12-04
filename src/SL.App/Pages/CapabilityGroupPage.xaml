@@ -47,17 +47,17 @@
                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.AccentSoft}">
-                        <TextBlock x:Name="GroupIdText" Text="group" FontSize="10.5"
+                        <TextBlock x:Name="GroupIdText" Text="group" FontSize="12"
                                    Foreground="{ThemeResource Brush.Accent}" />
                     </Border>
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.PanelGlass}">
-                        <TextBlock x:Name="CountText" Text="0 个能力" FontSize="10.5"
+                        <TextBlock x:Name="CountText" Text="0 个能力" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </Border>
                     <Border Style="{StaticResource Style.Badge}"
                             Background="{ThemeResource Brush.PanelGlass}">
-                        <TextBlock x:Name="FeatureText" Text="0 个功能点" FontSize="10.5"
+                        <TextBlock x:Name="FeatureText" Text="0 个功能点" FontSize="12"
                                    Foreground="{ThemeResource Brush.FgDim}" />
                     </Border>
                 </StackPanel>
@@ -81,7 +81,7 @@
                     <TextBlock x:Name="FilterStatusText"
                                Grid.Column="1"
                                VerticalAlignment="Center"
-                               FontSize="11.5"
+                               FontSize="12"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </Grid>
             </Border>
@@ -113,7 +113,7 @@
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.Fg}" />
-                                    <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                                    <TextBlock Text="{Binding Detail}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{ThemeResource Brush.FgFaint}" />
                                 </StackPanel>
@@ -123,7 +123,7 @@
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.SuccessSoft}"
                                         Visibility="{Binding SafeVisibility}">
-                                    <TextBlock Text="安全" FontSize="10.5"
+                                    <TextBlock Text="安全" FontSize="12"
                                                Foreground="{ThemeResource Brush.Success}" />
                                 </Border>
 
@@ -132,7 +132,7 @@
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.WarningSoft}"
                                         Visibility="{Binding ConfirmVisibility}">
-                                    <TextBlock Text="需确认" FontSize="10.5"
+                                    <TextBlock Text="需确认" FontSize="12"
                                                Foreground="{ThemeResource Brush.Warning}" />
                                 </Border>
 
@@ -141,14 +141,14 @@
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.DangerSoft}"
                                         Visibility="{Binding DestructiveVisibility}">
-                                    <TextBlock Text="危险" FontSize="10.5"
+                                    <TextBlock Text="危险" FontSize="12"
                                                Foreground="{ThemeResource Brush.Danger}" />
                                 </Border>
 
                                 <Border Grid.Column="3"
                                         Style="{StaticResource Style.Badge}"
                                         Background="{ThemeResource Brush.PanelGlass}">
-                                    <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                                    <TextBlock Text="{Binding VariantText}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </Border>
 
@@ -180,7 +180,7 @@
                                Foreground="{ThemeResource Brush.Fg}" />
                     <TextBlock x:Name="EmptyDescription"
                                Text="换一个分组，或回到功能中心全局搜索。"
-                               FontSize="11.5"
+                               FontSize="12"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                TextWrapping="Wrap"
@@ -188,7 +188,7 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock FontSize="11.5"
+            <TextBlock FontSize="12"
                        TextWrapping="Wrap"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        Text="提示：点「打开」进入该能力的独立界面，可编辑参数、试运行与撤销。" />

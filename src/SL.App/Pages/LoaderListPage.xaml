@@ -59,11 +59,11 @@
                                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{ThemeResource Brush.Fg}" />
                                         <Border Background="{ThemeResource Brush.AccentSoft}" CornerRadius="6" Padding="6,1"
                                                 VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Tag}" FontSize="10.5" Foreground="{ThemeResource Brush.Accent}" />
+                                            <TextBlock Text="{Binding Tag}" FontSize="12" Foreground="{ThemeResource Brush.Accent}" />
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Detail}"
-                                               FontSize="11.5"
+                                               FontSize="12"
                                                TextWrapping="Wrap"
                                                Foreground="{ThemeResource Brush.FgDim}" />
                                 </StackPanel>

@@ -40,7 +40,7 @@
 
         <TextBlock x:Name="HintText"
                    Grid.Row="1"
-                   FontSize="11.5"
+                   FontSize="12"
                    TextWrapping="Wrap"
                    Foreground="{ThemeResource Brush.FgDim}" />
 
@@ -66,14 +66,14 @@
                             <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"
                                        TextTrimming="CharacterEllipsis"
                                        Foreground="{ThemeResource Brush.Fg}" />
-                            <TextBlock Text="{Binding Detail}" FontSize="10.5"
+                            <TextBlock Text="{Binding Detail}" FontSize="12"
                                        TextTrimming="CharacterEllipsis"
                                        Foreground="{ThemeResource Brush.FgFaint}" />
                         </StackPanel>
 
                         <Border Grid.Column="2" Style="{ThemeResource Style.Badge}"
                                 Background="{ThemeResource Brush.PanelGlass}">
-                            <TextBlock Text="{Binding VariantText}" FontSize="10.5"
+                            <TextBlock Text="{Binding VariantText}" FontSize="12"
                                        Foreground="{ThemeResource Brush.FgDim}" />
                         </Border>
                     </Grid>

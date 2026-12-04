@@ -87,7 +87,7 @@
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgDim}" />
                     <TextBlock Text="安装完成后可在「启动面板」选择该实例直接启动;库与资源是跨实例共享的,重复安装不会重复下载。"
-                               FontSize="11.5"
+                               FontSize="12"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
                 </StackPanel>

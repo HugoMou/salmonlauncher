@@ -116,11 +116,11 @@
                                         <TextBlock Text="{Binding InstanceId}" FontSize="13.5" FontWeight="SemiBold" />
                                         <Border Background="{ThemeResource Brush.AccentSoft}" CornerRadius="5"
                                                 Padding="6,1" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding HealthText}" FontSize="9.5"
+                                            <TextBlock Text="{Binding HealthText}" FontSize="12"
                                                        Foreground="{ThemeResource Brush.Accent}" />
                                         </Border>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Breakdown}" FontSize="11"
+                                    <TextBlock Text="{Binding Breakdown}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}"
                                                TextWrapping="Wrap" />
                                 </StackPanel>
@@ -129,7 +129,7 @@
                                             HorizontalAlignment="Right">
                                     <TextBlock Text="{Binding PlaytimeText}" FontSize="12.5"
                                                HorizontalAlignment="Right" />
-                                    <TextBlock Text="{Binding SessionText}" FontSize="10.5"
+                                    <TextBlock Text="{Binding SessionText}" FontSize="12"
                                                Foreground="{ThemeResource Brush.FgFaint}"
                                                HorizontalAlignment="Right" />
                                 </StackPanel>
@@ -144,7 +144,7 @@
             </ItemsControl>
 
             <TextBlock Text="游玩时长按实例日志里的进入世界标记估算；日志被清理过就会偏小。"
-                       FontSize="11.5"
+                       FontSize="12"
                        Foreground="{ThemeResource Brush.FgFaint}"
                        TextWrapping="Wrap" />
         </StackPanel>

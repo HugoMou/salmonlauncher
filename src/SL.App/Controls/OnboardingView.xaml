@@ -118,7 +118,7 @@
                                         <Ellipse x:Name="DotCurrent0" Width="26" Height="26" Fill="Transparent" Stroke="{ThemeResource Brush.Accent}" StrokeThickness="2" Visibility="Collapsed" />
                                         <Ellipse x:Name="DotDone0" Width="26" Height="26" Fill="{ThemeResource Brush.Accent}" Visibility="Collapsed" />
                                         <TextBlock x:Name="DotNum0" Text="1" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource Brush.FgDim}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <FontIcon x:Name="DotTick0" Glyph="&#xE73E;" FontSize="11" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <FontIcon x:Name="DotTick0" Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock x:Name="DotLabel0" Grid.Column="1" Text="语言" FontSize="12.5" VerticalAlignment="Center" Foreground="{ThemeResource Brush.Fg}" />
                                 </Grid>
@@ -134,7 +134,7 @@
                                         <Ellipse x:Name="DotCurrent1" Width="26" Height="26" Fill="Transparent" Stroke="{ThemeResource Brush.Accent}" StrokeThickness="2" Visibility="Collapsed" />
                                         <Ellipse x:Name="DotDone1" Width="26" Height="26" Fill="{ThemeResource Brush.Accent}" Visibility="Collapsed" />
                                         <TextBlock x:Name="DotNum1" Text="2" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource Brush.FgDim}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <FontIcon x:Name="DotTick1" Glyph="&#xE73E;" FontSize="11" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <FontIcon x:Name="DotTick1" Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock x:Name="DotLabel1" Grid.Column="1" Text="条款" FontSize="12.5" VerticalAlignment="Center" Foreground="{ThemeResource Brush.Fg}" />
                                 </Grid>
@@ -150,7 +150,7 @@
                                         <Ellipse x:Name="DotCurrent2" Width="26" Height="26" Fill="Transparent" Stroke="{ThemeResource Brush.Accent}" StrokeThickness="2" Visibility="Collapsed" />
                                         <Ellipse x:Name="DotDone2" Width="26" Height="26" Fill="{ThemeResource Brush.Accent}" Visibility="Collapsed" />
                                         <TextBlock x:Name="DotNum2" Text="3" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource Brush.FgDim}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <FontIcon x:Name="DotTick2" Glyph="&#xE73E;" FontSize="11" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <FontIcon x:Name="DotTick2" Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock x:Name="DotLabel2" Grid.Column="1" Text="迁移" FontSize="12.5" VerticalAlignment="Center" Foreground="{ThemeResource Brush.Fg}" />
                                 </Grid>
@@ -166,7 +166,7 @@
                                         <Ellipse x:Name="DotCurrent3" Width="26" Height="26" Fill="Transparent" Stroke="{ThemeResource Brush.Accent}" StrokeThickness="2" Visibility="Collapsed" />
                                         <Ellipse x:Name="DotDone3" Width="26" Height="26" Fill="{ThemeResource Brush.Accent}" Visibility="Collapsed" />
                                         <TextBlock x:Name="DotNum3" Text="4" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource Brush.FgDim}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <FontIcon x:Name="DotTick3" Glyph="&#xE73E;" FontSize="11" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <FontIcon x:Name="DotTick3" Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock x:Name="DotLabel3" Grid.Column="1" Text="账户" FontSize="12.5" VerticalAlignment="Center" Foreground="{ThemeResource Brush.Fg}" />
                                 </Grid>
@@ -182,7 +182,7 @@
                                         <Ellipse x:Name="DotCurrent4" Width="26" Height="26" Fill="Transparent" Stroke="{ThemeResource Brush.Accent}" StrokeThickness="2" Visibility="Collapsed" />
                                         <Ellipse x:Name="DotDone4" Width="26" Height="26" Fill="{ThemeResource Brush.Accent}" Visibility="Collapsed" />
                                         <TextBlock x:Name="DotNum4" Text="5" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource Brush.FgDim}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <FontIcon x:Name="DotTick4" Glyph="&#xE73E;" FontSize="11" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <FontIcon x:Name="DotTick4" Glyph="&#xE73E;" FontSize="12" Foreground="{ThemeResource Brush.AccentFg}" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Grid>
                                     <TextBlock x:Name="DotLabel4" Grid.Column="1" Text="主题" FontSize="12.5" VerticalAlignment="Center" Foreground="{ThemeResource Brush.Fg}" />
                                 </Grid>
@@ -197,7 +197,7 @@
                                              Foreground="{ThemeResource Brush.Accent}" />
                                 <TextBlock x:Name="ProgressText"
                                            Text="已完成 0/5"
-                                           FontSize="11"
+                                           FontSize="12"
                                            Margin="0,8,0,0"
                                            Foreground="{ThemeResource Brush.FgFaint}" />
                             </StackPanel>
@@ -300,7 +300,7 @@
 
                                         <TextBlock x:Name="MigrateHint"
                                                    Text="如果检测不到旧启动器,可以跳过这一步,直接开始使用 SalmonLauncher。"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.FgFaint}"
                                                    TextWrapping="Wrap" />
                                     </StackPanel>
@@ -331,7 +331,7 @@
                                                            FontWeight="SemiBold"
                                                            Foreground="{ThemeResource Brush.Fg}" />
                                                 <TextBlock Text="{Binding Detail}"
-                                                           FontSize="11.5"
+                                                           FontSize="12"
                                                            Foreground="{ThemeResource Brush.FgDim}" />
                                             </StackPanel>
                                         </StackPanel>
@@ -351,7 +351,7 @@
                                         </StackPanel>
                                         <TextBlock x:Name="AccountHint"
                                                    Text="还没有账户:登录正版或创建离线账户后才能继续。"
-                                                   FontSize="11.5"
+                                                   FontSize="12"
                                                    Foreground="{ThemeResource Brush.Warning}"
                                                    TextWrapping="Wrap"
                                                    Visibility="Collapsed" />
