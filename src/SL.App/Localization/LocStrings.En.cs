@@ -2039,5 +2039,31 @@ public static partial class Loc
     ["已添加 {0}"] = "Added {0}",
     // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
     ["添加失败：{0}"] = "Add failed: {0}",
+    // batch: page literals
+
+    ["已复制存档路径"] = "Copied save path",
+    ["当前构建里没有 world.backup 能力，暂时只能手动复制存档目录。"] = "This build has no world.backup ability; copy the save folder manually for now.",
+    ["当前构建里没有 world.delete 能力，为安全起见请到目录里手动处理。"] = "This build has no world.delete ability; for safety, handle it in the folder manually.",
+    ["删除这个世界？"] = "Delete this world?",
+    ["会把「{0}」挪进实例回收站（trash/worlds），挪之前先打一份 zip 快照，随时可以拿回来。\n\n只会影响 {1} 这个实例下的这一份存档。"] = "Moves \"{0}\" to the instance recycle bin (trash/worlds) after taking a zip snapshot first, so you can restore it anytime.\n\nOnly affects this one save under instance \"{1}\".",
+    ["输入存档名确认"] = "Type the save name to confirm",
+    ["请原样输入存档目录名「{0}」，确认删除。"] = "Type the save directory name \"{0}\" exactly to confirm deletion.",
+    ["输入的存档名和「{0}」不一致，已取消删除。"] = "The save name you entered does not match \"{0}\"; deletion cancelled.",
+    ["实例与存档"] = "Instances & saves",
+    ["游戏本体与依赖"] = "Game core & dependencies",
+    ["下载与图片缓存"] = "Download & image cache",
+    ["mods、存档、资源包、光影"] = "mods, saves, resource packs, shaders",
+    ["versions、libraries、assets;之后仍可重新下载"] = "versions, libraries, assets; re-downloadable later",
+    ["已下载的 Temurin 等 JDK"] = "Downloaded Temurin and other JDKs",
+    ["cache 下的元数据与缩略图"] = "metadata & thumbnails under cache",
+    ["尚未选择实例"] = "No instance selected",
+    ["请先在「实例」里选中一个实例。"] = "Select an instance under Instances first.",
+    ["… 共 {0} 条"] = "… {0} more",
+    ["依赖检查"] = "Dependency check",
+    ["依赖检查失败"] = "Dependency check failed",
+    ["原版"] = "Vanilla",
+    ["整合包 {0} 需要 {1}/{2}，模组 {3} 个"] = "Modpack {0} needs {1}/{2}, {3} mods",
+    ["整合包 {0} → {1}：解压 {2} / 下载 {3} / 跳过 {4} / 失败 {5}"] = "Modpack {0} → {1}: extracted {2} / downloaded {3} / skipped {4} / failed {5}",
+
     };
 }

@@ -93,7 +93,7 @@ public sealed partial class LoaderListPage : Page
             AppServices.Notify.Publish(NotifyKind.Warning, Loc.T("请先在「游戏版本」里选择一个版本"));
             return;
         }
-        InstallWizard.ChooseLoader("原版");
+        InstallWizard.ChooseLoader(Loc.T("原版"));
         AppServices.Nav.Navigate("dl.install");
     }
 

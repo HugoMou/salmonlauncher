@@ -427,8 +427,8 @@ public sealed partial class InstanceModsPage : Page
         var instanceId = SL.App.Instances.InstanceContext.CurrentId;
         if (string.IsNullOrWhiteSpace(instanceId))
         {
-            await AppServices.Dialogs.AlertAsync("尚未选择实例",
-                "请先在「实例」里选中一个实例。", MsgMark.Info).ConfigureAwait(true);
+            await AppServices.Dialogs.AlertAsync(Loc.T("尚未选择实例"),
+                Loc.T("请先在「实例」里选中一个实例。"), MsgMark.Info).ConfigureAwait(true);
             return;
         }
 
@@ -453,18 +453,18 @@ public sealed partial class InstanceModsPage : Page
 
             var body = summary + "\n\n" + string.Join("\n", lines);
             if (issues.Count > 12)
-                body += "\n\u2026 共 " + issues.Count + " 条";
+                body += string.Format("\n" + Loc.T("… 共 {0} 条"), issues.Count);
 
             var hasError = issues.Any(i => i.Level == SL.Core.Instances.ModIssueLevel.Error);
             AppServices.Notify.Publish(hasError ? NotifyKind.Warning : NotifyKind.Info, summary);
 
-            await AppServices.Dialogs.AlertAsync("依赖检查", body,
+            await AppServices.Dialogs.AlertAsync(Loc.T("依赖检查"), body,
                 hasError ? MsgMark.Warning : MsgMark.Info).ConfigureAwait(true);
         }
         catch (Exception ex)
         {
             AppLog.Error("InstanceMods", ex);
-            await AppServices.Dialogs.AlertAsync("依赖检查失败", ex.Message, MsgMark.Error)
+            await AppServices.Dialogs.AlertAsync(Loc.T("依赖检查失败"), ex.Message, MsgMark.Error)
                 .ConfigureAwait(true);
         }
     }

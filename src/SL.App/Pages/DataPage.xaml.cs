@@ -33,10 +33,10 @@ public sealed partial class DataPage : Page
 
     private static readonly ScopeOption[] Scopes =
     [
-        new("实例与存档", "mods、存档、资源包、光影", ["instances"]),
-        new("游戏本体与依赖", "versions、libraries、assets;之后仍可重新下载", ["versions", "libraries", "assets"]),
-        new("Java 运行时", "已下载的 Temurin 等 JDK", ["java"]),
-        new("下载与图片缓存", "cache 下的元数据与缩略图", ["cache"]),
+        new(Loc.T("实例与存档"), Loc.T("mods、存档、资源包、光影"), ["instances"]),
+        new(Loc.T("游戏本体与依赖"), Loc.T("versions、libraries、assets;之后仍可重新下载"), ["versions", "libraries", "assets"]),
+        new(Loc.T("Java 运行时"), Loc.T("已下载的 Temurin 等 JDK"), ["java"]),
+        new(Loc.T("下载与图片缓存"), Loc.T("cache 下的元数据与缩略图"), ["cache"]),
     ];
 
     /// <summary>Clear all data: choose the additional scope first, confirm after a 10-second cooling-off period, then clear and exit.</summary>

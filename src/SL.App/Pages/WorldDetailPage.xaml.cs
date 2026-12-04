@@ -360,7 +360,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         _info.Add(new DetailRow(Loc.T("标签"), meta.Tags.Count > 0 ? string.Join(" · ", meta.Tags) : Loc.T("无")));
         _info.Add(new DetailRow(Loc.T("备注"), string.IsNullOrWhiteSpace(meta.Note) ? Loc.T("无") : meta.Note));
         _info.Add(new DetailRow(Loc.T("元数据更新时间"), meta.UpdatedAt == default
-            ? "无"
+            ? Loc.T("无")
             : DateText.Short(meta.UpdatedAt)));
 
         // 区域文件
@@ -411,12 +411,12 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
             var package = new DataPackage();
             package.SetText(_worldDir);
             Clipboard.SetContent(package);
-            AppServices.Notify.Publish(NotifyKind.Success, "已复制存档路径");
+            AppServices.Notify.Publish(NotifyKind.Success, Loc.T("已复制存档路径"));
         }
         catch (Exception ex)
         {
             AppLog.Warn("WorldDetail", "复制路径失败:" + ex.Message);
-            await AppServices.Dialogs.AlertAsync("复制失败", ex.Message, MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("复制失败"), ex.Message, MsgMark.Warning);
         }
     }
 
@@ -436,7 +436,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         var descriptor = CapabilityBridge.Registry.Find("world.backup");
         if (descriptor is null)
         {
-            await AppServices.Dialogs.AlertAsync("备份不可用", "当前构建里没有 world.backup 能力，暂时只能手动复制存档目录。", MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("备份不可用"), Loc.T("当前构建里没有 world.backup 能力，暂时只能手动复制存档目录。"), MsgMark.Warning);
             return;
         }
 
@@ -461,7 +461,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         catch (Exception ex)
         {
             AppLog.Error("WorldDetail", ex);
-            await AppServices.Dialogs.AlertAsync("备份失败", ex.Message, MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("备份失败"), ex.Message, MsgMark.Warning);
         }
     }
 
@@ -473,27 +473,26 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
         var descriptor = CapabilityBridge.Registry.Find("world.delete");
         if (descriptor is null)
         {
-            await AppServices.Dialogs.AlertAsync("删除不可用", "当前构建里没有 world.delete 能力，为安全起见请到目录里手动处理。", MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("删除不可用"), Loc.T("当前构建里没有 world.delete 能力，为安全起见请到目录里手动处理。"), MsgMark.Warning);
             return;
         }
 
         var ok = await AppServices.Dialogs.ConfirmAsync(
-            "删除这个世界？",
+            Loc.T("删除这个世界？"),
             string.Format(
-                "会把「{0}」挪进实例回收站（trash/worlds），挪之前先打一份 zip 快照，随时可以拿回来。\n\n" +
-                "只会影响 {1} 这个实例下的这一份存档。",
+                Loc.T("会把「{0}」挪进实例回收站（trash/worlds），挪之前先打一份 zip 快照，随时可以拿回来。\n\n只会影响 {1} 这个实例下的这一份存档。"),
                 NameText.Text,
                 _instanceId),
             MsgMark.Warning,
-            "继续",
-            "取消");
+            Loc.T("继续"),
+            Loc.T("取消"));
 
         if (!ok)
             return;
 
         var typed = await AppServices.Dialogs.PromptAsync(
-            "输入存档名确认",
-            "请原样输入存档目录名「" + _worldName + "」，确认删除。",
+            Loc.T("输入存档名确认"),
+            string.Format(Loc.T("请原样输入存档目录名「{0}」，确认删除。"), _worldName),
             "");
 
         if (typed is null)
@@ -501,7 +500,7 @@ public sealed partial class WorldDetailPage : Microsoft.UI.Xaml.Controls.Page
 
         if (!typed.Equals(_worldName, StringComparison.OrdinalIgnoreCase))
         {
-            await AppServices.Dialogs.AlertAsync("名字不匹配", "输入的存档名和「" + _worldName + "」不一致，已取消删除。", MsgMark.Warning);
+            await AppServices.Dialogs.AlertAsync(Loc.T("名字不匹配"), string.Format(Loc.T("输入的存档名和「{0}」不一致，已取消删除。"), _worldName), MsgMark.Warning);
             return;
         }
 

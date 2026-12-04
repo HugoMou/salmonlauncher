@@ -148,12 +148,12 @@ public sealed partial class CapabilityDetailPage : Page
         RefreshLastRun(descriptor.Id);
 
         var paramCount = descriptor.Params.Count;
+        var hint = paramCount == 1
+            ? Loc.T("共 1 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。")
+            : string.Format(Loc.T("共 {0} 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"), paramCount);
         ParamHintText.Text = paramCount == 0
             ? Loc.T("该能力没有参数，直接执行即可。")
-            : string.Format(Loc.T(paramCount == 1
-                    ? "共 1 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"
-                    : "共 {0} 个参数，必填项带 * 标记；不填的可选参数会使用能力自带的默认值。"),
-                paramCount);
+            : hint;
 
         foreach (var param in descriptor.Params)
             AddParamEditor(param);
@@ -176,7 +176,7 @@ public sealed partial class CapabilityDetailPage : Page
         RiskConfirmBadge.Visibility = Visibility.Collapsed;
         RiskDangerBadge.Visibility = Visibility.Collapsed;
         HintText.Text = string.Empty;
-        BackButton.Content = "← 功能中心";
+        BackButton.Content = "← " + Loc.T("功能中心");
         LastRunCard.Visibility = Visibility.Collapsed;
 
         MissingTitle.Text = title;
