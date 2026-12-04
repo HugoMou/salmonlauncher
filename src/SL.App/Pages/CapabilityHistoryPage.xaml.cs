@@ -23,6 +23,7 @@ using SL.App.Infrastructure;
 using SL.App.Localization;
 using SL.App.Navigation;
 using SL.App.Notify;
+using SL.Core.Logging;
 using SL.Core.Text;
 
 namespace SL.App.Pages;
@@ -178,6 +179,12 @@ public sealed partial class CapabilityHistoryPage : Page
     private void OnRefresh(object sender, RoutedEventArgs e) => Reload();
 
     private async void OnClear(object sender, RoutedEventArgs e)
+    {
+        try { await OnClearAsync(); }
+        catch (Exception ex) { AppLog.Error("CapabilityHistory", ex); AppServices.Notify.Publish(NotifyKind.Error, ex.Message); }
+    }
+
+    private async Task OnClearAsync()
     {
         var confirmed = await AppServices.Dialogs
             .ConfirmAsync(Loc.T("清空执行历史"), Loc.T("清空后这次记录无法恢复，确定继续？"), MsgMark.Warning)

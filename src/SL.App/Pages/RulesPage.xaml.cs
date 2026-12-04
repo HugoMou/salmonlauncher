@@ -129,6 +129,12 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
 
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
+        try { await OnCreateAsync(); }
+        catch (Exception ex) { AppLog.Error("Rules", ex); await ShowAsync("新建失败", ex.Message); }
+    }
+
+    private async Task OnCreateAsync()
+    {
         var draft = new RuleEntry { Enabled = true, Severity = "warn", Category = "other" };
         if (!await EditAsync("新建规则", draft, isNew: true))
             return;
@@ -142,6 +148,12 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
     }
 
     private async void OnEdit(object sender, RoutedEventArgs e)
+    {
+        try { await OnEditAsync(sender); }
+        catch (Exception ex) { AppLog.Error("Rules", ex); await ShowAsync("编辑失败", ex.Message); }
+    }
+
+    private async Task OnEditAsync(object sender)
     {
         if (sender is not FrameworkElement { Tag: RuleRow row })
             return;
@@ -186,6 +198,12 @@ public sealed partial class RulesPage : Microsoft.UI.Xaml.Controls.Page
     }
 
     private async void OnDelete(object sender, RoutedEventArgs e)
+    {
+        try { await OnDeleteAsync(sender); }
+        catch (Exception ex) { AppLog.Error("Rules", ex); await ShowAsync("删除失败", ex.Message); }
+    }
+
+    private async Task OnDeleteAsync(object sender)
     {
         if (sender is not FrameworkElement { Tag: RuleRow row })
             return;

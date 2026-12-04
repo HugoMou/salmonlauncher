@@ -28,6 +28,7 @@ using SL.App.Navigation;
 using SL.App.Notify;
 using SL.App.Themes;
 using SL.Core.Capabilities;
+using SL.Core.Logging;
 using SL.Core.Text;
 
 namespace SL.App.Pages;
@@ -692,6 +693,12 @@ public sealed partial class CapabilityDetailPage : Page
 
     private async void OnSavePreset(object sender, RoutedEventArgs e)
     {
+        try { await OnSavePresetAsync(); }
+        catch (Exception ex) { AppLog.Error("CapabilityDetail", ex); AppServices.Notify.Publish(NotifyKind.Error, ex.Message); }
+    }
+
+    private async Task OnSavePresetAsync()
+    {
         if (_descriptor is null)
             return;
 
@@ -721,6 +728,12 @@ public sealed partial class CapabilityDetailPage : Page
     }
 
     private async void OnDeletePreset(object sender, RoutedEventArgs e)
+    {
+        try { await OnDeletePresetAsync(); }
+        catch (Exception ex) { AppLog.Error("CapabilityDetail", ex); AppServices.Notify.Publish(NotifyKind.Error, ex.Message); }
+    }
+
+    private async Task OnDeletePresetAsync()
     {
         if (_descriptor is null)
             return;

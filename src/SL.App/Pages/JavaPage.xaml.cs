@@ -167,6 +167,12 @@ public sealed partial class JavaPage : Page
 
     private async void OnPickManual(object sender, RoutedEventArgs e)
     {
+        try { await OnPickManualAsync(sender, e); }
+        catch (Exception ex) { AppLog.Error("Java", ex); await AppServices.Dialogs.AlertAsync("指定失败", ex.Message); }
+    }
+
+    private async Task OnPickManualAsync(object sender, RoutedEventArgs e)
+    {
         var box = new TextBox
         {
             PlaceholderText = @"例如 C:\Program Files\Eclipse Adoptium\jdk-21.0.4.7-hotspot",

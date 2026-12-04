@@ -125,6 +125,12 @@ public sealed partial class BackupsPage : Page
 
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
+        try { await OnCreateAsync(); }
+        catch (Exception ex) { AppLog.Error("Backups", ex); await AppServices.Dialogs.AlertAsync("新建失败", ex.Message); }
+    }
+
+    private async Task OnCreateAsync()
+    {
         if (_busy)
             return;
 

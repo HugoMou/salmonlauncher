@@ -1825,5 +1825,13 @@ public static partial class Loc
     ["地址无效"] = "Invalid address",
     // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
     ["连接超时"] = "Connection timed out",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["新建失败"] = "Failed to create",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["编辑失败"] = "Failed to edit",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["删除失败"] = "Failed to delete",
+    // —— 界面文案补全（XAML 静态文本自动翻译需要精确匹配）——
+    ["指定失败"] = "Failed to apply",
     };
 }
