@@ -4,9 +4,25 @@
 
 **WinUI 3 / Windows App SDK** と **.NET 10** で作られた Minecraft Java Edition ランチャーです。インストール、起動、バージョン管理と Mod、マルチプレイ、スキン表示、クラッシュ診断、テーマ切り替えを 1 つの 2 ペイン画面にまとめています。
 
-- バージョン: 1.0.3
+- バージョン: 2.0.17
 - 対応 OS: Windows 10 (2004 以降) / Windows 11、x64 のみ
 - ライセンス: GNU General Public License v3.0 以降(GPL-3.0-or-later)
+
+---
+
+## スクリーンショット
+
+| ホーム | 機能 | インスタンス Mod |
+|:---:|:---:|:---:|
+| ![ホーム](web/assets/img/screenshots/page-01-launch-home.png) | ![機能](web/assets/img/screenshots/page-01-tools-features.png) | ![インスタンス Mod](web/assets/img/screenshots/page-01-inst-mods.png) |
+
+| インストール | マルチプレイ | 外観 |
+|:---:|:---:|:---:|
+| ![インストール](web/assets/img/screenshots/page-01-dl-game.png) | ![マルチプレイ](web/assets/img/screenshots/page-01-tools-online.png) | ![外観](web/assets/img/screenshots/page-01-st-appearance.png) |
+
+| 診断 | アカウント | 設定 |
+|:---:|:---:|:---:|
+| ![診断](web/assets/img/screenshots/page-01-tools-rules.png) | ![アカウント](web/assets/img/screenshots/page-01-st-account.png) | ![設定](web/assets/img/screenshots/page-01-st-global.png) |
 
 ---
 
@@ -31,12 +47,12 @@
 
 ## ダウンロードとインストール
 
-**最新リリース: v1.0.3**
+**最新リリース: v2.0.17**
 
 | 形式 | ファイル | 説明 |
 | --- | --- | --- |
-| インストーラー(推奨) | `SL-Setup-1.0.3-win64.exe` | **简体中文 / 繁體中文 / English / 日本語** の 4 言語 UI を備えた標準の Windows セットアップウィザード。スタートメニューのショートカットとアンインストール項目を作成し、管理者権限なしで現在のユーザーにのみインストールすることもできます |
-| ポータブル版 | `SL-1.0.3-portable-win64.zip` | 解凍してすぐ使えます。レジストリに書き込まないため、USB メモリなどに入れて持ち運べます |
+| インストーラー(推奨) | `SL-Setup-2.0.17-win64.exe` | **简体中文 / 繁體中文 / English / 日本語** の 4 言語 UI を備えた標準の Windows セットアップウィザード。スタートメニューのショートカットとアンインストール項目を作成し、管理者権限なしで現在のユーザーにのみインストールすることもできます |
+| ポータブル版 | `SL-2.0.17-portable-win64.zip` | 解凍してすぐ使えます。レジストリに書き込まないため、USB メモリなどに入れて持ち運べます |
 
 どちらも .NET 10 と Windows App SDK のランタイムを同梱しており、**別途ランタイムをインストールする必要はありません**。ダウンロード: [GitHub Releases](https://github.com/HugoMou/salmonlauncher/releases)。
 

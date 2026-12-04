@@ -4,9 +4,25 @@
 
 A Minecraft Java Edition launcher built with **WinUI 3 / Windows App SDK** and **.NET 10**. Installation, launching, instances and mods, multiplayer, skin preview, crash analysis and theming all live inside one two-pane interface.
 
-- Version: 1.0.3
+- Version: 2.0.17
 - Platform: Windows 10 (2004+) / Windows 11, x64
 - Licence: GNU General Public License v3.0 or later (GPL-3.0-or-later)
+
+---
+
+## Screenshots
+
+| Home | Features | Instance Mods |
+|:---:|:---:|:---:|
+| ![Home](web/assets/img/screenshots/page-01-launch-home.png) | ![Features](web/assets/img/screenshots/page-01-tools-features.png) | ![Instance Mods](web/assets/img/screenshots/page-01-inst-mods.png) |
+
+| Install | Multiplayer | Appearance |
+|:---:|:---:|:---:|
+| ![Install](web/assets/img/screenshots/page-01-dl-game.png) | ![Multiplayer](web/assets/img/screenshots/page-01-tools-online.png) | ![Appearance](web/assets/img/screenshots/page-01-st-appearance.png) |
+
+| Diagnostics | Accounts | Settings |
+|:---:|:---:|:---:|
+| ![Diagnostics](web/assets/img/screenshots/page-01-tools-rules.png) | ![Accounts](web/assets/img/screenshots/page-01-st-account.png) | ![Settings](web/assets/img/screenshots/page-01-st-global.png) |
 
 ---
 
@@ -22,6 +38,7 @@ A Minecraft Java Edition launcher built with **WinUI 3 / Windows App SDK** and *
 | Appearance | Four languages, light and dark themes, custom accent colour, block-colour theme workshop, wallpapers |
 | Diagnostics | Reads the tail of `logs/latest.log`, matches crash signatures and suggests fixes |
 | Accounts | Microsoft sign-in (built-in browser, device code, system browser) and unlimited offline accounts |
+| Capabilities | 464 abilities across 47 executors, parameter presets, execution history, favorites, recent runs |
 
 ## Requirements
 
@@ -31,12 +48,12 @@ A Minecraft Java Edition launcher built with **WinUI 3 / Windows App SDK** and *
 
 ## Download and install
 
-**Latest release: v1.0.3**
+**Latest release: v2.0.17**
 
 | Package | File | Notes |
 | --- | --- | --- |
-| Installer (recommended) | `SL-Setup-1.0.3-win64.exe` | Standard Windows setup wizard with **Simplified Chinese / Traditional Chinese / English / Japanese** UI; adds a Start menu shortcut and an uninstall entry; can install for the current user without administrator rights |
-| Portable | `SL-1.0.3-portable-win64.zip` | Unzip and run; writes nothing to the registry; handy on a USB drive |
+| Installer (recommended) | `SL-Setup-2.0.17-win64.exe` | Standard Windows setup wizard with **Simplified Chinese / Traditional Chinese / English / Japanese** UI; adds a Start menu shortcut and an uninstall entry; can install for the current user without administrator rights |
+| Portable | `SL-2.0.17-portable-win64.zip` | Unzip and run; writes nothing to the registry; handy on a USB drive |
 
 Both packages bundle the complete .NET 10 and Windows App SDK runtimes, so **no separate runtime installation is needed**. Download: [GitHub Releases](https://github.com/HugoMou/salmonlauncher/releases).
 

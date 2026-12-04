@@ -4,9 +4,25 @@
 
 一個以 **WinUI 3 / Windows App SDK** 與 **.NET 10** 打造的 Minecraft Java 版啟動器。安裝、啟動、實例與模組、連線、皮膚預覽、崩潰診斷與主題切換全部整合在一個雙欄介面裡。
 
-- 版本：1.0.3
+- 版本：2.0.17
 - 平台：Windows 10 (2004+) / Windows 11，x64
 - 授權：GNU General Public License v3.0 或更新版本（GPL-3.0-or-later）
+
+---
+
+## 螢幕截圖
+
+| 首頁 | 功能中心 | 實例模組 |
+|:---:|:---:|:---:|
+| ![首頁](web/assets/img/screenshots/page-01-launch-home.png) | ![功能中心](web/assets/img/screenshots/page-01-tools-features.png) | ![實例模組](web/assets/img/screenshots/page-01-inst-mods.png) |
+
+| 版本安裝 | 連線 | 外觀 |
+|:---:|:---:|:---:|
+| ![版本安裝](web/assets/img/screenshots/page-01-dl-game.png) | ![連線](web/assets/img/screenshots/page-01-tools-online.png) | ![外觀](web/assets/img/screenshots/page-01-st-appearance.png) |
+
+| 診斷 | 帳戶 | 設定 |
+|:---:|:---:|:---:|
+| ![診斷](web/assets/img/screenshots/page-01-tools-rules.png) | ![帳戶](web/assets/img/screenshots/page-01-st-account.png) | ![設定](web/assets/img/screenshots/page-01-st-global.png) |
 
 ---
 
@@ -31,12 +47,12 @@
 
 ## 下載與安裝
 
-**最新版本：v1.0.3**
+**最新版本：v2.0.17**
 
 | 形式 | 檔案 | 說明 |
 | --- | --- | --- |
-| 安裝包（推薦） | `SL-Setup-1.0.3-win64.exe` | 標準 Windows 安裝精靈，**提供简体中文 / 繁體中文 / English / 日本語 四種安裝介面**，自動建立開始功能表捷徑與卸載項目；可選擇僅為目前使用者安裝（無需系統管理員權限） |
-| 免安裝版 | `SL-1.0.3-portable-win64.zip` | 解壓即用，不寫入登錄檔；適合放在隨身碟 |
+| 安裝包（推薦） | `SL-Setup-2.0.17-win64.exe` | 標準 Windows 安裝精靈，**提供简体中文 / 繁體中文 / English / 日本語 四種安裝介面**，自動建立開始功能表捷徑與卸載項目；可選擇僅為目前使用者安裝（無需系統管理員權限） |
+| 免安裝版 | `SL-2.0.17-portable-win64.zip` | 解壓即用，不寫入登錄檔；適合放在隨身碟 |
 
 兩者都包含完整的 .NET 10 與 Windows App SDK 執行階段，**無需另外安裝任何執行階段**。下載位址：[GitHub Releases](https://github.com/HugoMou/salmonlauncher/releases)。
 
