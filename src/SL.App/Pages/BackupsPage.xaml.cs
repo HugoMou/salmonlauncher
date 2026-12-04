@@ -126,7 +126,7 @@ public sealed partial class BackupsPage : Page
     private async void OnCreate(object sender, RoutedEventArgs e)
     {
         try { await OnCreateAsync(); }
-        catch (Exception ex) { AppLog.Error("Backups", ex); await AppServices.Dialogs.AlertAsync("新建失败", ex.Message); }
+        catch (Exception ex) { AppLog.Error("Backups", ex); await AppServices.Dialogs.AlertAsync(Loc.T("新建失败"), ex.Message); }
     }
 
     private async Task OnCreateAsync()
@@ -201,7 +201,7 @@ public sealed partial class BackupsPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Backups", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "备份失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("备份失败：{0}"), ex.Message));
         }
         finally
         {
@@ -215,19 +215,19 @@ public sealed partial class BackupsPage : Page
     {
         var instanceDir = InstanceRegistry.InstanceDirOf(instanceId);
         if (!Directory.Exists(instanceDir))
-            return (false, "实例目录不存在：" + instanceDir);
+            return (false, string.Format(Loc.T("实例目录不存在：{0}"), instanceDir));
 
         var includeLogs = scope == "all";
         var entries = BackupStore.ScopeEntries(instanceDir, instanceId, scope, includeLogs);
         if (entries.Count == 0)
-            return (false, "这个范围内没有可打包的内容（空实例？）");
+            return (false, Loc.T("这个范围内没有可打包的内容（空实例？）"));
 
         var target = BackupStore.UniquePath(BackupStore.BuildName(instanceId, label), BackupStore.ArchiveExtension);
         var (files, bytes) = BackupStore.WriteZip(entries, target, "optimal", CancellationToken.None);
         BackupStore.WriteSidecar(target);
 
-        return (true, "已备份 " + files.ToString(CultureInfo.InvariantCulture) + " 个文件（"
-            + BackupStore.Human(bytes) + "）→ " + Path.GetFileName(target));
+        return (true, string.Format(Loc.T("已备份 {0} 个文件（{1}）→ {2}"), files.ToString(CultureInfo.InvariantCulture), BackupStore.Human(bytes), Path.GetFileName(target)));
+            
     }
 
     // ------------------------------------------------------------ 还原
@@ -239,24 +239,24 @@ public sealed partial class BackupsPage : Page
 
         if (row.Entry.Encrypted)
         {
-            AppServices.Notify.Publish(NotifyKind.Error, "这是口令加密的备份，请用「功能中心」里的 backup.restore 解密还原");
+            AppServices.Notify.Publish(NotifyKind.Error, Loc.T("这是口令加密的备份，请用「功能中心」里的 backup.restore 解密还原"));
             return;
         }
 
         var instanceDir = InstanceRegistry.InstanceDirOf(row.Entry.InstanceId);
         if (!Directory.Exists(instanceDir))
         {
-            AppServices.Notify.Publish(NotifyKind.Error, "找不到实例目录：" + row.Entry.InstanceId);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("找不到实例目录：{0}"), row.Entry.InstanceId));
             return;
         }
 
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "还原备份",
-            Content = "将把 " + row.Entry.FileName + " 解压回实例「" + row.Entry.InstanceId
-                + "」，同名文件会被覆盖。还原前会自动给当前状态再存一份。",
-            PrimaryButtonText = "还原",
+            Title = Loc.T("还原备份"),
+            Content = string.Format(Loc.T("将把 {0} 解压回实例「{1}」，同名文件会被覆盖。还原前会自动给当前状态再存一份。"), row.Entry.FileName, row.Entry.InstanceId
+                ),
+            PrimaryButtonText = Loc.T("还原"),
             CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
@@ -280,8 +280,8 @@ public sealed partial class BackupsPage : Page
                 }
 
                 var (restored, skipped) = BackupStore.ExtractZip(row.Entry.FullPath, instanceDir, "all", true);
-                return "已还原 " + restored.ToString(CultureInfo.InvariantCulture) + " 个文件"
-                    + (skipped > 0 ? "，跳过 " + skipped.ToString(CultureInfo.InvariantCulture) + " 个" : "");
+                return string.Format(Loc.T("已还原 {0} 个文件{1}"), restored.ToString(CultureInfo.InvariantCulture), skipped > 0 ? string.Format(Loc.T("，跳过 {0} 个"), skipped.ToString(CultureInfo.InvariantCulture)) : "");
+                    
             });
 
             AppServices.Notify.Publish(NotifyKind.Success, message);
@@ -289,7 +289,7 @@ public sealed partial class BackupsPage : Page
         catch (Exception ex)
         {
             AppLog.Error("Backups", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "还原失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("还原失败：{0}"), ex.Message));
         }
         finally
         {
@@ -326,9 +326,9 @@ public sealed partial class BackupsPage : Page
         var dialog = new ContentDialog
         {
             XamlRoot = XamlRoot,
-            Title = "删除备份",
-            Content = "确定删除 " + row.Entry.FileName + " 吗？此操作不可撤销。",
-            PrimaryButtonText = "删除",
+            Title = Loc.T("删除备份"),
+            Content = string.Format(Loc.T("确定删除 {0} 吗？此操作不可撤销。"), row.Entry.FileName),
+            PrimaryButtonText = Loc.T("删除"),
             CloseButtonText = Loc.T("取消"),
             DefaultButton = ContentDialogButton.Close,
         };
@@ -340,12 +340,12 @@ public sealed partial class BackupsPage : Page
         {
             var ok = BackupStore.TryDelete(row.Entry.FullPath);
             AppServices.Notify.Publish(ok ? NotifyKind.Success : NotifyKind.Error,
-                ok ? "已删除 " + row.Entry.FileName : "删除失败，文件可能被占用");
+                ok ? string.Format(Loc.T("已删除 {0}"), row.Entry.FileName) : Loc.T("删除失败，文件可能被占用"));
         }
         catch (Exception ex)
         {
             AppLog.Error("Backups", ex);
-            AppServices.Notify.Publish(NotifyKind.Error, "删除失败：" + ex.Message);
+            AppServices.Notify.Publish(NotifyKind.Error, string.Format(Loc.T("删除失败：{0}"), ex.Message));
         }
         finally
         {
@@ -370,9 +370,9 @@ public sealed class BackupRow
         get
         {
             var time = Entry.CreatedAt == default
-                ? "时间未知"
+                ? Loc.T("时间未知")
                 : Entry.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
-            var label = Entry.Label.Length == 0 ? "无标签" : Entry.Label;
+            var label = Entry.Label.Length == 0 ? Loc.T("无标签") : Entry.Label;
             return time + " · " + label + " · " + Entry.FileName;
         }
     }

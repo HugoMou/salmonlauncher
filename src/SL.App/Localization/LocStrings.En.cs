@@ -2076,5 +2076,22 @@ public static partial class Loc
     ["已设置自定义背景"] = "Custom background applied",
     ["设置自定义背景失败：{0}"] = "Failed to set the custom background: {0}",
     ["切换背景壁纸为 {0}"] = "Switched background wallpaper to {0}",
+    // batch: page literals
+
+    ["备份失败：{0}"] = "Backup failed: {0}",
+    ["实例目录不存在：{0}"] = "Instance directory does not exist: {0}",
+    ["这个范围内没有可打包的内容（空实例？）"] = "No packable content in this scope (empty instance?)",
+    ["已备份 {0} 个文件（{1}）→ {2}"] = "Backed up {0} files ({1}) → {2}",
+    ["这是口令加密的备份，请用「功能中心」里的 backup.restore 解密还原"] = "This is a password-encrypted backup; use backup.restore in Feature Center to decrypt and restore",
+    ["找不到实例目录：{0}"] = "Instance directory not found: {0}",
+    ["将把 {0} 解压回实例「{1}」，同名文件会被覆盖。还原前会自动给当前状态再存一份。"] = "Will extract {0} back to instance「{1}」; files with the same name will be overwritten. A backup of the current state is created before restoring.",
+    ["还原"] = "Restore",
+    ["已还原 {0} 个文件{1}"] = "Restored {0} files{1}",
+    ["还原失败：{0}"] = "Restore failed: {0}",
+    ["确定删除 {0} 吗？此操作不可撤销。"] = "Are you sure you want to delete {0}? This operation cannot be undone.",
+    ["已删除 {0}"] = "Deleted {0}",
+    ["删除失败，文件可能被占用"] = "Delete failed, file may be in use",
+    ["时间未知"] = "Unknown time",
+    ["无标签"] = "No label",
     };
 }
