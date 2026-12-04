@@ -94,6 +94,14 @@
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource Brush.FgFaint}" />
 
+                    <!-- 配色（强调色） -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="AccentLabel"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource Brush.Fg}" />
+                        <ItemsControl x:Name="AccentList" />
+                    </StackPanel>
+
                     <!-- Window backdrop -->
                     <Grid ColumnSpacing="18">
                         <Grid.ColumnDefinitions>
@@ -147,6 +155,42 @@
                                       OffContent="关"
                                       Toggled="OnAnimToggled" />
                     </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 背景壁纸 -->
+            <Border Background="{ThemeResource Brush.Card}"
+                    BorderBrush="{ThemeResource Brush.Border}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="22"
+                    HorizontalAlignment="Stretch">
+                <StackPanel Spacing="14">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="&#xE91B;" FontSize="20" Foreground="{ThemeResource Brush.Accent}" />
+                        <TextBlock x:Name="WallpaperTitleText"
+                                   Grid.Column="1"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <TextBlock x:Name="WallpaperDescText"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource Brush.FgFaint}" />
+                    <ItemsControl x:Name="WallpaperList" />
+                    <Button x:Name="CustomWallpaperButton"
+                            Style="{StaticResource Style.Ghost}"
+                            HorizontalAlignment="Left"
+                            Click="OnCustomWallpaperClick">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8DA;" FontSize="14" />
+                            <TextBlock x:Name="CustomWallpaperText" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Border>
         </StackPanel>

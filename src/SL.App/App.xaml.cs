@@ -110,6 +110,8 @@ public partial class App : Application
 
         var cfg = AppServices.Settings.Current;
         Loc.Initialize(cfg.Language);
+        if (!string.IsNullOrEmpty(cfg.AccentColor) && !cfg.AccentColor.Equals("#FA8072", StringComparison.OrdinalIgnoreCase))
+            ThemeManager.SelectAccent(cfg, cfg.AccentColor);
         ThemeManager.Apply(cfg.Theme);
         Core.Logging.AppLog.Info("Boot", "3 主题已应用");
 

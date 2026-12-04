@@ -62,7 +62,24 @@ public sealed class ThemeCapabilities : IExecutor
             "把主题模式与 Mica 背景恢复为默认值（跟随系统、Mica 开启）。",
             CapabilityRisk.Destructive,
             Array.Empty<CapabilityParam>());
+
+        yield return new CapabilityDescriptor(
+            "theme.setWallpaper",
+            Group,
+            "切换背景壁纸",
+            "背景壁纸：none（无背景）或内置壁纸 id；custom + customPath 使用自定义图片。",
+            CapabilityRisk.Safe,
+            new[]
+            {
+                CapabilityParam.Choice("wallpaper", WallpaperChoices(), "none", "背景壁纸"),
+                CapabilityParam.Text("customPath", false, "自定义壁纸路径（wallpaper=custom 时使用）"),
+            });
     }
+
+    private static string[] WallpaperChoices() => new[]
+    {
+        "none", "salmon-dusk", "deep-space", "aurora", "forest", "ocean", "sunset", "custom",
+    };
 
     /// <inheritdoc />
     public Task<CapabilityResult> ExecuteAsync(CapabilityContext context)
@@ -72,6 +89,7 @@ public sealed class ThemeCapabilities : IExecutor
             "theme.setmode" => SetMode(context),
             "theme.setmica" => SetMica(context),
             "theme.reset" => Reset(context),
+            "theme.setwallpaper" => SetWallpaper(context),
             _ => CapabilityResult.Fail("CAP_UNSUPPORTED", "未实现：" + context.CapabilityId),
         });
     }
@@ -105,6 +123,33 @@ public sealed class ThemeCapabilities : IExecutor
             {
                 cfg.Theme = SettingsDefaults.Theme;
                 cfg.UseMicaBackdrop = SettingsDefaults.UseMicaBackdrop;
+                cfg.WallpaperId = "none";
+                cfg.CustomWallpaperPath = "";
+            },
+            context.DryRun);
+    }
+
+    private static CapabilityResult SetWallpaper(CapabilityContext context)
+    {
+        var wallpaper = context.Get("wallpaper", "none").Trim().ToLowerInvariant();
+        var customPath = (context.Get("customPath", "") ?? "").Trim();
+        if (wallpaper == "custom")
+        {
+            if (customPath.Length == 0)
+                return CapabilityResult.Fail("CAP_MISSING_ARG", "wallpaper=custom 时需要 customPath 参数");
+            wallpaper = "custom";
+        }
+        else if (!WallpaperChoices().Contains(wallpaper))
+        {
+            return SettingsGuard.BadArg("wallpaper", wallpaper, WallpaperChoices());
+        }
+
+        return SettingsBridge.Apply(
+            "切换背景壁纸为 " + wallpaper,
+            cfg =>
+            {
+                cfg.WallpaperId = wallpaper;
+                cfg.CustomWallpaperPath = wallpaper == "custom" ? customPath : "";
             },
             context.DryRun);
     }

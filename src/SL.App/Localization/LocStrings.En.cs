@@ -2065,5 +2065,16 @@ public static partial class Loc
     ["整合包 {0} 需要 {1}/{2}，模组 {3} 个"] = "Modpack {0} needs {1}/{2}, {3} mods",
     ["整合包 {0} → {1}：解压 {2} / 下载 {3} / 跳过 {4} / 失败 {5}"] = "Modpack {0} → {1}: extracted {2} / downloaded {3} / skipped {4} / failed {5}",
 
+    // batch: page literals
+
+    ["黑白两种主题、配色、背景壁纸与自定义背景，全部即时生效并自动保存。"] = "Black/white themes, accent colours, image wallpapers and custom background — all apply instantly and save automatically.",
+    ["配色"] = "Accent colour",
+    ["背景壁纸"] = "Background wallpaper",
+    ["内置壁纸或自定义图片；选「无背景」恢复纯色底。图片会铺满整个窗口（含标题栏区域）。"] = "Built-in wallpapers or a custom image; pick \"none\" for a plain background. The image fills the whole window, including the title bar.",
+    ["自定义背景图片…"] = "Custom background image…",
+    ["无背景"] = "None",
+    ["已设置自定义背景"] = "Custom background applied",
+    ["设置自定义背景失败：{0}"] = "Failed to set the custom background: {0}",
+    ["切换背景壁纸为 {0}"] = "Switched background wallpaper to {0}",
     };
 }

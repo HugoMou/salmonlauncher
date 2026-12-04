@@ -108,6 +108,15 @@ public sealed class AppConfig
 
     /// <summary>隐藏的导航项 key 列表。</summary>
     public List<string> HiddenNavItems { get; set; } = [];
+
+    /// <summary>背景壁纸 id（"none" 或 ThemeWallpapers.Builtin 里的 id；"custom" 表示用 CustomWallpaperPath）。</summary>
+    public string WallpaperId { get; set; } = "none";
+
+    /// <summary>自定义背景壁纸的本地图片路径（WallpaperId == "custom" 时生效）。</summary>
+    public string CustomWallpaperPath { get; set; } = "";
+
+    /// <summary>强调色（"#RRGGBB"，默认鲑鱼色）。</summary>
+    public string AccentColor { get; set; } = "#FA8072";
 }
 
 public interface ISettingsService

@@ -90,6 +90,9 @@ public sealed class SettingsService : ISettingsService
         FavoriteAbilities = (s.FavoriteAbilities ?? []).Select(id => id ?? "").Where(id => id.Length > 0).Take(50).ToList(),
         CustomNavOrder = (s.CustomNavOrder ?? []).Select(id => id ?? "").Where(id => id.Length > 0).ToList(),
         HiddenNavItems = (s.HiddenNavItems ?? []).Select(id => id ?? "").Where(id => id.Length > 0).ToList(),
+        WallpaperId = s.WallpaperId ?? "none",
+        CustomWallpaperPath = s.CustomWallpaperPath ?? "",
+        AccentColor = s.AccentColor ?? "#FA8072",
     };
 
     private static Data.Settings.AppSettings Map(AppConfig c) => new()
@@ -126,6 +129,9 @@ public sealed class SettingsService : ISettingsService
         FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
         CustomNavOrder = c.CustomNavOrder,
         HiddenNavItems = c.HiddenNavItems,
+        WallpaperId = c.WallpaperId,
+        CustomWallpaperPath = c.CustomWallpaperPath,
+        AccentColor = c.AccentColor,
     };
 
     private static AppConfig Clone(AppConfig c) => new()
@@ -157,6 +163,9 @@ public sealed class SettingsService : ISettingsService
         FavoriteAbilities = (c.FavoriteAbilities ?? []).Take(50).ToList(),
         CustomNavOrder = c.CustomNavOrder,
         HiddenNavItems = c.HiddenNavItems,
+        WallpaperId = c.WallpaperId,
+        CustomWallpaperPath = c.CustomWallpaperPath,
+        AccentColor = c.AccentColor,
     };
 
     private static bool ConfigEquals(AppConfig a, AppConfig b)
@@ -185,5 +194,8 @@ public sealed class SettingsService : ISettingsService
            && a.EnableCardAnimation == b.EnableCardAnimation
            && a.UseMicaBackdrop == b.UseMicaBackdrop
            && Enumerable.SequenceEqual(a.CustomNavOrder ?? [], b.CustomNavOrder ?? [])
-           && Enumerable.SequenceEqual(a.HiddenNavItems ?? [], b.HiddenNavItems ?? []);
+           && Enumerable.SequenceEqual(a.HiddenNavItems ?? [], b.HiddenNavItems ?? [])
+            && a.WallpaperId == b.WallpaperId
+            && a.CustomWallpaperPath == b.CustomWallpaperPath
+            && a.AccentColor == b.AccentColor;
 }

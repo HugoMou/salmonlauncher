@@ -36,8 +36,12 @@ public static class ThemeManager
     public static Core.Settings.ThemePref Current { get; private set; } = Core.Settings.ThemePref.FollowSystem;
 
     /// <summary>Accent used by every control (no user-facing palette choices anymore).</summary>
-    private static readonly Color AccentDark = Parse("#FA8072");
-    private static readonly Color AccentLight = Parse("#E2604B");
+    private static string? _accentOverride;
+
+    private static Color AccentDark => Parse(_accentOverride ?? "#FA8072");
+
+    private static Color AccentLight =>
+        _accentOverride is null ? Parse("#E2604B") : Darken(Parse(_accentOverride), 0.12);
 
     /// <summary>Raised after the theme actually takes effect (the root element's RequestedTheme must be refreshed accordingly).</summary>
     public static event Action? ThemeChanged;
@@ -514,4 +518,28 @@ public static class ThemeManager
             (byte)Math.Clamp(c.R * (1 - amount), 0, 255),
             (byte)Math.Clamp(c.G * (1 - amount), 0, 255),
             (byte)Math.Clamp(c.B * (1 - amount), 0, 255));
+
+    /// <summary>可选的强调色（十六进制 "#RRGGBB"），供外观页配色选择。</summary>
+    public static readonly string[] Accents =
+    [
+        "#FA8072", // 鲑鱼（默认）
+        "#4FC3F7", // 天蓝
+        "#81C784", // 薄荷绿
+        "#FFB74D", // 琥珀
+        "#BA68C8", // 紫罗兰
+        "#FF8A65", // 珊瑚橙
+        "#4DB6AC", // 青绿
+        "#E57373", // 樱粉
+    ];
+
+    /// <summary>把强调色应用到运行时画刷并写入配置。主题切换不会重置它。</summary>
+    public static void SelectAccent(SL.Core.Settings.AppConfig cfg, string hex)
+    {
+        if (string.IsNullOrWhiteSpace(hex))
+            return;
+        _accentOverride = hex;
+        ApplyTokens();
+        cfg.AccentColor = hex;
+    }
+
 }

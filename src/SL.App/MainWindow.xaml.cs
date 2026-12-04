@@ -550,12 +550,24 @@ public sealed partial class MainWindow : Window
 
     // ---------------------------------------------------------- Theme and wallpaper
 
-    private void ApplyTheme()
+    public void ApplyTheme()
     {
         RootGrid.RequestedTheme = ThemeManager.IsDark ? ElementTheme.Dark : ElementTheme.Light;
         WallpaperScrim.Background = ThemedBrush("Brush.WallpaperScrim");
 
-        // 主题壁纸功能已移除：背景只跟随深浅色，Mica 打开时透出桌面，否则用纯色底。
+        // 背景壁纸：内置壁纸 / 自定义图片 / 无背景；壁纸层独立于深浅色主题。
+        var image = ThemeWallpapers.ResolveImage();
+        if (!string.IsNullOrEmpty(image))
+        {
+            WallpaperBrush.ImageSource = new BitmapImage(new Uri(image));
+            WallpaperLayer.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            WallpaperBrush.ImageSource = null;
+            WallpaperLayer.Visibility = Visibility.Collapsed;
+        }
+
         var useMica = AppServices.Settings.Current.UseMicaBackdrop && SystemBackdrop is not null;
         SetContentBackground(ThemedBrush(useMica ? "Brush.PageBgMica" : "Brush.PageBg"));
     }

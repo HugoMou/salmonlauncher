@@ -45,6 +45,9 @@ public static class AppServices
         // 把设置服务交给能力层：Core 里需要持久化设置的执行器通过这个挂载点落地
         Core.Capabilities.Executors.SettingsBridge.Host = Settings;
 
+        // 背景壁纸选择（内置壁纸 / 自定义图片 / 无背景）
+        Themes.ThemeWallpapers.ThemeSettings.Load(Settings.Current.WallpaperId, Settings.Current.CustomWallpaperPath);
+
         // 反射注册全部能力执行器（幂等），命令面板与功能中心依赖它
         Core.Capabilities.CapabilityBootstrap.EnsureLoaded();
 

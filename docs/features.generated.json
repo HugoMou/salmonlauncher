@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T20:39:10.5535269\u002B08:00",
-  "total": 33376,
+  "generatedAt": "2026-12-04T21:35:58.7707867\u002B08:00",
+  "total": 33384,
   "features": [
     {
       "Id": "acct.addOffline#01",
@@ -464952,6 +464952,94 @@
         "mode": "system"
       },
       "Entry": "theme.setMode"
+    },
+    {
+      "Id": "theme.setWallpaper#01",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "none"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#02",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "salmon-dusk"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#03",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "deep-space"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#04",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "aurora"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#05",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "forest"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#06",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "ocean"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#07",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "sunset"
+      },
+      "Entry": "theme.setWallpaper"
+    },
+    {
+      "Id": "theme.setWallpaper#08",
+      "Ability": "theme.setWallpaper",
+      "Group": "theme",
+      "Name": "\u5207\u6362\u80CC\u666F\u58C1\u7EB8",
+      "Risk": "Safe",
+      "Params": {
+        "wallpaper": "custom"
+      },
+      "Entry": "theme.setWallpaper"
     },
     {
       "Id": "tool.archive#01",
