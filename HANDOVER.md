@@ -77,11 +77,16 @@
 
 ## 3. In-Flight / Unfinished Work
 
-### A. GitHub Push (BLOCKED)
-- Local commits are ahead of origin/main
-- `git push origin main` fails with `HTTP 408` (GitHub service issue, not local)
-- SSH to GitHub: old host key removed (`ssh-keygen -R github.com`), new connection not yet tested
-- **Next step**: Test SSH connection, then push. If SSH works, use `git@github.com:HugoMou/salmonlauncher.git` as remote URL.
+### A. GitHub Push (BLOCKED — needs user action)
+- **Repo**: `https://github.com/HugoMou/salmonlauncher.git` (remote: `origin`, HTTPS)
+- **Local commits ahead of origin/main**: `903f45a` → `678afad` → `bd91147` → `353259a` → `baac009` → `f66afbf` → `b0fa340` → `f5e2a3c` → `690f9a6` → `1765ab6` → `065a054` → `8eaf9f1` → `a74ce44` (merge) → `de18a03` (portable) → `d779f89` (handover) → `1f21105` (handover update)
+- **Push attempts**: `git push origin main` fails with `HTTP 408` (GitHub service issue, not local). Multiple retries over hours all failed the same way.
+- **SSH attempt**: `ssh-keygen -R github.com` removed old host key (GitHub rotated ED25519 key), but `ssh -T git@github.com` hangs/times out — SSH connectivity not yet verified.
+- **What to do next**:
+  1. Test `ssh -T git@github.com` — if it works, switch remote to SSH: `git remote set-url origin git@github.com:HugoMou/salmonlauncher.git`
+  2. If SSH also fails, try HTTPS push again later (HTTP 408 is transient GitHub service issue)
+  3. If both fail, user may need to push from a different network or use GitHub web UI to create the repo and push via alternative method
+- **GitHub token/SSH key**: User has `SL.pem` file (self-signed cert for installer, NOT a GitHub key). GitHub SSH key is at default `~/.ssh/id_ed25519` (if it exists).
 
 ### B. Core Ability Name/Description Localization (NOT STARTED)
 - All 464 `CapabilityDescriptor.Name` and `.Description` are Chinese-only
