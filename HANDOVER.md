@@ -247,7 +247,100 @@ dsh plugin install @deepseek-ai/dsh-experimental-subagent-oar
 
 ---
 
-## 8. Next Steps (Priority Order)
+## 8. DSH Configuration (Model Bindings & Plugins)
+
+### Model Providers (from `~/.dsh/profiles/desktop/cordis.patch.yml`)
+
+**Provider `ms` (ModelScope)** — apiKeyEnv: `MS_API_KEY`, baseURL: `https://api-inference.modelscope.cn/v1`, protocol: openai-completions
+Models (30):
+- deepseek-ai/DeepSeek-V4-Flash-0731, DeepSeek-V4-Pro, DeepSeek-V4-Pro-0813
+- deepseek-ai/DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash-1017
+- early-access/EA-29B-A4B
+- MedAIBase/AntAngelMed
+- meituan-longcat/LongCat-Flash-Lite
+- MiniMax/MiniMax-M1-80k, MiniMax-M3
+- mistralai/Mistral-Large-Instruct-2407
+- moonshotai/Kimi-K3.1-Pro
+- MusePublic/Qwen-Image-Edit, Qwen/Qwen-Image-Edit
+- nex-agi/Nex-N2.5-mini, Nex-N2.5-Pro
+- opencompass/CompassJudger-1-32B-Instruct
+- OpenGVLab/InternVL3_5-241B-A28B
+- PaddlePaddle/ERNIE-4.5-0.3B-PT, ERNIE-4.5-21B-A3B-PT, ERNIE-4.5-300B-A47B-PT, ERNIE-4.5-VL-28B-A3B-PT
+- Qwen/Qwen3.5-122B-A10B, Qwen3.5-27B, Qwen3.5-35B-A3B, Qwen3.5-397B-A17B, Qwen3.8-27B, Qwen3.8-Flash-Next, Qwen4-35B-A3B
+- Shanghai_AI_Laboratory/Intern-S1, Intern-S1-mini, Intern-S2-Preview
+- stepfun-ai/Step-3.5-Flash, Step-3.7-Flash, Step-5-Preview
+- XGenerationLab/XiYanSQL-QwenCoder-32B-2412, XiYanSQL-QwenCoder-32B-2504
+- **XingChen-AGI/Xing4.1-Preview** ← current default model
+- ZhipuAI/GLM-4.7-Flash, GLM-5.2
+
+**Provider `nvidia`** — apiKeyEnv: `NVIDIA_API_KEY`
+Models (20, all with contextWindow/maxTokens/input):
+- deepseek-ai/deepseek-v4.1-flash (1M ctx, 384K max, text+image)
+- google/diffusiongemma-26b-a4b-it (250K, 32K, text+image)
+- google/gemma-3-12b-it (131K, 16K, text+image)
+- google/gemma-3-4b-it (131K, 16K, text+image)
+- meta/llama-3.2-11b-vision-instruct (128K, 4K, text+image)
+- meta/llama-3.2-90b-vision-instruct (128K, 8K, text+image)
+- meta/muse-glimmer-30b (131K, 131K, text+image)
+- mistralai/mistral-7b-instruct-v0.3 (65K, 65K, text)
+- moonshotai/kimi-k2.6 (262K, 262K, text+image)
+- nvidia/cosmos-reason2-8b (131K, 16K, text+image)
+- nvidia/llama-3.1-nemotron-70b-instruct (128K, 8K, text)
+- nvidia/llama-3.1-nemotron-ultra-253b-v1 (128K, 16K, text)
+- nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (256K, 65K, text+image)
+- nvidia/nemotron-3-ultra-550b-a55b (1M, 65K, text)
+- nvidia/nemotron-3.5-lightning-30b-a3b (262K, 262K, text)
+- nvidia/nemotron-3.5-super-vl-120b-a12b (1M, 8K, text+image)
+- openai/gpt-oss-20b (131K, 32K, text)
+- poolside/laguna-xs-2.1 (262K, 16K, text)
+- z-ai/glm-5.3 (1M, 131K, text)
+- z-ai/glm-5.3-flash (1M, 131K, text+image)
+
+**Provider `volcengine` (火山方舟)** — apiKeyEnv: `ARK_API_KEY`, baseURL: `https://ark.cn-beijing.volces.com/api/v3`, protocol: anthropic-messages
+Agent Plan models (22):
+- ark-code-latest, doubao-seed-evolving, doubao-seed-2.1-pro, doubao-seed-2.1-turbo
+- doubao-seed-2.0-lite, doubao-seed-2.1-lite, doubao-seed-2.0-mini
+- deepseek-v4.1-flash, deepseek-v4.1-flash-economy, kimi-k3, glm-5.3, glm-5.3-flash
+- minimax-m3, kimi-k2.7-code, deepseek-v4-flash, deepseek-v4-pro, kimi-k2.8-preview
+- deepseek-latest, minimax-latest, kimi-latest, glm-latest
+
+### Default Model
+`agent-default-model` → provider: `ms`, model: `XingChen-AGI/Xing4.1-Preview`
+
+### Installed Plugins (from `plugin_manager list_bundles`)
+Core: `@deepseek-ai/dsh-base` (v0.2.2-rc.5), `@deepseek-ai/dsh-web-app` (v0.2.2-rc.5)
+Community (all installed via `dsh plugin install`):
+1. `dshmarket` — visual plugin market
+2. `@liustack/modlens@3.27.6` — plug-in vision for text-only LLMs
+3. `dsh-our-free-model@^2.1.0` — free model access (DeepSeek V4.1 Flash, Kimi K3, etc.)
+4. `dsh-trash` — recycle bin for workspaces/sessions
+5. `dsh-vision-router@3.5.0` — vision router with free vision chain
+6. `@vectorize-io/hindsight-coding-agents@0.9.0` — long-term memory
+7. `treg-dsh` — tool marketplace (4000+ tools)
+8. `@wxg-prc-cpg/dsh-weknora@0.1.0` — knowledge retrieval
+9. `@openviking/dsh-memory-plugin@0.5.44` — OpenViking memory
+10. `billion-context@0.1.218` — context compression
+11. `dsh-volcengine-plugin@^0.8.5` — 火山方舟
+12. `@local/pojia-dsh@7.0.0` — 蓝甲 (from local tgz)
+13. `dsh-better-sidebar@0.33.0` — better sidebar
+14. `@michengai/dsh-codex-ui@2.4.8` — Codex UI (settings skin, sidebar, theme)
+15. `@local/scratchpad` — scratchpad sidebar
+16. `@deepseek-ai/dsh-experimental-plugin-market-bundle` — official plugin market
+
+Missing (need install): `@agents-anywhere/dsh-bridge-next`, `@deepseek-ai/dsh-experimental-subagent-oar`
+
+### Workspaces
+- `default-workspace` → `C:\Users\Hugo Mou\Documents\deepseek-harness\default-workspace` (11 sessions)
+- `SalmonLauncher` → `D:\SalmonLauncher` (3 sessions: 3d3cd356, 38f59f70, ae3d09b8)
+
+### Skills
+- `motion-design-prompt-generator` — Remotion video generation skill
+  - Design systems: bold-poster, data-instrument, drafting-table, editorial-ink, riso-halftone, storybook-scene, swiss-kinetic
+  - Templates: remotion-starter with Film.tsx, Root.tsx, spec.ts, lib/film.tsx, lib/motion.tsx, scenes/Scene01.tsx
+
+---
+
+## 9. Next Steps (Priority Order)
 
 1. **Push to GitHub** — test SSH, push local commits
 2. **Core ability name/description localization** — add `--names` mode to capgen, generate EN/JA tables, load at runtime
@@ -257,7 +350,40 @@ dsh plugin install @deepseek-ai/dsh-experimental-subagent-oar
 
 ---
 
-## 9. Environment Notes
+## 10. Conversation History Summary (This Session)
+
+### User Messages (key ones)
+1. **m00001**: "把 topup 的 7670 条换成真实参数轴，以及给规则/快捷键补页面。并且不要把很多功能全都塞在功能中心要给每一个功能都要配一个独立的界面并且主题跟配色这两个功能都去掉只保留黑白两种的主题默认跟随系统, 配色切换保持黑/白双主题 + 跟随系统, 其余功能拆到各自页面。另外规则、快捷键、世界详情要有独立页。"
+2. **m00769**: "Bug太多" — user complained about bugs
+3. **m00770+**: "全部！！！" — fix ALL bug categories
+4. **m01074+**: "一直增加功能不要停" — keep adding features (standing goal)
+5. **m04417**: "完善GitHub和官网 @"C:\Users\Hugo Mou\Downloads\SL.pem" sl.hugomou.com要引用真实截图" — complete GitHub and website with real screenshots
+6. **m05368**: "听一下现在把所有的上下文所有我们的对话记录然后还有我们所有的就是内容就是你的记忆你的所有上下文全部打包到项目文件夹并且的话我要开一个新对话来跟a i讲然后的话请把那个交接文档也准备好并且的话交接文档里让那个就是新的dsh安装一下现有DSH上面有的插件现在之前没做完的任务也放到交接文档里让之后的ai做" — package all context, prepare handover doc, install plugins
+
+### Key Decisions Made
+1. Theme: only black/white + follow-system (removed density/corner/font/animation/import-export)
+2. SettingsPage split into 7 per-section pages (Account, Appearance, Downloads, Update, Language, Policy, Data)
+3. FeatureCenterPage → hub with search, stats, group tiles, recent, favorites
+4. CapabilityGroupPage + CapabilityDetailPage for per-ability pages
+5. Portable mode: `portable` marker file → data in exe_dir/data/
+6. 收藏 (Favorites) max 50, 最近执行 (Recent) max 12, 执行历史 (History) max 200, 参数预设 (Presets) max 12/ability
+7. Website uses real app screenshots (34 captured via `--capture-page` CLI)
+8. sl.hugomou.com deployed with SSL cert + nginx
+
+### What Was NOT Done (carry forward)
+1. GitHub push — HTTP 408 (GitHub service issue)
+2. Core ability name/description localization — 464 abilities Chinese-only
+3. XAML static Chinese strings — ~479 untranslated
+4. Third-party auth (Google/GitHub OAuth)
+5. Website JS repo sync
+6. SSH to GitHub — host key rotated but not yet verified
+
+### Refusals
+- m00684–m00688: Malware payload request (packing, AV-evasion, persistence) — refused
+
+---
+
+## 11. Environment
 
 - Windows PowerShell 5.1 (no `head`/`tail`/`grep`; use `Select-Object` and the grep tool)
 - Sandboxed shell: piped-stdio spawn blocked; use `cmd /c start ""` for GUI exes

@@ -62,6 +62,23 @@ See HANDOVER.md §7 for full list. Key ones:
 - @openviking/dsh-memory-plugin, billion-context, dsh-volcengine-plugin
 - dsh-better-sidebar, @michengai/dsh-codex-ui, dsh-trash, @local/scratchpad
 
+## DSH Configuration
+
+### Model Providers
+- **ms (ModelScope)**: 30 models including DeepSeek-V4-Flash/Pro, Kimi-K3.1-Pro, MiniMax-M3, Qwen3.5/3.8, GLM-5.2, XingChen-AGI/Xing4.1-Preview (default)
+- **nvidia**: 20 models including deepseek-v4.1-flash (1M ctx), nemotron-3-ultra-550b, kimi-k2.6, glm-5.3
+- **volcengine (火山方舟)**: 22 agent-plan models (doubao-seed, deepseek-v4.1-flash, kimi-k3, glm-5.3, minimax-m3)
+
+### Default Model
+`XingChen-AGI/Xing4.1-Preview` via provider `ms`
+
+### Installed Plugins (16)
+dshmarket, @liustack/modlens, dsh-our-free-model, dsh-trash, dsh-vision-router, @vectorize-io/hindsight-coding-agents, treg-dsh, @wxg-prc-cpg/dsh-weknora, @openviking/dsh-memory-plugin, billion-context, dsh-volcengine-plugin, @local/pojia-dsh, dsh-better-sidebar, @michengai/dsh-codex-ui, @local/scratchpad, @deepseek-ai/dsh-experimental-plugin-market-bundle
+
+### Workspaces
+- default-workspace → C:\Users\Hugo Mou\Documents\deepseek-harness\default-workspace
+- SalmonLauncher → D:\SalmonLauncher
+
 ## Environment
 - Windows PowerShell 5.1 (no head/tail/grep)
 - Sandboxed shell: use `cmd /c start ""` for GUI exes
