@@ -13,6 +13,8 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
+using System.Reflection;
+
 namespace SL.Data;
 
 /// <summary>
@@ -37,9 +39,42 @@ public static class AppPaths
         }
     }
 
-    public static string Root { get; } = Override ?? Path.Combine(
+    /// <summary>检测是否为便携模式：若可执行文件同目录存在 portable 标记文件，则使用 exe 所在目录下的 data 文件夹作为数据根目录。</summary>
+    private static bool IsPortableMode()
+    {
+        try
+        {
+            var asm = Assembly.GetEntryAssembly() ?? typeof(AppPaths).Assembly;
+            var exeDir = Path.GetDirectoryName(asm.Location);
+            if (string.IsNullOrEmpty(exeDir)) return false;
+            var marker = Path.Combine(exeDir, "portable");
+            return File.Exists(marker);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>获取便携模式的数据根目录（exe 同级的 data 文件夹）。</summary>
+    private static string GetPortableRoot()
+    {
+        try
+        {
+            var asm = Assembly.GetEntryAssembly() ?? typeof(AppPaths).Assembly;
+            var exeDir = Path.GetDirectoryName(asm.Location);
+            if (string.IsNullOrEmpty(exeDir)) return "";
+            return Path.Combine(exeDir, "data");
+        }
+        catch
+        {
+            return "";
+        }
+    }
+
+    public static string Root { get; } = Override ?? (IsPortableMode() ? GetPortableRoot() : Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "SalmonLauncher");
+        "SalmonLauncher"));
 
     public static string ConfigDir => Path.Combine(Root, "config");
     public static string ImageCacheDir => Path.Combine(Root, "cache", "images");
