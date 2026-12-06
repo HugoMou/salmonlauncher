@@ -658,9 +658,7 @@ main {
   transform: rotate(-45deg);
 }
 .mock-body {
-  display: grid;
-  grid-template-columns: 156px 1fr;
-  min-height: 320px;
+  display: block;
 }
 .mock-side {
   border-right: 1px solid var(--line);
@@ -2249,8 +2247,7 @@ main {
     gap: 12px;
   }
   .mock-body {
-    grid-template-columns: 112px 1fr;
-    min-height: 280px;
+    display: block;
   }
   .mock-hero-name {
     font-size: 28px;
