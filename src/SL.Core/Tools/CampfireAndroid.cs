@@ -40,7 +40,7 @@ public static class CampfireAndroid
     public const string Repository = "Xocio/Campfire";
     public const string AssetName = "Campfire.apk";
 
-    /// <summary>APK 存放目录：<数据目录>/campfire。</summary>
+    /// <summary>APK 存放目录：数据根目录下的 campfire 子目录。</summary>
     public static string DataDirectory => Path.Combine(Boot.Runtime.Root, "campfire");
 
     /// <summary>已下载 APK 的完整路径。</summary>

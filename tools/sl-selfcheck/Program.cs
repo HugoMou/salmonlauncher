@@ -567,8 +567,8 @@ internal static class Program
     private static void LocalizationChecks()
     {
         Console.WriteLine("本地化词表");
-        var enPath = FindRepoFile("src/SL.App/Localization/LocStrings.En.cs");
-        var jaPath = FindRepoFile("src/SL.App/Localization/LocStrings.Ja.cs");
+        var enPath = FindRepoFile("src/SL.Shared/Localization/LocStrings.En.cs");
+        var jaPath = FindRepoFile("src/SL.Shared/Localization/LocStrings.Ja.cs");
         Check("EN 词表存在", File.Exists(enPath), enPath);
         Check("JA 词表存在", File.Exists(jaPath), jaPath);
         if (!File.Exists(enPath) || !File.Exists(jaPath))

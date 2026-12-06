@@ -40,7 +40,7 @@ from typing import Dict, List, Tuple
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXECUTORS = os.path.join(ROOT, "src", "SL.Core", "Capabilities", "Executors")
 APP_DIR = os.path.join(ROOT, "src", "SL.App")
-LOC_DIR = os.path.join(APP_DIR, "Localization")
+LOC_DIR = os.path.join(ROOT, "src", "SL.Shared", "Localization")
 EN_FILE = os.path.join(LOC_DIR, "LocStrings.En.cs")
 JA_FILE = os.path.join(LOC_DIR, "LocStrings.Ja.cs")
 

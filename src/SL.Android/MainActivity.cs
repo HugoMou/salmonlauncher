@@ -16,11 +16,16 @@
 using System.IO;
 using System.Threading.Tasks;
 using Android.App;
+using Android.Content;
 using Android.Content.PM;
+using Android.Graphics;
+using Android.Net;
 using Android.OS;
+using Android.Views;
 using Android.Widget;
 using SL.Core.Capabilities;
 using SL.Core.Logging;
+using SL.Core.Tools;
 using SL.Shared.Localization;
 
 [assembly: UsesPermission(Android.Manifest.Permission.Internet)]
@@ -46,12 +51,11 @@ public class MainActivity : Activity
         // 1) 数据目录（Android 专属外部存储）
         SL.Data.AppPaths.EnsureBaseDirectories();
 
-        // 2) 四语言词表：跟随 Android 系统语言
+        // 2) 四语言词表：跟随 Android 系统语言（取默认 locale 标签，够用即止）
         var locales = new List<string?>();
         try
         {
-            foreach (var locale in Resources.System.Configuration.Locales)
-                locales.Add(locale.ToString());
+            locales.Add(Java.Util.Locale.Default.ToString());
         }
         catch
         {
@@ -63,13 +67,13 @@ public class MainActivity : Activity
         var bootstrap = CapabilityBootstrap.EnsureLoaded();
         AppLog.Info("Android", $"注册表就绪:{bootstrap.ExecutorCount} 执行器 / {bootstrap.All.Count} 能力 / {bootstrap.VariantTotal()} 功能点");
 
-        BuildUi(bootstrap);
+        BuildUi(CapabilityRegistry.Shared);
 
         // 4) 现场跑一个代表性能力（版本清单干跑），证明核心层在 Android 上可用
-        RunSample(bootstrap);
+        RunSample(CapabilityRegistry.Shared);
     }
 
-    private void BuildUi(CapabilityBootstrap bootstrap)
+    private void BuildUi(CapabilityRegistry registry)
     {
         var layout = new LinearLayout(this)
         {
@@ -83,7 +87,7 @@ public class MainActivity : Activity
         {
             Text = "SalmonLauncher · Android",
             TextSize = 22,
-            Typeface = Typeface.Bold,
+            Typeface = Typeface.Create(Typeface.SansSerif, TypefaceStyle.Bold),
         };
         layout.AddView(title);
 
@@ -95,7 +99,7 @@ public class MainActivity : Activity
         layout.AddView(stamp);
 
         _status = new TextView(this) { TextSize = 16 };
-        _status.Text = $"{Loc.T("执行器")} {bootstrap.ExecutorCount} · {Loc.T("能力")} {bootstrap.All.Count} · {Loc.T("功能点")} {bootstrap.VariantTotal()}";
+        _status.Text = $"{Loc.T("执行器")} {registry.ExecutorCount} · {Loc.T("能力")} {registry.All.Count} · {Loc.T("功能点")} {registry.VariantTotal()}";
         layout.AddView(_status);
 
         _detail = new TextView(this)
@@ -119,7 +123,7 @@ public class MainActivity : Activity
         {
             Text = Loc.T("Campfire 联机 · Android"),
             TextSize = 16,
-            Typeface = Typeface.Bold,
+            Typeface = Typeface.Create(Typeface.SansSerif, TypefaceStyle.Bold),
         };
         campfireTitle.SetPadding(0, 48, 0, 8);
         layout.AddView(campfireTitle);
@@ -167,7 +171,7 @@ public class MainActivity : Activity
             var temp = await CampfireAndroid.DownloadAsync(release);
             CampfireAndroid.Install(temp);
             RefreshCampfireLabel();
-            _campfire!.Text += Environment.NewLine + Loc.T("校验通过，已就位。");
+            _campfire!.Text += System.Environment.NewLine + Loc.T("校验通过，已就位。");
         }
         catch (Exception ex)
         {
@@ -188,7 +192,7 @@ public class MainActivity : Activity
             }
 
             var intent = new Intent(Intent.ActionView);
-            intent.SetData(Android.Net.Uri.Parse("file://" + path));
+            intent.SetData(global::Android.Net.Uri.Parse("file://" + path));
             intent.SetFlags(ActivityFlags.GrantReadUriPermission);
             StartActivity(intent);
         }
@@ -198,12 +202,12 @@ public class MainActivity : Activity
         }
     }
 
-    private async void RunSample(CapabilityBootstrap bootstrap)
+    private async void RunSample(CapabilityRegistry registry)
     {
         try
         {
             // 干跑一个代表性能力：读取 Mojang 版本清单（dry-run 不落盘）
-            var descriptor = bootstrap.All.FirstOrDefault(d => d.Id == "dl.game.list");
+            var descriptor = registry.All.FirstOrDefault(d => d.Id == "dl.game.list");
             if (descriptor is null)
             {
                 _detail!.Text = Loc.T("核心能力注册表缺少 dl.game.list");
@@ -211,7 +215,7 @@ public class MainActivity : Activity
             }
 
             var pipeline = DispatchPipeline.Shared;
-            var result = await pipeline.InvokeAsync(descriptor.Id, [], dryRun: true);
+            var result = await pipeline.InvokeAsync(descriptor.Id, new Dictionary<string, string>(), dryRun: true);
             _detail!.Text = $"{descriptor.Name} → {result.Code}：{result.Message}";
         }
         catch (Exception ex)

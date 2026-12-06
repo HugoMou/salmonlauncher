@@ -7,9 +7,9 @@
 
 - 源语言固定为 **简体中文**，**中文原文本身就是词表的键**。
 - 词表文件：
-  - `src/SL.App/Localization/LocStrings.En.cs`（英文）
-  - `src/SL.App/Localization/LocStrings.Ja.cs`（日文）
-  - `src/SL.App/Localization/LocStrings.Hant.cs`（繁体：由简体自动转换，不单独维护）
+  - `src/SL.Shared/Localization/LocStrings.En.cs`（英文）
+  - `src/SL.Shared/Localization/LocStrings.Ja.cs`（日文）
+  - `src/SL.Shared/Localization/LocStrings.Hant.cs`（繁体：由简体自动转换，不单独维护）
 - 运行时取值一律走 `Loc.T(key)`；`Loc.ApplyTo(root)` 会遍历控件树，把
   `TextBlock.Text`、`TextBox.PlaceholderText`、`ToggleSwitch.On/OffContent`、
   `ContentControl.Content`、`ToolTipService.ToolTip`、`AutomationProperties.Name`
@@ -78,7 +78,7 @@ dotnet run --project tools/sl-capgen -- --names --loc-out docs/ability-texts.jso
 python3 tools/l10n_extract.py --scan            # 期望：EN / JA 缺口为 0
 python3 - <<'PY'
 import re
-for f in ["src/SL.App/Localization/LocStrings.En.cs", "src/SL.App/Localization/LocStrings.Ja.cs"]:
+for f in ["src/SL.Shared/Localization/LocStrings.En.cs", "src/SL.Shared/Localization/LocStrings.Ja.cs"]:
     keys = re.findall(r'\[\s*"((?:[^"\\]|\\.)*)"\s*\]\s*=', open(f, encoding="utf-8").read())
     dups = [k for k in set(keys) if keys.count(k) > 1]
     print(f, len(keys), "dups", len(dups))

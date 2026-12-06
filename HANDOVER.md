@@ -79,7 +79,15 @@
 - **Localization**: ability names/descriptions (465), XAML literals (568), param descriptions — all EN/JA complete; `tools/l10n_extract.py` + `docs/LOCALIZATION.md` pipeline; UI wiring through `Loc.T` everywhere
 - **Website repo sync**: `scripts/sync-web-repo.sh` + `web/DEPLOY.md` section
 - **Version/hygiene**: installer auto-detects csproj version; `.gitattributes` line endings; `SL.pem` ignored
-- **Verification on Linux**: .NET 10 SDK 10.0.404; selfcheck 56/56, capgen 47/465/33384, l10n scan 0 gaps; App build blocked by Windows-only XAML compiler (see §4)
+- **Verification on Linux**: .NET 10 SDK 10.0.404; selfcheck 62/62, capgen 47/465/33384, l10n scan 0 gaps; App build blocked by Windows-only XAML compiler (see §4)
+
+### Phase 9 — Android Port (2026-12-06, in progress)
+- **Plan**: `docs/ANDROID-PORT.md` — .NET for Android (`net10.0-android`) shell reusing `SL.Core` (465 abilities) + `SL.Shared` (localization), WinUI version stays parallel
+- **Campfire Android**: upstream `android-v0.1.2` APK (34.6 MB) on its own release line; `SL.Core/Tools/CampfireAndroid.cs` queries/downloads/verifies SHA-256, never repacks
+- **Built**: `SL.Core`/`SL.Data` multi-target `net10.0;net10.0-android` (both compile); `AppPaths.Android.cs` data root = app-specific external storage; Android MVP screen (registry stats + live `dl.game.list` dry-run + Campfire download/install/open)
+- **CI**: `.github/workflows/android.yml` builds the APK on GitHub Actions (workload install + Android SDK + Temurin 17)
+- **Local build env**: .NET Android workload 36.1.2, Android SDK (platform-36, build-tools 36, platform-tools), Temurin JDK 17 via TUNA mirror (nuget.org is mirrored to azure.cn on this network — workload reinstall was needed to align packs)
+- **Remaining**: full Android UI (version install / instance / multiplayer pages), selfcheck Android assertions, artifact upload
 
 ---
 
