@@ -43,13 +43,24 @@ public sealed class AccountRowVM : VmBase
     public AccountEntry Entry { get; }
     public string Id => Entry.Id;
     public string Name => Entry.Name;
-    public string KindText => Entry.Kind == "msa" ? Loc.T("正版") : Loc.T("离线");
-    public string KindGlyph => Entry.Kind == "msa" ? "\uE8EA" : "\uE77B";
-    public string Detail => Entry.Kind == "msa"
-        ? Entry.Session is { } s
+    public string KindText => Entry.Kind switch
+    {
+        "msa" => Loc.T("正版"),
+        "oauth" => Loc.T("第三方"),
+        _ => Loc.T("离线"),
+    };
+    public string KindGlyph => Entry.Kind == "msa" ? "\uE8EA" : Entry.Kind == "oauth" ? "\uE8D4" : "\uE77B";
+    public string Detail => Entry.Kind switch
+    {
+        "msa" => Entry.Session is { } s
             ? string.Format(Loc.T("令牌有效至 {0}"), DateText.Short(s.MinecraftExpiresAt))
-            : Loc.T("本机缺少完整会话,请重新登录")
-        : Loc.T("离线账户 · 无需正版登录");
+            : Loc.T("本机缺少完整会话,请重新登录"),
+        "oauth" => Loc.T("社区身份 · 仅用于联动,不能直接启动游戏"),
+        _ => Loc.T("离线账户 · 无需正版登录"),
+    };
+
+    /// <summary>第三方身份不能被设为启动账户。</summary>
+    public bool CanUse => Entry.Kind != "oauth";
 
     private bool _active;
     public bool Active
@@ -70,6 +81,9 @@ public sealed class AccountRowVM : VmBase
 
     public bool Inactive => !Active;
 
+    /// <summary>「使用」按钮可用状态：当前账户不能重复使用，第三方身份也不能作为启动账户。</summary>
+    public bool UseEnabled => !Active && CanUse;
+
     public ICommand UseCommand { get; }
     public ICommand DeleteCommand { get; }
 }
@@ -85,6 +99,10 @@ public sealed class AccountVM : VmBase
         _settings.Changed += _ => RefreshActiveFromStore();
         LoginPremiumCommand = new RelayCommand(async () => await LoginChoiceAsync(), () => !Busy);
         AddOfflineCommand = new RelayCommand(async () => await AddOfflineAsync(), () => !Busy);
+        LoginGoogleCommand = new RelayCommand(async () => await LoginThirdPartyAsync(ThirdPartyAuth.Google), () => !Busy);
+        LoginGitHubCommand = new RelayCommand(async () => await LoginThirdPartyAsync(ThirdPartyAuth.GitHub), () => !Busy);
+        ConfigureGoogleCommand = new RelayCommand(async () => await ConfigureThirdPartyAsync(ThirdPartyAuth.Google), () => !Busy);
+        ConfigureGitHubCommand = new RelayCommand(async () => await ConfigureThirdPartyAsync(ThirdPartyAuth.GitHub), () => !Busy);
         Refresh();
     }
 
@@ -92,6 +110,10 @@ public sealed class AccountVM : VmBase
 
     public RelayCommand LoginPremiumCommand { get; }
     public RelayCommand AddOfflineCommand { get; }
+    public RelayCommand LoginGoogleCommand { get; }
+    public RelayCommand LoginGitHubCommand { get; }
+    public RelayCommand ConfigureGoogleCommand { get; }
+    public RelayCommand ConfigureGitHubCommand { get; }
 
     private bool _busy;
     public bool Busy
@@ -103,6 +125,10 @@ public sealed class AccountVM : VmBase
             {
                 LoginPremiumCommand.NotifyCanExecuteChanged();
                 AddOfflineCommand.NotifyCanExecuteChanged();
+                LoginGoogleCommand.NotifyCanExecuteChanged();
+                LoginGitHubCommand.NotifyCanExecuteChanged();
+                ConfigureGoogleCommand.NotifyCanExecuteChanged();
+                ConfigureGitHubCommand.NotifyCanExecuteChanged();
             }
         }
     }
@@ -120,6 +146,12 @@ public sealed class AccountVM : VmBase
     {
         if (row.Active)
             return;
+        if (!row.CanUse)
+        {
+            AppServices.Notify.Publish(NotifyKind.Warning,
+                Loc.T("第三方身份仅用于联动,不能作为启动账户;请切换到正版或离线账户。"));
+            return;
+        }
         AccountStore.SetActive(row.Id);
         SyncSettings(row.Entry);
         AppLog.Info("Account", $"切换账户:{row.Name}({row.KindText})");
@@ -135,7 +167,9 @@ public sealed class AccountVM : VmBase
             return;
         AccountStore.Remove(row.Id);
         var repo = AccountStore.Load();
-        var active = repo.Accounts.FirstOrDefault(a => a.Id == repo.ActiveId) ?? repo.Accounts.FirstOrDefault();
+        // 第三方身份不能作为启动账户：回退时只在正版/离线账户里挑。
+        var active = repo.Accounts.FirstOrDefault(a => a.Id == repo.ActiveId && a.Kind != "oauth")
+                     ?? repo.Accounts.FirstOrDefault(a => a.Kind != "oauth");
         if (active is not null)
         {
             AccountStore.SetActive(active.Id);
@@ -262,6 +296,51 @@ public sealed class AccountVM : VmBase
         Refresh();
     }
 
+    /// <summary>第三方 OAuth 登录（Google / GitHub）：社区身份，不能作为启动账户。</summary>
+    private async Task LoginThirdPartyAsync(string provider)
+    {
+        if (Busy)
+            return;
+
+        var name = ThirdPartyAuth.DisplayName(provider);
+        if (ThirdPartyAuth.ClientId(provider) is null)
+        {
+            var ok = await ConfigureThirdPartyAsync(provider).ConfigureAwait(true);
+            if (!ok)
+                return;
+        }
+
+        Busy = true;
+        try
+        {
+            await AppServices.Dialogs.ShowCustomAsync(new ThirdPartyLoginDialog(provider)).ConfigureAwait(true);
+        }
+        finally
+        {
+            Busy = false;
+            Refresh();
+        }
+    }
+
+    /// <summary>填写某个提供方的 OAuth client id；返回 true 表示已经配置好。</summary>
+    private async Task<bool> ConfigureThirdPartyAsync(string provider)
+    {
+        var name = ThirdPartyAuth.DisplayName(provider);
+        var current = ThirdPartyAuth.ClientId(provider) ?? "";
+        var input = await AppServices.Dialogs.PromptAsync(
+            Loc.T("配置 OAuth 客户端"),
+            string.Format(Loc.T("请填写 {0} OAuth 应用的客户端 ID(client id)。它是一个公开值,可从提供方的开发者设置里取得;填一次后会保存在本机的 config/oauth.json。"), name),
+            current).ConfigureAwait(true);
+
+        if (input is null)
+            return false;
+
+        ThirdPartyAuth.SetClientId(provider, input);
+        AppLog.Info("Account", $"已配置 {name} 的 OAuth 客户端");
+        AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已保存 {0} 的客户端 ID"), name));
+        return true;
+    }
+
     private static bool IsValidName(string name)
         => name.Length is >= 1 and <= 16 && name.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-' or '.');
 
@@ -297,12 +376,15 @@ public sealed class AccountVM : VmBase
             Detail = Loc.T("尚未选择账户 · 启动时将使用离线名");
             return;
         }
-        ActiveGlyph = active.Kind == "msa" ? "\uE8EA" : "\uE77B";
+        ActiveGlyph = active.Kind == "msa" ? "\uE8EA" : active.Kind == "oauth" ? "\uE8D4" : "\uE77B";
         Summary = active.Name;
-        Detail = active.Kind == "msa"
-            ? active.Session is { } s
+        Detail = active.Kind switch
+        {
+            "msa" => active.Session is { } s
                 ? string.Format(Loc.T("正版 · 令牌有效至 {0}"), DateText.Short(s.MinecraftExpiresAt))
-                : Loc.T("正版 · 本机缺少完整会话,请重新登录")
-            : Loc.T("离线模式 · 无需正版账户");
+                : Loc.T("正版 · 本机缺少完整会话,请重新登录"),
+            "oauth" => Loc.T("第三方身份 · 仅用于联动,不能直接启动游戏"),
+            _ => Loc.T("离线模式 · 无需正版账户"),
+        };
     }
 }

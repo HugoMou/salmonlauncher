@@ -23,11 +23,13 @@ public sealed record AccountEntry
 {
     /// <summary>Stable Id: "msa:&lt;uuid&gt;" or "offline:&lt;player name&gt;".</summary>
     public string Id { get; init; } = "";
-    /// <summary>"offline" (offline account) or "msa" (Microsoft premium).</summary>
+    /// <summary>"offline" (offline account) or "msa" (Microsoft premium); "oauth" means a third-party community identity (Google / GitHub).</summary>
     public string Kind { get; init; } = "offline";
     public string Name { get; init; } = "";
     /// <summary>Full session of a premium account (includes refresh_token); null for offline.</summary>
     public MsSession? Session { get; init; }
+    /// <summary>Third-party identity (Google / GitHub); null unless Kind is "oauth".</summary>
+    public OAuthProfile? OAuth { get; init; }
     public DateTimeOffset SavedAt { get; init; } = DateTimeOffset.Now;
 }
 
@@ -105,6 +107,31 @@ public static class AccountStore
             repo.Accounts.RemoveAll(a => a.Id == id);
             repo.Accounts.Insert(0, entry);
             SaveCore(repo with { ActiveId = id });
+            return entry;
+        }
+    }
+
+    /// <summary>
+    /// Add a third-party community identity (Google / GitHub), or update one by Id.
+    /// It is not a launchable Minecraft account, so the active slot is deliberately left untouched.
+    /// </summary>
+    public static AccountEntry UpsertOAuth(OAuthProfile profile)
+    {
+        lock (Gate)
+        {
+            var repo = Load();
+            var id = profile.Provider + ":" + profile.UserId;
+            var entry = new AccountEntry
+            {
+                Id = id,
+                Kind = "oauth",
+                Name = profile.DisplayName.Length > 0 ? profile.DisplayName : profile.UserName,
+                OAuth = profile,
+                SavedAt = DateTimeOffset.Now,
+            };
+            repo.Accounts.RemoveAll(a => a.Id == id);
+            repo.Accounts.Insert(0, entry);
+            SaveCore(repo);
             return entry;
         }
     }

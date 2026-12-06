@@ -76,6 +76,28 @@
                                 <TextBlock Text="添加离线账户" />
                             </StackPanel>
                         </Button>
+                        <Button Command="{Binding LoginGoogleCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8D4;" FontSize="14" />
+                                <TextBlock Text="Google 登录" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding LoginGitHubCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8D4;" FontSize="14" />
+                                <TextBlock Text="GitHub 登录" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="第三方身份(社区联动)" FontSize="12" Foreground="{ThemeResource Brush.FgFaint}" VerticalAlignment="Center" />
+                        <Button Command="{Binding ConfigureGoogleCommand}" Padding="12,4">
+                            <TextBlock Text="配置 Google 客户端" FontSize="12" />
+                        </Button>
+                        <Button Command="{Binding ConfigureGitHubCommand}" Padding="12,4">
+                            <TextBlock Text="配置 GitHub 客户端" FontSize="12" />
+                        </Button>
                     </StackPanel>
 
                     <ItemsControl ItemsSource="{Binding Accounts}">
@@ -120,7 +142,7 @@
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                             <Button Command="{Binding UseCommand}"
-                                                    IsEnabled="{Binding Inactive}"
+                                                    IsEnabled="{Binding UseEnabled}"
                                                     Padding="14,5">
                                                 <TextBlock Text="使用" />
                                             </Button>
@@ -139,7 +161,7 @@
                                FontSize="12"
                                LineHeight="19"
                                TextWrapping="Wrap"
-                               Text="支持保存多个正版与离线账户并随时切换。点击「正版授权登录」可选择三种方式:内置浏览器授权、设备码登录、系统浏览器登录;令牌只保存在本机。" />
+                               Text="支持保存多个正版、离线与第三方身份并随时切换。点击「正版授权登录」可选择三种方式:内置浏览器授权、设备码登录、系统浏览器登录;令牌只保存在本机。第三方身份(Google / GitHub)只用于皮肤站与联机大厅等联动功能,不能作为启动账户。" />
                 </StackPanel>
             </Border>
         </StackPanel>
