@@ -44,8 +44,9 @@ GitHub: `https://github.com/HugoMou/salmonlauncher`（remote `origin` = `git@git
 - 已落地：`SL.Shared`（词表+平台无关 Loc）、`AppPaths.Android.cs`（应用专属外部存储）、`CampfireAndroid.cs`（APK 下载+SHA-256 校验）、Android 首屏 MVP（注册表统计 + `dl.game.list` 干跑 + Campfire 下载/启动按钮）
 - Campfire 安卓版：上游 `android-v0.1.2`（`Campfire.apk` 34.6MB），独立发布线，只下载原物不重打包
 - 本机构建环境：.NET Android workload 36.1.2 + Android SDK(platform-36/build-tools 36) + Temurin JDK17
-- 待做：完整 UI（版本安装/实例/联机页）、selfcheck Android 断言、APK 产出与 CI 上线（GitHub Actions 本机无凭据无法触发）
-- 构建环境已跑通：workload 重装对齐后模板与 SL.Core/SL.Android 均可编译；APK 产出进行中
+- **APK 已产出**：`src/SL.Android/bin/Release/net10.0-android/com.hugomou.salmonlauncher-Signed.apk`（14MB，2.0.18，minSdk24/targetSdk36），selfcheck 62/62、l10n 0 缺口保持通过
+- 待做：完整 UI（版本安装/实例/联机页）、selfcheck Android 断言、APK 上传 CI（GitHub Actions 本机无凭据无法触发）
+- 构建环境已跑通：workload 重装对齐后模板与 SL.Core/SL.Android 均可编译（nuget.org 被镜像到 azure.cn 的坑见 docs/ANDROID-PORT.md）
 
 ## Key APIs
 - `CapabilityBridge.Stats()` → (47 执行器, 465 能力, 33384 功能点)

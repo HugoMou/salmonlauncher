@@ -57,5 +57,13 @@
 - `src/SL.Shared`：词表（EN/JA/Hant）与平台无关的 `Loc`（T/Count/Initialize(带系统语言)/TranslatedCount）从 `SL.App` 抽出，WinUI 壳 `SL.App/Localization/Loc.cs` 变薄壳（系统语言探测 + 视觉树遍历），Android 壳直接复用
 - `src/SL.Data/AppPaths.Android.cs`：Android 数据根 = 应用专属外部存储（`Android/data/com.hugomou.salmonlauncher/files`），`SL.Data`/`SL.Core` 双 target
 - `src/SL.Core/Tools/CampfireAndroid.cs`：查 `android-*` 发布线最新版、下载 APK、按 GitHub 公布的 SHA-256 校验、就位
-- `src/SL.Android`：MVP 首屏（注册表统计 + 代表性能力干跑），`TrimMode=partial`（注册表大量反射）
-- 构建环境：.NET Android workload 36.1.2 已装，Android SDK + JDK 就绪后本机构建 APK
+- `src/SL.Android`：MVP 首屏（注册表统计 + 代表性能力干跑 + Campfire 下载/安装/启动按钮），`TrimMode=partial`（注册表大量反射）
+- **APK 已产出**：`src/SL.Android/bin/Release/net10.0-android/com.hugomou.salmonlauncher-Signed.apk`（14 MB，versionCode 18 / versionName 2.0.18，minSdk 24，targetSdk 36，permission INTERNET）
+- CI：`.github/workflows/android.yml`（GitHub Actions 上 workload + Android SDK + Temurin 17 构建）
+- 本机构建命令（复现）：
+  ```bash
+  export JAVA_HOME=/tmp/sl-jdk          # Temurin 17（TUNA 镜像下载）
+  dotnet build src/SL.Android/SL.Android.csproj -c Release \
+    -p:AndroidSdkDirectory="$HOME/android-sdk"
+  ```
+- 环境坑（已记录）：本网络把 nuget.org 镜像到 nuget.azure.cn，workload 装完后需要**重装一次 workload** 让 pack 与 manifest 对齐，否则 `Microsoft.NETCore.App.Runtime.Mono.linux-x64` 报 NU1102
