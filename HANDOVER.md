@@ -88,10 +88,11 @@
 ### A. GitHub Push (BLOCKED — this machine has no GitHub credentials)
 - **Repo**: remote `origin` = `git@github.com:HugoMou/salmonlauncher.git` (SSH)
 - **Local state**: HEAD `3b0d665`, 62 commits ahead of `origin/main`, 0 behind (all work from Phases 1–7 plus this round is local-only until pushed)
-- **Why it cannot push from here**:
-  - No SSH private key (`~/.ssh` has no `id_ed25519`/`id_rsa`), no `gh` CLI, no credential helper, no PAT anywhere on this machine
-  - `ssh git@github.com` fails with `Host key verification failed` (no `known_hosts` entry; GitHub host key was never trusted here)
+- **Why it cannot push from here** (verified 2026-12-06):
+  - SSH now reaches GitHub (`Warning: Permanently added 'github.com' (ED25519)`) but fails with `Permission denied (publickey)` — this machine has **no SSH private key**
+  - No `gh` CLI, no credential helper, no PAT anywhere on this machine
   - HTTPS is blocked by a local MITM proxy whose CA is not in the trust store (`curl -k` reaches GitHub fine, so the network itself works)
+  - All 65 local commits (incl. this round's 3) are committed and ready; nothing is left uncommitted
 - **What to do next (on a machine with credentials)**:
   1. `ssh-keyscan github.com >> ~/.ssh/known_hosts` (or `ssh-keygen -R github.com` first if a stale entry exists)
   2. Add your SSH key or use a PAT: `git remote set-url origin https://<PAT>@github.com/HugoMou/salmonlauncher.git` (or keep SSH with `~/.ssh/id_ed25519`)
