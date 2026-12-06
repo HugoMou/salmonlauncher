@@ -5,9 +5,9 @@
 // the terms of the GNU General Public License as published by the Free Software
 // Foundation, either version 3 of the License, or (at your option) any later version.
 //
-// This program is distributed in the hope that it will be useful, but WITHOUT ANY
-// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-// PARTICULAR PURPOSE. See the GNU General Public License for more details.
+// This program is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License along with
 // this program. If not, see <https://www.gnu.org/licenses/>.
@@ -17,173 +17,94 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using SL.Shared.Localization;
 
 namespace SL.App.Localization;
 
-/// <summary>Selectable language.</summary>
-public sealed record LanguageOption(string Code, string Name);
-
 /// <summary>
-/// Lightweight localization layer:
-/// - Follows the system language by default (auto), but can be pinned to a specific language in settings;
-/// - Maps using the Simplified Chinese source text as the key, so no resource key is needed per control;
-/// - Switching languages replaces text in place across the whole tree (including switching back to the source text), without rebuilding pages.
+/// Windows 壳对共享词表（SL.Shared 的 Loc）的适配：平台相关的系统语言探测与
+/// 视觉树就地替换只在这里；词表本身与 Loc.T/Count 在 SL.Shared 里，
+/// Android 壳直接引用共享实现。
 /// </summary>
-public static partial class Loc
+public static class Loc
 {
-    public const string AutoCode = "auto";
-    public const string SourceLang = "zh-Hans";
+    public const string AutoCode = Shared.Loc.AutoCode;
+    public const string SourceLang = Shared.Loc.SourceLang;
 
-    public static IReadOnlyList<LanguageOption> Languages { get; } =
-    [
-        new(AutoCode, "跟随系统"),
-        new("zh-Hans", "简体中文"),
-        new("zh-Hant", "繁體中文"),
-        new("en", "English"),
-        new("ja", "日本語"),
-    ];
+    public static IReadOnlyList<LanguageOption> Languages => Shared.Loc.Languages;
 
-    /// <summary>Language setting (auto or a concrete language).</summary>
-    public static string Setting { get; private set; } = AutoCode;
+    public static string Setting
+    {
+        get => Shared.Loc.Setting;
+        private set => Shared.Loc.Setting = value;
+    }
 
-    /// <summary>The language actually in effect.</summary>
-    public static string Current { get; private set; } = SourceLang;
+    public static string Current => Shared.Loc.Current;
 
-    /// <summary>Language change notification (used to refresh the title bar, navigation, and menu).</summary>
-    public static event Action? Changed;
+    public static event Action? Changed
+    {
+        add => Shared.Loc.Changed += value;
+        remove => Shared.Loc.Changed -= value;
+    }
 
-    public static string DisplayName(string code)
-        => Languages.FirstOrDefault(l => l.Code == code)?.Name ?? code;
+    public static string DisplayName(string code) => Shared.Loc.DisplayName(code);
 
-    /// <summary>Initialize (called once at startup).</summary>
+    /// <summary>Initialize (called once at startup); follows the Windows system languages when set to auto.</summary>
     public static void Initialize(string? setting)
     {
-        Setting = NormalizeSetting(setting);
-        Current = Resolve(Setting);
-    }
-
-    private static string NormalizeSetting(string? setting)
-        => string.IsNullOrWhiteSpace(setting) ? AutoCode
-            : Languages.Any(l => l.Code == setting) ? setting!
-            : AutoCode;
-
-    /// <summary>Resolve the setting into the effective language.</summary>
-    public static string Resolve(string? setting)
-    {
-        var code = NormalizeSetting(setting);
-        return code == AutoCode ? DetectSystem() : code;
-    }
-
-    /// <summary>System preferred languages -> supported language; falls back to English when unsupported.</summary>
-    public static string DetectSystem()
-    {
+        string[]? languages = null;
         try
         {
-            foreach (var lang in Windows.System.UserProfile.GlobalizationPreferences.Languages)
-            {
-                var mapped = MapTag(lang);
-                if (mapped is not null)
-                    return mapped;
-            }
-
-            var primary = Windows.System.UserProfile.GlobalizationPreferences.Languages
-                .FirstOrDefault() ?? "";
-            return MapTag(primary, allowGeneric: true) ?? "en";
+            languages = [.. Windows.System.UserProfile.GlobalizationPreferences.Languages];
         }
         catch
         {
-            return SourceLang;
+            languages = null;
         }
+        Shared.Loc.Initialize(setting, languages);
     }
 
-    private static string? MapTag(string? tag, bool allowGeneric = false)
-    {
-        if (string.IsNullOrWhiteSpace(tag))
-            return null;
-        var t = tag.Replace('_', '-').ToLowerInvariant();
+    /// <summary>Translate a Simplified Chinese source string.</summary>
+    public static string T(string source) => Shared.Loc.T(source);
 
-        if (t.StartsWith("zh"))
-        {
-            if (t.Contains("hant") || t.Contains("tw") || t.Contains("hk") || t.Contains("mo"))
-                return "zh-Hant";
-            if (t.Contains("hans") || t.Contains("cn") || t.Contains("sg") || t.Contains("my"))
-                return "zh-Hans";
-            return allowGeneric ? "zh-Hans" : null;
-        }
-        if (t.StartsWith("ja"))
-            return "ja";
-        if (t.StartsWith("en"))
-            return "en";
-        return null;
-    }
+    /// <summary>Formats a count with its unit, singular at exactly 1.</summary>
+    public static string Count(int count, string unit) => Shared.Loc.Count(count, unit);
 
-    private static Dictionary<string, string>? MapOf(string lang) => lang switch
-    {
-        "en" => En,
-        "ja" => Ja,
-        _ => null,
-    };
-
-    /// <summary>Translate a Simplified Chinese source string (returns it unchanged if absent from the dictionary).</summary>
-    public static string T(string source)
-    {
-        if (Current == SourceLang || string.IsNullOrEmpty(source))
-            return source;
-        if (Current == "zh-Hant")
-            return ToHant(source);
-        var map = MapOf(Current);
-        return map is not null && map.TryGetValue(source, out var text) ? text : source;
-    }
-
-    // ---------------------------------------------------------------- Counting units
-
-    /// <summary>
-    /// Formats a count with its unit, using the singular form when the count is exactly 1
-    /// (English says "1 variant", not "1 variants"; Chinese/Japanese keep the same word).
-    /// </summary>
-    public static string Count(int count, string unit)
-    {
-        if (count == 1)
-        {
-            var singular = T("1 " + unit);
-            if (!string.Equals(singular, "1 " + unit, StringComparison.Ordinal))
-                return singular;
-        }
-
-        return count + " " + T(unit);
-    }
-
-    // ---------------------------------------------------------------- In-place visual tree replacement
-
-    /// <summary>Apply the current language to a loaded visual tree.</summary>
-    public static void ApplyTo(DependencyObject? root)
-    {
-        if (root is null)
-            return;
-        Walk(root, Convert);
-    }
+    /// <summary>Whether the current language's text is translated (for self-checks).</summary>
+    public static int TranslatedCount => Shared.Loc.TranslatedCount;
 
     /// <summary>Switch language and update the whole tree in place (without rebuilding pages).</summary>
     public static void SwitchTo(string setting, DependencyObject? root)
     {
+        string[]? languages = null;
+        try
+        {
+            languages = [.. Windows.System.UserProfile.GlobalizationPreferences.Languages];
+        }
+        catch
+        {
+            languages = null;
+        }
+
         var old = Current;
         var oldMap = MapOf(old);
         var oldHant = old == "zh-Hant";
 
-        Setting = NormalizeSetting(setting);
-        Current = Resolve(Setting);
+        Shared.Loc.Initialize(setting, languages);
 
         if (root is not null)
         {
             Walk(root, v =>
             {
                 var zh = ToSource(v, old, oldMap, oldHant);
-                return ToTarget(zh);
+                return Shared.Loc.T(zh);
             });
         }
 
-        Changed?.Invoke();
+        Shared.Loc.Changed?.Invoke();
     }
+
+    private static Dictionary<string, string>? MapOf(string lang) => Shared.Loc.MapOfPublic(lang);
 
     private static string ToSource(string value, string oldLang, Dictionary<string, string>? oldMap, bool oldHant)
     {
@@ -200,25 +121,6 @@ public static partial class Loc
             }
         }
         return value;
-    }
-
-    private static string ToTarget(string zh)
-    {
-        if (Current == SourceLang)
-            return zh;
-        if (Current == "zh-Hant")
-            return ToHant(zh);
-        var map = MapOf(Current);
-        return map is not null && map.TryGetValue(zh, out var text) ? text : zh;
-    }
-
-    private static string Convert(string value)
-    {
-        if (string.IsNullOrEmpty(value))
-            return value;
-        if (Current == SourceLang)
-            return value;
-        return ToTarget(value);
     }
 
     private static void Walk(DependencyObject node, Func<string, string> convert)
@@ -300,12 +202,4 @@ public static partial class Loc
         for (var i = 0; i < count; i++)
             Walk(VisualTreeHelper.GetChild(node, i), convert);
     }
-
-    /// <summary>Whether the current language's text is translated (for self-checks).</summary>
-    public static int TranslatedCount => Current switch
-    {
-        "en" => En.Count,
-        "ja" => Ja.Count,
-        _ => 0,
-    };
 }

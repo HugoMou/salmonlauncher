@@ -72,9 +72,14 @@ public static class AppPaths
         }
     }
 
-    public static string Root { get; } = Override ?? (IsPortableMode() ? GetPortableRoot() : Path.Combine(
+    public static string Root { get; } = Override ??
+#if ANDROID
+        AppPathsAndroid.Root;
+#else
+        (IsPortableMode() ? GetPortableRoot() : Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "SalmonLauncher"));
+#endif
 
     public static string ConfigDir => Path.Combine(Root, "config");
     public static string ImageCacheDir => Path.Combine(Root, "cache", "images");

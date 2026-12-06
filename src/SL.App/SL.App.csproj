@@ -51,6 +51,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SL.Core\SL.Core.csproj" />
+    <ProjectReference Include="..\SL.Shared\SL.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

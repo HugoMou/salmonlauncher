@@ -13,7 +13,7 @@
 // this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
-namespace SL.App.Localization;
+namespace SL.Shared.Localization;
 
 /// <summary>日文文案(键为简体中文原文)。</summary>
 public static partial class Loc

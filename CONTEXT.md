@@ -39,6 +39,13 @@ GitHub: `https://github.com/HugoMou/salmonlauncher`（remote `origin` = `git@git
   HTTPS 被本机代理的 MITM 证书挡住（`curl -k` 可通）。代码已本地提交，推送命令见 HANDOVER §3.A。
 - 编译/自检/截图验证需要在 Windows + .NET 10 SDK 上做（本机是 Linux，无 dotnet，目标 `net10.0-windows10.0.26100.0`）。
 
+## Android 版（进行中，goal `goal-fdfe0765`）
+- 方案：.NET for Android（`net10.0-android`）壳工程 `src/SL.Android` 接 `SL.Core`/`SL.Shared`，WinUI 版并行保留
+- 已落地：`SL.Shared`（词表+平台无关 Loc）、`AppPaths.Android.cs`（应用专属外部存储）、`CampfireAndroid.cs`（APK 下载+SHA-256 校验）、Android 首屏 MVP（注册表统计 + `dl.game.list` 干跑 + Campfire 下载/启动按钮）
+- Campfire 安卓版：上游 `android-v0.1.2`（`Campfire.apk` 34.6MB），独立发布线，只下载原物不重打包
+- 本机构建环境：.NET Android workload 36.1.2 + Android SDK(platform-36/build-tools 36) + Temurin JDK17
+- 待做：完整 UI（版本安装/实例/联机页）、selfcheck Android 断言、APK 产出
+
 ## Key APIs
 - `CapabilityBridge.Stats()` → (47 执行器, 465 能力, 33384 功能点)
 - `CapabilityBridge.RunAsync(descriptor, args, dryRun)` → CapabilityResult

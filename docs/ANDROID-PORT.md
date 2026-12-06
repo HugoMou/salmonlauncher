@@ -45,9 +45,17 @@
 
 ## 5. 开工清单（下一轮）
 
-1. 确认 Campfire APK 的运行前提（README：是否自带 Minecraft 加载/需要 PojavLauncher）
-2. `SL.Core`/`SL.Data` 增加 `net10.0-android` target，静态检查编译通过
-3. 新建 MAUI 壳工程（`src/SL.Android`），接 `SL.Core`，先跑通 3 个代表性能力（版本列表、实例列表、诊断）
-4. 联机页接入 Campfire Android：下载 APK（SHA-256 校验）、安装引导、邀请码展示
-5. `tools/sl-selfcheck` 增加 Android 兼容断言；CI 或远程构建产出 APK
-6. 更新 `HANDOVER.md` / `CONTEXT.md`
+1. ~~确认 Campfire APK 的运行前提~~ —— 安卓版 APK 官方原物随 `android-vX.Y.Z` 发布；本启动器只下载+校验，不重打包（`SL.Core/Tools/CampfireAndroid.cs`）
+2. ✅ `SL.Core`/`SL.Data` 增加 `net10.0-android` target（Windows 侧 net10.0 构建不受影响）
+3. ✅ 新建 Android 壳工程 `src/SL.Android`（.NET for Android），接 `SL.Core` + `SL.Shared`：启动即初始化数据目录、能力注册表（465 能力）与四语言词表，并干跑 `dl.game.list` 证明核心可用
+4. 联机页接入 Campfire Android：下载 APK（SHA-256 校验）、安装引导、邀请码展示 —— **待做**（UI 层）
+5. `tools/sl-selfcheck` 增加 Android 兼容断言；CI 或远程构建产出 APK —— **进行中**（本机正在装 Android SDK，JDK 已就绪后本机构建）
+6. 更新 `HANDOVER.md` / `CONTEXT.md` —— 构建通过后统一更新
+
+## 6. 本轮落地内容（2026-12-06）
+
+- `src/SL.Shared`：词表（EN/JA/Hant）与平台无关的 `Loc`（T/Count/Initialize(带系统语言)/TranslatedCount）从 `SL.App` 抽出，WinUI 壳 `SL.App/Localization/Loc.cs` 变薄壳（系统语言探测 + 视觉树遍历），Android 壳直接复用
+- `src/SL.Data/AppPaths.Android.cs`：Android 数据根 = 应用专属外部存储（`Android/data/com.hugomou.salmonlauncher/files`），`SL.Data`/`SL.Core` 双 target
+- `src/SL.Core/Tools/CampfireAndroid.cs`：查 `android-*` 发布线最新版、下载 APK、按 GitHub 公布的 SHA-256 校验、就位
+- `src/SL.Android`：MVP 首屏（注册表统计 + 代表性能力干跑），`TrimMode=partial`（注册表大量反射）
+- 构建环境：.NET Android workload 36.1.2 已装，Android SDK + JDK 就绪后本机构建 APK

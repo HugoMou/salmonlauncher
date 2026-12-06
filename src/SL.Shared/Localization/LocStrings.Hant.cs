@@ -15,7 +15,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Text;
 
-namespace SL.App.Localization;
+namespace SL.Shared.Localization;
 
 /// <summary>繁體中文:按词替换(未收录的保持简体,繁体读者可读)。</summary>
 public static partial class Loc
