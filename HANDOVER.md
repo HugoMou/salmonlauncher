@@ -88,6 +88,7 @@
 - **CI**: `.github/workflows/android.yml` builds the APK on GitHub Actions (workload install + Android SDK + Temurin 17)
 - **Local build env**: .NET Android workload 36.1.2, Android SDK (platform-36, build-tools 36, platform-tools), Temurin JDK 17 via TUNA mirror (nuget.org is mirrored to azure.cn on this network — workload reinstall was needed to align packs)
 - **Remaining**: full Android UI (version install / instance / multiplayer pages), selfcheck Android assertions, artifact upload
+- **Final verification (2026-12-06)**: `SL.Core`/`SL.Data` multi-target green (0 errors, pass `-p:AndroidSdkDirectory` for the android target), first signed APK verified via `aapt2 dump badging` (2.0.18, minSdk 24 / targetSdk 36, INTERNET permission), selfcheck 62/62, l10n scan 0 gaps; note the net10.0-android target **requires** `AndroidSdkDirectory` when the SDK lives outside the default location
 
 ---
 
