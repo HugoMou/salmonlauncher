@@ -46,6 +46,34 @@ repository is only useful as a preview.
 The sync script is also on cron, so step 3 happens within a couple of hours on
 its own; running it by hand just makes the release visible immediately.
 
+## Syncing the site to a separate website repository
+
+The site front-end (HTML/CSS/JS) is committed in this repository, but it is often
+edited in a dedicated website repository. `scripts/sync-web-repo.sh` mirrors
+`web/` into that repository (or straight onto the server) with the same
+exclusions as the manual rsync above:
+
+```bash
+# preview the diff first
+scripts/sync-web-repo.sh --target ../salmonlauncher-web --dry-run
+
+# write it into the website repository and commit
+scripts/sync-web-repo.sh --target ../salmonlauncher-web --commit "chore: sync site"
+
+# or push it straight to the web root
+scripts/sync-web-repo.sh --target root@server:/www/wwwroot/sl.hugomou.com
+```
+
+If the target is a git repository and `PUSH_REMOTE` is set, the script pushes the
+current branch after committing:
+
+```bash
+PUSH_REMOTE=origin scripts/sync-web-repo.sh --target ../salmonlauncher-web --commit "chore: sync site"
+```
+
+`downloads/` and `assets/data/releases.json` are always excluded — they are
+generated on the server and must not travel with the front-end.
+
 ## Verifying a deploy
 
 ```bash

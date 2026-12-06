@@ -11,7 +11,8 @@
 - **Repo**: `D:\SalmonLauncher` (GitHub: `https://github.com/HugoMou/salmonlauncher`)
 - **Tech**: WinUI 3 / Windows App SDK 1.8, .NET 10, C#, x64
 - **Architecture**: Three-layer: `SL.App` (presentation) → `SL.Core` (business) → `SL.Data` (data)
-- **Version**: 2.0.17 (current HEAD: `de18a03` feat: portable mode support)
+- **Version**: 2.0.18 (development) / 2.0.17 (latest published release); current HEAD: `3b0d665` + this round's commits
+- **Capability manifest**: 47 executors / 465 abilities / 33384 real feature points
 - **Goal**: "一直增加功能不要停" — keep adding features, user's standing instruction
 - **Secondary goal**: "一直查找bug和不合理的地方要联网参考" — keep hunting bugs and referencing external sources
 - **User complaint history**: "Bug太多" (m00769) → "全部！！！" (fix ALL categories)
@@ -73,53 +74,72 @@
 - `SL_DATA_DIR` env var still takes precedence over portable mode
 - Build 0/0, selfcheck 56/56 verified
 
+### Phase 8 — Handover Cleanup Round (2026-12-06, local commits)
+- **Third-party OAuth**: `ThirdPartyAuth.cs` + `ThirdPartyLoginDialog` + AccountPage buttons (see §3.D)
+- **Localization**: ability names/descriptions (465), XAML literals (568), param descriptions — all EN/JA complete; `tools/l10n_extract.py` + `docs/LOCALIZATION.md` pipeline; UI wiring through `Loc.T` everywhere
+- **Website repo sync**: `scripts/sync-web-repo.sh` + `web/DEPLOY.md` section
+- **Version/hygiene**: installer auto-detects csproj version; `.gitattributes` line endings; `SL.pem` ignored
+- **Verification on Linux**: .NET 10 SDK 10.0.404; selfcheck 56/56, capgen 47/465/33384, l10n scan 0 gaps; App build blocked by Windows-only XAML compiler (see §4)
+
 ---
 
 ## 3. In-Flight / Unfinished Work
 
-### A. GitHub Push (BLOCKED — needs user action)
-- **Repo**: `https://github.com/HugoMou/salmonlauncher.git` (remote: `origin`, HTTPS)
-- **Local commits ahead of origin/main**: `903f45a` → `678afad` → `bd91147` → `353259a` → `baac009` → `f66afbf` → `b0fa340` → `f5e2a3c` → `690f9a6` → `1765ab6` → `065a054` → `8eaf9f1` → `a74ce44` (merge) → `de18a03` (portable) → `d779f89` (handover) → `1f21105` (handover update)
-- **Push attempts**: `git push origin main` fails with `HTTP 408` (GitHub service issue, not local). Multiple retries over hours all failed the same way.
-- **SSH attempt**: `ssh-keygen -R github.com` removed old host key (GitHub rotated ED25519 key), but `ssh -T git@github.com` hangs/times out — SSH connectivity not yet verified.
-- **What to do next**:
-  1. Test `ssh -T git@github.com` — if it works, switch remote to SSH: `git remote set-url origin git@github.com:HugoMou/salmonlauncher.git`
-  2. If SSH also fails, try HTTPS push again later (HTTP 408 is transient GitHub service issue)
-  3. If both fail, user may need to push from a different network or use GitHub web UI to create the repo and push via alternative method
-- **GitHub token/SSH key**: User has `SL.pem` file (self-signed cert for installer, NOT a GitHub key). GitHub SSH key is at default `~/.ssh/id_ed25519` (if it exists).
+### A. GitHub Push (BLOCKED — this machine has no GitHub credentials)
+- **Repo**: remote `origin` = `git@github.com:HugoMou/salmonlauncher.git` (SSH)
+- **Local state**: HEAD `3b0d665`, 62 commits ahead of `origin/main`, 0 behind (all work from Phases 1–7 plus this round is local-only until pushed)
+- **Why it cannot push from here**:
+  - No SSH private key (`~/.ssh` has no `id_ed25519`/`id_rsa`), no `gh` CLI, no credential helper, no PAT anywhere on this machine
+  - `ssh git@github.com` fails with `Host key verification failed` (no `known_hosts` entry; GitHub host key was never trusted here)
+  - HTTPS is blocked by a local MITM proxy whose CA is not in the trust store (`curl -k` reaches GitHub fine, so the network itself works)
+- **What to do next (on a machine with credentials)**:
+  1. `ssh-keyscan github.com >> ~/.ssh/known_hosts` (or `ssh-keygen -R github.com` first if a stale entry exists)
+  2. Add your SSH key or use a PAT: `git remote set-url origin https://<PAT>@github.com/HugoMou/salmonlauncher.git` (or keep SSH with `~/.ssh/id_ed25519`)
+  3. `git push origin main` — everything is committed locally and ready
+- **Do not commit `SL.pem`** (installer cert, now gitignored)
 
-### B. Core Ability Name/Description Localization (NOT STARTED)
-- All 464 `CapabilityDescriptor.Name` and `.Description` are Chinese-only
-- EN/JA UI shows Chinese ability names in group pages, detail pages, search results
-- Plan: add `--names` mode to `tools/sl-capgen` to generate EN/JA name/description tables, then load them at runtime
-- This is the biggest remaining localization gap
+### B. Core Ability Name/Description Localization (DONE)
+- All 465 ability names and descriptions are now translated in EN and JA (`LocStrings.En.cs` / `LocStrings.Ja.cs`).
+- UI wiring: `CapabilityDetailPage`, `CapabilityBridge` confirm/search, `PageCatalog`, `CommandPaletteDialog`, `CapabilityGroupPage`, `FavoritesPage`, `RecentPage` all use `Loc.T(descriptor.Name)` / `Loc.T(descriptor.Description)`; search also matches translated text.
+- Workflow: `tools/l10n_extract.py` (scan / worklist / merge, no .NET SDK needed) + `docs/LOCALIZATION.md`; `sl-capgen --names --loc-out docs/ability-texts.json` exports the ability text table.
 
-### C. XAML Static Chinese Strings (PARTIALLY DONE)
-- 673 Chinese strings found in XAML files; 579 unique
-- ~100 translated so far (new pages' literals)
-- Remaining ~479 strings in existing pages (OnboardingView, AboutPage, TermsPage, InstanceConfigPage, etc.) still Chinese-only
-- These strings are NOT translated by `Loc.ApplyTo()` because they're static XAML literals, not `{x:Bind}` or `Loc.T()` calls
+### C. XAML Static Chinese Strings (DONE)
+- All 568 scanned XAML literals are translated in EN and JA, including TermsPage legal text, ScreenshotsPage, and the new OAuth dialog.
+- Runtime translation goes through `Loc.ApplyTo()`; new OAuth-dialog strings live in the dictionaries too.
 
-### D. Third-Party Auth Login (NOT STARTED)
-- User requested third-party auth login support
-- Current auth: Microsoft premium (built-in browser / device code / system browser) + offline accounts
-- Need to add: Google, GitHub, or other OAuth providers
-- `src/SL.Core/Account/MsAuth.cs` is the auth core; new providers would extend this
+### D. Third-Party Auth Login (DONE)
+- New `src/SL.Core/Account/ThirdPartyAuth.cs`: OAuth 2.0 device-authorization flow for Google (`https://oauth2.googleapis.com/device/code`) and GitHub (`https://github.com/login/device/code`), token polling, userinfo fetch.
+- New `src/SL.App/Dialogs/ThirdPartyLoginDialog.xaml(.cs)`: device-code UI with copy/open buttons and polling status, mirroring `DeviceCodeLoginDialog`.
+- Account page: Google/GitHub sign-in buttons + client-id config buttons; `AccountVM.LoginThirdPartyAsync` / `ConfigureThirdPartyAsync`.
+- Client id comes from env `SL_OAUTH_GOOGLE_CLIENT_ID` / `SL_OAUTH_GITHUB_CLIENT_ID`, or one-time UI entry saved to `<data>/config/oauth.json`.
+- Design: third-party identities are **community identities** only — `AccountStore.UpsertOAuth` never touches the active launch account, and `HomeVM.LaunchAsync` / account deletion fallback skip `Kind == "oauth"` entries.
 
-### E. Website JS Repo Sync (NOT STARTED)
-- User mentioned syncing the website's JS repo
-- Website is at `web/` in the repo; deployed to sl.hugomou.com
-- Need to set up a separate JS repo or sync mechanism
+### E. Website JS Repo Sync (DONE)
+- New `scripts/sync-web-repo.sh`: rsync `web/` to a sibling website repo or server path; `--dry-run`, `--commit`, and `PUSH_REMOTE` auto-push; excludes generated `downloads/` and `assets/data/releases.json`.
+- Documented in `web/DEPLOY.md` under "Syncing the site to a separate website repository".
+
+### F. Capability Text Export (DONE)
+- `tools/sl-capgen --names --loc-out <path>` now emits JSON with ability id/group/name/description + parameter name/description/kind for the localization pipeline.
+
+### G. Version & Repo Hygiene (DONE)
+- `installer/build-installer.ps1` auto-detects the version from `src\SL.App\SL.App.csproj` (`<Version>2.0.18</Version>`) with a fallback; `installer/SL.iss` `#define AppVersion` matches.
+- READMEs and website pages updated from stale 2.0.16/2.0.17 where appropriate; historical changelog references stay untouched.
+- `.gitattributes` enforces line endings (`* text=auto`, LF for scripts/JSON, CRLF for ps1/bat); `core.autocrlf=input` set locally.
+- `.gitignore` now ignores `SL.pem` / `*.pem` (installer cert — never commit).
 
 ---
 
 ## 4. Build & Verification State
 
-- **Build**: `dotnet build SalmonLauncher.sln -c Release` → 0 warnings, 0 errors ✅
-- **Selfcheck**: `dotnet run --project tools\sl-selfcheck -c Release` → 通过 56 项，失败 0 项 ✅
-  - 清单功能点达到 32000（真实参数轴）
+- **Build (Windows)**: `dotnet build SalmonLauncher.sln -c Release` → 0 warnings, 0 errors (verified in earlier Windows sessions)
+- **Build (Linux, this round)**: .NET 10 SDK 10.0.404 installed locally; `tools/sl-selfcheck` and `tools/sl-capgen` build with **0 warnings / 0 errors** ✅
+  - `src/SL.App` itself still cannot build on Linux: the WinUI XAML compiler (`XamlCompiler.exe`) is a Windows PE binary and fails with `Exec format error` under Linux. App-level verification still requires Windows.
+- **Selfcheck**: `dotnet run --project tools/sl-selfcheck -c Release` → 通过 56 项，失败 0 项 ✅
+  - 清单功能点 33384（真实参数轴，全部由参数穷举而来）
   - 清单与注册表完全一致（无截断/无填充）
-  - 清单条目演练 33384 条（全量）
+  - 清单条目演练 33384 条（全量）；465 个能力全部有可执行实现
+- **Capgen**: `dotnet run --project tools/sl-capgen -- --names --loc-out docs/ability-texts.json` → 47 执行器 / 465 能力 / 33384 功能点 ✅
+- **Localization**: `python3 tools/l10n_extract.py --scan` → 能力名称 442/442、能力描述 465/465、XAML 568/568，EN 与 JA 缺口均为 0；词表无重复键 ✅
 - **Screenshots**: 34 pages captured via `--capture-page` CLI, all clean (no ERROR/WARN/Crash in log)
 
 ---
@@ -347,11 +367,10 @@ Missing (need install): `@agents-anywhere/dsh-bridge-next`, `@deepseek-ai/dsh-ex
 
 ## 9. Next Steps (Priority Order)
 
-1. **Push to GitHub** — test SSH, push local commits
-2. **Core ability name/description localization** — add `--names` mode to capgen, generate EN/JA tables, load at runtime
-3. **XAML static Chinese strings** — translate remaining ~479 strings in existing pages
-4. **Third-party auth** — add Google/GitHub OAuth to AccountPage
-5. **Continue adding features** — standing goal "一直增加功能不要停"
+1. **Push to GitHub** — needs credentials/host key on the pushing machine (see §3.A); all commits are ready locally
+2. **Build + selfcheck + screenshots on Windows** — App-level XAML compiler cannot run on Linux; verify the OAuth UI and translated strings there
+3. **Continue adding features** — standing goal "一直增加功能不要停"
+4. **Known issues to keep hunting** (from logs): `.capture.log` "nav missing: 模组管理"; `.trial-data/logs` Invalid URI / XamlUnhandled / Access-denied entries
 
 ---
 
@@ -376,12 +395,9 @@ Missing (need install): `@agents-anywhere/dsh-bridge-next`, `@deepseek-ai/dsh-ex
 8. sl.hugomou.com deployed with SSL cert + nginx
 
 ### What Was NOT Done (carry forward)
-1. GitHub push — HTTP 408 (GitHub service issue)
-2. Core ability name/description localization — 464 abilities Chinese-only
-3. XAML static Chinese strings — ~479 untranslated
-4. Third-party auth (Google/GitHub OAuth)
-5. Website JS repo sync
-6. SSH to GitHub — host key rotated but not yet verified
+1. GitHub push — this machine has no GitHub credentials and no trusted host key (see §3.A for the exact fix)
+2. App-level build / screenshots on Windows — Linux cannot run the WinUI XAML compiler; selfcheck + capgen + l10n all pass here
+3. DSH community plugins — not installed in this Linux profile (installs need approval; session policy was "never ask")
 
 ### Refusals
 - m00684–m00688: Malware payload request (packing, AV-evasion, persistence) — refused
@@ -390,11 +406,12 @@ Missing (need install): `@agents-anywhere/dsh-bridge-next`, `@deepseek-ai/dsh-ex
 
 ## 11. Environment
 
-- Windows PowerShell 5.1 (no `head`/`tail`/`grep`; use `Select-Object` and the grep tool)
+- This round ran on Linux (`/home/hugomou/SalmonLauncher`); .NET 10 SDK 10.0.404 installed to `~/.dotnet` for verification
+- Earlier sessions ran on Windows PowerShell 5.1 (no `head`/`tail`/`grep`; use `Select-Object` and the grep tool)
 - Sandboxed shell: piped-stdio spawn blocked; use `cmd /c start ""` for GUI exes
 - `Start-Process -PassThru` / `-RedirectStandardOutput` hangs for GUI exes
 - Complex `pwsh -Command` quoting fails often; prefer writing `.ps1` files
 - `Select-String -Pattern '[ERROR]'` matches single chars; use `-SimpleMatch`
 - Build takes ~76s; selfcheck takes ~60s
-- Git push: HTTP 408 (GitHub service issue); SSH host key rotated
-- `.trial-data` is gitignored; `.cap*` dirs are gitignored
+- Git: SSH `Host key verification failed`; HTTPS blocked by local MITM proxy CA (`curl -k` works)
+- `.trial-data` is gitignored; `.cap*` dirs are gitignored; `.l10n-work/` is gitignored (translation scratch space)

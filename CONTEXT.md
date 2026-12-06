@@ -1,86 +1,76 @@
 # SalmonLauncher — Context Summary for New AI Session
 
 ## Project
-SalmonLauncher (SL) — Minecraft Java launcher, WinUI 3 / .NET 10, at `D:\SalmonLauncher`.
-GitHub: `https://github.com/HugoMou/salmonlauncher` (push currently failing with HTTP 408).
+SalmonLauncher (SL) — Minecraft Java launcher, WinUI 3 / Windows App SDK 1.8 / .NET 10, C#, x64.
+GitHub: `https://github.com/HugoMou/salmonlauncher`（remote `origin` = `git@github.com:HugoMou/salmonlauncher.git`）。
 
 ## Standing Goals
 1. "一直增加功能不要停" — keep adding features, never stop
 2. "一直查找bug和不合理的地方要联网参考" — keep hunting bugs, reference external sources
 3. User said "Bug太多" then "全部！！！" — fix ALL bug categories
+4. 本轮目标：把交接文档里列出的全部未完成任务做完（见下方「本轮完成」）
 
-## Current State
-- HEAD: `de18a03` (portable mode support)
-- Build: 0 warnings, 0 errors ✅
-- Selfcheck: 56/56 pass ✅
-- 33376 real feature-point rows (was 32000 with 7670 fake)
-- 464 abilities across 47 executors
-- 34 app screenshots captured and deployed to website
-- Website live at sl.hugomou.com
+## Current State（2026-12-06 刷新）
+- 本地 HEAD：`3b0d665` + 本轮新提交（见 HANDOVER §3）
+- 架构：三层单向依赖 `SL.App → SL.Core → SL.Data`；`src/SL.Cli` 是独立第二实现（不引用 SL.Core）
+- 能力系统：47 个执行器 / 465 个能力 / 33384 个真实功能点（`docs/features.generated.json`）
+- 版本策略：**2.0.18 = 开发中版本**（`src/SL.App/SL.App.csproj`、`src/SL.App/WhatsNew.cs`）；
+  **2.0.17 = 最新已发布版本**（README、`web/assets/data/releases.json`、GitHub Releases）。不要凭空造 v2.0.18 的 release。
+- 行尾：仓库已加 `.gitattributes`（`* text=auto`，脚本/JSON 用 LF，ps1/bat 用 CRLF），本地 `core.autocrlf=input`
+- 密钥：`SL.pem` / `*.pem` 已在 `.gitignore` 中，**永远不要提交**
 
-## Completed
-- UI overhaul: FeatureCenter hub, CapabilityGroupPage, CapabilityDetailPage, 7 split settings pages
-- Theme: black/white + follow-system only (removed density/corner/font/animation/import-export)
-- WorldDetailPage, RulesPage, KeysPage with real resource keys
-- Bug fixes: integer formatting, settings persistence, duplicate reload, tile truncation
-- Features: Favorites (50), Recent (12), History (200), Presets (12/ability), Last-run card
-- Localization: 116+89+22+5 loc keys added, 3 duplicates removed, ~1105 keys per language
-- Theme: 8 accent colors, 6 wallpapers + custom
-- Portable mode: `portable` marker file → data in exe_dir/data/
-- Website: real screenshots, READMEs updated, sl.hugomou.com deployed
+## 本轮完成（HANDOVER §3 未完成任务）
+1. **第三方 OAuth 登录**：新增 `src/SL.Core/Account/ThirdPartyAuth.cs`（Google / GitHub 设备码流程）、
+   `src/SL.App/Dialogs/ThirdPartyLoginDialog.xaml(.cs)`，账户页接入「Google 登录 / GitHub 登录 / 配置客户端」。
+   第三方身份是**社区身份**，不能作为启动账户（`AccountStore.UpsertOAuth` 不改 ActiveId）。
+   client id 来自环境变量 `SL_OAUTH_GOOGLE_CLIENT_ID` / `SL_OAUTH_GITHUB_CLIENT_ID`，或界面里填一次后存
+   `<数据目录>/config/oauth.json`。
+2. **官网 JS 仓库同步**：新增 `scripts/sync-web-repo.sh`（rsync 到独立官网仓库或服务器，支持 `--dry-run`、
+   `--commit`、`PUSH_REMOTE` 自动 push），并写进 `web/DEPLOY.md`。
+3. **本地化流水线**：新增 `tools/l10n_extract.py`（扫描/工作清单/合并，纯 Python 不依赖 .NET）、
+   `docs/LOCALIZATION.md`；能力名称/说明、XAML 静态文案、能力参数说明全部补齐 EN/JA。
+   `tools/sl-capgen` 新增 `--names --loc-out <path>` 导出能力文本表。
+4. **界面本地化接线**：`PageCatalog` / `CommandPaletteDialog` / `CapabilityDetailPage` / `CapabilityGroupPage` /
+   `FavoritesPage` / `RecentPage` / `CapabilityBridge` 统一走 `Loc.T(...)`，搜索也匹配译名。
+5. **版本号与仓库卫生**：安装脚本自动读取 csproj 版本号；官网/README 的旧版本号已更新；行尾统一；密钥忽略。
 
-## Unfinished
-1. **GitHub push** — HTTP 408, SSH host key rotated but not yet verified
-2. **Core ability names/descriptions** — 464 abilities still Chinese-only in EN/JA
-3. **XAML static Chinese** — ~479 strings untranslated in existing pages
-4. **Third-party auth** — Google/GitHub OAuth not yet added
-5. **Website JS repo sync** — not started
+## 仍然未完成 / 需要人工
+- **推送到 GitHub**：本机没有任何 GitHub 凭据（无 SSH 私钥、无 PAT、无 gh），SSH 报 `Host key verification failed`，
+  HTTPS 被本机代理的 MITM 证书挡住（`curl -k` 可通）。代码已本地提交，推送命令见 HANDOVER §3.A。
+- 编译/自检/截图验证需要在 Windows + .NET 10 SDK 上做（本机是 Linux，无 dotnet，目标 `net10.0-windows10.0.26100.0`）。
 
 ## Key APIs
-- `CapabilityBridge.Stats()` → (47 executors, 464 abilities, 33376 features)
+- `CapabilityBridge.Stats()` → (47 执行器, 465 能力, 33384 功能点)
 - `CapabilityBridge.RunAsync(descriptor, args, dryRun)` → CapabilityResult
 - `CapabilityBridge.FavoriteAbilities()` / `RecentAbilities()` / `ClearRecent()` / `ClearFavorites()`
 - `CapabilityHistory.Load()` / `Append(record)` / `Clear()` — max 200
 - `CapabilityPresets.Load(id)` / `Save(id, name, args)` / `Delete(id, name)` — max 12/ability
-- `Loc.T(key)` / `Loc.Count(count, unit)` — localization helpers
-- `AppServices.Nav.Navigate(key)` — navigation
-- `AppServices.Settings.Current` / `.Update(...)` — settings
-- `AppServices.Dialogs.ConfirmAsync(...)` / `AlertAsync(...)` / `PromptAsync(...)` — dialogs
-- `AppServices.Notify.Publish(kind, message)` — notifications
+- `Loc.T(key)` / `Loc.Count(count, unit)` / `Loc.ApplyTo(root)` / `Loc.SwitchTo(lang, root)`
+- `AppServices.Nav.Navigate(key)` / `AppServices.Settings.Current` / `.Update(...)`
+- `AppServices.Dialogs.ConfirmAsync/AlertAsync/PromptAsync/ChooseAsync/ShowCustomAsync`
+- `AppServices.Notify.Publish(kind, message)`
+- `AccountStore.Load()/UpsertMsa(session)/UpsertOAuth(profile)/AddOffline(name)/Remove(id)/SetActive(id)`
+- `ThirdPartyAuth.StartAsync(provider)` / `LoginAsync(provider, deviceCode, interval, maxSeconds, step)` / `ClientId(provider)` / `SetClientId(provider, id)`
 
-## Capture Recipe
+## 本地化流水线（不依赖 .NET）
+```bash
+python3 tools/l10n_extract.py --scan                         # 覆盖率报告
+python3 tools/l10n_extract.py --worklist .l10n-work/worklist.json
+python3 tools/l10n_extract.py --merge .l10n-work/out        # 合并（幂等、不产生重复键）
+```
+
+## Capture Recipe（Windows）
 ```
 $env:SL_DATA_DIR = "D:\SalmonLauncher\.trial-data"
 cmd /c start "" "src\SL.App\bin\x64\Release\net10.0-windows10.0.26100.0\win-x64\SL.exe" --capture ".cap12" --capture-page "tools.features"
-# Run TWICE per route (LastPageKey race)
+# 每个路由跑两次（LastPageKey 竞态）
 ```
 
-## DSH Plugins to Install
-See HANDOVER.md §7 for full list. Key ones:
-- dshmarket, @liustack/modlens, dsh-our-free-model, dsh-vision-router
-- @vectorize-io/hindsight-coding-agents, treg-dsh, @wxg-prc-cpg/dsh-weknora
-- @openviking/dsh-memory-plugin, billion-context, dsh-volcengine-plugin
-- dsh-better-sidebar, @michengai/dsh-codex-ui, dsh-trash, @local/scratchpad
-
-## DSH Configuration
-
-### Model Providers
-- **ms (ModelScope)**: 30 models including DeepSeek-V4-Flash/Pro, Kimi-K3.1-Pro, MiniMax-M3, Qwen3.5/3.8, GLM-5.2, XingChen-AGI/Xing4.1-Preview (default)
-- **nvidia**: 20 models including deepseek-v4.1-flash (1M ctx), nemotron-3-ultra-550b, kimi-k2.6, glm-5.3
-- **volcengine (火山方舟)**: 22 agent-plan models (doubao-seed, deepseek-v4.1-flash, kimi-k3, glm-5.3, minimax-m3)
-
-### Default Model
-`XingChen-AGI/Xing4.1-Preview` via provider `ms`
-
-### Installed Plugins (16)
-dshmarket, @liustack/modlens, dsh-our-free-model, dsh-trash, dsh-vision-router, @vectorize-io/hindsight-coding-agents, treg-dsh, @wxg-prc-cpg/dsh-weknora, @openviking/dsh-memory-plugin, billion-context, dsh-volcengine-plugin, @local/pojia-dsh, dsh-better-sidebar, @michengai/dsh-codex-ui, @local/scratchpad, @deepseek-ai/dsh-experimental-plugin-market-bundle
-
-### Workspaces
-- default-workspace → C:\Users\Hugo Mou\Documents\deepseek-harness\default-workspace
-- SalmonLauncher → D:\SalmonLauncher
+## DSH 插件
+HANDOVER §7 有完整清单。当前这个 Linux profile 只装了 `dsh-base` + `dsh-web-app` 两个官方 bundle，
+社区插件未安装（安装需要用户批准，本会话策略是"永不询问"，因此未尝试）。
 
 ## Environment
-- Windows PowerShell 5.1 (no head/tail/grep)
-- Sandboxed shell: use `cmd /c start ""` for GUI exes
-- Build ~76s, selfcheck ~60s
-- Git push: HTTP 408 (GitHub service issue)
+- 本轮环境：Linux `/home/hugomou/SalmonLauncher`，无 dotnet SDK，目标工程是 Windows-only
+- 代理 MITM 导致 HTTPS 证书链不可信（`curl -k` 可绕过）
+- `.trial-data`、`.cap*` 已 gitignore

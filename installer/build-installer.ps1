@@ -1,7 +1,15 @@
-﻿param([string]$Version = "1.0.3")
+﻿param([string]$Version = "")
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+
+# 未显式指定版本时，版本号直接取自 src\SL.App\SL.App.csproj，避免脚本默认值与工程版本漂移。
+if ([string]::IsNullOrWhiteSpace($Version)) {
+    $csproj = Join-Path $root 'src\SL.App\SL.App.csproj'
+    $match = Select-String -Path $csproj -Pattern '<Version>([^<]+)</Version>' | Select-Object -First 1
+    if ($match) { $Version = $match.Matches[0].Groups[1].Value.Trim() }
+    else { $Version = '2.0.18' }
+}
 $publish = Join-Path $root 'artifacts\publish'
 $dist = Join-Path $root 'dist'
 $dotnet = 'C:\Program Files\dotnet\dotnet.exe'

@@ -77,7 +77,7 @@ src\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
 ### 產生安裝包與免安裝版
 
 ```powershell
-.\installer\build-installer.ps1 -Version 1.0.3
+.\installer\build-installer.ps1 -Version 2.0.18
 ```
 
 腳本會先執行 `dotnet publish`（Release、自包含），再用 Inno Setup 編譯 `installer\SL.iss`，最後在 `dist\` 產生 `SL-Setup-<版本>-win64.exe` 與 `SL-<版本>-portable-win64.zip`。需先安裝 [Inno Setup 6](https://jrsoftware.org/isinfo.php)。

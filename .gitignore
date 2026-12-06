@@ -35,6 +35,11 @@ Thumbs.db
 Desktop.ini
 installer/certs/
 
+# ---------- Local code-signing material (never commit private keys) ----------
+SL.pem
+*.pem
+!THIRD-PARTY-NOTICES.md
+
 
 # ---------- Promo (video project, keep sources; ignore heavy/generated) ----------
 promo/node_modules/
@@ -59,3 +64,6 @@ tools/_*.py
 tools/_*.ps1
 
 tools/_*
+
+# ---------- 本地化翻译工作区（临时产物） ----------
+.l10n-work/

@@ -77,7 +77,7 @@ src\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
 ### インストーラーとポータブル版の作成
 
 ```powershell
-.\installer\build-installer.ps1 -Version 1.0.3
+.\installer\build-installer.ps1 -Version 2.0.18
 ```
 
 このスクリプトは `dotnet publish`(Release、自己完結)を実行し、Inno Setup で `installer\SL.iss` をコンパイルして、`dist\` に `SL-Setup-<バージョン>-win64.exe` と `SL-<バージョン>-portable-win64.zip` を生成します。[Inno Setup 6](https://jrsoftware.org/isinfo.php) が必要です。
