@@ -17,6 +17,7 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using SL.Core.Capabilities;
 using SL.Core.Capabilities.Executors;
 using SL.Core.Instances;
@@ -76,6 +77,7 @@ internal static class Program
         ServerStoreChecks();
         CapabilityRegistryChecks();
         CapabilityExecutionChecks();
+        LocalizationChecks();
 
         Console.WriteLine("====================");
         Console.WriteLine($"通过 {_passed} 项，失败 {Failures.Count} 项");
@@ -559,6 +561,87 @@ internal static class Program
         }
 
         return args;
+    }
+
+    /// <summary>本地化词表：EN/JA 都应覆盖全部能力名称与描述，且不能有重复键。</summary>
+    private static void LocalizationChecks()
+    {
+        Console.WriteLine("本地化词表");
+        var enPath = FindRepoFile("src/SL.App/Localization/LocStrings.En.cs");
+        var jaPath = FindRepoFile("src/SL.App/Localization/LocStrings.Ja.cs");
+        Check("EN 词表存在", File.Exists(enPath), enPath);
+        Check("JA 词表存在", File.Exists(jaPath), jaPath);
+        if (!File.Exists(enPath) || !File.Exists(jaPath))
+            return;
+
+        var en = ParseDictionary(File.ReadAllText(enPath));
+        var ja = ParseDictionary(File.ReadAllText(jaPath));
+        Check("EN 词表无重复键", en.Count == en.Keys.Distinct().Count(), $"{en.Count} 条");
+        Check("JA 词表无重复键", ja.Count == ja.Keys.Distinct().Count(), $"{ja.Count} 条");
+
+        var executorDir = FindRepoDir("src/SL.Core/Capabilities/Executors");
+        var rxDescriptor = new Regex(
+            @"new\s+CapabilityDescriptor\(\s*""((?:[^""\\]|\\.)*)""\s*,\s*[^,]+,\s*"
+            + @"""((?:[^""\\]|\\.)*)""\s*,\s*""((?:[^""\\]|\\.)*)""");
+        var rxMake = new Regex(
+            @"\bMake\(\s*""((?:[^""\\]|\\.)*)""\s*,\s*""((?:[^""\\]|\\.)*)""\s*,\s*""((?:[^""\\]|\\.)*)""");
+
+        var names = new HashSet<string>();
+        var descriptions = new HashSet<string>();
+        foreach (var path in Directory.GetFiles(executorDir, "*.cs", SearchOption.TopDirectoryOnly))
+        {
+            var text = File.ReadAllText(path);
+            foreach (Match match in rxDescriptor.Matches(text))
+            {
+                names.Add(match.Groups[2].Value);
+                descriptions.Add(match.Groups[3].Value);
+            }
+            foreach (Match match in rxMake.Matches(text))
+            {
+                names.Add(match.Groups[2].Value);
+                descriptions.Add(match.Groups[3].Value);
+            }
+        }
+
+        var missingName = names.Count(n => !en.ContainsKey(n) || !ja.ContainsKey(n));
+        Check("能力名称全部已本地化", missingName == 0, $"{names.Count} 个名称, 缺 {missingName}");
+        var missingDesc = descriptions.Count(d => !en.ContainsKey(d) || !ja.ContainsKey(d));
+        Check("能力描述全部已本地化", missingDesc == 0, $"{descriptions.Count} 个描述, 缺 {missingDesc}");
+    }
+
+    private static Dictionary<string, string> ParseDictionary(string text)
+    {
+        var map = new Dictionary<string, string>();
+        var rx = new Regex(@"\[\s*""((?:[^""\\]|\\.)*)""\s*\]\s*=\s*""((?:[^""\\]|\\.)*)""");
+        foreach (Match match in rx.Matches(text))
+            map[match.Groups[1].Value] = match.Groups[2].Value;
+        return map;
+    }
+
+    private static string FindRepoFile(string relative)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, relative);
+            if (File.Exists(candidate))
+                return candidate;
+            dir = dir.Parent;
+        }
+        return relative;
+    }
+
+    private static string FindRepoDir(string relative)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            var candidate = Path.Combine(dir.FullName, relative);
+            if (Directory.Exists(candidate))
+                return candidate;
+            dir = dir.Parent;
+        }
+        return relative;
     }
 
     private static string ScratchDir(string kind)

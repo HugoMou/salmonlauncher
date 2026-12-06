@@ -14,6 +14,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using SL.App.Capabilities;
+using SL.App.Localization;
 using SL.App.Pages;
 using SL.Core.Capabilities;
 using SL.Core.Logging;
@@ -135,7 +136,7 @@ public static class PageCatalog
         foreach (var descriptor in registry.All)
         {
             var key = AbilityRoutePrefix + descriptor.Id;
-            map[key] = new PageSpec(key, descriptor.Name, descriptor.Description, typeof(CapabilityDetailPage));
+            map[key] = new PageSpec(key, Loc.T(descriptor.Name), Loc.T(descriptor.Description), typeof(CapabilityDetailPage));
         }
     }
 

@@ -130,7 +130,7 @@ public sealed partial class CapabilityDetailPage : Page
             ? descriptor.Group
             : CapabilityGroups.NameOf(descriptor.Group) + " · " + descriptor.Group;
         VariantText.Text = Loc.Count(descriptor.VariantCount(), "变体");
-        DescText.Text = descriptor.Description;
+        DescText.Text = Loc.T(descriptor.Description);
 
         RiskSafeBadge.Visibility = descriptor.Risk == CapabilityRisk.Safe
             ? Visibility.Visible
@@ -217,7 +217,7 @@ public sealed partial class CapabilityDetailPage : Page
         {
             labels.Children.Add(new TextBlock
             {
-                Text = param.Description,
+                Text = Loc.T(param.Description),
                 FontSize = 12,
                 TextWrapping = TextWrapping.Wrap,
                 Foreground = ThemeBrush("Brush.FgFaint"),

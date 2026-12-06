@@ -108,7 +108,8 @@ public sealed partial class RecentPage : Page
         => row.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)
             || row.Id.Contains(keyword, StringComparison.OrdinalIgnoreCase)
             || row.Descriptor.Group.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-            || row.Descriptor.Description.Contains(keyword, StringComparison.OrdinalIgnoreCase);
+            || row.Descriptor.Description.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+            || Loc.T(row.Descriptor.Description).Contains(keyword, StringComparison.OrdinalIgnoreCase);
 
     private void OnSearchChanged(object sender, TextChangedEventArgs e)
     {

@@ -52,7 +52,7 @@ public sealed class PaletteRow
     public string? PageDetail { get; }
     public string Glyph { get; }
 
-    public string Name => Descriptor?.Name ?? PageTitle ?? "";
+    public string Name => Descriptor is null ? (PageTitle ?? "") : Loc.T(Descriptor.Name);
     public string Detail => Descriptor is null ? PageDetail ?? "" : Descriptor.Group + " / " + Descriptor.Id;
     public string VariantText => Descriptor?.VariantCount().ToString() ?? "";
 }

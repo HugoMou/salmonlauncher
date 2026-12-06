@@ -62,7 +62,9 @@ public static class CapabilityBridge
             .Where(d => d.Id.Contains(text, StringComparison.OrdinalIgnoreCase)
                         || d.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
                         || d.Description.Contains(text, StringComparison.OrdinalIgnoreCase)
-                        || d.Group.Contains(text, StringComparison.OrdinalIgnoreCase))
+                        || d.Group.Contains(text, StringComparison.OrdinalIgnoreCase)
+                        || Loc.T(d.Name).Contains(text, StringComparison.OrdinalIgnoreCase)
+                        || Loc.T(d.Description).Contains(text, StringComparison.OrdinalIgnoreCase))
             .Take(limit)
             .ToList();
     }
@@ -79,7 +81,7 @@ public static class CapabilityBridge
         {
             var ok = await AppServices.Dialogs.ConfirmAsync(
                 Loc.T("确认执行"),
-                descriptor.Name + "\n\n" + descriptor.Description,
+                Loc.T(descriptor.Name) + "\n\n" + Loc.T(descriptor.Description),
                 MsgMark.Warning).ConfigureAwait(true);
 
             if (!ok)
@@ -88,8 +90,8 @@ public static class CapabilityBridge
         else if (descriptor.Risk == CapabilityRisk.Confirm)
         {
             var ok = await AppServices.Dialogs.ConfirmAsync(
-                descriptor.Name,
-                descriptor.Description,
+                Loc.T(descriptor.Name),
+                Loc.T(descriptor.Description),
                 MsgMark.Question).ConfigureAwait(true);
 
             if (!ok)

@@ -27,6 +27,7 @@ namespace SL.CapGen;
 ///   sl-capgen --verify [--out docs/features.generated.json]
 ///   sl-capgen --dryrun
 ///   sl-capgen --names  导出能力 id / 名称 / 分组（供本地化脚本使用）
+///   sl-capgen --names --loc-out docs/ability-texts.json  导出名称 + 说明 + 参数说明的 JSON 文本表
 /// </summary>
 internal static class Program
 {
@@ -59,12 +60,42 @@ internal static class Program
 
             case "--names":
                 // 供本地化脚本使用：导出能力 id / 中文名 / 分组，名称去重后按 id 排序。
-                foreach (var descriptor in registry.All.OrderBy(d => d.Id, StringComparer.Ordinal))
-                    Console.WriteLine(descriptor.Id + "\t" + descriptor.Name + "\t" + descriptor.Group);
-                return 0;
+                // 带 --loc-out <path> 时改写 JSON 文本表（含名称、说明与参数说明），供 EN/JA 翻译流水线消费。
+                {
+                    var locOut = ReadString(args, "--loc-out", "");
+                    if (locOut.Length > 0)
+                    {
+                        var table = registry.All
+                            .OrderBy(d => d.Id, StringComparer.Ordinal)
+                            .Select(d => new
+                            {
+                                d.Id,
+                                d.Group,
+                                d.Name,
+                                d.Description,
+                                Params = d.Params
+                                    .Select(p => new { p.Name, p.Description, Kind = p.Kind.ToString() })
+                                    .ToList(),
+                            })
+                            .ToList();
+
+                        var full = Path.GetFullPath(locOut);
+                        var dir = Path.GetDirectoryName(full);
+                        if (!string.IsNullOrEmpty(dir))
+                            Directory.CreateDirectory(dir);
+                        File.WriteAllText(full, JsonSerializer.Serialize(table,
+                            new JsonSerializerOptions { WriteIndented = true }));
+                        Console.WriteLine($"已写出 {table.Count} 条能力名称/说明 -> {locOut}");
+                        return 0;
+                    }
+
+                    foreach (var descriptor in registry.All.OrderBy(d => d.Id, StringComparer.Ordinal))
+                        Console.WriteLine(descriptor.Id + "\t" + descriptor.Name + "\t" + descriptor.Group);
+                    return 0;
+                }
 
             default:
-                Console.Error.WriteLine("用法: sl-capgen [--emit|--verify|--dryrun] [--out <path>]");
+                Console.Error.WriteLine("用法: sl-capgen [--emit|--verify|--dryrun|--names] [--out <path>] [--loc-out <path>]");
                 return 2;
         }
     }

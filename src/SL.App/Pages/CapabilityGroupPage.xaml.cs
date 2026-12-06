@@ -201,12 +201,15 @@ public sealed partial class CapabilityGroupPage : Page
         if (d.Id.Contains(keyword, StringComparison.OrdinalIgnoreCase)
             || d.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)
             || d.Description.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-            || d.Group.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+            || d.Group.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+            || Loc.T(d.Name).Contains(keyword, StringComparison.OrdinalIgnoreCase)
+            || Loc.T(d.Description).Contains(keyword, StringComparison.OrdinalIgnoreCase))
             return true;
 
         foreach (var param in d.Params)
         {
-            if (param.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+            if (param.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || Loc.T(param.Description).Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 return true;
         }
 
