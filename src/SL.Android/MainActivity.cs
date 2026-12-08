@@ -40,7 +40,7 @@ public class MainActivity : Activity
 {
     private FrameLayout? _host;
     private LinearLayout? _nav;
-    private View?[] _pages = new View?[3];
+    private View?[] _pages = new View?[4];
     private int _current = -1;
     private TextView? _header;
 
@@ -102,7 +102,7 @@ public class MainActivity : Activity
         // 底部导航
         _nav = new LinearLayout(this) { Orientation = Orientation.Horizontal };
         _nav.SetBackgroundColor(Skin.Panel);
-        var tabs = new[] { Loc.T("版本安装"), Loc.T("实例管理"), Loc.T("联机") };
+        var tabs = new[] { Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机") };
         for (var i = 0; i < tabs.Length; i++)
         {
             var index = i;
@@ -150,7 +150,8 @@ public class MainActivity : Activity
     private View BuildPage(int index) => index switch
     {
         0 => new InstallPage(this).View,
-        1 => new InstancesPage(this).View,
+        1 => new FeaturesPage(this).View,
+        2 => new InstancesPage(this).View,
         _ => new MultiplayerPage(this).View,
     };
 

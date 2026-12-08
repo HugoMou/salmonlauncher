@@ -101,7 +101,7 @@ public static class Loc
             });
         }
 
-        Shared.Loc.Changed?.Invoke();
+        Shared.Loc.NotifyChanged();
     }
 
     private static Dictionary<string, string>? MapOf(string lang) => Shared.Loc.MapOfPublic(lang);
