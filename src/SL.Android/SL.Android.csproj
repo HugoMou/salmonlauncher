@@ -37,4 +37,9 @@
     <ProjectReference Include="..\SL.Shared\SL.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- FileProvider：把下载好的 Campfire APK 交给系统安装器 -->
+    <PackageReference Include="Xamarin.AndroidX.Core" Version="1.15.0.1" />
+  </ItemGroup>
+
 </Project>

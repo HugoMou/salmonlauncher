@@ -62,6 +62,8 @@ RE_XAML_TEXT = re.compile(r">([^<>{}]*[\u4e00-\u9fff][^<>{}]*)<")
 RE_LOC_ENTRY = re.compile(r'\[\s*"((?:[^"\\]|\\.)*)"\s*\]\s*=\s*"((?:[^"\\]|\\.)*)"')
 RE_PARAM_CALL = re.compile(r"CapabilityParam\.(?:Text|Bool|Choice|Integer)\s*\(")
 RE_STRING_LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
+# Loc.T("…") / Loc.Count(…, "…") —— C# 代码里的运行时文案（Android/WinUI 壳都可能有）
+RE_LOCT_CALL = re.compile(r'\bLoc\.T\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
 
 
 def _match_paren(text: str, open_index: int) -> int:
@@ -180,11 +182,29 @@ def extract_xaml() -> List[Tuple[str, str]]:
     return items
 
 
+def extract_cs_loc_calls() -> List[Tuple[str, str]]:
+    """返回 (来源文件, Loc.T 的中文文案)。C# 里运行时取值的文案也要进词表。"""
+    items: List[Tuple[str, str]] = []
+    for pattern in ("src/**/*.cs", "tools/**/*.cs"):
+        for path in sorted(glob.glob(os.path.join(ROOT, pattern), recursive=True)):
+            if os.sep + "obj" + os.sep in path or os.sep + "bin" + os.sep in path:
+                continue
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            rel = os.path.relpath(path, ROOT)
+            for value in RE_LOCT_CALL.findall(text):
+                text_value = unescape_cs(value)
+                if CJK.search(text_value):
+                    items.append((rel, text_value))
+    return items
+
+
 def build_items() -> Tuple[List[dict], Dict[str, dict]]:
     en = load_loc(EN_FILE)
     ja = load_loc(JA_FILE)
     caps = extract_capabilities()
     xaml = extract_xaml()
+    code = extract_cs_loc_calls()
 
     kinds: Dict[str, dict] = {}
     order: List[str] = []
@@ -207,6 +227,9 @@ def build_items() -> Tuple[List[dict], Dict[str, dict]]:
     for rel, value in xaml:
         touch(value, "xaml", rel)
 
+    for rel, value in code:
+        touch(value, "code", rel)
+
     for key, entry in kinds.items():
         entry["need_en"] = key not in en
         entry["need_ja"] = key not in ja
@@ -221,10 +244,12 @@ def cmd_scan(args: argparse.Namespace) -> int:
     names = [i for i in items if i["kind"] == "ability-name"]
     descs = [i for i in items if i["kind"] == "ability-desc"]
     xamls = [i for i in items if i["kind"] == "xaml"]
+    codes = [i for i in items if i["kind"] == "code"]
     print(f"词条总数 EN={len(en)} JA={len(ja)}")
     print(f"能力名称 {len(names)} 条：EN 缺 {sum(1 for i in names if i['need_en'])}，JA 缺 {sum(1 for i in names if i['need_ja'])}")
     print(f"能力描述 {len(descs)} 条：EN 缺 {sum(1 for i in descs if i['need_en'])}，JA 缺 {sum(1 for i in descs if i['need_ja'])}")
     print(f"XAML 文案 {len(xamls)} 条：EN 缺 {sum(1 for i in xamls if i['need_en'])}，JA 缺 {sum(1 for i in xamls if i['need_ja'])}")
+    print(f"代码文案 {len(codes)} 条：EN 缺 {sum(1 for i in codes if i['need_en'])}，JA 缺 {sum(1 for i in codes if i['need_ja'])}")
     need = [i for i in items if i["need_en"] or i["need_ja"]]
     print(f"待翻译工作项 {len(need)} 条（EN {sum(1 for i in need if i['need_en'])} / JA {sum(1 for i in need if i['need_ja'])}）")
     if args.verbose:
@@ -294,7 +319,14 @@ def cmd_merge(args: argparse.Namespace) -> int:
     for path in files:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
-        rows = data.get("entries", data) if isinstance(data, dict) else data
+        if isinstance(data, dict):
+            rows = data.get("entries", data.get("items", []))
+        else:
+            rows = data
+        # 目录里可能混着工作清单等其它 JSON：只接受“每条都是带 key 的对象”
+        if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
+            print(f"跳过（不是翻译结果文件）: {os.path.basename(path)}", file=sys.stderr)
+            continue
         for row in rows:
             key = row.get("key", "")
             if not key:

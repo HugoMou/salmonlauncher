@@ -44,8 +44,17 @@ public static partial class Loc
     /// <summary>The language actually in effect.</summary>
     public static string Current { get; private set; } = SourceLang;
 
-    /// <summary>Language change notification (used to refresh the title bar, navigation, and menu).</summary>
-    public static event Action? Changed;
+    private static Action? _changed;
+
+    /// <summary>Language change notification (the platform shell applies it to its own tree).</summary>
+    public static event Action? Changed
+    {
+        add => _changed += value;
+        remove => _changed -= value;
+    }
+
+    /// <summary>Raise the change notification (called by the platform shell after updating its tree).</summary>
+    public static void NotifyChanged() => _changed?.Invoke();
 
     public static string DisplayName(string code)
         => Languages.FirstOrDefault(l => l.Code == code)?.Name ?? code;

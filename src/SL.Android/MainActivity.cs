@@ -19,13 +19,11 @@ using Android.App;
 using Android.Content;
 using Android.Content.PM;
 using Android.Graphics;
-using Android.Net;
-using Android.OS;
 using Android.Views;
 using Android.Widget;
+using SL.Android.Ui;
 using SL.Core.Capabilities;
 using SL.Core.Logging;
-using SL.Core.Tools;
 using SL.Shared.Localization;
 
 [assembly: UsesPermission(Android.Manifest.Permission.Internet)]
@@ -33,25 +31,27 @@ using SL.Shared.Localization;
 namespace SL.Android;
 
 /// <summary>
-/// 安卓版首屏：启动时初始化数据目录、能力注册表（复用 Windows 版全部 465 个能力）与
-/// 四语言词表，展示注册表统计，并现场跑一个代表性能力的干跑（dry-run）证明核心层可用。
-/// 完整 UI（版本安装页、实例管理、联机等）在后续迭代接入同一注册表。
+/// 安卓版主界面：底部三个页签（版本安装 / 实例管理 / 联机），全部走 SL.Core 的同一套实现。
+/// 启动时初始化数据目录（应用专属外部存储）、四语言词表与能力注册表。
 /// </summary>
 [Activity(Label = "@string/app_name", MainLauncher = true, ConfigurationChanges =
     ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
 public class MainActivity : Activity
 {
-    private TextView? _status;
-    private TextView? _detail;
+    private FrameLayout? _host;
+    private LinearLayout? _nav;
+    private View?[] _pages = new View?[3];
+    private int _current = -1;
+    private TextView? _header;
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
 
-        // 1) 数据目录（Android 专属外部存储）
+        // 1) 数据目录（Android 专属外部存储，卸载即清理）
         SL.Data.AppPaths.EnsureBaseDirectories();
 
-        // 2) 四语言词表：跟随 Android 系统语言（取默认 locale 标签，够用即止）
+        // 2) 四语言词表：跟随系统 locale
         var locales = new List<string?>();
         try
         {
@@ -63,165 +63,102 @@ public class MainActivity : Activity
         }
         Loc.Initialize(null, locales);
 
-        // 3) 能力注册表：与 Windows 版同一份 SL.Core
-        var bootstrap = CapabilityBootstrap.EnsureLoaded();
-        AppLog.Info("Android", $"注册表就绪:{bootstrap.ExecutorCount} 执行器 / {bootstrap.All.Count} 能力 / {bootstrap.VariantTotal()} 功能点");
+        // 3) 能力注册表：与桌面版完全同一份 SL.Core
+        CapabilityBootstrap.EnsureLoaded();
+        var registry = CapabilityRegistry.Shared;
+        AppLog.Info("Android",
+            $"注册表就绪:{registry.ExecutorCount} 执行器 / {registry.All.Count} 能力 / {registry.VariantTotal()} 功能点");
 
-        BuildUi(CapabilityRegistry.Shared);
-
-        // 4) 现场跑一个代表性能力（版本清单干跑），证明核心层在 Android 上可用
-        RunSample(CapabilityRegistry.Shared);
+        BuildShell(registry);
+        ShowPage(0);
     }
 
-    private void BuildUi(CapabilityRegistry registry)
+    private void BuildShell(CapabilityRegistry registry)
     {
-        var layout = new LinearLayout(this)
+        var root = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        root.SetBackgroundColor(Skin.Bg);
+
+        // 顶栏：品牌 + 注册表统计
+        var header = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        header.SetPadding(Skin.Dp(this, 18), Skin.Dp(this, 14), Skin.Dp(this, 18), Skin.Dp(this, 12));
+        header.SetBackgroundColor(Skin.Panel);
+
+        var title = Skin.Title(this, "SalmonLauncher");
+        header.AddView(title);
+
+        _header = Skin.Caption(this,
+            $"{registry.ExecutorCount} {Loc.T("执行器")} · {registry.All.Count} {Loc.T("能力")} · {registry.VariantTotal()} {Loc.T("功能点")}");
+        header.AddView(_header);
+        root.AddView(header);
+
+        // 内容区
+        _host = new FrameLayout(this)
         {
-            Orientation = Orientation.Vertical,
             LayoutParameters = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.MatchParent)
+                ViewGroup.LayoutParams.MatchParent, 0, 1f),
         };
-        layout.SetPadding(60, 60, 60, 60);
+        root.AddView(_host);
 
-        var title = new TextView(this)
+        // 底部导航
+        _nav = new LinearLayout(this) { Orientation = Orientation.Horizontal };
+        _nav.SetBackgroundColor(Skin.Panel);
+        var tabs = new[] { Loc.T("版本安装"), Loc.T("实例管理"), Loc.T("联机") };
+        for (var i = 0; i < tabs.Length; i++)
         {
-            Text = "SalmonLauncher · Android",
-            TextSize = 22,
-            Typeface = Typeface.Create(Typeface.SansSerif, TypefaceStyle.Bold),
-        };
-        layout.AddView(title);
-
-        var stamp = new TextView(this)
-        {
-            Text = "v2.0.18 · 核心能力全部可用",
-            TextSize = 12,
-        };
-        layout.AddView(stamp);
-
-        _status = new TextView(this) { TextSize = 16 };
-        _status.Text = $"{Loc.T("执行器")} {registry.ExecutorCount} · {Loc.T("能力")} {registry.All.Count} · {Loc.T("功能点")} {registry.VariantTotal()}";
-        layout.AddView(_status);
-
-        _detail = new TextView(this)
-        {
-            TextSize = 13,
-            Text = Loc.T("正在验证核心能力…"),
-        };
-        _detail.SetPadding(0, 24, 0, 0);
-        layout.AddView(_detail);
-
-        var reload = new Button(this) { Text = Loc.T("重新加载") };
-        reload.Click += (_, _) =>
-        {
-            var fresh = CapabilityBootstrap.EnsureLoaded();
-            _status!.Text = $"{Loc.T("执行器")} {fresh.ExecutorCount} · {Loc.T("能力")} {fresh.All.Count}";
-        };
-        layout.AddView(reload);
-
-        // 5) Campfire 安卓版：下载（校验 SHA-256）→ 安装 → 启动
-        var campfireTitle = new TextView(this)
-        {
-            Text = Loc.T("Campfire 联机 · Android"),
-            TextSize = 16,
-            Typeface = Typeface.Create(Typeface.SansSerif, TypefaceStyle.Bold),
-        };
-        campfireTitle.SetPadding(0, 48, 0, 8);
-        layout.AddView(campfireTitle);
-
-        _campfire = new TextView(this) { TextSize = 13 };
-        layout.AddView(_campfire);
-
-        var install = new Button(this) { Text = Loc.T("下载并安装 Campfire APK") };
-        install.Click += async (_, _) => await InstallCampfireAsync();
-        layout.AddView(install);
-
-        var open = new Button(this) { Text = Loc.T("启动 Campfire") };
-        open.Click += (_, _) => OpenCampfire();
-        layout.AddView(open);
-
-        RefreshCampfireLabel();
-        SetContentView(layout);
-    }
-
-    private TextView? _campfire;
-
-    private void RefreshCampfireLabel()
-    {
-        try
-        {
-            var installed = CampfireAndroid.ReadInstalledSha256();
-            _campfire!.Text = installed is null
-                ? Loc.T("尚未下载 Campfire APK")
-                : Loc.T("已就位") + " · SHA-256 " + installed[..Math.Min(12, installed.Length)];
-        }
-        catch
-        {
-            _campfire!.Text = Loc.T("Campfire 状态读取失败");
-        }
-    }
-
-    private async Task InstallCampfireAsync()
-    {
-        try
-        {
-            _campfire!.Text = Loc.T("正在查询 Campfire 安卓版…");
-            var release = await CampfireAndroid.GetLatestAsync();
-            _campfire!.Text = Loc.T("正在下载") + " " + release.Tag + "（" + release.Size / 1024 / 1024 + " MB）" + Loc.T("，SHA-256 校验中…");
-
-            var temp = await CampfireAndroid.DownloadAsync(release);
-            CampfireAndroid.Install(temp);
-            RefreshCampfireLabel();
-            _campfire!.Text += System.Environment.NewLine + Loc.T("校验通过，已就位。");
-        }
-        catch (Exception ex)
-        {
-            _campfire!.Text = ex.Message;
-            AppLog.Error("Android", ex);
-        }
-    }
-
-    private void OpenCampfire()
-    {
-        try
-        {
-            var path = CampfireAndroid.ApkPath;
-            if (!File.Exists(path))
+            var index = i;
+            var tab = new TextView(this)
             {
-                _campfire!.Text = Loc.T("请先下载并安装 Campfire APK");
-                return;
-            }
-
-            var intent = new Intent(Intent.ActionView);
-            intent.SetData(global::Android.Net.Uri.Parse("file://" + path));
-            intent.SetFlags(ActivityFlags.GrantReadUriPermission);
-            StartActivity(intent);
+                Text = tabs[i],
+                TextSize = 13,
+                Gravity = GravityFlags.Center,
+            };
+            tab.SetPadding(0, Skin.Dp(this, 14), 0, Skin.Dp(this, 14));
+            tab.LayoutParameters = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f);
+            tab.Click += (_, _) => ShowPage(index);
+            _nav.AddView(tab);
         }
-        catch (Exception ex)
+        root.AddView(_nav);
+
+        SetContentView(root);
+    }
+
+    private void ShowPage(int index)
+    {
+        if (_host is null || _pages.Length <= index)
+            return;
+
+        if (_current != index)
         {
-            _campfire!.Text = ex.Message;
+            _pages[index] ??= BuildPage(index);
+            _host.RemoveAllViews();
+            if (_pages[index] is View view)
+                _host.AddView(view);
+            _current = index;
+
+            // 高亮当前页签
+            if (_nav is not null)
+            {
+                for (var i = 0; i < _nav.ChildCount; i++)
+                {
+                    if (_nav.GetChildAt(i) is TextView tab)
+                        tab.SetTextColor(i == index ? Skin.Accent : Skin.Dim);
+                }
+            }
         }
     }
 
-    private async void RunSample(CapabilityRegistry registry)
+    private View BuildPage(int index) => index switch
     {
-        try
-        {
-            // 干跑一个代表性能力：读取 Mojang 版本清单（dry-run 不落盘）
-            var descriptor = registry.All.FirstOrDefault(d => d.Id == "dl.game.list");
-            if (descriptor is null)
-            {
-                _detail!.Text = Loc.T("核心能力注册表缺少 dl.game.list");
-                return;
-            }
+        0 => new InstallPage(this).View,
+        1 => new InstancesPage(this).View,
+        _ => new MultiplayerPage(this).View,
+    };
 
-            var pipeline = DispatchPipeline.Shared;
-            var result = await pipeline.InvokeAsync(descriptor.Id, new Dictionary<string, string>(), dryRun: true);
-            _detail!.Text = $"{descriptor.Name} → {result.Code}：{result.Message}";
-        }
-        catch (Exception ex)
-        {
-            _detail!.Text = ex.Message;
-            AppLog.Error("Android", ex);
-        }
+    protected override void OnResume()
+    {
+        base.OnResume();
+        // 回到前台时刷新当前页（安装/下载可能在系统界面里完成）
+        if (_current == 1 && _pages[1] is not null)
+            ShowPage(1);
     }
 }

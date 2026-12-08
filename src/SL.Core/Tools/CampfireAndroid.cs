@@ -147,6 +147,8 @@ public static class CampfireAndroid
     /// <summary>
     /// 下载 APK 到临时文件并校验 SHA-256（校验失败即删除）。
     /// 返回校验通过的临时路径，由调用方移动到 ApkPath。
+    /// 与 Windows 版 CampfireUpdater 一致：先走镜像（GitHub 单连接在部分网络下被限速到 ~1MB/min），
+    /// 镜像失败再回落到 GitHub 直连；无论来源，最终都按上游公布的 SHA-256 校验。
     /// </summary>
     public static async Task<string> DownloadAsync(
         CampfireAndroidRelease release,
@@ -155,38 +157,73 @@ public static class CampfireAndroid
     {
         Directory.CreateDirectory(DataDirectory);
         var temp = Path.Combine(DataDirectory, AssetName + ".download");
-        TryDelete(temp);
 
-        using var response = await Http.GetAsync(release.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct)
+        // 镜像优先：与 Windows 侧同一套策略
+        var browser = release.DownloadUrl.ToString();
+        var sources = new List<(string Url, string Name)>
+        {
+            ($"https://gh-proxy.com/{browser}", "gh-proxy.com"),
+            (browser, "GitHub"),
+            ($"https://ghproxy.net/{browser}", "ghproxy.net"),
+        };
+
+        Exception? last = null;
+        foreach (var (url, name) in sources)
+        {
+            ct.ThrowIfCancellationRequested();
+            TryDelete(temp);
+            try
+            {
+                progress?.Report(new DownloadProgressInfo(0, release.Size));
+                await DownloadOneAsync(url, temp, release.Size, progress, ct).ConfigureAwait(false);
+                var actual = ComputeSha256(temp);
+                if (!string.IsNullOrWhiteSpace(release.Sha256) &&
+                    !string.Equals(actual, release.Sha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    // 镜像可能缓存了旧文件：换下一个源重试
+                    last = new InvalidOperationException($"{name} 提供的文件 SHA-256 与上游公布值不一致");
+                    TryDelete(temp);
+                    continue;
+                }
+
+                return temp;
+            }
+            catch (OperationCanceledException)
+            {
+                TryDelete(temp);
+                throw;
+            }
+            catch (Exception ex)
+            {
+                last = ex;
+                TryDelete(temp);
+            }
+        }
+
+        throw new InvalidOperationException(
+            "Campfire APK 下载失败（已尝试镜像与 GitHub 直连）：" + (last?.Message ?? "未知原因"));
+    }
+
+    private static async Task DownloadOneAsync(
+        string url, string path, long expectedSize,
+        IProgress<DownloadProgressInfo>? progress, CancellationToken ct)
+    {
+        using var response = await Http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, ct)
             .ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 
         await using var input = await response.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-        using var output = File.Create(temp);
-        using var sha = SHA256.Create();
-        var total = release.Size > 0 ? release.Size : -1;
+        await using var output = File.Create(path);
+        var total = expectedSize > 0 ? expectedSize : -1;
         var copied = 0L;
         var buffer = new byte[64 * 1024];
         int read;
         while ((read = await input.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
         {
             await output.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
-            sha.TransformBlock(buffer, 0, read, null, 0);
             copied += read;
             progress?.Report(new DownloadProgressInfo(copied, total));
         }
-        sha.TransformFinalBlock(Array.Empty<byte>(), 0, 0);
-        output.Close();
-
-        var actual = ByteArrayToHex(sha.Hash!);
-        if (!string.IsNullOrWhiteSpace(release.Sha256) &&
-            !string.Equals(actual, release.Sha256, StringComparison.OrdinalIgnoreCase))
-        {
-            TryDelete(temp);
-            throw new InvalidOperationException("Campfire APK 的 SHA-256 与上游公布值不一致，已终止安装。");
-        }
-
-        return temp;
     }
 
     /// <summary>把已校验的临时文件就位。</summary>
