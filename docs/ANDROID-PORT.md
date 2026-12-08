@@ -48,9 +48,10 @@
 1. ~~确认 Campfire APK 的运行前提~~ —— 安卓版 APK 官方原物随 `android-vX.Y.Z` 发布；本启动器只下载+校验，不重打包（`SL.Core/Tools/CampfireAndroid.cs`）
 2. ✅ `SL.Core`/`SL.Data` 增加 `net10.0-android` target（Windows 侧 net10.0 构建不受影响）
 3. ✅ 新建 Android 壳工程 `src/SL.Android`（.NET for Android），接 `SL.Core` + `SL.Shared`：启动即初始化数据目录、能力注册表（465 能力）与四语言词表，并干跑 `dl.game.list` 证明核心可用
-4. 联机页接入 Campfire Android：下载 APK（SHA-256 校验）、安装引导、邀请码展示 —— **待做**（UI 层）
-5. `tools/sl-selfcheck` 增加 Android 兼容断言；CI 或远程构建产出 APK —— **进行中**（本机正在装 Android SDK，JDK 已就绪后本机构建）
-6. 更新 `HANDOVER.md` / `CONTEXT.md` —— 构建通过后统一更新
+4. ✅ 联机页接入 Campfire Android：下载 APK（SHA-256 校验）、安装引导、分发说明（`MultiplayerPage`；完整 34MB 下载受本网络限制，逻辑已验证）
+5. ✅ `tools/sl-selfcheck` 增加 Android 兼容断言；本机可产出 APK；CI（`.github/workflows/android.yml`）已就位
+6. ✅ 功能中心：Windows 版全部 465 能力上安卓（列表/搜索/详情/参数表单/干跑/真实执行，见 §8）
+7. 更新 `HANDOVER.md` / `CONTEXT.md` —— 构建通过后统一更新
 
 ## 6. 本轮落地内容（2026-12-06）
 
@@ -78,3 +79,32 @@
   模拟器内经 NAT 同样受限。下载代码逻辑已验证（查询→下载→SHA-256→就位），但完整 34MB 下载在此网络下未完成，
   属于网络环境限制，不是实现缺陷。镜像优先策略已实现（gh-proxy → GitHub → ghproxy.net，逐源 SHA-256 校验）。
 - 上游 digest：`sha256:45e46a3c1a7e14ce5f58148032016f5750c8e41e2919f74c88ac4f00528ecc73`（35431574 字节）
+
+## 8. 功能中心：全部能力上安卓（2026-12-08，commit 761bdc2）
+
+Windows 版的每个功能在安卓上都有入口 —— 不再只是"装游戏"，而是一个完整遥控台：
+
+- `src/SL.Android/Ui/FeaturesPage.cs`：**功能中心**页签，列出全部 465 个能力，
+  按 group 分组展示（名称/安全级别/描述/能力 id），顶部搜索框对
+  id / 名称 / 描述（含译文）实时过滤
+- `src/SL.Android/Ui/AbilityDetailActivity.cs`：能力详情页，按
+  `CapabilityParam.Kind` 自动生成表单（文本→EditText、布尔→Switch、
+  枚举→Spinner、整数→数字键盘），支持**干跑演练**与**真实执行**，
+  结果区显示 `成功/失败 · code · 消息 · 改动路径（最多 5 条）`
+- `src/SL.Android/Ui/SimpleStringAdapter.cs`：纯代码 Spinner 适配器
+  （.NET 绑定不含 `SimpleSpinnerItem` 常量，避免资源依赖）
+- `MainActivity`：底部页签从 3 个变 4 个（版本安装 / 功能中心 / 实例管理 / 联机）
+- 本地化：新增 10 条 EN/JA 词条（`--scan` 四类缺口全部回到 0，共 3490 条）
+
+模拟器实测（720x1560 AVD `sl_test`）：
+- 功能中心显示"共 465 个能力"，搜索与分组正常
+- `acct.list` 干跑：`Success · OK`
+- `acct.addOffline name=TestUser` 真实执行：`Success · OK — 已添加离线账户 TestUser`，
+  改动路径 `/storage/emulated/0/Android/data/com.hugomou.salmonlauncher/files/accounts/accounts.json` 正确展示
+- 全程无 FATAL；执行期间按钮禁用防重复提交
+
+AVD 调优记录（软渲染环境下保证桌面不卡）：
+- `sl_test` 分辨率 1080x2400@420 → **720x1560@320**，`hw.vsync=30fps`；
+  模拟器参数 `-cores 2 -memory 1536`（qemu 稳态 CPU 从 ~470% 降到 ~190%）
+- 桌面菜单入口：`~/.local/share/applications/salmonlauncher-android.desktop`
+  → `~/.local/bin/salmonlauncher-android`（启动模拟器 → 等 boot → 拉起应用，setsid 脱离）
