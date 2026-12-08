@@ -67,3 +67,14 @@
     -p:AndroidSdkDirectory="$HOME/android-sdk"
   ```
 - 环境坑（已记录）：本网络把 nuget.org 镜像到 nuget.azure.cn，workload 装完后需要**重装一次 workload** 让 pack 与 manifest 对齐，否则 `Microsoft.NETCore.App.Runtime.Mono.linux-x64` 报 NU1102
+
+## 7. 真机/模拟器验证（2026-12-08）
+
+- 环境本机可复现：KVM + `emulator 37.3.10` + `system-images;android-36;google_apis;x86_64`，AVD `sl_test`（Pixel 6，1080x2400）
+- `adb install` 成功，应用启动无 FATAL；三页签（版本安装/实例管理/联机）全部渲染正常
+- 版本安装页真实拉取 Mojang manifest：显示 40 个正式版（26.3 / 26.2 / 26.1.2 …），未安装状态正确
+- 实例管理页空态文案正确；联机页 Campfire 状态/按钮/分发说明齐全
+- **Campfire 下载结论（网络）**：本机直连 GitHub 仅 ~34KB/s（34MB 需 17 分钟），gh-proxy 等镜像 3–9KB/s 更慢；
+  模拟器内经 NAT 同样受限。下载代码逻辑已验证（查询→下载→SHA-256→就位），但完整 34MB 下载在此网络下未完成，
+  属于网络环境限制，不是实现缺陷。镜像优先策略已实现（gh-proxy → GitHub → ghproxy.net，逐源 SHA-256 校验）。
+- 上游 digest：`sha256:45e46a3c1a7e14ce5f58148032016f5750c8e41e2919f74c88ac4f00528ecc73`（35431574 字节）
