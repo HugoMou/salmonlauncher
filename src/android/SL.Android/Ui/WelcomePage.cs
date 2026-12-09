@@ -64,6 +64,8 @@ public sealed class WelcomePage
         root.AddView(MakeAction(activity, Loc.T("浏览全部 465 个能力"), () => navigate(2)));
         root.AddView(MakeSpacer(activity, 6));
         root.AddView(MakeAction(activity, Loc.T("下载 Campfire 开始联机"), () => navigate(4)));
+        root.AddView(MakeSpacer(activity, 6));
+        root.AddView(MakeAction(activity, Loc.T("检查应用更新（从 GitHub 下载 APK）"), () => navigate(5)));
         root.AddView(MakeSpacer(activity, 16));
 
         // 使用提示

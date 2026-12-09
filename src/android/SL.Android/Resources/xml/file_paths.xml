@@ -20,4 +20,7 @@
   <!-- Campfire APK 落在应用专属外部存储的 campfire/ 目录 -->
   <external-files-path name="campfire" path="campfire/" />
   <files-path name="campfire_internal" path="campfire/" />
+  <!-- SalmonLauncher 自身更新 APK 落在 update/ 目录 -->
+  <external-files-path name="update" path="update/" />
+  <files-path name="update_internal" path="update/" />
 </paths>

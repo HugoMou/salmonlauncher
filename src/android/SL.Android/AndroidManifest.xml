@@ -32,4 +32,6 @@
 
   </application>
   <uses-permission android:name="android.permission.INTERNET" />
+  <!-- 自更新：把下载好的 APK 交给系统安装器（Android 8+ 需要此权限声明） -->
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 </manifest>

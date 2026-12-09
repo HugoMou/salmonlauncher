@@ -70,3 +70,6 @@ tools/_*
 
 # 本机安卓调试产物
 .android-test/
+
+# Android APK site mirror (15MB binary, published by scripts/publish-android-release.sh)
+web/apk/

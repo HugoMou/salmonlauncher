@@ -3728,5 +3728,19 @@ public static partial class Loc
         ["浏览全部 465 个能力"] = "Browse all 465 abilities",
         ["下载 Campfire 开始联机"] = "Download Campfire to play online",
         ["提示：先在「版本安装」下载游戏，再到「实例管理」确认实例健康，最后在「联机」配置 Campfire。"] = "Tip: install the game under Install, verify instance health under Instances, then set up Campfire under Online.",
-    };
+            ["更新"] = "Update",
+        ["应用更新"] = "App update",
+        ["从 GitHub Release 检查 SalmonLauncher 安卓版的新版本"] = "Check GitHub Releases for a new SalmonLauncher Android build",
+        ["未检查"] = "Not checked",
+        ["安装已下载的 APK"] = "Install the downloaded APK",
+        ["下载源顺序：官网镜像 → gh-proxy → GitHub 直连，全部按 GitHub 公布的 SHA-256 校验。安装时请在系统弹窗里允许「安装未知应用」。"] = "Download order: site mirror → gh-proxy → GitHub direct, all verified against the SHA-256 published on GitHub. When installing, allow \"install unknown apps\" in the system prompt.",
+        ["正在查询 GitHub Release…"] = "Querying GitHub Releases…",
+        ["发现新版本，再点一次按钮开始下载"] = "New version found — tap the button again to start downloading",
+        ["重新检查"] = "Check again",
+        ["检查失败：{0}"] = "Check failed: {0}",
+        ["开始下载…"] = "Starting download…",
+        ["SHA-256 校验通过，APK 已就位。"] = "SHA-256 verified; the APK is in place.",
+        ["尚未下载 APK，请先点「检查更新」。"] = "No APK downloaded yet — tap \"Check for updates\" first.",
+        ["检查应用更新（从 GitHub 下载 APK）"] = "Check for app updates (download APK from GitHub)",
+};
 }

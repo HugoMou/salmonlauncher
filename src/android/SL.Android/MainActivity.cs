@@ -103,7 +103,7 @@ public class MainActivity : Activity
         // 底部导航
         _nav = new LinearLayout(this) { Orientation = Orientation.Horizontal };
         _nav.SetBackgroundColor(Skin.Panel);
-        var tabs = new[] { Loc.T("欢迎页"), Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机") };
+        var tabs = new[] { Loc.T("欢迎页"), Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机"), Loc.T("更新") };
         for (var i = 0; i < tabs.Length; i++)
         {
             var index = i;
@@ -154,7 +154,8 @@ public class MainActivity : Activity
         1 => new InstallPage(this).View,
         2 => new FeaturesPage(this).View,
         3 => new InstancesPage(this).View,
-        _ => new MultiplayerPage(this).View,
+        4 => new MultiplayerPage(this).View,
+        _ => new UpdatePage(this).View,
     };
 
     protected override void OnResume()

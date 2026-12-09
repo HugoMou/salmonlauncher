@@ -41,7 +41,19 @@ public static class Runtime
     public static string LogDir => Data.AppPaths.LogDir;
     public static string MetaDir => Data.AppPaths.MetaDir;
     public static string ImageCacheDir => Data.AppPaths.ImageCacheDir;
-    public static string InstancesDir => Data.AppPaths.InstancesDir;
+    private static string? _instancesDirOverride;
+
+    /// <summary>
+    /// 测试或受限环境专用：覆盖实例根目录。设置后所有经过 Runtime.InstancesDir
+    /// 的路径（实例增删、能力执行器、导入导出）都落在这个目录，不再触碰真实数据根。
+    /// </summary>
+    public static string? InstancesDirOverride
+    {
+        get => _instancesDirOverride;
+        set => _instancesDirOverride = string.IsNullOrWhiteSpace(value) ? null : value;
+    }
+
+    public static string InstancesDir => _instancesDirOverride ?? Data.AppPaths.InstancesDir;
     public static string LibrariesDir => Data.AppPaths.LibrariesDir;
     public static string AssetsDir => Data.AppPaths.AssetsDir;
     public static string SettingsFile => Data.AppPaths.SettingsFile;

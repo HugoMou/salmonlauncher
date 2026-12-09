@@ -443,14 +443,24 @@ public static class InstanceRegistry
                 instanceId = targetInstanceId ?? Path.GetFileNameWithoutExtension(zipPath);
             }
 
-            // Determine target directory
+            // Determine target directory. 同名实例已存在时：显式指定了目标 id 就并入目标
+            // （用户意图明确）；否则从 meta id 派生唯一编号（…-2、…-3），保留更有意义的
+            // 身份而不是回落到 zip 文件名。
             var targetDir = InstanceDirOf(instanceId);
             if (Directory.Exists(targetDir))
             {
-                // If instance exists, we'll merge/modify; for now, use a derived name
-                var baseName = Path.GetFileNameWithoutExtension(zipPath);
-                instanceId = baseName;
-                targetDir = InstanceDirOf(instanceId);
+                if (targetInstanceId is not null)
+                {
+                    // 并入显式目标
+                }
+                else
+                {
+                    var n = 2;
+                    while (Directory.Exists(InstanceDirOf($"{instanceId}-{n}")))
+                        n++;
+                    instanceId = $"{instanceId}-{n}";
+                    targetDir = InstanceDirOf(instanceId);
+                }
             }
             Directory.CreateDirectory(targetDir);
 

@@ -28,10 +28,16 @@ public sealed class InstanceRegistryZipTests : IDisposable
     {
         _root = Path.Combine(Path.GetTempPath(), "sl-test-inst-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_root);
+        // 隔离：实例根与解压临时目录都指向本测试的临时目录，避免污染真实数据根，
+        // 也避免上一次运行留下的同名实例让导入走改名分支。
+        SL.Core.Boot.Runtime.InstancesDirOverride = Path.Combine(_root, "instances");
+        InstanceRegistry.ScratchRootOverride = Path.Combine(_root, "scratch");
     }
 
     public void Dispose()
     {
+        SL.Core.Boot.Runtime.InstancesDirOverride = null;
+        InstanceRegistry.ScratchRootOverride = null;
         try
         {
             if (Directory.Exists(_root))
