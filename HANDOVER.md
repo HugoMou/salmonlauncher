@@ -5,13 +5,31 @@
 
 ## 0. Status Update — 2026-12-09 (latest round)
 
-- **Android polish round done** (commit `49d1df8`): welcome page added as the first of five tabs
-  (欢迎页/版本安装/功能中心/实例管理/联机), app forced to `SensorLandscape`, .NET template icon replaced
-  with a generated salmon icon set (5 densities + adaptive fg/bg + round). Fixed a real bug found during
-  this round: `MainActivity.OnResume` refresh was a no-op (`_current == index` guard made `ShowPage`
-  skip the rebuild) — stale pages now rebuild after returning from the system installer.
-  Verified on emulator: welcome page renders, quick-action jumps to the install page, rotation is
-  landscape (`ROTATION_90`), selfcheck 62/62, localization gaps 0 (EN=JA=3498).
+- **Desktop feature pages migrated to Android** (commit `fea4241`, version 2.0.21): the Android shell now
+  has 9 tabs — 欢迎页/版本安装/实例管理/模组仓库/联机/账户/设置/更新/功能中心 — all sharing the same
+  SL.Core as Windows. New pages, all verified live on the emulator (pixel-verified screenshots):
+  - `Ui/ModsPage.cs` — Modrinth search + install (mods/shaderpacks/resourcepacks) into the active instance;
+    real end-to-end pass: searched "sodium", installed `sodium-fabric-0.9.4+mc26.4.jar` into
+    `files/instances/26.4-rc-2/mods/`.
+  - `Ui/AccountPage.cs` — Microsoft device-code sign-in (`MsAuth`), offline accounts, list/set-active/remove
+    through shared `AccountStore`; adding offline "Steve" persisted to `accounts.json`.
+  - `Ui/SettingsPage.cs` — memory / JVM args / download source / concurrency / UI language; saving writes the
+    same `config/settings.json` fields as desktop (verified on device: `TransferConcurrency: 8`).
+  - `Ui/UpdatePage.cs` (earlier commit) + onboarding layer (`Ui/OnboardingView.cs`).
+- **Two real bugs found & fixed in this round**:
+  1. `SL.Core/Net/Modrinth.cs` — root-relative URLs became `file://` URIs on Unix/Android
+     (`Uri.TryCreate("/search?…", Absolute)` succeeds there, fails on Windows); now forced to http(s).
+  2. `MainActivity.cs` — `_pages` cache was a 5-slot array while the shell grew to 9 tabs; the
+     `_pages.Length <= index` guard silently ignored tabs ≥ 4 (Multiplayer rendered blank, Account/Settings/
+     Update/Feature center did nothing). Now sized 9 + auto-resizes.
+- Emulator quirks (for future UI testing): `uiautomator dump` can lag one interaction behind — trust
+  screenshots; a focused `EditText` swallows vertical drags (start content swipes on label text); the nav
+  column is inside its own ScrollView (9 items exceed the 720px landscape height).
+- **Android polish round done** (commit `49d1df8`): welcome page added as the first tab, app forced to
+  `SensorLandscape`, .NET template icon replaced with a generated salmon icon set (5 densities + adaptive
+  fg/bg + round). Fixed a real bug found during that round: `MainActivity.OnResume` refresh was a no-op
+  (`_current == index` guard made `ShowPage` skip the rebuild) — stale pages now rebuild after returning from
+  the system installer. Selfcheck 62/62, localization gaps 0 (EN=JA=3546 after this round's 31 new strings).
 - **Website deploy script** (commit this round): `scripts/deploy-web.sh` — one-shot rsync + server-side
   release sync + verify, using the server key. See item 2 below.
 - **SL.pem policy**: the server private key lives in the repo root. The agent sandbox refuses any
@@ -21,7 +39,7 @@
   GitHub as an account/deploy key, run:
   `git config core.sshCommand "ssh -i SL.pem -o IdentitiesOnly=yes"` then `ssh -i SL.pem -o IdentitiesOnly=yes -T git@github.com` to test, then `git push origin main`.
   Otherwise use a PAT over HTTPS or push from the server.
-- **Website update this round**: download page Android card now describes the landscape five-tab UI.
+- **Website update this round**: download page Android card describes the landscape nine-tab UI.
   Changelog stays release-only per site policy.
 
 ---
