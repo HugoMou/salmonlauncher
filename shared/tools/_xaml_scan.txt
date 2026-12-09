@@ -1,0 +1,101 @@
+TOTAL=673
+ATTR  Controls\CommandPaletteDialog.xaml :: 命令面板
+ATTR  Controls\CommandPaletteDialog.xaml :: 执行
+ATTR  Controls\CommandPaletteDialog.xaml :: 关闭
+ATTR  Controls\CommandPaletteDialog.xaml :: 输入关键字搜索能力，例如 inst、java、模组、备份
+ATTR  Controls\OnboardingView.xaml :: 欢迎使用 SalmonLauncher
+ATTR  Controls\OnboardingView.xaml :: 几分钟完成设置，之后随时可在「账户」「外观主题」等页面里修改。
+ATTR  Controls\OnboardingView.xaml :: 语言
+ATTR  Controls\OnboardingView.xaml :: 条款
+ATTR  Controls\OnboardingView.xaml :: 迁移
+ATTR  Controls\OnboardingView.xaml :: 账户
+ATTR  Controls\OnboardingView.xaml :: 主题
+ATTR  Controls\OnboardingView.xaml :: 已完成 0/5
+ATTR  Controls\OnboardingView.xaml :: 选择界面语言
+ATTR  Controls\OnboardingView.xaml :: 选好立即生效，之后可在「外观主题」页中更改。
+ATTR  Controls\OnboardingView.xaml :: 用户协议与免责声明
+ATTR  Controls\OnboardingView.xaml :: 请阅读并勾选同意后继续。
+ATTR  Controls\OnboardingView.xaml :: SalmonLauncher 为第三方免费工具,与 Mojang Studios、Microsoft 无隶属或授权关系;Minecraft 是 Mojang Studios 的商标。
+ATTR  Controls\OnboardingView.xaml :: 本软件不含任何统计、埋点或广告组件,不会收集你的设备信息、游戏行为或个人信息。仅在排查问题时,你主动分享的日志文件会被读取。
+ATTR  Controls\OnboardingView.xaml :: 版本
+ATTR  Controls\OnboardingView.xaml :: 我已阅读并同意以上条款
+ATTR  Controls\OnboardingView.xaml :: 从旧启动器迁移
+ATTR  Controls\OnboardingView.xaml :: 可以把旧启动器里的账户直接导入；这一步可选，随时能跳过。
+ATTR  Controls\OnboardingView.xaml :: 选择数据文件夹…
+ATTR  Controls\OnboardingView.xaml :: 如果检测不到旧启动器,可以跳过这一步,直接开始使用 SalmonLauncher。
+ATTR  Controls\OnboardingView.xaml :: 登录账户
+ATTR  Controls\OnboardingView.xaml :: 登录正版账号，或创建离线账号；两种账户都可随时切换。
+ATTR  Controls\OnboardingView.xaml :: 正版授权登录
+ATTR  Controls\OnboardingView.xaml :: 添加离线账户
+ATTR  Controls\OnboardingView.xaml :: 还没有账户:登录正版或创建离线账户后才能继续。
+ATTR  Controls\OnboardingView.xaml :: 选择深浅色
+ATTR  Controls\OnboardingView.xaml :: 只保留浅色与深色两套；默认跟随系统，之后随时可在「外观主题」页里改。
+ATTR  Controls\OnboardingView.xaml :: 跟随系统
+ATTR  Controls\OnboardingView.xaml :: 浅色
+ATTR  Controls\OnboardingView.xaml :: 深色
+ATTR  Controls\OnboardingView.xaml :: 设置完成，可以开始游戏了
+ATTR  Controls\OnboardingView.xaml :: 语言、条款、账户与主题都已配置完成。
+ATTR  Controls\OnboardingView.xaml :: 上一步
+ATTR  Controls\OnboardingView.xaml :: 跳过引导
+ATTR  Controls\OnboardingView.xaml :: 下一步
+ATTR  Controls\OnboardingView.xaml :: 开始使用
+ATTR  Controls\SkinPreview.xaml :: 选择一个皮肤即可 3D 预览
+ATTR  Controls\SkinPreview.xaml :: 拖动可旋转
+ATTR  Dialogs\BrowserLoginDialog.xaml :: 内置浏览器登录正版
+ATTR  Dialogs\BrowserLoginDialog.xaml :: 取消
+ATTR  Dialogs\BrowserLoginDialog.xaml :: 正在打开微软登录页…
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 登录正版账户
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 关闭
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 第 1 步:点击「打开登录页」,浏览器将转到 microsoft.com/link;
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 第 2 步:登录微软账户,粘贴下面的设备码(全程无需复制地址栏内容)。
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 复制设备码
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 打开登录页
+ATTR  Dialogs\DeviceCodeLoginDialog.xaml :: 正在向微软申请设备码…
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 用浏览器登录正版
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 完成登录
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 取消
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 点「打开浏览器」会用系统默认浏览器打开微软授权页;登录完成后浏览器会停在一个 login.live.com 开头的地址,把那串完整链接复制下来粘贴到下面即可。
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 打开浏览器
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 复制授权链接
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 粘贴 login.live.com/oauth20_desktop.srf 开头的完整回跳链接
+ATTR  Dialogs\ExternalLoginDialog.xaml :: 也可以只粘链接里的 code 参数值;令牌只保存在本机。
+ATTR  Dialogs\WhatsNewDialog.xaml :: 更新公告
+ATTR  Dialogs\WhatsNewDialog.xaml :: 知道了
+ATTR  Dialogs\WhatsNewDialog.xaml :: 关于数据
+ATTR  Dialogs\WhatsNewDialog.xaml :: 升级只会替换程序文件。设置、账户、实例、存档、日志与模组都保存在独立的数据目录中，不会因为更新被删除。
+ATTR  Pages\AboutPage.xaml :: 关于
+ATTR  Pages\AboutPage.xaml :: 一个把「装得上、启动得了、出问题查得到」做扎实的 Minecraft 启动器:官方元数据直连、逐文件校验、正版与离线账户并存、模组与光影一键安装、崩溃诊断与日志检索内置。
+ATTR  Pages\AboutPage.xaml :: 打开数据目录
+ATTR  Pages\AboutPage.xaml :: 打开日志目录
+ATTR  Pages\AboutPage.xaml :: 用户协议
+ATTR  Pages\AboutPage.xaml :: 查看本次更新
+ATTR  Pages\AboutPage.xaml :: 官方主站
+ATTR  Pages\AboutPage.xaml :: 运行信息
+ATTR  Pages\AboutPage.xaml :: 版本
+ATTR  Pages\AboutPage.xaml :: 运行环境
+ATTR  Pages\AboutPage.xaml :: 数据目录
+ATTR  Pages\AboutPage.xaml :: 协议状态
+ATTR  Pages\AboutPage.xaml :: 系统要求
+ATTR  Pages\AboutPage.xaml :: · 系统:Windows 10 版本 2004(内部版本 19041)或更高,Windows 11 亦可
+ATTR  Pages\AboutPage.xaml :: · 架构:x64;暂不提供 ARM64 与 32 位版本
+ATTR  Pages\AboutPage.xaml :: · 运行时:界面框架随软件自带,无需另行安装 .NET 或 Windows App SDK
+ATTR  Pages\AboutPage.xaml :: · 内存:启动器实测约 150–200 MB;游戏建议分配 4 GB 以上
+ATTR  Pages\AboutPage.xaml :: · 磁盘:程序目录约 150 MB(含随附的 Campfire),每个游戏实例另需 300 MB 起
+ATTR  Pages\AboutPage.xaml :: · 网络:首次安装需要联网下载游戏文件与 Java 运行时
+ATTR  Pages\AboutPage.xaml :: 数据与隐私
+ATTR  Pages\AboutPage.xaml :: · 所有设置、账户令牌、日志、实例与存档都保存在上面的数据目录里,不会上传到任何服务器。
+ATTR  Pages\AboutPage.xaml :: · 不含统计、埋点与广告组件,不收集设备信息、游戏行为或个人信息。
+ATTR  Pages\AboutPage.xaml :: · 卸载软件不会自动删除数据目录;需要清理时可在「数据管理」页的「清除全部数据」中选择范围。
+ATTR  Pages\AboutPage.xaml :: · 迁移到新电脑时,复制整个数据目录即可带走全部设置与实例。
+ATTR  Pages\AboutPage.xaml :: 安装与卸载
+ATTR  Pages\AboutPage.xaml :: · 安装:解压到任意目录后双击 SL.exe 即可运行,无需安装程序。
+ATTR  Pages\AboutPage.xaml :: · 升级:用新版本覆盖旧的程序文件,数据目录与实例不受影响。
+ATTR  Pages\AboutPage.xaml :: · 卸载:先退出启动器,再删除程序目录;如需彻底清理,再删除上面的数据目录。
+ATTR  Pages\AboutPage.xaml :: 能做些什么
+ATTR  Pages\AboutPage.xaml :: · 版本安装:官方清单、多源回退、断点续传与完整性校验
+ATTR  Pages\AboutPage.xaml :: · 实例隔离:每个版本独立的模组、存档、日志与配置
+ATTR  Pages\AboutPage.xaml :: · 内容仓库:模组 / 光影 / 资源包检索并安装到对应实例
+ATTR  Pages\AboutPage.xaml :: · 账户:微软正版三种登录方式 + 无限量离线账户切换
+ATTR  Pages\AboutPage.xaml :: · 联机:随包分发 Campfire,一键启动并支持在线更新
+ATTR  Pages\AboutPage.xaml :: · 排障:崩溃诊断建议、日志检索与运行统计
+ATTR  Pages\AboutPage.xaml :: 遇到问题时

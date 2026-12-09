@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  SalmonLauncher (SL) — a Minecraft Java edition launcher
+  Copyright (C) 2026 Hugo Mou
+
+  This program is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along with
+  this program. If not, see <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Window
+    x:Class="SL.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:SL.App.Controls"
+    xmlns:notify="using:SL.App.Notify">
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Theme wallpaper (fills the window, visible under the title bar too) -->
+        <Grid x:Name="WallpaperLayer"
+              Grid.RowSpan="2"
+              Visibility="Collapsed"
+              IsHitTestVisible="False">
+            <Grid.Background>
+                <ImageBrush x:Name="WallpaperBrush" Stretch="UniformToFill" Opacity="0.94" />
+            </Grid.Background>
+            <Border x:Name="WallpaperScrim" />
+        </Grid>
+
+        <!-- Translucent navigation surface: the theme image stays visible behind the menu -->
+        <Border x:Name="PaneBackdrop"
+                Grid.RowSpan="2"
+                Width="236"
+                HorizontalAlignment="Left"
+                Background="{ThemeResource Brush.PanelGlass}"
+                BorderBrush="{ThemeResource Brush.Border}"
+                BorderThickness="0,0,1,0" />
+
+        <!-- Title bar drag area (ExtendsContentIntoTitleBar): brand stays in the pane, the bar carries the page context -->
+        <Grid x:Name="AppTitleBar" Height="52" Background="Transparent">
+            <StackPanel Orientation="Horizontal"
+                        Margin="250,0,0,0"
+                        Spacing="12"
+                        VerticalAlignment="Center">
+                <Border Width="4"
+                        Height="18"
+                        CornerRadius="2"
+                        Background="{ThemeResource Brush.Accent}"
+                        VerticalAlignment="Center" />
+                <TextBlock x:Name="PageTitleText"
+                           Text=""
+                           VerticalAlignment="Center"
+                           Foreground="{ThemeResource Brush.Fg}"
+                           FontWeight="SemiBold"
+                           FontSize="13.5" />
+            </StackPanel>
+        </Grid>
+
+        <NavigationView x:Name="NavView"
+                        Grid.Row="1"
+                        PaneDisplayMode="Left"
+                        IsPaneToggleButtonVisible="False"
+                        IsPaneOpen="True"
+                        IsBackButtonVisible="Collapsed"
+                        IsSettingsVisible="False"
+                        OpenPaneLength="236"
+                        ItemInvoked="OnNavItemInvoked">
+            <NavigationView.Resources>
+                <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+            </NavigationView.Resources>
+
+            <!-- Brand block: the app identity lives in the pane, not in the title bar -->
+            <NavigationView.PaneHeader>
+                <Grid Margin="16,18,12,14">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Image Source="ms-appx:///Assets/Logo.png"
+                               Width="32"
+                               Height="32"
+                               Stretch="Uniform"
+                               VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Text="SalmonLauncher"
+                                       FontSize="14.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource Brush.Fg}" />
+                            <TextBlock Text="MINECRAFT JAVA EDITION"
+                                       FontSize="9.5"
+                                       CharacterSpacing="120"
+                                       Foreground="{ThemeResource Brush.FgFaint}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </NavigationView.PaneHeader>
+
+            <!-- Footer: current account + build version -->
+            <NavigationView.PaneFooter>
+                <StackPanel Margin="10,4,10,12" Spacing="6">
+                    <Button x:Name="AccountButton"
+                            Click="OnAccountClick"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            Padding="10,8"
+                            CornerRadius="10">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="32"
+                                    Height="32"
+                                    CornerRadius="16"
+                                    Background="{ThemeResource Brush.AccentSoft}">
+                                <FontIcon x:Name="PaneAccountGlyph"
+                                          Glyph="&#xE77B;"
+                                          FontSize="15"
+                                          Foreground="{ThemeResource Brush.Accent}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                <TextBlock x:Name="PaneAccountName"
+                                           FontSize="12.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{ThemeResource Brush.Fg}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock x:Name="PaneAccountDetail"
+                                           FontSize="10.5"
+                                           Foreground="{ThemeResource Brush.FgFaint}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <TextBlock x:Name="PaneVersionText"
+                               FontSize="10"
+                               Foreground="{ThemeResource Brush.FgFaint}"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </NavigationView.PaneFooter>
+
+            <NavigationView.Content>
+                <Grid x:Name="ContentRoot">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Notification layer (the page title is handled by the title bar and the page itself; only toasts live here) -->
+                    <StackPanel Margin="36,14,36,0" Spacing="10">
+                        <ItemsControl x:Name="NotifyHost">
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="notify:Toast">
+                                    <InfoBar Severity="{x:Bind Severity}"
+                                             Title="{x:Bind Text}"
+                                             IsOpen="{x:Bind IsOpen, Mode=TwoWay}"
+                                             IsClosable="True"
+                                             Margin="0,0,0,8"
+                                             CornerRadius="8"
+                                             Background="{ThemeResource Brush.Card}"
+                                             BorderBrush="{ThemeResource Brush.Border}"
+                                             Foreground="{ThemeResource Brush.Fg}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Page host -->
+                    <Border x:Name="PageHost" Grid.Row="1" Background="Transparent">
+                        <Frame x:Name="NavFrame" />
+                    </Border>
+                </Grid>
+            </NavigationView.Content>
+        </NavigationView>
+
+        <!-- Welcome page: four-step setup on first launch or after clearing data; covers the content area until complete -->
+        <controls:OnboardingView x:Name="Onboarding" Grid.RowSpan="2" Visibility="Collapsed" />
+    </Grid>
+</Window>

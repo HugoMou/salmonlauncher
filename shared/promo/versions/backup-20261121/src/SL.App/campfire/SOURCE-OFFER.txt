@@ -1,0 +1,38 @@
+Campfire — bundled third-party program
+=====================================
+
+Program : Campfire
+Version : v1.1.32
+File    : Campfire.exe
+SHA-256 : 35acc188093bd28bf844d622d9e3c4db86aa8d438929d153b4c118cb9ff46f6e
+Licence : GNU General Public License v3.0 (see LICENSE in this folder)
+Origin  : https://github.com/Xocio/Campfire
+Release : https://github.com/Xocio/Campfire/releases/tag/v1.1.32
+
+The file shipped here is the unmodified release binary published by the Campfire project.
+SalmonLauncher starts it as a separate program; it does not modify, repack or patch it.
+
+SalmonLauncher can also download newer official releases from the same release page when the
+user checks for and installs updates on the multiplayer page. Those downloads are checked against
+the SHA-256 that GitHub publishes for the asset, are not repacked, and remain under GPL-3.0.
+
+Source code
+-----------
+The complete corresponding source for this binary is published by the Campfire project at
+https://github.com/Xocio/Campfire (tag v1.1.32 or the commit that tag points to). If that location is
+unreachable, the same repository content can be obtained from the project's mirror; the licence text in
+LICENSE is the one the binary is distributed under.
+
+Why the release binary is shipped
+---------------------------------
+The file is the exact binary published on the project's release page, so it matches the version
+and checksum the upstream project documents. The upstream repository is public and contains the
+source for this release (tag v1.1.32), so the complete corresponding source is available as
+described above.
+
+GPL-3.0 obligations honoured by SalmonLauncher
+----------------------------------------------
+* the program is distributed unmodified, with its licence text (LICENSE);
+* this file records the exact version and checksum, and where the source can be obtained;
+* because Campfire is GPL-3.0 (no "or later" clause), any distribution of SalmonLauncher that contains
+  this folder is distributed as a whole under GPL-3.0; SalmonLauncher's own files remain GPL-3.0-or-later.

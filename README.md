@@ -10,6 +10,19 @@ A Minecraft Java Edition launcher built with **WinUI 3 / Windows App SDK** and *
 
 ---
 
+## Repository layout
+
+The repo is organised into three parts plus the website:
+
+| Folder | What lives there |
+| --- | --- |
+| `windows/` | Windows desktop build — `SL.App` (WinUI 3 shell), `SL.Cli`, installer scripts |
+| `android/` | Android build — `SL.Android` (.NET for Android, nine-tab landscape UI) |
+| `shared/` | Everything the two builds share — `SL.Core`, `SL.Data`, `SL.Shared` (localization), tools, tests, docs, scripts, promo assets |
+| `web/` | The website (sl.hugomou.com), deployable independently |
+
+---
+
 ## Screenshots
 
 | Home | Features | Instance Mods |
@@ -70,7 +83,7 @@ You need the .NET 10 SDK and Windows App SDK 1.8 (restored automatically through
 The output lands in:
 
 ```
-src\desktop\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
+windows\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
 ```
 
 Use `-c Release` for a release build. `TreatWarningsAsErrors` is enabled, so any warning fails the build.
@@ -90,17 +103,17 @@ The project has **two major parts**:
 **Part 1 — the launcher** (desktop + Android share one core):
 
 ```
-src\desktop\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
-src\android\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
-src\desktop\SL.Cli      Independent second CLI implementation
-src\shared\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
-src\shared\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
-src\shared\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
+windows\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
+android\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
+windows\SL.Cli      Independent second CLI implementation
+shared\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
+shared\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
+shared\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
 ```
 
 **Part 2 — the website** (`web/`): the static site at `sl.hugomou.com` — download page,
-changelog, feature list and deployment tooling (`scripts/sync-web-repo.sh`,
-`scripts/deploy-web.sh`).
+changelog, feature list and deployment tooling (`shared/scripts/sync-web-repo.sh`,
+`shared/scripts/deploy-web.sh`).
 
 Dependencies flow strictly one way: `SL.App → SL.Core → SL.Data`.
 

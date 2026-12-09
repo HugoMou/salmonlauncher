@@ -25,7 +25,7 @@ GitHub: `https://github.com/HugoMou/salmonlauncher`（remote `origin` = `git@git
    第三方身份是**社区身份**，不能作为启动账户（`AccountStore.UpsertOAuth` 不改 ActiveId）。
    client id 来自环境变量 `SL_OAUTH_GOOGLE_CLIENT_ID` / `SL_OAUTH_GITHUB_CLIENT_ID`，或界面里填一次后存
    `<数据目录>/config/oauth.json`。
-2. **官网 JS 仓库同步**：新增 `scripts/sync-web-repo.sh`（rsync 到独立官网仓库或服务器，支持 `--dry-run`、
+2. **官网 JS 仓库同步**：新增 `shared/scripts/sync-web-repo.sh`（rsync 到独立官网仓库或服务器，支持 `--dry-run`、
    `--commit`、`PUSH_REMOTE` 自动 push），并写进 `web/DEPLOY.md`。
 3. **本地化流水线**：新增 `tools/l10n_extract.py`（扫描/工作清单/合并，纯 Python 不依赖 .NET）、
    `docs/LOCALIZATION.md`；能力名称/说明、XAML 静态文案、能力参数说明全部补齐 EN/JA。
