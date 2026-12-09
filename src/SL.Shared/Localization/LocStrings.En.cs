@@ -3718,5 +3718,15 @@ public static partial class Loc
         ["搜索能力 id / 名称 / 说明"] = "Search ability id / name / description",
         ["执行异常："] = "Execution error: ",
         ["桌面版的每个功能都是一个能力：这里列出全部能力，搜索后点开即可填参数执行。"] = "Every desktop feature is an ability: all abilities are listed here — search, open one, fill in parameters and run.",
+
+        // ---- 本地化补全（tools/l10n_extract.py --merge 自动生成，勿手工重排） ----
+        ["欢迎页"] = "Welcome",
+        ["Minecraft Java 版启动器 · 桌面/安卓同源核心"] = "Minecraft Java launcher · one shared core for desktop & Android",
+        ["与 Windows 桌面版共享同一份 SL.Core 能力注册表"] = "Shares the same SL.Core capability registry as the Windows desktop app",
+        ["快速开始"] = "Quick start",
+        ["安装一个 Minecraft 版本"] = "Install a Minecraft version",
+        ["浏览全部 465 个能力"] = "Browse all 465 abilities",
+        ["下载 Campfire 开始联机"] = "Download Campfire to play online",
+        ["提示：先在「版本安装」下载游戏，再到「实例管理」确认实例健康，最后在「联机」配置 Campfire。"] = "Tip: install the game under Install, verify instance health under Instances, then set up Campfire under Online.",
     };
 }

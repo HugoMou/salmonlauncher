@@ -14,6 +14,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Android.App;
+using Android.Content.PM;
 using Android.Graphics;
 using Android.OS;
 using Android.Text;
@@ -29,7 +30,7 @@ namespace SL.Android.Ui;
 /// 能力详情页：按能力的参数描述自动生成表单（文本/布尔/枚举/整数），
 /// 支持先「干跑」演练再真正「执行」。参数与执行语义与桌面版完全一致。
 /// </summary>
-[Activity(Label = "@string/app_name")]
+[Activity(Label = "@string/app_name", ScreenOrientation = ScreenOrientation.SensorLandscape)]
 public sealed class AbilityDetailActivity : Activity
 {
     private readonly Dictionary<string, string> _values = new(StringComparer.OrdinalIgnoreCase);

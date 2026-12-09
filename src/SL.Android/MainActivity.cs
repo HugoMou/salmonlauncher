@@ -31,16 +31,17 @@ using SL.Shared.Localization;
 namespace SL.Android;
 
 /// <summary>
-/// 安卓版主界面：底部三个页签（版本安装 / 实例管理 / 联机），全部走 SL.Core 的同一套实现。
-/// 启动时初始化数据目录（应用专属外部存储）、四语言词表与能力注册表。
+/// 安卓版主界面：底部五个页签（欢迎页 / 版本安装 / 功能中心 / 实例管理 / 联机），全部走 SL.Core 的同一套实现。
+/// 横屏应用（SensorLandscape）；启动时初始化数据目录（应用专属外部存储）、四语言词表与能力注册表。
 /// </summary>
-[Activity(Label = "@string/app_name", MainLauncher = true, ConfigurationChanges =
+[Activity(Label = "@string/app_name", MainLauncher = true,
+    ScreenOrientation = ScreenOrientation.SensorLandscape, ConfigurationChanges =
     ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
 public class MainActivity : Activity
 {
     private FrameLayout? _host;
     private LinearLayout? _nav;
-    private View?[] _pages = new View?[4];
+    private View?[] _pages = new View?[5];
     private int _current = -1;
     private TextView? _header;
 
@@ -102,7 +103,7 @@ public class MainActivity : Activity
         // 底部导航
         _nav = new LinearLayout(this) { Orientation = Orientation.Horizontal };
         _nav.SetBackgroundColor(Skin.Panel);
-        var tabs = new[] { Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机") };
+        var tabs = new[] { Loc.T("欢迎页"), Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机") };
         for (var i = 0; i < tabs.Length; i++)
         {
             var index = i;
@@ -149,17 +150,23 @@ public class MainActivity : Activity
 
     private View BuildPage(int index) => index switch
     {
-        0 => new InstallPage(this).View,
-        1 => new FeaturesPage(this).View,
-        2 => new InstancesPage(this).View,
+        0 => new WelcomePage(this, CapabilityRegistry.Shared, ShowPage).View,
+        1 => new InstallPage(this).View,
+        2 => new FeaturesPage(this).View,
+        3 => new InstancesPage(this).View,
         _ => new MultiplayerPage(this).View,
     };
 
     protected override void OnResume()
     {
         base.OnResume();
-        // 回到前台时刷新当前页（安装/下载可能在系统界面里完成）
-        if (_current == 1 && _pages[1] is not null)
-            ShowPage(1);
+        // 回到前台时刷新当前页（安装/下载可能在系统界面里完成）。
+        // 旧实现「if (_current == 1 …) ShowPage(1)」是空操作：_current 已等于索引，ShowPage 直接跳过重建。
+        // 现在：丢弃缓存视图强制重建，但保留功能中心（页签 2）的搜索状态。
+        if (_current is 1 or 3 or 4)
+        {
+            _pages[_current] = null;
+            ShowPage(_current);
+        }
     }
 }
