@@ -412,6 +412,8 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .rel-dl { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font: 600 14px/1.2 var(--font); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 14px; }
 .rel-dl:hover { border-color: var(--accent); color: var(--accent); }
+.rel-dl.gh { color: var(--dim); border-style: dashed; font-weight: 500; }
+.rel-dl.gh:hover { color: var(--accent); }
 
 /* ---------- 19. page head（内页通用） ---------- */
 .page-head { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 40px; border-bottom: 1px solid var(--line); }
