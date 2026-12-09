@@ -76,8 +76,12 @@ public static class Modrinth
 
     private static async Task<JsonDocument> GetJsonAsync(string url, CancellationToken cancellation)
     {
-        // 允许相对路径（/search…）与绝对地址（外面传整条 URL 时）混用
-        var target = Uri.TryCreate(url, UriKind.Absolute, out var absolute) ? absolute : new Uri(ApiRoot + url);
+        // 允许相对路径（/search…）与绝对地址（外面传整条 URL 时）混用。
+        // 注意：Unix/Android 上 Uri.TryCreate("/search?…", Absolute) 会把根路径解析成 file:// URI，
+        // 因此这里必须同时校验 scheme，否则安卓上会把 API 请求发到 file:///search。
+        var target = Uri.TryCreate(url, UriKind.Absolute, out var absolute) && absolute.Scheme is "http" or "https"
+            ? absolute
+            : new Uri(ApiRoot + url);
         var response = await Client.GetAsync(target, cancellation).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
         await using var stream = await response.Content.ReadAsStreamAsync(cancellation).ConfigureAwait(false);

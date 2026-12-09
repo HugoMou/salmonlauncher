@@ -24,8 +24,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationId>com.hugomou.salmonlauncher</ApplicationId>
-    <ApplicationVersion>20</ApplicationVersion>
-    <ApplicationDisplayVersion>2.0.20</ApplicationDisplayVersion>
+    <ApplicationVersion>21</ApplicationVersion>
+    <ApplicationDisplayVersion>2.0.21</ApplicationDisplayVersion>
     <!-- 能力注册表大量使用反射与动态程序集(full trimming 会裁掉它们) -->
     <TrimMode>partial</TrimMode>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
