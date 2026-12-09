@@ -1,7 +1,7 @@
 {
-  "version": "2.0.18",
-  "tag": "sl-2.0.18",
-  "apk": "https://github.com/HugoMou/salmonlauncher/releases/download/sl-2.0.18/SalmonLauncher-android.apk",
-  "sha256": "b95a902992da9a934cd042eaa3f6a6f820a454caa5b1f31316b057d221443b6b",
-  "size": 15991361
+  "version": "2.0.19",
+  "tag": "sl-2.0.19",
+  "apk": "https://github.com/HugoMou/salmonlauncher/releases/download/sl-2.0.19/SalmonLauncher-android.apk",
+  "sha256": "28d80c3e58882151929e9539982b068df88df49499b21b11d72e4aad526c24f6",
+  "size": 16324619
 }
