@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/img/favicon.ico">
 <script>try{if(localStorage.getItem("sl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026120601">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120901">
 <link rel="canonical" href="https://sl.hugomou.com/download.html">
 <link rel="preload" as="image" href="assets/img/logo.png">
 <meta property="og:type" content="website">
@@ -31,14 +31,12 @@
 <body>
 <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.png" width="150" height="150" decoding="async" alt="SalmonLauncher logo">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
       <span class="brand-name">SalmonLauncher</span>
-      <span class="brand-slash" data-zh="启动器官网">Launcher site</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html" data-zh="首页">Home</a>
@@ -60,7 +58,7 @@
         <button data-set-lang="zh-hant" aria-pressed="false">繁</button>
         <button data-set-lang="ja" aria-pressed="false">日</button>
       </div>
-      <a class="btn btn-primary btn-sm" href="#packages" data-zh="下载 2.0.17">Get 2.0.17</a>
+      <a class="btn btn-primary btn-sm" href="download.html" data-zh="下载 2.0.17">Get 2.0.17</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -75,34 +73,36 @@
 </header>
 
 <main id="main">
-  <section class="wrap phead">
-    <div>
-      <div class="eyebrow" data-zh="下载 · Windows x64">Download · Windows x64</div>
-      <h1 data-zh="下载安装包，开始游戏。">Get the installer and start playing.</h1>
-      <p class="lede" data-zh="安装包内置 .NET 10 与 Windows App SDK 运行时，无需另行安装。也提供解压即用的便携版；升级只替换程序文件，设置、账户、实例与存档都会保留。">The installer bundles the .NET 10 and Windows App SDK runtimes, so nothing else needs installing. A portable no-install build is also available. Upgrading replaces program files only, keeping your settings, accounts, instances and saves.</p>
-    </div>
-    <div class="phead-aside">
-      <div><b>SL</b> / DOWNLOAD</div>
-      <div>WINDOWS 10 2004+</div>
-      <div>X64 ONLY</div>
+  <section class="wrap page-head">
+    <span class="feature-kicker" data-zh="下载 · Windows x64">Download · Windows x64</span>
+    <h1 class="reveal" data-zh="下载安装包，开始游戏。">Get the installer and start playing.</h1>
+    <p class="lede" data-zh="安装包内置 .NET 10 与 Windows App SDK 运行时，无需另行安装。也提供解压即用的便携版；升级只替换程序文件，设置、账户、实例与存档都会保留。">The installer bundles the .NET 10 and Windows App SDK runtimes, so nothing else needs installing. A portable no-install build is also available. Upgrading replaces program files only, keeping your settings, accounts, instances and saves.</p>
+    <div class="mono" style="display:flex;gap:20px;flex-wrap:wrap;margin:20px 0 0;color:var(--faint);font-size:12.5px;letter-spacing:.06em">
+      <span>SL / DOWNLOAD</span>
+      <span>WINDOWS 10 2004+</span>
+      <span>X64 ONLY</span>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="release reveal">
-      <span class="ver" data-sl-latest-tag>v2.0.17</span>
+  <section class="wrap sec">
+    <div class="rel-row latest">
+      <span class="rel-tag" data-sl-latest-tag>v2.0.17</span>
       <span class="badge" data-zh="最新版本">Latest</span>
-      <span class="mono" data-sl-latest-date>2026-11-16</span>
+      <span class="rel-date" data-sl-latest-date>2026-11-16</span>
       <span class="mono" data-zh="GPL-3.0-or-later">GPL-3.0-or-later</span>
       <span class="mono" data-sl-synced hidden></span>
-      <a class="link-arrow" style="margin-left:auto" href="#history" data-zh="所有版本历史 →">All releases →</a>
+      <div class="rel-files">
+        <a href="#history" data-zh="所有版本历史 →">All releases →</a>
+      </div>
     </div>
 
-    <div style="margin:1rem -1.5rem; border-radius:8px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.2);">
-      <img src="assets/img/screenshots/page-01-launch-home.png" alt="SalmonLauncher home page" style="width:100%; height:auto; display:block;">
+    <div class="mock" style="margin-top:36px">
+      <div class="mock-body">
+        <img src="assets/img/screenshots/page-01-launch-home.png" alt="SalmonLauncher home page" loading="lazy">
+      </div>
     </div>
 
-    <div class="dl-grid reveal" id="packages">
+    <div class="dl-grid" id="packages">
       <div class="dl-card rec">
         <div class="dl-top">
           <h3 data-zh="标准安装包">Installer</h3>
@@ -115,10 +115,7 @@
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v9m0 0 3.5-3.5M8 10 4.5 6.5M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
           <span data-zh="下载安装包">Download installer</span>
         </a>
-        <div class="hash">
-          <code id="hash-setup" data-sl-asset-hash="installer">DEDA273A1C8D389C4A177CECADB5043BAC754EAE9D870438F1D7AEE1357F850F</code>
-          <button class="copy" data-copy="hash-setup" data-zh="复制">COPY</button>
-        </div>
+        <span class="hash-line"><code id="hash-setup" data-sl-asset-hash="installer">DEDA273A1C8D389C4A177CECADB5043BAC754EAE9D870438F1D7AEE1357F850F</code><span class="ok">SHA-256</span><button class="btn btn-ghost btn-sm" type="button" data-copy="hash-setup" data-zh="复制">COPY</button></span>
       </div>
 
       <div class="dl-card">
@@ -133,16 +130,13 @@
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v9m0 0 3.5-3.5M8 10 4.5 6.5M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
           <span data-zh="下载便携版">Download portable</span>
         </a>
-        <div class="hash">
-          <code id="hash-portable" data-sl-asset-hash="portable">34B7CDE1F47B89F4F491B4FE8C0AC270222D7E1C900209982FFBE730E4DABB19</code>
-          <button class="copy" data-copy="hash-portable" data-zh="复制">COPY</button>
-        </div>
+        <span class="hash-line"><code id="hash-portable" data-sl-asset-hash="portable">34B7CDE1F47B89F4F491B4FE8C0AC270222D7E1C900209982FFBE730E4DABB19</code><span class="ok">SHA-256</span><button class="btn btn-ghost btn-sm" type="button" data-copy="hash-portable" data-zh="复制">COPY</button></span>
       </div>
     </div>
-    <p class="dl-foot reveal" data-zh="下载完成后建议先核对 SHA-256。安装包已镜像到本站，页面上的校验值与站内文件一致。">Verify the SHA-256 before running. The installer is mirrored on this site, and the checksum above is computed from the mirrored file.</p>
+    <p class="dl-foot" data-zh="下载完成后建议先核对 SHA-256。安装包已镜像到本站，页面上的校验值与站内文件一致。">Verify the SHA-256 before running. The installer is mirrored on this site, and the checksum above is computed from the mirrored file.</p>
 
     <!-- Android 测试版：随 GitHub 发布，SHA-256 以发布页公布值为准 -->
-    <div class="dl-card reveal" id="android" style="margin-top:14px">
+    <div class="dl-card" id="android" style="margin-top:14px">
       <div class="dl-top">
         <h3 data-zh="Android 测试版">Android preview</h3>
         <span class="badge" data-zh="测试版">Preview</span>
@@ -151,228 +145,226 @@
       <p class="dl-note" data-zh="面向 Android 7.0+（arm64/x86_64）的横屏测试构建：欢迎页、版本安装、功能中心（465 个能力）、实例管理与联机五个页签，复用与桌面版相同的 SL.Core 与四语言词表，联机由 Campfire 安卓版承担。从 GitHub Releases 下载，SHA-256 以发布页公布值为准。">A landscape preview build for Android 7.0+ (arm64 / x86_64): five tabs — welcome, version install, feature center (all 465 abilities), instance manager and multiplayer. It reuses the same SL.Core and four-language dictionaries as the desktop app; multiplayer runs on Campfire for Android. Download from GitHub Releases; verify against the SHA-256 published on the release page.</p>
       <div class="dl-meta"><span><b>APK</b></span><span>arm64 · x86_64</span><span data-zh="测试版">Preview</span></div>
       <p class="dl-note" data-zh="已装旧版？应用内「更新」页可一键从 GitHub 检查并安装新版本（官网镜像优先，SHA-256 全程校验）。">Already installed? Use the in-app "Update" tab to check GitHub and install the new build with full SHA-256 verification (site mirror first).</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div class="btn-row" style="margin:4px 0 0">
         <a class="btn btn-ghost" href="/apk/SalmonLauncher-android.apk" data-zh="站内直下（国内快）">Direct download (site mirror)</a>
         <a class="btn btn-ghost" href="https://github.com/HugoMou/salmonlauncher/releases" target="_blank" rel="noopener" data-zh="前往 GitHub Releases">Get it on GitHub Releases</a>
       </div>
     </div>
+  </section>
 
-    <section class="sec" id="history">
-      <div class="sec-head reveal">
-        <span class="sec-num">01 —</span>
-        <h2 data-zh="历史版本">Version history</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="全部发布">All releases</span>
-      </div>
-      <p class="sec-intro reveal" data-zh="版本列表与安装包由官网服务器定时从 GitHub 同步到本站，下载全程不跳转 GitHub；旧版本仍可下载，用于回退或复现问题。">Version data and packages are mirrored from GitHub Releases onto this site by the server on a schedule. Downloads stay here; older builds remain available for rollbacks or reproducing issues.</p>
-      <div class="rel-list" data-sl-history>
-        <div class="rel-row latest">
-          <span class="rel-tag">v2.0.17</span>
-          <span class="badge" data-zh="最新">Latest</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.17/SL-Setup-2.0.17-win64.exe" download>EXE <em>60.6 MB</em></a>
-            <a class="rel-dl" href="downloads/v2.0.17/SL-2.0.17-portable-win64.zip" download>ZIP <em>88.4 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.13</span>
-          <span class="rel-date">2026-11-14</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.13/SL-Setup-2.0.13-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.12</span>
-          <span class="rel-date">2026-11-14</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.12/SL-Setup-2.0.12-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.11</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.11/SL-Setup-2.0.11-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.10</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.10/SL-Setup-2.0.10-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.9</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.9/SL-Setup-2.0.9-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.8</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.8/SL-Setup-2.0.8-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.7</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.7/SL-Setup-2.0.7-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.6</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.6/SL-Setup-2.0.6-win64.exe" download>EXE <em>60.5 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.5</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.5/SL-Setup-2.0.5-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.4</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.4/SL-Setup-2.0.4-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.3</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.3/SL-Setup-2.0.3-win64.exe" download>EXE <em>60.6 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.2</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.2/SL-Setup-2.0.2-win64.exe" download>EXE <em>60.5 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v2.0.1</span>
-          <span class="rel-date">2026-11-15</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v2.0.1/SL-Setup-2.0.1-win64.exe" download>EXE <em>60.5 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v1.0.3</span>
-          <span class="rel-date">2026-11-02</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v1.0.3/SL-Setup-1.0.3-win64.exe" download>EXE <em>59.5 MB</em></a>
-            <a class="rel-dl" href="downloads/v1.0.3/SL-1.0.3-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v1.0.2</span>
-          <span class="rel-date">2026-11-01</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v1.0.2/SL-Setup-1.0.2-win64.exe" download>EXE <em>59.5 MB</em></a>
-            <a class="rel-dl" href="downloads/v1.0.2/SL-1.0.2-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
-          </div>
-        </div>
-        <div class="rel-row">
-          <span class="rel-tag">v1.0.1</span>
-          <span class="rel-date">2026-10-31</span>
-          <div class="rel-files">
-            <a class="rel-dl" href="downloads/v1.0.1/SL-Setup-1.0.1-win64.exe" download>EXE <em>59.5 MB</em></a>
-            <a class="rel-dl" href="downloads/v1.0.1/SL-1.0.1-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
-          </div>
+  <section class="wrap sec" id="history">
+    <div class="sec-head">
+      <span class="mono">01 —</span>
+      <h2 data-zh="历史版本">Version history</h2>
+      <span class="mono" data-zh="全部发布">All releases</span>
+    </div>
+    <p class="sec-intro" data-zh="版本列表与安装包由官网服务器定时从 GitHub 同步到本站，下载全程不跳转 GitHub；旧版本仍可下载，用于回退或复现问题。">Version data and packages are mirrored from GitHub Releases onto this site by the server on a schedule. Downloads stay here; older builds remain available for rollbacks or reproducing issues.</p>
+    <div class="rel-list" data-sl-history>
+      <div class="rel-row latest">
+        <span class="rel-tag">v2.0.17</span>
+        <span class="badge" data-zh="最新">Latest</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.17/SL-Setup-2.0.17-win64.exe" download>EXE <em>60.6 MB</em></a>
+          <a class="rel-dl" href="downloads/v2.0.17/SL-2.0.17-portable-win64.zip" download>ZIP <em>88.4 MB</em></a>
         </div>
       </div>
-    </section>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.13</span>
+        <span class="rel-date">2026-11-14</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.13/SL-Setup-2.0.13-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.12</span>
+        <span class="rel-date">2026-11-14</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.12/SL-Setup-2.0.12-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.11</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.11/SL-Setup-2.0.11-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.10</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.10/SL-Setup-2.0.10-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.9</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.9/SL-Setup-2.0.9-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.8</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.8/SL-Setup-2.0.8-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.7</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.7/SL-Setup-2.0.7-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.6</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.6/SL-Setup-2.0.6-win64.exe" download>EXE <em>60.5 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.5</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.5/SL-Setup-2.0.5-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.4</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.4/SL-Setup-2.0.4-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.3</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.3/SL-Setup-2.0.3-win64.exe" download>EXE <em>60.6 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.2</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.2/SL-Setup-2.0.2-win64.exe" download>EXE <em>60.5 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v2.0.1</span>
+        <span class="rel-date">2026-11-15</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v2.0.1/SL-Setup-2.0.1-win64.exe" download>EXE <em>60.5 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v1.0.3</span>
+        <span class="rel-date">2026-11-02</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v1.0.3/SL-Setup-1.0.3-win64.exe" download>EXE <em>59.5 MB</em></a>
+          <a class="rel-dl" href="downloads/v1.0.3/SL-1.0.3-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v1.0.2</span>
+        <span class="rel-date">2026-11-01</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v1.0.2/SL-Setup-1.0.2-win64.exe" download>EXE <em>59.5 MB</em></a>
+          <a class="rel-dl" href="downloads/v1.0.2/SL-1.0.2-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
+        </div>
+      </div>
+      <div class="rel-row">
+        <span class="rel-tag">v1.0.1</span>
+        <span class="rel-date">2026-10-31</span>
+        <div class="rel-files">
+          <a class="rel-dl" href="downloads/v1.0.1/SL-Setup-1.0.1-win64.exe" download>EXE <em>59.5 MB</em></a>
+          <a class="rel-dl" href="downloads/v1.0.1/SL-1.0.1-portable-win64.zip" download>ZIP <em>87.0 MB</em></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">02 —</span>
-        <h2 data-zh="校验下载">Verify the download</h2>
-        <span class="sec-line"></span>
-        <span class="mono">POWERSHELL</span>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">02 —</span>
+      <h2 data-zh="校验下载">Verify the download</h2>
+      <span class="mono">POWERSHELL</span>
+    </div>
+    <div class="viz" style="margin-bottom:18px">
+      <div class="viz-head">
+        <span data-zh="在 PowerShell 中核对 SHA-256">Check SHA-256 in PowerShell</span>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="code-hash" data-zh="复制">COPY</button>
       </div>
-      <div class="code reveal">
-        <div class="code-head">
-          <span data-zh="在 PowerShell 中核对 SHA-256">Check SHA-256 in PowerShell</span>
-          <button class="copy-inline" data-copy="code-hash">COPY</button>
-        </div>
-        <pre id="code-hash"><span class="c"># Installer</span>
+      <pre id="code-hash" class="code" style="border:0;border-radius:0;background:transparent;margin:0"><span># Installer</span>
 Get-FileHash .\SL-Setup-2.0.17-win64.exe -Algorithm SHA256</pre>
-      </div>
-      <div class="note reveal">
-        <b data-zh="关于 SmartScreen：">On SmartScreen:</b>
-        <span data-zh="安装包与卸载程序已使用自签名证书（CN=SalmonLauncher, O=Hugo Mou）签名。没有把该证书导入受信任根存储的机器，Windows 仍可能提示“未知发布者”。这是自签名证书的正常行为，不代表文件被篡改；请以 SHA-256 校验为准。">The installer and uninstaller are signed with a self-signed certificate (CN=SalmonLauncher, O=Hugo Mou). Machines that have not imported that certificate into their trusted root store may still see “Unknown publisher”. That is normal for self-signing and does not mean the file was altered — trust the SHA-256 instead.</span>
-      </div>
-    </section>
+    </div>
+    <div class="note">
+      <b data-zh="关于 SmartScreen：">On SmartScreen:</b>
+      <span data-zh="安装包与卸载程序已使用自签名证书（CN=SalmonLauncher, O=Hugo Mou）签名。没有把该证书导入受信任根存储的机器，Windows 仍可能提示“未知发布者”。这是自签名证书的正常行为，不代表文件被篡改；请以 SHA-256 校验为准。">The installer and uninstaller are signed with a self-signed certificate (CN=SalmonLauncher, O=Hugo Mou). Machines that have not imported that certificate into their trusted root store may still see “Unknown publisher”. That is normal for self-signing and does not mean the file was altered — trust the SHA-256 instead.</span>
+    </div>
+  </section>
 
-    <section class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">03 —</span>
-        <h2 data-zh="系统要求">Requirements</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="先确认再下载">Check first</span>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">03 —</span>
+      <h2 data-zh="系统要求">Requirements</h2>
+      <span class="mono" data-zh="先确认再下载">Check first</span>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3 data-zh="必须满足">Must have</h3>
+        <ul class="checks">
+          <li data-zh="Windows 10 版本 2004（内部版本 19041）或更新，或 Windows 11">Windows 10 version 2004 (build 19041) or newer, or Windows 11</li>
+          <li data-zh="仅 64 位 x64 架构">64-bit x64 architecture only</li>
+          <li data-zh="首次启动需要网络读取版本清单">Internet access on first launch for the version manifest</li>
+          <li data-zh="可写的 %APPDATA%\SalmonLauncher 目录">A writable %APPDATA%\SalmonLauncher folder</li>
+        </ul>
       </div>
-      <div class="req-grid reveal">
-        <div class="req">
-          <h3 data-zh="必须满足">Must have</h3>
-          <ul>
-            <li data-zh="Windows 10 版本 2004（内部版本 19041）或更新，或 Windows 11">Windows 10 version 2004 (build 19041) or newer, or Windows 11</li>
-            <li data-zh="仅 64 位 x64 架构">64-bit x64 architecture only</li>
-            <li data-zh="首次启动需要网络读取版本清单">Internet access on first launch for the version manifest</li>
-            <li data-zh="可写的 %APPDATA%\SalmonLauncher 目录">A writable %APPDATA%\SalmonLauncher folder</li>
-          </ul>
-        </div>
-        <div class="req">
-          <h3 data-zh="不需要">Not required</h3>
-          <ul>
-            <li data-zh="无需单独安装 .NET 10 运行时">No separate .NET 10 runtime install</li>
-            <li data-zh="无需单独安装 Windows App SDK">No separate Windows App SDK install</li>
-            <li data-zh="无需预先安装 Java（可按需下载 Temurin）">No existing Java needed; Temurin is fetched on demand</li>
-            <li data-zh="无需管理员权限即可安装到当前用户">No administrator rights to install for the current user</li>
-          </ul>
-        </div>
+      <div class="panel">
+        <h3 data-zh="不需要">Not required</h3>
+        <ul class="checks">
+          <li data-zh="无需单独安装 .NET 10 运行时">No separate .NET 10 runtime install</li>
+          <li data-zh="无需单独安装 Windows App SDK">No separate Windows App SDK install</li>
+          <li data-zh="无需预先安装 Java（可按需下载 Temurin）">No existing Java needed; Temurin is fetched on demand</li>
+          <li data-zh="无需管理员权限即可安装到当前用户">No administrator rights to install for the current user</li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">04 —</span>
-        <h2 data-zh="安装步骤">Install steps</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="约两分钟">About two minutes</span>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">04 —</span>
+      <h2 data-zh="安装步骤">Install steps</h2>
+      <span class="mono" data-zh="约两分钟">About two minutes</span>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <ol style="margin:0;padding-left:22px;display:grid;gap:10px;color:var(--dim)">
+          <li data-zh="下载 SL-Setup-2.0.17-win64.exe，并在 PowerShell 中核对 SHA-256。">Download SL-Setup-2.0.17-win64.exe and compare its SHA-256 in PowerShell.</li>
+          <li data-zh="双击运行。若出现 SmartScreen 提示，选择“更多信息 → 仍要运行”。">Run it. If SmartScreen appears, choose “More info → Run anyway”.</li>
+          <li data-zh="按向导选择安装位置与是否创建桌面图标，完成安装。">Follow the wizard: pick a location and whether to create a desktop icon.</li>
+          <li data-zh="从开始菜单启动 SalmonLauncher，首次打开会引导完成基础设置。">Launch SalmonLauncher from the Start menu; the first run walks through basic setup.</li>
+        </ol>
       </div>
-      <div class="two-col reveal">
-        <div class="doc-body" style="padding:0">
-          <ol class="steps">
-            <li data-zh="下载 SL-Setup-2.0.17-win64.exe，并在 PowerShell 中核对 SHA-256。">Download SL-Setup-2.0.17-win64.exe and compare its SHA-256 in PowerShell.</li>
-            <li data-zh="双击运行。若出现 SmartScreen 提示，选择“更多信息 → 仍要运行”。">Run it. If SmartScreen appears, choose “More info → Run anyway”.</li>
-            <li data-zh="按向导选择安装位置与是否创建桌面图标，完成安装。">Follow the wizard: pick a location and whether to create a desktop icon.</li>
-            <li data-zh="从开始菜单启动 SalmonLauncher，首次打开会引导完成基础设置。">Launch SalmonLauncher from the Start menu; the first run walks through basic setup.</li>
-          </ol>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="note">
+          <b data-zh="卸载不会删档。">Uninstalling keeps your data.</b>
+          <span data-zh="实例、存档、账户与日志都在 %APPDATA%\SalmonLauncher。卸载程序不会删除这个目录；要彻底清空，请在应用内使用“清除全部数据”，或手动删除该目录。">Instances, worlds, accounts and logs all live in %APPDATA%\SalmonLauncher. The uninstaller leaves that folder alone. To wipe everything, use “Clear all data” inside the app or delete the folder manually.</span>
         </div>
-        <div>
-          <div class="note green">
-            <b data-zh="卸载不会删档。">Uninstalling keeps your data.</b>
-            <span data-zh="实例、存档、账户与日志都在 %APPDATA%\SalmonLauncher。卸载程序不会删除这个目录；要彻底清空，请在应用内使用“清除全部数据”，或手动删除该目录。">Instances, worlds, accounts and logs all live in %APPDATA%\SalmonLauncher. The uninstaller leaves that folder alone. To wipe everything, use “Clear all data” inside the app or delete the folder manually.</span>
-          </div>
-          <div class="note plain">
-            <b data-zh="升级也保留数据：">Upgrading keeps data too:</b>
-            <span data-zh="本版本同时提供便携版。安装新版时只会替换程序目录，数据目录不受影响，因此可以直接覆盖升级；应用内「外观与设置 → 软件更新」也可以自动完成升级。">A portable build is available too. Installing a newer version replaces only the program folder and leaves the data folder untouched, so you can upgrade in place; “Appearance &amp; settings → Software update” inside the app can do it for you.</span>
-          </div>
+        <div class="note">
+          <b data-zh="升级也保留数据：">Upgrading keeps data too:</b>
+          <span data-zh="本版本同时提供便携版。安装新版时只会替换程序目录，数据目录不受影响，因此可以直接覆盖升级；应用内「外观与设置 → 软件更新」也可以自动完成升级。">A portable build is available too. Installing a newer version replaces only the program folder and leaves the data folder untouched, so you can upgrade in place; “Appearance &amp; settings → Software update” inside the app can do it for you.</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="cta-band reveal">
+  <div class="wrap">
+    <section class="cta-band">
       <div>
         <span class="mono" data-zh="下一步">Next</span>
         <h2 data-zh="装完之后，看看怎么用。">Now that it is installed.</h2>
@@ -391,7 +383,7 @@ Get-FileHash .\SL-Setup-2.0.17-win64.exe -Algorithm SHA256</pre>
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img loading="lazy" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
           <span class="brand-name">SalmonLauncher</span>
         </a>
         <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>
@@ -406,7 +398,7 @@ Get-FileHash .\SL-Setup-2.0.17-win64.exe -Algorithm SHA256</pre>
         <h4 data-zh="资源">Resources</h4>
         <a href="docs.html" data-zh="文档">Documentation</a>
         <a href="https://github.com/HugoMou/salmonlauncher" target="_blank" rel="noopener">GitHub</a>
-        <a href="#history" data-zh="所有版本">All releases</a>
+        <a href="download.html#history" data-zh="所有版本">All releases</a>
       </div>
       <div class="foot-col">
         <h4 data-zh="法律">Legal</h4>

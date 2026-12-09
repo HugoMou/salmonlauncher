@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/img/favicon.ico">
 <script>try{if(localStorage.getItem("sl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026120601">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120901">
 <link rel="canonical" href="https://sl.hugomou.com/features.html">
 <link rel="preload" as="image" href="assets/img/logo.png">
 <meta property="og:type" content="website">
@@ -31,14 +31,12 @@
 <body>
 <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.png" width="150" height="150" decoding="async" alt="SalmonLauncher logo">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
       <span class="brand-name">SalmonLauncher</span>
-      <span class="brand-slash" data-zh="启动器官网">Launcher site</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html" data-zh="首页">Home</a>
@@ -75,42 +73,50 @@
 </header>
 
 <main id="main">
-  <section class="wrap phead">
-    <div>
-      <div class="eyebrow" data-zh="功能清单">Capability sheet</div>
-      <h1 data-zh="所有东西都在同一个窗口里。">Everything in one window.</h1>
-      <p class="lede" data-zh="SalmonLauncher 把启动器该做的事情拆成八个区域，但它们共享同一份配置、同一个实例目录和同一套任务队列。下面是每个区域具体能做什么。">SalmonLauncher splits the job of a launcher into eight areas, but they share one config, one instance folder and one task queue. Here is exactly what each area does.</p>
-    </div>
-    <div class="phead-aside">
-      <div><b>SL</b> / FEATURES</div>
-      <div>v2.0.17</div>
-      <div>WIN 10 2004+</div>
-    </div>
+  <section class="wrap page-head">
+    <p class="mono" data-zh="功能清单">Capability sheet</p>
+    <h1 data-zh="所有东西都在同一个窗口里。">Everything in one window.</h1>
+    <p class="lede" data-zh="SalmonLauncher 把启动器该做的事情拆成八个区域，但它们共享同一份配置、同一个实例目录和同一套任务队列。下面是每个区域具体能做什么。">SalmonLauncher splits the job of a launcher into eight areas, but they share one config, one instance folder and one task queue. Here is exactly what each area does.</p>
+    <div class="hero-stamp"><i></i><b>SL / FEATURES</b><span>v2.0.17</span><span>WIN 10 2004+</span></div>
   </section>
 
-  <div class="wrap">
-    <div class="feature reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="版本安装：从清单到可运行目录">Install: manifest to runnable folder</h2>
+      <span class="mono">01 / INSTALL</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">01 / INSTALL</span>
-        <h2 data-zh="版本安装：从清单到可运行目录">Install: manifest to runnable folder</h2>
         <p data-zh="版本列表来自 Mojang 官方 version_manifest_v2.json：默认显示最新 40 个正式版与最新 12 个快照/历史版本。选中版本后，启动器按清单补齐库、资源与 natives，并自动定位或下载合适的 Java。">The version list comes from Mojang's official version_manifest_v2.json: the latest 40 releases plus the latest 12 snapshots and historical builds. Pick one and the launcher fills in libraries, assets and natives from the manifest, then finds or downloads a matching Java.</p>
         <ul class="checks">
           <li data-zh="Fabric / Quilt / Forge / NeoForge 加载器安装">Fabric, Quilt, Forge and NeoForge loader installs</li>
           <li data-zh="主源失败自动切换 BMCLAPI 镜像">Automatic BMCLAPI mirror fallback when the primary source fails</li>
           <li data-zh="断点续传与 SHA-1 终验，失败即重下">Resume plus SHA-1 verification; mismatches are downloaded again</li>
           <li data-zh="2026 版 natives 规则：只取 windows-x64，剔除其他平台">2026 natives rules: windows-x64 only, other platforms pruned</li>
-                  <li data-zh="Java 运行时检测与 Adoptium 自动下载，不修改系统环境变量">Java runtime detection with Adoptium auto-download, without touching system environment variables</li>
-</ul>
+          <li data-zh="Java 运行时检测与 Adoptium 自动下载，不修改系统环境变量">Java runtime detection with Adoptium auto-download, without touching system environment variables</li>
+        </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-dl-game.png" alt="SalmonLauncher version install page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-dl-game.png" alt="SalmonLauncher version install page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature rev reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="启动是一串能被看见的步骤">Launch is a visible sequence</h2>
+      <span class="mono">02 / LAUNCH</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">02 / LAUNCH</span>
-        <h2 data-zh="启动是一串能被看见的步骤">Launch is a visible sequence</h2>
         <p data-zh="启动不是“点一下然后等”。每个阶段都会出现在任务中心：解析元数据、校验库、重建 natives、差量补齐资源、定位 Java、组装参数、拉起进程。成功或失败都写进实例日志。">Launching is not a click and a wait. Every stage shows up in the task centre: parse metadata, verify libraries, rebuild natives, top up assets, locate Java, assemble arguments, start the process. Success and failure both land in the instance log.</p>
         <ul class="checks">
           <li data-zh="内存、窗口尺寸、额外 JVM 参数可按实例设置">Memory, window size and extra JVM arguments per instance</li>
@@ -120,14 +126,26 @@
         </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-inst-overview.png" alt="SalmonLauncher launch page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-inst-overview.png" alt="SalmonLauncher launch page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="实例是文件夹，不是数据库">Instances are folders, not a database</h2>
+      <span class="mono">03 / INSTANCES &amp; MODS</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">03 / INSTANCES &amp; MODS</span>
-        <h2 data-zh="实例是文件夹，不是数据库">Instances are folders, not a database</h2>
         <p data-zh="每个实例在 instances/&lt;id&gt;/ 下有自己的一整套目录：meta、versions、mods、resourcepacks、shaderpacks、saves、logs、natives、crash-reports。删掉一个实例，不会影响其他实例。">Each instance owns a full tree under instances/&lt;id&gt;/: meta, versions, mods, resourcepacks, shaderpacks, saves, logs, natives, crash-reports. Removing one instance touches nothing else.</p>
         <ul class="checks">
           <li data-zh="模组启停通过 .jar ↔ .jar.disabled 改名完成">Mod toggling is a rename: .jar ↔ .jar.disabled</li>
@@ -135,19 +153,31 @@
           <li data-zh="本地模组可直接导入，不改动原文件">Local mods import directly, leaving the original untouched</li>
           <li data-zh="整包导入：.mrpack、CurseForge 导出包与普通 zip，按目录放置并逐文件校验；版本或加载器不匹配时可直接建好对应实例">Whole-pack import: .mrpack, CurseForge exports and plain zips, placed by folder and verified per file - with the matching instance built for you when version or loader differ</li>
           <li data-zh="存档可打包备份，迁移时整目录复制即可">Saves can be zipped for backup; migrating is a folder copy</li>
-                  <li data-zh="实例克隆、导出 zip 备份与从备份恢复">Instance clone, ZIP backup export and restore from backup</li>
+          <li data-zh="实例克隆、导出 zip 备份与从备份恢复">Instance clone, ZIP backup export and restore from backup</li>
           <li data-zh="模组依赖检查：静态读取 fabric.mod.json 与 mods.toml，提示缺失依赖与重复安装">Mod dependency check that reads fabric.mod.json and mods.toml to report missing dependencies and duplicates</li>
-</ul>
+        </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-inst-mods.png" alt="SalmonLauncher mods page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-inst-mods.png" alt="SalmonLauncher mods page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature rev reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="联机：交给 Campfire">Multiplayer runs on Campfire</h2>
+      <span class="mono">04 / MULTIPLAYER</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">04 / MULTIPLAYER</span>
-        <h2 data-zh="联机：交给 Campfire">Multiplayer runs on Campfire</h2>
         <p data-zh="联机由随包附带的 Campfire 提供。在它里面进入一个世界，就会自动对局域网开放并生成邀请码；好友凭邀请码即可加入，跨网联机与房间大厅也由 Campfire 自己完成。">Multiplayer is handled by the bundled Campfire. Enter a world in it and the world opens to LAN with an invite code; friends join with that code. Cross-network play and the room lobby are provided by Campfire itself.</p>
         <ul class="checks">
           <li data-zh="邀请码：进入世界即生成，发给好友即可加入">Invite codes: generated as soon as you enter a world, ready to send</li>
@@ -157,32 +187,56 @@
         </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-tools-online.png" alt="SalmonLauncher multiplayer page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-tools-online.png" alt="SalmonLauncher multiplayer page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="内容目录：Modrinth 三分类">Content: three Modrinth categories</h2>
+      <span class="mono">05 / CONTENT</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">05 / CONTENT</span>
-        <h2 data-zh="内容目录：Modrinth 三分类">Content: three Modrinth categories</h2>
         <p data-zh="模组、光影、资源包共用同一套搜索视图，但安装目录按分类自动决定：mods、shaderpacks、resourcepacks。选中实例后，下载完成的文件会直接落到对应文件夹。">Mods, shaders and resource packs share one search view, while the install folder follows the category: mods, shaderpacks, resourcepacks. With an instance selected, finished downloads land in the right folder.</p>
         <ul class="checks">
           <li data-zh="按分类与游戏版本筛选，支持分面查询">Faceted search by category and game version</li>
           <li data-zh="光影不强制绑定游戏版本，避免漏掉可用项目">Shaders are not pinned to a game version, so usable projects are not hidden</li>
           <li data-zh="国内可切换到镜像源">A China mirror can be selected</li>
           <li data-zh="安装前显示目标实例与目录">The target instance and folder are shown before install</li>
-                  <li data-zh="整合包仓库：按游戏版本检索 Modrinth 整合包">Modpack repository: search Modrinth modpacks by game version</li>
-</ul>
+          <li data-zh="整合包仓库：按游戏版本检索 Modrinth 整合包">Modpack repository: search Modrinth modpacks by game version</li>
+        </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-dl-shaders.png" alt="SalmonLauncher Modrinth shaders page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-dl-shaders.png" alt="SalmonLauncher Modrinth shaders page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature rev reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="微软登录，三种方式">Microsoft sign-in, three ways</h2>
+      <span class="mono">06 / ACCOUNTS</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">06 / ACCOUNTS</span>
-        <h2 data-zh="微软登录，三种方式">Microsoft sign-in, three ways</h2>
         <p data-zh="正版登录不是只有内置浏览器一条路。设备码适合没有浏览器的环境，系统浏览器登录会在完成后把回跳链接粘回应用。离线账户数量不限，UUID 按离线规则生成。">Signing in does not depend on one embedded browser. Device code suits environments without a browser, and system-browser sign-in pastes the callback link back into the app. Offline accounts are unlimited, with UUIDs generated by the offline rule.</p>
         <ul class="checks">
           <li data-zh="内置浏览器授权，支持滚动查看完整登录页">Embedded browser authorisation with full-page scrolling</li>
@@ -192,14 +246,26 @@
         </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-st-account.png" alt="SalmonLauncher accounts page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-st-account.png" alt="SalmonLauncher accounts page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="四语言、明暗主题、方块主题工坊">Four languages, two themes, one workshop</h2>
+      <span class="mono">07 / APPEARANCE</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">07 / APPEARANCE</span>
-        <h2 data-zh="四语言、明暗主题、方块主题工坊">Four languages, two themes, one workshop</h2>
         <p data-zh="界面支持简体中文、繁体中文、英文、日文，默认跟随系统，也可随时切换。明暗主题可跟随系统，也能手动锁定；主色调、方块主题工坊与壁纸让窗口不只是一块灰色面板。">The interface ships in Simplified Chinese, Traditional Chinese, English and Japanese, follows the system by default and switches on demand. Light and dark can follow the system or be locked; accent colour, a block-colour theme workshop and wallpapers keep the window from being a grey slab.</p>
         <ul class="checks">
           <li data-zh="主题令牌整体替换，切换无闪烁">Theme tokens swap as a whole, with no flicker</li>
@@ -209,14 +275,26 @@
         </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-st-appearance.png" alt="SalmonLauncher appearance page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-st-appearance.png" alt="SalmonLauncher appearance page" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="feature rev reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="崩溃之后，先给结论">After a crash, start with the conclusion</h2>
+      <span class="mono">08 / DIAGNOSTICS</span>
+    </div>
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">08 / DIAGNOSTICS</span>
-        <h2 data-zh="崩溃之后，先给结论">After a crash, start with the conclusion</h2>
         <p data-zh="诊断读取 latest.log 的尾部，用 FileStream + FileShare.ReadWrite 绕开 log4j 的文件锁。匹配模组冲突、内存不足、Java 版本不匹配、缺少依赖、OpenGL 等签名，然后给出中文解释与下一步建议。">Diagnostics read the tail of latest.log through FileStream + FileShare.ReadWrite, sidestepping log4j's file lock. Signatures cover mod conflicts, out-of-memory, Java version mismatch, missing dependencies and OpenGL, then hand back a plain-language explanation and next step.</p>
         <ul class="checks">
           <li data-zh="不会因为日志被占用而报 FileNotFoundException">No FileNotFoundException just because the log is held open</li>
@@ -226,40 +304,49 @@
         </ul>
       </div>
       <div class="feature-visual">
-        <img src="assets/img/screenshots/page-01-tools-rules.png" alt="SalmonLauncher diagnostics page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
-      </div>
-    </div>
-
-    <div class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">09 —</span>
-        <h2 data-zh="边界">Boundaries</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="它不做什么">What it does not do</span>
-      </div>
-      <div class="req-grid reveal">
-        <div class="req">
-          <h3 data-zh="不做的事">Not in scope</h3>
-          <ul>
-            <li data-zh="不捆绑、不修改任何 Minecraft 游戏文件">No Minecraft game files are bundled or modified</li>
-            <li data-zh="不提供盗版服务器或账号">No cracked servers or accounts are provided</li>
-            <li data-zh="不自动追踪模组更新（由你决定版本）">Mods are not auto-updated; you choose the version</li>
-            <li data-zh="联机由随包附带的 Campfire 提供">Multiplayer is provided by the bundled Campfire</li>
-          </ul>
-        </div>
-        <div class="req">
-          <h3 data-zh="依赖的东西">What it relies on</h3>
-          <ul>
-            <li data-zh="首次启动需要网络读取版本清单">A network connection for the first version manifest</li>
-            <li data-zh="游戏文件来自 Mojang 官方源或公共镜像">Game files come from official sources or public mirrors</li>
-            <li data-zh="Java 默认按需下载 Eclipse Temurin">Java is downloaded on demand (Eclipse Temurin)</li>
-            <li data-zh="模组与光影版权归作者所有">Mods and shaders remain their authors' property</li>
-          </ul>
+        <div class="mock">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-tools-rules.png" alt="SalmonLauncher diagnostics page" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <section class="cta-band reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">09 —</span>
+      <h2 data-zh="边界">Boundaries</h2>
+      <span class="mono" data-zh="它不做什么">What it does not do</span>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3 data-zh="不做的事">Not in scope</h3>
+        <ul>
+          <li data-zh="不捆绑、不修改任何 Minecraft 游戏文件">No Minecraft game files are bundled or modified</li>
+          <li data-zh="不提供盗版服务器或账号">No cracked servers or accounts are provided</li>
+          <li data-zh="不自动追踪模组更新（由你决定版本）">Mods are not auto-updated; you choose the version</li>
+          <li data-zh="联机由随包附带的 Campfire 提供">Multiplayer is provided by the bundled Campfire</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-zh="依赖的东西">What it relies on</h3>
+        <ul>
+          <li data-zh="首次启动需要网络读取版本清单">A network connection for the first version manifest</li>
+          <li data-zh="游戏文件来自 Mojang 官方源或公共镜像">Game files come from official sources or public mirrors</li>
+          <li data-zh="Java 默认按需下载 Eclipse Temurin">Java is downloaded on demand (Eclipse Temurin)</li>
+          <li data-zh="模组与光影版权归作者所有">Mods and shaders remain their authors' property</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="cta-band">
       <div>
         <span class="mono" data-zh="看完了">Read enough</span>
         <h2 data-zh="装一个，试试它会不会卡住。">Install one and see if it stalls.</h2>
@@ -278,7 +365,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img loading="lazy" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
           <span class="brand-name">SalmonLauncher</span>
         </a>
         <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>

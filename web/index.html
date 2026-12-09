@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/img/favicon.ico">
 <script>try{if(localStorage.getItem("sl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026120601">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120901">
 <link rel="canonical" href="https://sl.hugomou.com/">
 <link rel="preload" as="image" href="assets/img/logo.png">
 <meta property="og:type" content="website">
@@ -32,14 +32,12 @@
 <body>
 <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.png" width="150" height="150" decoding="async" alt="SalmonLauncher logo">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
       <span class="brand-name">SalmonLauncher</span>
-      <span class="brand-slash" data-zh="启动器官网">Launcher site</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html" aria-current="page" data-zh="首页">Home</a>
@@ -77,58 +75,52 @@
 
 <main id="main">
   <section class="wrap hero">
-    <div class="hero-copy">
-      <div class="hero-stamp" aria-hidden="true"><i></i><b>v2.0.17</b><span>Windows · x64</span></div>
-      <div class="eyebrow" data-zh="Minecraft Java 版 · Windows 10 / 11">Minecraft Java Edition · Windows 10 / 11</div>
-      <h1 data-zh-html="一个启动器。<br><span class='line2'>所有版本。</span>">One launcher.<br><span class="line2">Every version.</span></h1>
-      <p class="lede" data-zh="SalmonLauncher 负责安装、启动与调校 Minecraft Java 版：校验每一个下载、按实例管理模组、随包附带 Campfire 提供联机，并用能读懂的中文解释崩溃，而不只是甩给你一份日志。">SalmonLauncher installs, launches and tunes Minecraft: Java Edition — verified downloads, per-instance mods, bundled Campfire for multiplayer, and diagnostics that explain a crash instead of dumping a log at you.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-lg" href="download.html">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v9m0 0 3.5-3.5M8 10 4.5 6.5M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
-          <span data-zh="下载 2.0.17">Download 2.0.17</span>
-        </a>
-        <a class="btn btn-ghost btn-lg" href="features.html" data-zh="查看功能">See what it does</a>
-      </div>
-      <ul class="hero-meta">
-        <li><b>60.6 MB</b> <span data-zh="安装包">installer</span></li>
-        <li><b>SHA-256</b> <span data-zh="逐文件校验">verified</span></li>
-        <li><b>GPL-3.0</b> <span data-zh="自由软件">free software</span></li>
-        <li><b>No runtime</b> <span data-zh="免装运行时">required</span></li>
-      </ul>
-    </div>
-
-    <div class="mock-stage">
-      <div class="mock" aria-hidden="true">
-        <div class="mock-bar">
-          <img class="mock-logo" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
-          <span class="mock-bar-title"><b>SalmonLauncher</b> &nbsp;2.0.17</span>
-          <span class="mock-win"><i></i><i></i><i></i></span>
+    <div class="hero-grid">
+      <div class="hero-copy reveal in">
+        <div class="hero-stamp"><i></i><b>v2.0.17</b><span>Windows · x64</span></div>
+        <h1 data-zh-html="一个启动器。<br><span class='line2'>所有版本。</span>">One launcher.<br><span class="line2">Every version.</span></h1>
+        <p class="lede" data-zh="SalmonLauncher 负责安装、启动与调校 Minecraft Java 版：校验每一个下载、按实例管理模组、随包附带 Campfire 提供联机，并用能读懂的中文解释崩溃，而不只是甩给你一份日志。">SalmonLauncher installs, launches and tunes Minecraft: Java Edition — verified downloads, per-instance mods, bundled Campfire for multiplayer, and diagnostics that explain a crash instead of dumping a log at you.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="download.html">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v9m0 0 3.5-3.5M8 10 4.5 6.5M2 12.5h12" stroke="currentColor" stroke-width="1.4"/></svg>
+            <span data-zh="下载 2.0.17">Download 2.0.17</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="features.html" data-zh="查看功能">See what it does</a>
         </div>
-        <div class="mock-body">
-          <img src="assets/img/screenshots/page-01-launch-home.png" alt="SalmonLauncher home page" style="width:100%; height:auto; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,.3);">
+        <ul class="hero-meta">
+          <li><b>60.6 MB</b> <span data-zh="安装包">installer</span></li>
+          <li><b>SHA-256</b> <span data-zh="逐文件校验">verified</span></li>
+          <li><b>GPL-3.0</b> <span data-zh="自由软件">free software</span></li>
+          <li><b>No runtime</b> <span data-zh="免装运行时">required</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual reveal in">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar">
+            <img src="assets/img/logo.png" width="18" height="18" decoding="async" alt="">
+            <span><b>SalmonLauncher</b> &nbsp;2.0.17</span>
+            <span class="mock-win"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <img src="assets/img/screenshots/page-01-launch-home.png" alt="SalmonLauncher home page" loading="lazy">
+          </div>
         </div>
       </div>
     </div>
-    <a class="scroll-cue" href="#facts" aria-label="Scroll to content"><span></span></a>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <div class="ticker-set">
-        <span>Verified downloads</span><i></i>
-        <span>Fabric · Quilt · Forge · NeoForge</span><i></i>
-        <span>Campfire multiplayer</span><i></i>
-        <span>Modrinth catalogue</span><i></i>
-        <span>Crash diagnostics</span><i></i>
-        <span>Four languages</span><i></i>
-        <span>GPL-3.0</span><i></i>
-        <span>Windows x64</span><i></i>
-      </div>
+  <div class="line" aria-hidden="true">
+    <div class="wrap line-in">
+      <div class="line-step" style="--i:0"><span class="dot"></span><b data-zh="读清单">Manifest</b><span>mojang.json</span></div>
+      <div class="line-step" style="--i:1"><span class="dot"></span><b data-zh="下载">Download</b><span>2–16 conn</span></div>
+      <div class="line-step" style="--i:2"><span class="dot"></span><b data-zh="校验">Verify</b><span>sha-1/256</span></div>
+      <div class="line-step" style="--i:3"><span class="dot"></span><b data-zh="构造">Build</b><span>jvm args</span></div>
+      <div class="line-step" style="--i:4"><span class="dot"></span><b data-zh="启动">Launch</b><span>pid ok</span></div>
     </div>
   </div>
 
   <section class="wrap" id="facts">
-    <dl class="facts reveal">
+    <dl class="facts">
       <div class="fact">
         <dt data-zh="当前版本">Current version</dt>
         <dd>2.0.17 <small data-zh="2026 年 11 月发布">Released Nov 2026</small></dd>
@@ -139,7 +131,7 @@
       </div>
       <div class="fact">
         <dt data-zh="模组加载器">Mod loaders</dt>
-        <dd>4 <small data-zh="Fabric · Quilt · Forge · NeoForge">Fabric · Quilt · Forge · NeoForge</small></dd>
+        <dd>4 <small>Fabric · Quilt · Forge · NeoForge</small></dd>
       </div>
       <div class="fact">
         <dt data-zh="安装方式">Packages</dt>
@@ -149,53 +141,44 @@
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head reveal">
-      <span class="sec-num">01 —</span>
+    <div class="sec-head">
       <h2 data-zh="能力">Capabilities</h2>
-      <span class="sec-line"></span>
       <span class="mono" data-zh="六个区域，一个窗口">Six areas, one window</span>
     </div>
-    <p class="sec-intro reveal" data-zh="不是把网页版套壳：从版本清单到游戏进程，每一层都在同一个本地应用里完成。">Not a web wrapper: from the version manifest to the game process, every layer runs inside one local application.</p>
+    <p class="sec-intro" data-zh="不是把网页版套壳：从版本清单到游戏进程，每一层都在同一个本地应用里完成。">Not a web wrapper: from the version manifest to the game process, every layer runs inside one local application.</p>
     <div class="cards">
-      <article class="card reveal" style="--i:0">
-        <span class="card-num">01</span>
-        <span class="card-tag">INSTALL</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">01</span><span class="card-tag">INSTALL</span></div>
         <h3 data-zh="版本与加载器">Versions &amp; loaders</h3>
         <p data-zh="读取 Mojang 官方清单，安装 Fabric、Quilt、Forge 或 NeoForge。主源失败自动切换镜像，断点续传，每个文件都做 SHA-1 终验。">Official Mojang manifests plus Fabric, Quilt, Forge and NeoForge. Mirror fallback, resume, and a SHA-1 check on every last file.</p>
       </article>
-      <article class="card reveal" style="--i:1">
-        <span class="card-num">02</span>
-        <span class="card-tag">LAUNCH</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">02</span><span class="card-tag">LAUNCH</span></div>
         <h3 data-zh="看得见的启动">A pipeline you can watch</h3>
         <p data-zh="元数据、库、natives、资源、Java、参数——每一步都实时报到任务中心，而不是让窗口卡住不动。">Metadata, libraries, natives, assets, Java and arguments — each step reported live, instead of a frozen window and a prayer.</p>
       </article>
-      <article class="card reveal" style="--i:2">
-        <span class="card-num">03</span>
-        <span class="card-tag">MODS</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">03</span><span class="card-tag">MODS</span></div>
         <h3 data-zh="实例彼此隔离">Instances stay isolated</h3>
         <p data-zh="每个实例拥有独立的模组、资源包、光影、存档和日志。启停模组只改扩展名，不移动你的文件。">Per-instance mods, resource packs, shaders, saves and logs. Toggling a mod renames the extension — your files never move.</p>
       </article>
-      <article class="card reveal" style="--i:3">
-        <span class="card-num">04</span>
-        <span class="card-tag">CAMPFIRE</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">04</span><span class="card-tag">CAMPFIRE</span></div>
         <h3 data-zh="联机交给 Campfire">Multiplayer runs on Campfire</h3>
         <p data-zh="启动器随包附带 Campfire：进入世界即对局域网开放并生成邀请码，好友凭码加入。启动器可一键检查并更新 Campfire，下载走多源加速并校验 SHA-256。">The launcher ships Campfire: enter a world and it opens to LAN with an invite code your friends can join with. The launcher can check and update Campfire in one click, downloading over multiple mirrors verified by SHA-256.</p>
       </article>
-      <article class="card reveal" style="--i:4">
-        <span class="card-num">05</span>
-        <span class="card-tag">MODPACK</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">05</span><span class="card-tag">MODPACK</span></div>
         <h3 data-zh="整合包一键导入">Modpacks in one click</h3>
         <p data-zh="直接选 .mrpack 或 zip：启动器读取包内清单，把模组、配置与存档按目录放到位并逐文件校验；版本或加载器不匹配时还能顺手把对应实例建好。">Pick a .mrpack or a zip: the launcher reads the pack manifest, places mods, configs and saves where they belong and verifies each file - building the matching instance when the version or loader differs.</p>
       </article>
-      <article class="card reveal" style="--i:5">
-        <span class="card-num">06</span>
-        <span class="card-tag">CATALOG</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">06</span><span class="card-tag">CATALOG</span></div>
         <h3 data-zh="内置 Modrinth">Modrinth built in</h3>
         <p data-zh="搜索模组、光影与资源包，直接装进选中的实例。分类决定目录，不再手动搬 jar。">Search mods, shaders and resource packs, then install straight into the selected instance. The category picks the folder.</p>
       </article>
-      <article class="card reveal" style="--i:6">
-        <span class="card-num">07</span>
-        <span class="card-tag">DIAGNOSE</span>
+      <article class="card">
+        <div class="card-top"><span class="card-num">07</span><span class="card-tag">DIAGNOSE</span></div>
         <h3 data-zh="把崩溃翻译成人话">Crashes, translated</h3>
         <p data-zh="读取 latest.log 末尾，匹配已知崩溃签名，用中文给出原因与下一步操作，而不是让你自己 grep。">Reads the tail of latest.log, matches known signatures, and explains the cause and the fix in plain language.</p>
       </article>
@@ -203,15 +186,13 @@
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head reveal">
-      <span class="sec-num">02 —</span>
+    <div class="sec-head">
       <h2 data-zh="完整性">Integrity</h2>
-      <span class="sec-line"></span>
       <span class="mono" data-zh="下载可以被审计">Downloads you can audit</span>
     </div>
-    <div class="feature reveal">
+    <div class="feature">
       <div class="feature-copy">
-        <span class="mono">PIPELINE / VERIFY</span>
+        <span class="feature-kicker">PIPELINE / VERIFY</span>
         <h3 data-zh="每个字节都有去处">Every byte has a receipt</h3>
         <p data-zh="下载器不会“装完就算”。主源重试、镜像回退、断点续传之后，还会按清单里的 SHA-1 或 SHA-256 再核对一次；不匹配就删掉重下。">The transfer engine does not stop at “installed”. After primary retries, mirror fallback and resume, it re-checks the file against the manifest's SHA-1 or SHA-256 — and deletes and re-downloads on a mismatch.</p>
         <ul class="checks">
@@ -225,11 +206,11 @@
         <div class="viz">
           <div class="viz-head"><span>transfer / 26.3</span><b>SHA-1 OK</b></div>
           <div class="pipe">
-            <div class="pipe-row done"><span class="pipe-dot"></span><span>libraries · 74 files</span><span>DONE</span></div>
-            <div class="pipe-row done"><span class="pipe-dot"></span><span>assets · 3,204 objects</span><span>DONE</span></div>
-            <div class="pipe-row done"><span class="pipe-dot"></span><span>natives · windows-x64</span><span>DONE</span></div>
-            <div class="pipe-row now"><span class="pipe-dot"></span><span>java · temurin-25</span><span>VERIFY</span></div>
-            <div class="pipe-row"><span class="pipe-dot"></span><span>launch · pid 6844</span><span>QUEUED</span></div>
+            <div class="pipe-row done"><span class="pipe-dot"></span><span>libraries · 74 files</span><span class="st">DONE</span></div>
+            <div class="pipe-row done"><span class="pipe-dot"></span><span>assets · 3,204 objects</span><span class="st">DONE</span></div>
+            <div class="pipe-row done"><span class="pipe-dot"></span><span>natives · windows-x64</span><span class="st">DONE</span></div>
+            <div class="pipe-row now"><span class="pipe-dot"></span><span>java · temurin-25</span><span class="st">VERIFY</span></div>
+            <div class="pipe-row"><span class="pipe-dot"></span><span>launch · pid 6844</span><span class="st">QUEUED</span></div>
           </div>
         </div>
       </div>
@@ -237,13 +218,11 @@
   </section>
 
   <section class="wrap sec">
-    <div class="sec-head reveal">
-      <span class="sec-num">03 —</span>
+    <div class="sec-head">
       <h2 data-zh="下载">Download</h2>
-      <span class="sec-line"></span>
-      <span class="mono" data-zh="2.0.17 · 两种包">2.0.17 · two builds</span>
+      <span class="mono" data-zh="2.0.17 双包 · Android 预览">2.0.17 · two builds · Android preview</span>
     </div>
-    <div class="dl-grid reveal">
+    <div class="dl-grid">
       <div class="dl-card rec">
         <div class="dl-top">
           <h3 data-zh="标准安装包">Installer</h3>
@@ -263,16 +242,29 @@
         <div class="dl-meta"><span><b>ZIP</b></span><span>X64</span><span data-zh="免安装">No install</span></div>
         <a class="btn btn-ghost" href="download.html" data-zh="前往下载页">Go to download</a>
       </div>
+      <div class="dl-card">
+        <div class="dl-top">
+          <h3>Android</h3>
+          <span class="badge" data-zh="预览版">Preview</span>
+        </div>
+        <p class="dl-file">SalmonLauncher-android.apk · v2.0.18</p>
+        <p class="dl-note" data-zh="安卓预览版：从本站或 GitHub Releases 安装，之后可在应用内直接检查并升级。">An Android preview build: install from this site or GitHub Releases, then update in-app afterwards.</p>
+        <div class="dl-meta"><span><b>APK</b></span><span>ARM64</span><span data-zh="应用内更新">Self-update</span></div>
+        <div class="btn-row" style="margin:4px 0 0">
+          <a class="btn btn-ghost btn-sm" href="/apk/SalmonLauncher-android.apk" data-zh="下载 APK">Download APK</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/HugoMou/salmonlauncher/releases" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
     </div>
-    <p class="dl-foot reveal" data-zh="安装包内置 .NET 10 与 Windows App SDK 运行时，无需另装依赖；同时提供解压即用的便携版。">The installer bundles the .NET 10 and Windows App SDK runtimes, so nothing else is needed; a portable no-install build is also available.</p>
+    <p class="dl-foot" data-zh="安装包内置 .NET 10 与 Windows App SDK 运行时，无需另装依赖；同时提供解压即用的便携版。">The installer bundles the .NET 10 and Windows App SDK runtimes, so nothing else is needed; a portable no-install build is also available.</p>
   </section>
 
   <div class="wrap">
-    <section class="cta-band reveal">
+    <section class="cta-band">
       <div>
         <span class="mono" data-zh="下一台机器">Next machine</span>
         <h2 data-zh="把启动这件事，交给一个仪表盘。">Put launching on an instrument panel.</h2>
-        <p data-zh="Windows 10 2004 及以上、11 · 仅 x64 · GPL-3.0-or-later">Windows 10 2004+ and 11 · x64 only · GPL-3.0-or-later</p>
+        <p>Windows 10 2004+ and 11 · x64 only · GPL-3.0-or-later</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="download.html" data-zh="下载 2.0.17">Download 2.0.17</a>
@@ -287,7 +279,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img loading="lazy" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
           <span class="brand-name">SalmonLauncher</span>
         </a>
         <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>

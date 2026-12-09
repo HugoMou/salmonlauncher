@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/img/favicon.ico">
 <script>try{if(localStorage.getItem("sl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026120601">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120901">
 <link rel="canonical" href="https://sl.hugomou.com/about.html">
 <link rel="preload" as="image" href="assets/img/logo.png">
 <meta property="og:type" content="website">
@@ -31,14 +31,12 @@
 <body>
 <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.png" width="150" height="150" decoding="async" alt="SalmonLauncher logo">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
       <span class="brand-name">SalmonLauncher</span>
-      <span class="brand-slash" data-zh="启动器官网">Launcher site</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html" data-zh="首页">Home</a>
@@ -75,138 +73,133 @@
 </header>
 
 <main id="main">
-  <section class="wrap phead">
-    <div>
-      <div class="eyebrow" data-zh="关于 · 许可 · 免责">About · licence · disclaimer</div>
-      <h1 data-zh="一个被人读得懂的启动器。">A launcher you can read.</h1>
-      <p class="lede" data-zh="SalmonLauncher 是单人维护的开源项目。目标不是做最多功能的启动器，而是把“下载、启动、出错、修复”这条链路摊开给你看。">SalmonLauncher is an open-source project maintained by one person. The aim is not to have the most features, but to lay the chain of download, launch, fail and fix in front of you.</p>
+  <section class="wrap page-head reveal">
+    <div class="sec-head">
+      <span class="mono" data-zh="关于 · 许可 · 免责">About · licence · disclaimer</span>
+      <span class="mono"><b>SL</b> / ABOUT</span>
+      <span class="mono">GPL-3.0-OR-LATER</span>
+      <span class="mono">EST. 2026</span>
     </div>
-    <div class="phead-aside">
-      <div><b>SL</b> / ABOUT</div>
-      <div>GPL-3.0-OR-LATER</div>
-      <div>EST. 2026</div>
-    </div>
+    <h1 data-zh="一个被人读得懂的启动器。">A launcher you can read.</h1>
+    <p class="lede" data-zh="SalmonLauncher 是单人维护的开源项目。目标不是做最多功能的启动器，而是把“下载、启动、出错、修复”这条链路摊开给你看。">SalmonLauncher is an open-source project maintained by one person. The aim is not to have the most features, but to lay the chain of download, launch, fail and fix in front of you.</p>
   </section>
 
-  <div class="wrap">
-    <div class="two-col reveal" style="padding-top:52px">
-      <div class="prose">
-        <h2 style="font-size:28px;margin-bottom:18px" data-zh="为什么还有一个启动器">Why another launcher</h2>
-        <p data-zh="现有工具往往分成两类：一类足够轻，但出错时只说“启动失败”；另一类功能齐全，却把下载、模组、联机拆成互不相认的几个页面，出了问题只能靠猜。">Existing tools tend to split in two: ones light enough to run anywhere but which say only “launch failed”, and ones with every feature, split across pages that do not know about each other, leaving you to guess when something breaks.</p>
-        <p data-zh-html="这个项目选择第三条：<strong>所有环节共享同一份状态</strong>，并且每一步都能被看见。下载有校验记录，启动有阶段状态，崩溃有签名匹配，模组启停只是改名。">This project takes a third route: <strong>every stage shares the same state</strong>, and every step is visible. Downloads carry verification records, launches report stage by stage, crashes are signature-matched, and mod toggling is just a rename.</p>
-        <p data-zh="它使用 WinUI 3 与 Windows App SDK 构建，界面是双栏主从导航加页面栈；底层分为数据层、业务层、表示层，依赖只允许单向流动。">It is built with WinUI 3 and the Windows App SDK, with a two-pane master–detail navigation and a page stack. Underneath, data, business and presentation layers depend only one way.</p>
-        <div class="stat-grid" style="margin-top:28px">
-          <div class="stat"><b>3</b><span data-zh="分层">layers</span></div>
-          <div class="stat"><b>8</b><span data-zh="功能域">domains</span></div>
-          <div class="stat"><b>4</b><span data-zh="界面语言">languages</span></div>
-          <div class="stat"><b>2</b><span data-zh="明暗主题">themes</span></div>
-        </div>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <h2 data-zh="为什么还有一个启动器">Why another launcher</h2>
+    </div>
+    <div class="feature" style="align-items:start">
+      <div>
+        <p class="sec-intro" data-zh="现有工具往往分成两类：一类足够轻，但出错时只说“启动失败”；另一类功能齐全，却把下载、模组、联机拆成互不相认的几个页面，出了问题只能靠猜。">Existing tools tend to split in two: ones light enough to run anywhere but which say only “launch failed”, and ones with every feature, split across pages that do not know about each other, leaving you to guess when something breaks.</p>
+        <p class="sec-intro" data-zh-html="这个项目选择第三条：<strong>所有环节共享同一份状态</strong>，并且每一步都能被看见。下载有校验记录，启动有阶段状态，崩溃有签名匹配，模组启停只是改名。">This project takes a third route: <strong>every stage shares the same state</strong>, and every step is visible. Downloads carry verification records, launches report stage by stage, crashes are signature-matched, and mod toggling is just a rename.</p>
+        <p class="sec-intro" data-zh="它使用 WinUI 3 与 Windows App SDK 构建，界面是双栏主从导航加页面栈；底层分为数据层、业务层、表示层，依赖只允许单向流动。">It is built with WinUI 3 and the Windows App SDK, with a two-pane master–detail navigation and a page stack. Underneath, data, business and presentation layers depend only one way.</p>
+        <dl class="facts" style="margin:32px 0 0">
+          <div class="fact"><dt data-zh="分层">layers</dt><dd>3</dd></div>
+          <div class="fact"><dt data-zh="功能域">domains</dt><dd>8</dd></div>
+          <div class="fact"><dt data-zh="界面语言">languages</dt><dd>4</dd></div>
+          <div class="fact"><dt data-zh="明暗主题">themes</dt><dd>2</dd></div>
+        </dl>
       </div>
       <div>
-        <div class="code" style="margin-top:0">
-          <div class="code-head">
-            <span data-zh="版本档案">Release identity</span>
-            <button class="copy-inline" data-copy="code-id">COPY</button>
-          </div>
-          <pre id="code-id"><span class="k">name</span>        SalmonLauncher (SL)
-<span class="k">version</span>     2.0.17
-<span class="k">platform</span>    Windows 10 2004+ / 11, x64
-<span class="k">toolkit</span>     WinUI 3 · Windows App SDK
-<span class="k">runtime</span>     .NET 10 (self-contained)
-<span class="k">licence</span>     GPL-3.0-or-later
-<span class="k">copyright</span>   (C) 2026 Hugo Mou
-<span class="k">source</span>      github.com/HugoMou/salmonlauncher</pre>
+        <div class="dl-top" style="margin-bottom:10px">
+          <span class="mono" data-zh="版本档案">Release identity</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy="code-id">COPY</button>
         </div>
-        <div class="note plain" style="margin-top:18px">
+        <pre class="code" id="code-id">name        SalmonLauncher (SL)
+version     2.0.17
+platform    Windows 10 2004+ / 11, x64
+toolkit     WinUI 3 · Windows App SDK
+runtime     .NET 10 (self-contained)
+licence     GPL-3.0-or-later
+copyright   (C) 2026 Hugo Mou
+source      github.com/HugoMou/salmonlauncher</pre>
+        <div class="note" style="margin-top:14px">
           <b data-zh="数据不出本机。">Data stays local.</b>
           <span data-zh="设置、账户会话、日志、实例与存档都写在 %APPDATA%\SalmonLauncher，只有下载与元数据请求会访问网络。">Settings, account sessions, logs, instances and worlds are written under %APPDATA%\SalmonLauncher. Only downloads and metadata requests go to the network.</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <section class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">01 —</span>
-        <h2 data-zh="许可">Licence</h2>
-        <span class="sec-line"></span>
-        <span class="mono">GPL-3.0-OR-LATER</span>
-      </div>
-      <div class="two-col reveal">
-        <div class="prose">
-          <p data-zh="本项目以 GNU 通用公共许可证第 3 版或任何更新版本发布。你可以运行、研究、修改与再分发，包括收取费用，但必须保留版权与许可声明，并向接收者提供完整的对应源代码。">This project is released under the GNU General Public License, version 3 or any later version. You may run, study, modify and redistribute it, including for a fee, as long as you keep the copyright and licence notices and give recipients the complete corresponding source code.</p>
-          <p data-zh="完整许可证文本位于仓库根目录的 LICENSE 文件，也可在 GNU 官网阅读。">The full licence text is in the LICENSE file at the repository root and on the GNU website.</p>
-          <div class="btn-row" style="margin-top:22px">
-            <a class="btn btn-ghost btn-sm" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" data-zh="阅读 GPL-3.0">Read GPL-3.0</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/HugoMou/salmonlauncher/blob/main/LICENSE" target="_blank" rel="noopener" data-zh="仓库 LICENSE">Repository LICENSE</a>
-          </div>
-        </div>
-        <div class="legal">
-          <b>SalmonLauncher (SL)</b><br>
-          Copyright (C) 2026 Hugo Mou<br><br>
-          <span data-zh="本程序是自由软件：你可以依据自由软件基金会发布的 GNU 通用公共许可证第 3 版或更新版本的条款重新分发和/或修改它。本程序分发时希望它有用，但不提供任何担保，甚至不提供适销性或特定用途适用性的默示担保。">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</span>
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">01 —</span>
+      <h2 data-zh="许可">Licence</h2>
+      <span class="mono">GPL-3.0-OR-LATER</span>
+    </div>
+    <div class="feature" style="align-items:start">
+      <div>
+        <p class="sec-intro" data-zh="本项目以 GNU 通用公共许可证第 3 版或任何更新版本发布。你可以运行、研究、修改与再分发，包括收取费用，但必须保留版权与许可声明，并向接收者提供完整的对应源代码。">This project is released under the GNU General Public License, version 3 or any later version. You may run, study, modify and redistribute it, including for a fee, as long as you keep the copyright and licence notices and give recipients the complete corresponding source code.</p>
+        <p class="sec-intro" data-zh="完整许可证文本位于仓库根目录的 LICENSE 文件，也可在 GNU 官网阅读。">The full licence text is in the LICENSE file at the repository root and on the GNU website.</p>
+        <div class="btn-row" style="margin:22px 0 0">
+          <a class="btn btn-ghost btn-sm" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener" data-zh="阅读 GPL-3.0">Read GPL-3.0</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/HugoMou/salmonlauncher/blob/main/LICENSE" target="_blank" rel="noopener" data-zh="仓库 LICENSE">Repository LICENSE</a>
         </div>
       </div>
-    </section>
+      <div class="panel">
+        <b>SalmonLauncher (SL)</b><br>
+        Copyright (C) 2026 Hugo Mou<br><br>
+        <span data-zh="本程序是自由软件：你可以依据自由软件基金会发布的 GNU 通用公共许可证第 3 版或更新版本的条款重新分发和/或修改它。本程序分发时希望它有用，但不提供任何担保，甚至不提供适销性或特定用途适用性的默示担保。" style="color:var(--dim)">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</span>
+      </div>
+    </div>
+  </section>
 
-    <section class="sec" id="disclaimer">
-      <div class="sec-head reveal">
-        <span class="sec-num">02 —</span>
-        <h2 data-zh="免责声明">Disclaimer</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="请阅读">Read this</span>
-      </div>
-      <div class="req-grid reveal">
-        <div class="req">
-          <h3 data-zh="与官方无关">No affiliation</h3>
-          <ul>
-            <li data-zh="这是免费的第三方工具，与 Mojang Studios 或 Microsoft 没有隶属或授权关系。">This is a free third-party tool with no affiliation or authorisation from Mojang Studios or Microsoft.</li>
-            <li data-zh="Minecraft 是 Mojang Studios 的商标。">Minecraft is a trademark of Mojang Studios.</li>
-            <li data-zh="应用不捆绑、不分发、不修改任何 Minecraft 游戏文件。">The app does not bundle, distribute or modify any Minecraft game files.</li>
-            <li data-zh="游戏文件来自官方源或公共镜像。">Game files come from official sources or public mirrors.</li>
-          </ul>
-        </div>
-        <div class="req">
-          <h3 data-zh="使用风险">Use at your own risk</h3>
-          <ul>
-            <li data-zh="模组、光影与资源包来自 Modrinth 等公开平台，版权归各自作者。">Mods, shaders and resource packs come from public platforms such as Modrinth and remain their authors' property.</li>
-            <li data-zh="软件按“现状”提供，不附带任何明示或默示担保。">The software is provided “as is”, without any express or implied warranty.</li>
-            <li data-zh="重要操作前请备份存档与实例。">Back up worlds and instances before important operations.</li>
-            <li data-zh="使用本应用即表示你已阅读并接受应用内的使用条款与免责声明。">Using the app means you have read and accepted the Terms of Use and Disclaimer shown inside it.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head reveal">
-        <span class="sec-num">03 —</span>
-        <h2 data-zh="致谢">Credits</h2>
-        <span class="sec-line"></span>
-        <span class="mono" data-zh="站在别人肩上">Standing on shoulders</span>
-      </div>
-      <div class="doc-body" style="padding:0">
-        <p data-zh="没有这些公开服务，这个项目无法存在：">This project could not exist without these public services:</p>
-        <ul class="list">
-          <li data-zh="Mojang 版本清单与资源服务（piston-meta / libraries / resources）">Mojang's version manifest and resource services (piston-meta, libraries, resources)</li>
-          <li data-zh="BMCLAPI 提供的国内镜像">The China mirror provided by BMCLAPI</li>
-          <li data-zh="Eclipse Adoptium 与 TUNA 提供的 Java 运行时与镜像">Java runtimes and mirrors from Eclipse Adoptium and TUNA</li>
-          <li data-zh="Modrinth 提供的内容目录与 API">The content catalogue and API from Modrinth</li>
-          <li><a href="https://github.com/Xocio/Campfire" target="_blank" rel="noopener" data-zh="Campfire 提供的联机连接与邀请码功能">Multiplayer connections and invite codes from Campfire</a></li>
-          <li data-zh="Inno Setup 提供的安装包构建能力">Installer building from Inno Setup</li>
-          <li data-zh="所有报告问题、测试版本与提交翻译的人">Everyone who reported issues, tested builds and contributed translations</li>
+  <section class="wrap sec" id="disclaimer">
+    <div class="sec-head">
+      <span class="mono">02 —</span>
+      <h2 data-zh="免责声明">Disclaimer</h2>
+      <span class="mono" data-zh="请阅读">Read this</span>
+    </div>
+    <div class="grid2" style="margin-top:28px">
+      <div class="panel">
+        <h3 data-zh="与官方无关">No affiliation</h3>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:8px;color:var(--dim)">
+          <li data-zh="这是免费的第三方工具，与 Mojang Studios 或 Microsoft 没有隶属或授权关系。">This is a free third-party tool with no affiliation or authorisation from Mojang Studios or Microsoft.</li>
+          <li data-zh="Minecraft 是 Mojang Studios 的商标。">Minecraft is a trademark of Mojang Studios.</li>
+          <li data-zh="应用不捆绑、不分发、不修改任何 Minecraft 游戏文件。">The app does not bundle, distribute or modify any Minecraft game files.</li>
+          <li data-zh="游戏文件来自官方源或公共镜像。">Game files come from official sources or public mirrors.</li>
         </ul>
-        <div class="note green">
-          <b data-zh="联系与反馈：">Contact:</b>
-          <span data-zh="问题请提交到 GitHub Issues；安全问题请避免在公开 issue 中粘贴完整日志与个人信息。">Report bugs on GitHub Issues. For security matters, avoid pasting full logs or personal information into a public issue.</span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-ghost" href="https://github.com/HugoMou/salmonlauncher/issues" target="_blank" rel="noopener" data-zh="提交问题">Open an issue</a>
-          <a class="btn btn-ghost" href="https://github.com/HugoMou/salmonlauncher" target="_blank" rel="noopener" data-zh="浏览源码">Browse the source</a>
-        </div>
       </div>
-    </section>
+      <div class="panel">
+        <h3 data-zh="使用风险">Use at your own risk</h3>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:8px;color:var(--dim)">
+          <li data-zh="模组、光影与资源包来自 Modrinth 等公开平台，版权归各自作者。">Mods, shaders and resource packs come from public platforms such as Modrinth and remain their authors' property.</li>
+          <li data-zh="软件按“现状”提供，不附带任何明示或默示担保。">The software is provided “as is”, without any express or implied warranty.</li>
+          <li data-zh="重要操作前请备份存档与实例。">Back up worlds and instances before important operations.</li>
+          <li data-zh="使用本应用即表示你已阅读并接受应用内的使用条款与免责声明。">Using the app means you have read and accepted the Terms of Use and Disclaimer shown inside it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section class="cta-band reveal">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <span class="mono">03 —</span>
+      <h2 data-zh="致谢">Credits</h2>
+      <span class="mono" data-zh="站在别人肩上">Standing on shoulders</span>
+    </div>
+    <p class="sec-intro" data-zh="没有这些公开服务，这个项目无法存在：">This project could not exist without these public services:</p>
+    <ul style="margin:20px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--dim)">
+      <li data-zh="Mojang 版本清单与资源服务（piston-meta / libraries / resources）">Mojang's version manifest and resource services (piston-meta, libraries, resources)</li>
+      <li data-zh="BMCLAPI 提供的国内镜像">The China mirror provided by BMCLAPI</li>
+      <li data-zh="Eclipse Adoptium 与 TUNA 提供的 Java 运行时与镜像">Java runtimes and mirrors from Eclipse Adoptium and TUNA</li>
+      <li data-zh="Modrinth 提供的内容目录与 API">The content catalogue and API from Modrinth</li>
+      <li><a href="https://github.com/Xocio/Campfire" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)" data-zh="Campfire 提供的联机连接与邀请码功能">Multiplayer connections and invite codes from Campfire</a></li>
+      <li data-zh="Inno Setup 提供的安装包构建能力">Installer building from Inno Setup</li>
+      <li data-zh="所有报告问题、测试版本与提交翻译的人">Everyone who reported issues, tested builds and contributed translations</li>
+    </ul>
+    <div class="note" style="margin-top:18px">
+      <b data-zh="联系与反馈：">Contact:</b>
+      <span data-zh="问题请提交到 GitHub Issues；安全问题请避免在公开 issue 中粘贴完整日志与个人信息。">Report bugs on GitHub Issues. For security matters, avoid pasting full logs or personal information into a public issue.</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="https://github.com/HugoMou/salmonlauncher/issues" target="_blank" rel="noopener" data-zh="提交问题">Open an issue</a>
+      <a class="btn btn-ghost" href="https://github.com/HugoMou/salmonlauncher" target="_blank" rel="noopener" data-zh="浏览源码">Browse the source</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="cta-band">
       <div>
         <span class="mono" data-zh="开始使用">Get started</span>
         <h2 data-zh="读完了，就装一个。">Done reading. Install it.</h2>
@@ -225,7 +218,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img loading="lazy" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
           <span class="brand-name">SalmonLauncher</span>
         </a>
         <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>

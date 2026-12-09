@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="assets/img/favicon.ico">
 <script>try{if(localStorage.getItem("sl-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=2026120601">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120901">
 <link rel="canonical" href="https://sl.hugomou.com/docs.html">
 <link rel="preload" as="image" href="assets/img/logo.png">
 <meta property="og:type" content="website">
@@ -31,14 +31,12 @@
 <body>
 <a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
 <div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.png" width="150" height="150" decoding="async" alt="SalmonLauncher logo">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
       <span class="brand-name">SalmonLauncher</span>
-      <span class="brand-slash" data-zh="启动器官网">Launcher site</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html" data-zh="首页">Home</a>
@@ -75,54 +73,58 @@
 </header>
 
 <main id="main">
-  <section class="wrap phead">
-    <div>
-      <div class="eyebrow" data-zh="文档 · v2.0.17">Documentation · v2.0.17</div>
-      <h1 data-zh="从第一次打开，到第一次崩溃。">From first launch to first crash.</h1>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <h1 data-zh="从第一次打开，到第一次崩溃。">From first launch to first crash.</h1>
+        <span class="mono" data-zh="文档 · v2.0.17">Documentation · v2.0.17</span>
+      </div>
       <p class="lede" data-zh="这份文档按使用顺序排列：先启动，再登录，然后是 Java、实例、模组、联机、下载源与数据目录。最后一节是常见问题。">This page follows the order you will actually need: launch, sign in, then Java, instances, mods, multiplayer, download sources and the data folder. Troubleshooting sits at the end.</p>
-    </div>
-    <div class="phead-aside">
-      <div><b>SL</b> / DOCS</div>
-      <div>9 SECTIONS</div>
-      <div>UPDATED 2026-11-15</div>
+      <div class="dl-meta">
+        <span><b>SL</b> / DOCS</span>
+        <span>9 SECTIONS</span>
+        <span>UPDATED 2026-11-15</span>
+      </div>
     </div>
   </section>
 
-  <div class="wrap doc-layout">
-    <nav class="doc-nav" aria-label="Documentation sections">
-      <span class="mono" data-zh="目录">Contents</span>
-      <a href="#first-launch" data-zh="01 首次启动">01 First launch</a>
-      <a href="#accounts" data-zh="02 账户">02 Accounts</a>
-      <a href="#java" data-zh="03 Java">03 Java</a>
-      <a href="#instances" data-zh="04 实例">04 Instances</a>
-      <a href="#mods" data-zh="05 模组与内容">05 Mods &amp; content</a>
-      <a href="#multiplayer" data-zh="06 联机">06 Multiplayer</a>
-      <a href="#sources" data-zh="07 下载源">07 Download sources</a>
-      <a href="#data" data-zh="08 数据目录">08 Data folder</a>
-      <a href="#faq" data-zh="09 常见问题">09 Troubleshooting</a>
-    </nav>
+  <div class="page-body">
+    <div class="wrap">
+      <div class="panel reveal" style="max-width:760px">
+        <nav class="foot-col" aria-label="Documentation sections">
+          <h4 data-zh="目录">Contents</h4>
+          <a href="#first-launch" data-zh="01 首次启动">01 First launch</a>
+          <a href="#accounts" data-zh="02 账户">02 Accounts</a>
+          <a href="#java" data-zh="03 Java">03 Java</a>
+          <a href="#instances" data-zh="04 实例">04 Instances</a>
+          <a href="#mods" data-zh="05 模组与内容">05 Mods &amp; content</a>
+          <a href="#multiplayer" data-zh="06 联机">06 Multiplayer</a>
+          <a href="#sources" data-zh="07 下载源">07 Download sources</a>
+          <a href="#data" data-zh="08 数据目录">08 Data folder</a>
+          <a href="#faq" data-zh="09 常见问题">09 Troubleshooting</a>
+        </nav>
+      </div>
 
-    <div class="doc-body">
       <section id="first-launch">
-        <h2><span class="n">01</span><span data-zh="首次启动">First launch</span></h2>
+        <h2><span class="mono">01</span> <span data-zh="首次启动">First launch</span></h2>
         <p data-zh="首次打开后会进入引导流程：选择界面语言与主题、确认账户名称，然后选择一个版本开始安装。没有安装过 Java 也没关系，启动器会在需要时下载。">The first run opens an onboarding flow: choose the interface language and theme, confirm an account name, then pick a version to install. Not having Java installed is fine — the launcher downloads it when needed.</p>
-        <ol class="steps">
+        <ol>
           <li data-zh="打开应用，选择语言与明暗主题。两项都可以在设置页随时更改。">Open the app and choose a language and light/dark theme. Both can be changed later in settings.</li>
           <li data-zh="确认离线账户名（3–16 个字符，可随时更换）。">Confirm the offline account name (3–16 characters, changeable at any time).</li>
           <li data-zh="进入下载页，选择一个正式版或快照，点击安装。">Go to the download area, pick a release or snapshot, and install.</li>
           <li data-zh="安装完成后回到启动页，选择实例并点击启动。">Return to the launch page, select the instance and hit launch.</li>
         </ol>
-        <div class="note plain">
+        <div class="note">
           <b data-zh="首次安装的体积：">First install size:</b>
           <span data-zh="库、资源与 natives 会写到共享目录，重复安装另一个版本时只会补齐缺失文件。版本文件本身不大，主要体积来自资源对象。">Libraries, assets and natives go into a shared folder, so installing another version only tops up what is missing. The version file itself is small; most of the size is asset objects.</span>
         </div>
       </section>
 
       <section id="accounts">
-        <h2><span class="n">02</span><span data-zh="账户">Accounts</span></h2>
+        <h2><span class="mono">02</span> <span data-zh="账户">Accounts</span></h2>
         <p data-zh="启动器支持微软正版账户与不限数量的离线账户。正版登录入口会弹出三种方式，任选其一。">The launcher supports Microsoft accounts and unlimited offline accounts. The sign-in entry offers three methods; pick whichever works in your environment.</p>
         <h3 data-zh="微软账户的三种登录方式">Three ways to sign in with Microsoft</h3>
-        <ul class="list">
+        <ul class="checks">
           <li data-zh="内置浏览器授权：在应用内打开微软登录页，完成后自动回跳。">Embedded browser: the Microsoft page opens inside the app and returns automatically.</li>
           <li data-zh="设备码登录：应用给出一个代码，你在任意设备的浏览器里输入并确认。">Device code: the app shows a code; enter and confirm it in any browser.</li>
           <li data-zh="系统浏览器登录：自动打开默认浏览器并复制授权链接，完成后把回跳链接粘回应用。">System browser: opens the default browser and copies the authorisation link; paste the callback link back into the app when done.</li>
@@ -133,12 +135,12 @@
       </section>
 
       <section id="java">
-        <h2><span class="n">03</span><span data-zh="Java">Java</span></h2>
-        <p data-zh="启动器会先扫描本机 Java，再决定是否下载。扫描范围包括 JAVA_HOME、Program Files\Java、Eclipse Adoptium、~\.jdks、LocalAppData\Programs，以及启动器自己的 java 目录。">The launcher scans for local Java before downloading anything. The scan covers JAVA_HOME, Program Files\Java, Eclipse Adoptium, ~\.jdks, LocalAppData\Programs, and the launcher's own java folder.</p>
-        <ul class="list">
+        <h2><span class="mono">03</span> <span data-zh="Java">Java</span></h2>
+        <p data-zh="启动器会先扫描本机 Java，再决定是否下载。扫描范围包括 JAVA_HOME、Program Files\Java、Eclipse Adoptium、~\.jdks、LocalAppData\Programs，以及启动器自己的 java 目录。">The launcher scans for local Java before downloading anything. The scan covers <code>JAVA_HOME</code>, <code>Program Files\Java</code>, Eclipse Adoptium, <code>~\.jdks</code>, <code>LocalAppData\Programs</code>, and the launcher's own java folder.</p>
+        <ul class="checks">
           <li data-zh="版本要求不足时，自动下载对应的 Eclipse Temurin 主版本。">If no matching major version exists, the corresponding Eclipse Temurin major is downloaded.</li>
           <li data-zh="下载优先走 TUNA 镜像，失败则回退 Adoptium / GitHub，并校验 SHA-256。">Downloads prefer the TUNA mirror, fall back to Adoptium or GitHub, and verify SHA-256.</li>
-          <li data-zh="解压后去掉顶层目录，落到 %APPDATA%\SalmonLauncher\java\temurin-&lt;major&gt;。">After extraction the top-level folder is stripped, landing in %APPDATA%\SalmonLauncher\java\temurin-&lt;major&gt;.</li>
+          <li data-zh="解压后去掉顶层目录，落到 %APPDATA%\SalmonLauncher\java\temurin-&lt;major&gt;。">After extraction the top-level folder is stripped, landing in <code>%APPDATA%\SalmonLauncher\java\temurin-&lt;major&gt;</code>.</li>
           <li data-zh="启动成功后会后台重扫 Java 环境，下一次选择更快。">After a successful launch the environment is rescanned in the background, making the next pick faster.</li>
         </ul>
         <div class="note">
@@ -148,57 +150,52 @@
       </section>
 
       <section id="instances">
-        <h2><span class="n">04</span><span data-zh="实例">Instances</span></h2>
+        <h2><span class="mono">04</span> <span data-zh="实例">Instances</span></h2>
         <p data-zh="每个实例是一组独立目录，版本、模组、存档、日志互不干扰。复制整个实例目录就能迁移，删掉目录就是彻底移除。">Each instance is an independent tree: versions, mods, worlds and logs do not interfere. Copy the whole folder to migrate; delete the folder to remove it completely.</p>
-        <div class="code">
-          <div class="code-head">
-            <span data-zh="实例目录结构">Instance folder layout</span>
-            <button class="copy-inline" data-copy="code-tree">COPY</button>
-          </div>
-          <pre id="code-tree">%APPDATA%\SalmonLauncher\
-├─ libraries\          <span class="c">shared</span>
-├─ assets\             <span class="c">indexes · objects · virtual</span>
-├─ java\               <span class="c">temurin-17 · temurin-25</span>
-├─ cache\meta\         <span class="c">version_manifest_v2.json</span>
+        <p class="mono" data-zh="实例目录结构">Instance folder layout</p>
+        <pre class="code" id="code-tree">%APPDATA%\SalmonLauncher\
+├─ libraries\          <span>shared</span>
+├─ assets\             <span>indexes · objects · virtual</span>
+├─ java\               <span>temurin-17 · temurin-25</span>
+├─ cache\meta\         <span>version_manifest_v2.json</span>
 └─ instances\&lt;id&gt;\
    ├─ meta\  versions\  natives\
    ├─ mods\  resourcepacks\  shaderpacks\
    ├─ saves\  logs\  crash-reports\</pre>
-        </div>
         <p data-zh="实例设置包括内存上限、窗口尺寸与额外 JVM 参数。这些设置只影响当前实例，不会污染其他版本。">Instance settings cover memory limit, window size and extra JVM arguments. They apply only to that instance and never leak into another version.</p>
       </section>
 
       <section id="mods">
-        <h2><span class="n">05</span><span data-zh="模组与内容">Mods &amp; content</span></h2>
-        <p data-zh="模组启停不移动文件，只把扩展名在 .jar 与 .jar.disabled 之间切换。列表里的名称与版本优先读取 fabric.mod.json、mods.toml 或 mcmod.info，读不到才回退文件名。">Toggling a mod never moves the file; the extension switches between .jar and .jar.disabled. Names and versions come from fabric.mod.json, mods.toml or mcmod.info, falling back to the filename only when those are missing.</p>
+        <h2><span class="mono">05</span> <span data-zh="模组与内容">Mods &amp; content</span></h2>
+        <p data-zh="模组启停不移动文件，只把扩展名在 .jar 与 .jar.disabled 之间切换。列表里的名称与版本优先读取 fabric.mod.json、mods.toml 或 mcmod.info，读不到才回退文件名。">Toggling a mod never moves the file; the extension switches between <code>.jar</code> and <code>.jar.disabled</code>. Names and versions come from <code>fabric.mod.json</code>, <code>mods.toml</code> or <code>mcmod.info</code>, falling back to the filename only when those are missing.</p>
         <h3 data-zh="安装文件夹对应关系">Where content lands</h3>
-        <ul class="list">
-          <li data-zh="模组 → instances\&lt;id&gt;\mods">Mods → instances\&lt;id&gt;\mods</li>
-          <li data-zh="光影 → instances\&lt;id&gt;\shaderpacks">Shaders → instances\&lt;id&gt;\shaderpacks</li>
-          <li data-zh="资源包 → instances\&lt;id&gt;\resourcepacks">Resource packs → instances\&lt;id&gt;\resourcepacks</li>
+        <ul class="checks">
+          <li data-zh="模组 → instances\&lt;id&gt;\mods">Mods → <code>instances\&lt;id&gt;\mods</code></li>
+          <li data-zh="光影 → instances\&lt;id&gt;\shaderpacks">Shaders → <code>instances\&lt;id&gt;\shaderpacks</code></li>
+          <li data-zh="资源包 → instances\&lt;id&gt;\resourcepacks">Resource packs → <code>instances\&lt;id&gt;\resourcepacks</code></li>
         </ul>
         <p data-zh="Modrinth 搜索页会先显示目标实例与目录，确认后才会下载。本地模组也可以直接导入，原文件保留不动。">The Modrinth view shows the target instance and folder before downloading. Local mods can also be imported directly, with the original file left untouched.</p>
 
         <h3 data-zh="导入整合包">Importing a modpack</h3>
-        <ol class="steps">
+        <ol>
           <li data-zh="进入「实例 → 模组管理」，点右上角的「导入整合包」。">Go to Instance → Mods and press Import modpack in the top right.</li>
-          <li data-zh="选择压缩包。支持 Modrinth 的 .mrpack、CurseForge 导出的 zip，以及任何带 mods/ 目录的普通 zip。">Pick the archive: Modrinth .mrpack, a CurseForge export, or any plain zip that contains a mods/ folder.</li>
+          <li data-zh="选择压缩包。支持 Modrinth 的 .mrpack、CurseForge 导出的 zip，以及任何带 mods/ 目录的普通 zip。">Pick the archive: Modrinth <code>.mrpack</code>, a CurseForge export, or any plain zip that contains a <code>mods/</code> folder.</li>
           <li data-zh="启动器会读出包名、Minecraft 版本、所需加载器与文件数量，并提示版本或加载器是否与当前实例匹配。">The launcher reads the pack name, Minecraft version, required loader and file count, and tells you whether they match the current instance.</li>
           <li data-zh="若版本或加载器不一致，可选择「自动创建对应实例并导入」：会先补齐原版文件、合并加载器 profile，再建立实例并导入模组。">If the version or loader differs, choose Create the matching instance and import: it fetches the vanilla files, merges the loader profile, builds the instance and imports the mods.</li>
           <li data-zh="导入过程按目录放置文件（mods、config、saves、resourcepacks、shaderpacks），逐文件 SHA-1 校验；已存在且内容一致的文件会跳过。">Files are placed by folder (mods, config, saves, resourcepacks, shaderpacks) and verified by SHA-1; files that already match are skipped.</li>
         </ol>
         <div class="note">
           <b data-zh="CurseForge 导出包：">CurseForge exports:</b>
-          <span data-zh="这类包只携带 projectID/fileID，下载模组本体需要 CurseForge 官方 API Key。启动器会先导入包内自带文件（配置、存档、资源包），模组本体请到「模组仓库」按名称补装。">These packs carry only projectID/fileID, and downloading the mods needs the official CurseForge API key. The launcher imports the bundled files (configs, saves, resource packs) first; install the mod jars themselves from Mods repository by name.</span>
+          <span data-zh="这类包只携带 projectID/fileID，下载模组本体需要 CurseForge 官方 API Key。启动器会先导入包内自带文件（配置、存档、资源包），模组本体请到「模组仓库」按名称补装。">These packs carry only <code>projectID/fileID</code>, and downloading the mods needs the official CurseForge API key. The launcher imports the bundled files (configs, saves, resource packs) first; install the mod jars themselves from Mods repository by name.</span>
         </div>
         <h3 data-zh="装载器不用先装原版">No vanilla install needed first</h3>
         <p data-zh="在「加载器选择」里直接点 Fabric、Quilt、Forge 或 NeoForge 即可。启动器会先补齐缺少的原版元数据、核心 jar、库文件与资源索引，再生成可启动的加载器实例，不需要先手动装一遍原版。">Pick Fabric, Quilt, Forge or NeoForge directly on the loader page. The launcher first fills in any missing vanilla metadata, core jar, libraries and asset index, then builds the launch-ready loader instance — no manual vanilla install first.</p>
       </section>
 
       <section id="multiplayer">
-        <h2><span class="n">06</span><span data-zh="联机">Multiplayer</span></h2>
+        <h2><span class="mono">06</span> <span data-zh="联机">Multiplayer</span></h2>
         <p data-zh="联机由随包附带的 Campfire 提供。启动器只负责启动它、切回它的窗口和更新它，不参与也不需要转发任何联机流量。">Multiplayer is provided by the bundled Campfire. The launcher only starts it, switches back to its window and updates it; it neither takes part in nor relays any multiplayer traffic.</p>
-        <ol class="steps">
+        <ol>
           <li data-zh="在「联机」页点「打开 Campfire」，它会在自己的窗口里运行。">Press Open Campfire on the Multiplayer page; it runs in its own window.</li>
           <li data-zh="在 Campfire 里进入一个世界，它会自动对局域网开放并生成邀请码。">Enter a world in Campfire; it opens to LAN and generates an invite code.</li>
           <li data-zh="把邀请码发给好友，好友在 Campfire 里粘贴即可加入；也可以在房间大厅里挑选房间。">Send the code to friends, who paste it into Campfire to join; rooms can also be picked from the lobby.</li>
@@ -211,77 +208,65 @@
       </section>
 
       <section id="sources">
-        <h2><span class="n">07</span><span data-zh="下载源">Download sources</span></h2>
+        <h2><span class="mono">07</span> <span data-zh="下载源">Download sources</span></h2>
         <p data-zh="所有下载都经过白名单校验，并做终验：">Every download passes a source allow-list and a final check:</p>
-        <ul class="list">
-          <li data-zh="官方：piston-meta.mojang.com、libraries.minecraft.net、resources.download.minecraft.net">Official: piston-meta.mojang.com, libraries.minecraft.net, resources.download.minecraft.net</li>
-          <li data-zh="国内镜像：bmclapi2.bangbang93.com（可在设置中开启镜像优先）">China mirror: bmclapi2.bangbang93.com (mirror-first is a setting)</li>
-          <li data-zh="Java：api.adoptium.net、TUNA 镜像、GitHub Releases">Java: api.adoptium.net, TUNA mirror, GitHub Releases</li>
+        <ul class="checks">
+          <li data-zh="官方：piston-meta.mojang.com、libraries.minecraft.net、resources.download.minecraft.net">Official: <code>piston-meta.mojang.com</code>, <code>libraries.minecraft.net</code>, <code>resources.download.minecraft.net</code></li>
+          <li data-zh="国内镜像：bmclapi2.bangbang93.com（可在设置中开启镜像优先）">China mirror: <code>bmclapi2.bangbang93.com</code> (mirror-first is a setting)</li>
+          <li data-zh="Java：api.adoptium.net、TUNA 镜像、GitHub Releases">Java: <code>api.adoptium.net</code>, TUNA mirror, GitHub Releases</li>
           <li data-zh="Modrinth：官方 API 与国内镜像">Modrinth: official API and a China mirror</li>
         </ul>
         <p data-zh="主源重试失败会切换到镜像；断点续传遇到服务器无视 Range 时整文件重写；最后按清单里的 SHA-1 或 SHA-256 校验，不匹配就删除并重新下载。">Primary retries fall back to a mirror; resume handles servers that ignore Range by rewriting the whole file; the final SHA-1 or SHA-256 check deletes and re-downloads on a mismatch.</p>
-        <div class="code">
-          <div class="code-head">
-            <span data-zh="手工检查缓存清单">Inspect the cached manifest</span>
-            <button class="copy-inline" data-copy="code-cache">COPY</button>
-          </div>
-          <pre id="code-cache"><span class="c"># PowerShell</span>
+        <p class="mono" data-zh="手工检查缓存清单">Inspect the cached manifest</p>
+        <pre class="code" id="code-cache"><span># PowerShell</span>
 $root = "$env:APPDATA\SalmonLauncher"
 Get-ChildItem "$root\cache\meta"
 (Get-Content "$root\cache\meta\version_manifest_v2.json" -Raw).Length</pre>
-        </div>
       </section>
 
       <section id="data">
-        <h2><span class="n">08</span><span data-zh="数据目录">Data folder</span></h2>
+        <h2><span class="mono">08</span> <span data-zh="数据目录">Data folder</span></h2>
         <p data-zh="设置、账户、日志、实例与存档都留在这台机器上：">Settings, accounts, logs, instances and worlds all stay on this machine:</p>
-        <div class="code">
-          <div class="code-head">
-            <span data-zh="打开数据目录">Open the data folder</span>
-            <button class="copy-inline" data-copy="code-open">COPY</button>
-          </div>
-          <pre id="code-open">explorer "$env:APPDATA\SalmonLauncher"</pre>
-        </div>
+        <p class="mono" data-zh="打开数据目录">Open the data folder</p>
+        <pre class="code" id="code-open">explorer "$env:APPDATA\SalmonLauncher"</pre>
         <p data-zh="设置页底部的“清除全部数据”会先让你勾选额外要清除的项目，随后进入 10 秒冷静期；倒计时结束再确认一次才会执行，完成后应用自动退出。">“Clear all data” at the bottom of settings first asks which extra items to remove, then starts a 10-second cooling-off countdown. Only after that second confirmation does it run, and the app exits when done.</p>
-        <div class="note green">
+        <div class="note">
           <b data-zh="备份建议：">Backup tip:</b>
-          <span data-zh="迁移到另一台电脑时，直接复制整个 %APPDATA%\SalmonLauncher 目录即可，包括实例与存档。">To move to another PC, copy the whole %APPDATA%\SalmonLauncher folder, instances and worlds included.</span>
+          <span data-zh="迁移到另一台电脑时，直接复制整个 %APPDATA%\SalmonLauncher 目录即可，包括实例与存档。">To move to another PC, copy the whole <code>%APPDATA%\SalmonLauncher</code> folder, instances and worlds included.</span>
         </div>
       </section>
 
       <section id="faq">
-        <h2><span class="n">09</span><span data-zh="常见问题">Troubleshooting</span></h2>
-        <p data-zh="先从日志开始。实例日志在 instances\&lt;id&gt;\logs\latest.log，崩溃报告在 crash-reports。">Start with the log. The instance log is at instances\&lt;id&gt;\logs\latest.log, and crash reports are in crash-reports.</p>
-        <div class="faq">
-          <details>
-            <summary data-zh="Windows 提示“未知发布者”，是不是文件有问题？">Windows says “Unknown publisher”. Is the file bad?</summary>
-            <p data-zh="不是。安装包使用自签名证书签名，未导入该证书的机器会显示未知发布者。用页面上的 SHA-256 校验文件即可确认完整性。">No. The installer is self-signed, so machines without the certificate see an unknown publisher. Compare the SHA-256 on this site to confirm integrity.</p>
-          </details>
-          <details>
-            <summary data-zh="启动卡在某一步不动">Launching seems stuck on one step</summary>
-            <p data-zh="打开任务中心查看当前阶段。如果是资源补齐，说明正在下载缺失对象；如果是 Java，可能在等待下载完成。网络受限时可以到设置里开启镜像优先。">Open the task centre to see the current stage. Assets means missing objects are downloading; Java means a download may be in flight. On a restricted network, turn on mirror-first in settings.</p>
-          </details>
-          <details>
-            <summary data-zh="游戏闪退，日志里有 OutOfMemoryError">The game exits with OutOfMemoryError</summary>
-            <p data-zh="在实例的启动设置里提高内存上限（例如 4096 MB 以上），同时确认系统本身还有足够空闲内存。整合包越大，需要的堆越多。">Raise the memory limit in the instance's launch settings (for example above 4096 MB), and check that the system itself has free memory. Bigger packs need bigger heaps.</p>
-          </details>
-          <details>
-            <summary data-zh="模组装上但游戏里没有">A mod is installed but absent in game</summary>
-            <p data-zh="确认三件事：模组与游戏版本匹配、加载器类型匹配（Fabric 的模组不能放进 Forge 实例）、文件没有被改成 .jar.disabled。">Check three things: the mod matches the game version, it matches the loader (a Fabric mod will not run in a Forge instance), and the file is not renamed to .jar.disabled.</p>
-          </details>
-          <details>
-            <summary data-zh="联机加入失败">Joining fails</summary>
-            <p data-zh="先确认邀请码正确、房主仍处于开放状态，双方游戏版本一致。跨网联机受限时，可在 Campfire 的联机设置里允许中转；失败页面上的「查看联机日志」会记录具体原因。">Check that the invite code is correct, the host still has the world open, and both sides run the same game version. If cross-network play is restricted, allow relaying in Campfire's multiplayer settings; the “view multiplayer log” link on the failure page records the exact reason.</p>
-          </details>
-          <details>
-            <summary data-zh="日志文件打不开，提示被占用">The log cannot be opened because it is in use</summary>
-            <p data-zh="游戏运行时日志被 log4j 持有。启动器用共享读写方式读取，所以应用内查看不会冲突；用其他编辑器中打开时请选择允许共享读取的工具。">The game holds the log open through log4j. The launcher reads it with shared access, so its viewer is fine; other editors must allow shared reads.</p>
-          </details>
-          <details>
-            <summary data-zh="便携版怎么用">How do I use the portable build</summary>
-            <p data-zh="2.0.16 起同时提供便携版压缩包，解压后直接运行，不需要安装；升级时替换程序文件即可，设置、账户、实例与存档都会保留。">Since 2.0.16 a portable ZIP is available too: unzip and run, no installation needed. Upgrading just replaces the program files and keeps settings, accounts, instances and saves.</p>
-          </details>
-        </div>
+        <h2><span class="mono">09</span> <span data-zh="常见问题">Troubleshooting</span></h2>
+        <p data-zh="先从日志开始。实例日志在 instances\&lt;id&gt;\logs\latest.log，崩溃报告在 crash-reports。">Start with the log. The instance log is at <code>instances\&lt;id&gt;\logs\latest.log</code>, and crash reports are in <code>crash-reports</code>.</p>
+        <details>
+          <summary data-zh="Windows 提示“未知发布者”，是不是文件有问题？">Windows says “Unknown publisher”. Is the file bad?</summary>
+          <p data-zh="不是。安装包使用自签名证书签名，未导入该证书的机器会显示未知发布者。用页面上的 SHA-256 校验文件即可确认完整性。">No. The installer is self-signed, so machines without the certificate see an unknown publisher. Compare the SHA-256 on this site to confirm integrity.</p>
+        </details>
+        <details>
+          <summary data-zh="启动卡在某一步不动">Launching seems stuck on one step</summary>
+          <p data-zh="打开任务中心查看当前阶段。如果是资源补齐，说明正在下载缺失对象；如果是 Java，可能在等待下载完成。网络受限时可以到设置里开启镜像优先。">Open the task centre to see the current stage. Assets means missing objects are downloading; Java means a download may be in flight. On a restricted network, turn on mirror-first in settings.</p>
+        </details>
+        <details>
+          <summary data-zh="游戏闪退，日志里有 OutOfMemoryError">The game exits with OutOfMemoryError</summary>
+          <p data-zh="在实例的启动设置里提高内存上限（例如 4096 MB 以上），同时确认系统本身还有足够空闲内存。整合包越大，需要的堆越多。">Raise the memory limit in the instance's launch settings (for example above 4096 MB), and check that the system itself has free memory. Bigger packs need bigger heaps.</p>
+        </details>
+        <details>
+          <summary data-zh="模组装上但游戏里没有">A mod is installed but absent in game</summary>
+          <p data-zh="确认三件事：模组与游戏版本匹配、加载器类型匹配（Fabric 的模组不能放进 Forge 实例）、文件没有被改成 .jar.disabled。">Check three things: the mod matches the game version, it matches the loader (a Fabric mod will not run in a Forge instance), and the file is not renamed to <code>.jar.disabled</code>.</p>
+        </details>
+        <details>
+          <summary data-zh="联机加入失败">Joining fails</summary>
+          <p data-zh="先确认邀请码正确、房主仍处于开放状态，双方游戏版本一致。跨网联机受限时，可在 Campfire 的联机设置里允许中转；失败页面上的「查看联机日志」会记录具体原因。">Check that the invite code is correct, the host still has the world open, and both sides run the same game version. If cross-network play is restricted, allow relaying in Campfire's multiplayer settings; the “view multiplayer log” link on the failure page records the exact reason.</p>
+        </details>
+        <details>
+          <summary data-zh="日志文件打不开，提示被占用">The log cannot be opened because it is in use</summary>
+          <p data-zh="游戏运行时日志被 log4j 持有。启动器用共享读写方式读取，所以应用内查看不会冲突；用其他编辑器中打开时请选择允许共享读取的工具。">The game holds the log open through log4j. The launcher reads it with shared access, so its viewer is fine; other editors must allow shared reads.</p>
+        </details>
+        <details>
+          <summary data-zh="便携版怎么用">How do I use the portable build</summary>
+          <p data-zh="2.0.16 起同时提供便携版压缩包，解压后直接运行，不需要安装；升级时替换程序文件即可，设置、账户、实例与存档都会保留。">Since 2.0.16 a portable ZIP is available too: unzip and run, no installation needed. Upgrading just replaces the program files and keeps settings, accounts, instances and saves.</p>
+        </details>
       </section>
     </div>
   </div>
@@ -292,7 +277,7 @@ Get-ChildItem "$root\cache\meta"
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <img loading="lazy" src="assets/img/logo.png" width="150" height="150" decoding="async" alt="">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
           <span class="brand-name">SalmonLauncher</span>
         </a>
         <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>
