@@ -25,7 +25,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: actions/dotnet@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
         with:
           run: |
             dotnet nuget add source https://pkgs.dev.azure.com/dnceng/public/_packaging/dotnet10/nuget/v3/index.json -n dotnet10
