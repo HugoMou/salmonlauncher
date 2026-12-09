@@ -73,3 +73,7 @@ tools/_*
 
 # Android APK site mirror (15MB binary, published by scripts/publish-android-release.sh)
 web/apk/
+
+# Cert private-key containers must never be committed
+*.pfx
+*.p12

@@ -37,8 +37,7 @@
   commands themselves**. Keep `SL.pem` out of git (already in `.gitignore`); `chmod 600` it.
 - **GitHub credentials**: still unconfigured on this machine. If `SL.pem` is (or gets) registered at
   GitHub as an account/deploy key, run:
-  `git config core.sshCommand "ssh -i SL.pem -o IdentitiesOnly=yes"` then `ssh -i SL.pem -o IdentitiesOnly=yes -T git@github.com` to test, then `git push origin main`.
-  Otherwise use a PAT over HTTPS or push from the server.
+  Since 2026-12-09 the remote is HTTPS (`https://github.com/HugoMou/salmonlauncher.git`) with a stored credential helper, and pushes work from this machine.
 - **Website update this round**: download page Android card describes the landscape nine-tab UI.
   Changelog stays release-only per site policy.
 
@@ -49,8 +48,8 @@
 - **Name**: SalmonLauncher (SL)
 - **Repo**: `D:\SalmonLauncher` (GitHub: `https://github.com/HugoMou/salmonlauncher`)
 - **Tech**: WinUI 3 / Windows App SDK 1.8, .NET 10, C#, x64
-- **Architecture**: Three-layer: `SL.App` (presentation) → `SL.Core` (business) → `SL.Data` (data)
-- **Version**: 2.0.18 (development) / 2.0.17 (latest published release); current HEAD: `3b0d665` + this round's commits
+- **Architecture**: Repo split into three parts — `windows/` (SL.App + SL.Cli + installer), `android/` (SL.Android), `shared/` (SL.Core/SL.Data/SL.Shared + tools + tests + docs + scripts + promo); layering inside code: `SL.App` → `SL.Core` → `SL.Data`
+- **Version**: 2.0.18 (development) / 2.0.17 (latest published release); current HEAD: `c89d612` (pushed to origin)
 - **Capability manifest**: 47 executors / 465 abilities / 33384 real feature points
 - **Goal**: "一直增加功能不要停" — keep adding features, user's standing instruction
 - **Secondary goal**: "一直查找bug和不合理的地方要联网参考" — keep hunting bugs and referencing external sources
@@ -115,7 +114,7 @@
 
 ### Phase 8 — Handover Cleanup Round (2026-12-06, local commits)
 - **Third-party OAuth**: `ThirdPartyAuth.cs` + `ThirdPartyLoginDialog` + AccountPage buttons (see §3.D)
-- **Localization**: ability names/descriptions (465), XAML literals (568), param descriptions — all EN/JA complete; `tools/l10n_extract.py` + `docs/LOCALIZATION.md` pipeline; UI wiring through `Loc.T` everywhere
+- **Localization**: ability names/descriptions (465), XAML literals (568), param descriptions — all EN/JA complete; `shared/tools/l10n_extract.py` + `docs/LOCALIZATION.md` pipeline; UI wiring through `Loc.T` everywhere
 - **Website repo sync**: `shared/scripts/sync-web-repo.sh` + `web/DEPLOY.md` section
 - **Version/hygiene**: installer auto-detects csproj version; `.gitattributes` line endings; `SL.pem` ignored
 - **Verification on Linux**: .NET 10 SDK 10.0.404; selfcheck 62/62, capgen 47/465/33384, l10n scan 0 gaps; App build blocked by Windows-only XAML compiler (see §4)
@@ -133,24 +132,17 @@
 
 ## 3. In-Flight / Unfinished Work
 
-### A. GitHub Push (BLOCKED — this machine has no GitHub credentials)
-- **Repo**: remote `origin` = `git@github.com:HugoMou/salmonlauncher.git` (SSH)
-- **Local state**: HEAD `3b0d665`, 62 commits ahead of `origin/main`, 0 behind (all work from Phases 1–7 plus this round is local-only until pushed)
-- **Why it cannot push from here** (verified 2026-12-06):
-  - SSH now reaches GitHub (`Warning: Permanently added 'github.com' (ED25519)`) but fails with `Permission denied (publickey)` — this machine has **no SSH private key**
-  - No `gh` CLI, no credential helper, no PAT anywhere on this machine
-  - HTTPS is blocked by a local MITM proxy whose CA is not in the trust store (`curl -k` reaches GitHub fine, so the network itself works)
-  - All 65 local commits (incl. this round's 3) are committed and ready; nothing is left uncommitted
-- **What to do next (on a machine with credentials)**:
-  1. `ssh-keyscan github.com >> ~/.ssh/known_hosts` (or `ssh-keygen -R github.com` first if a stale entry exists)
-  2. Add your SSH key or use a PAT: `git remote set-url origin https://<PAT>@github.com/HugoMou/salmonlauncher.git` (or keep SSH with `~/.ssh/id_ed25519`)
-  3. `git push origin main` — everything is committed locally and ready
-- **Do not commit `SL.pem`** (installer cert, now gitignored)
+### A. GitHub Push (DONE — 2026-12-09)
+- **Repo**: remote `origin` = `https://github.com/HugoMou/salmonlauncher.git` (HTTPS + stored credential helper; pushes from this machine work)
+- **State**: local `main` = `origin/main` = `c89d612` (0 ahead / 0 behind). The full commit history, including the three-part repo restructure, is on GitHub.
+- Earlier blocker resolved: SSH `Permission denied (publickey)` and the MITM-proxy CA issue are gone; a credential helper now authenticates HTTPS pushes.
+- `git push origin main` takes a few minutes (slow uplink; promo backup snapshot contains 35 files of 60–88 MB that GitHub only warns about, hard limit is 100 MB).
+- **Do not commit `SL.pem` or any `*.pfx`/`*.p12`** (both gitignored; the accidental `SalmonLauncher.pfx` blob was removed from the restructure commit before pushing)
 
 ### B. Core Ability Name/Description Localization (DONE)
 - All 465 ability names and descriptions are now translated in EN and JA (`LocStrings.En.cs` / `LocStrings.Ja.cs`).
 - UI wiring: `CapabilityDetailPage`, `CapabilityBridge` confirm/search, `PageCatalog`, `CommandPaletteDialog`, `CapabilityGroupPage`, `FavoritesPage`, `RecentPage` all use `Loc.T(descriptor.Name)` / `Loc.T(descriptor.Description)`; search also matches translated text.
-- Workflow: `tools/l10n_extract.py` (scan / worklist / merge, no .NET SDK needed) + `docs/LOCALIZATION.md`; `sl-capgen --names --loc-out docs/ability-texts.json` exports the ability text table.
+- Workflow: `shared/tools/l10n_extract.py` (scan / worklist / merge, no .NET SDK needed) + `docs/LOCALIZATION.md`; `sl-capgen --names --loc-out docs/ability-texts.json` exports the ability text table.
 
 ### C. XAML Static Chinese Strings (DONE)
 - All 568 scanned XAML literals are translated in EN and JA, including TermsPage legal text, ScreenshotsPage, and the new OAuth dialog.
@@ -168,7 +160,7 @@
 - Documented in `web/DEPLOY.md` under "Syncing the site to a separate website repository".
 
 ### F. Capability Text Export (DONE)
-- `tools/sl-capgen --names --loc-out <path>` now emits JSON with ability id/group/name/description + parameter name/description/kind for the localization pipeline.
+- `shared/tools/sl-capgen --names --loc-out <path>` now emits JSON with ability id/group/name/description + parameter name/description/kind for the localization pipeline.
 
 ### G. Version & Repo Hygiene (DONE)
 - `installer/build-installer.ps1` auto-detects the version from `src\SL.App\SL.App.csproj` (`<Version>2.0.18</Version>`) with a fallback; `installer/SL.iss` `#define AppVersion` matches.
@@ -176,19 +168,25 @@
 - `.gitattributes` enforces line endings (`* text=auto`, LF for scripts/JSON, CRLF for ps1/bat); `core.autocrlf=input` set locally.
 - `.gitignore` now ignores `SL.pem` / `*.pem` (installer cert — never commit).
 
+### H. Repo Restructure into windows / android / shared (DONE 2026-12-09, commit `c89d612`)
+- New top-level layout: `windows/` = `SL.App` + `SL.Cli` + `installer/`; `android/` = `SL.Android`; `shared/` = `SL.Core` + `SL.Data` + `SL.Shared` + `tools/` + `tests/` + `docs/` + `scripts/` + `promo/` (the "everything else" part). 30 legacy patch/fix scripts archived under `shared/tools/legacy/`.
+- Reference updates: `SalmonLauncher.sln` project paths + solution folder renamed to `windows`; `shared/tools/sl-selfcheck|sl-capgen` and `shared/tests/SL.Tests` csproj refs; `windows/installer/build-installer.ps1` + `SL.iss`; `shared/scripts/*` root derivation (`/../..`) and cross-calls; `.github/workflows/android.yml`; `shared/tools/l10n_extract.py` (ROOT three levels up, `LOC_DIR=shared/SL.Shared/Localization`, glob over windows/android/shared/tools, skip `promo/` and `legacy/` snapshots); `shared/tools/sl-selfcheck/Program.cs` hardcoded repo paths; docs paths rewritten to zero stale `src/` hits.
+- Verified after the move: `sl-selfcheck` builds 0 errors and **62/62 checks pass**; `android/SL.Android` full chain builds 0 errors; `l10n_extract.py --scan` EN=JA=3546 entries with **0 gaps** in all four categories; all four sln project paths exist on disk.
+- README gained a "Repository layout" table mapping windows/android/shared(+web).
+
 ---
 
 ## 4. Build & Verification State
 
 - **Build (Windows)**: `dotnet build SalmonLauncher.sln -c Release` → 0 warnings, 0 errors (verified in earlier Windows sessions)
-- **Build (Linux, this round)**: .NET 10 SDK 10.0.404 installed locally; `tools/sl-selfcheck` and `tools/sl-capgen` build with **0 warnings / 0 errors** ✅
+- **Build (Linux, this round)**: .NET 10 SDK 10.0.404 installed locally; `shared/tools/sl-selfcheck` and `shared/tools/sl-capgen` build with **0 warnings / 0 errors** ✅
   - `windows/SL.App` itself still cannot build on Linux: the WinUI XAML compiler (`XamlCompiler.exe`) is a Windows PE binary and fails with `Exec format error` under Linux. App-level verification still requires Windows.
-- **Selfcheck**: `dotnet run --project tools/sl-selfcheck -c Release` → 通过 56 项，失败 0 项 ✅
+- **Selfcheck**: `dotnet run --project shared/tools/sl-selfcheck -c Release` → 通过 62 项，失败 0 项 ✅
   - 清单功能点 33384（真实参数轴，全部由参数穷举而来）
   - 清单与注册表完全一致（无截断/无填充）
   - 清单条目演练 33384 条（全量）；465 个能力全部有可执行实现
-- **Capgen**: `dotnet run --project tools/sl-capgen -- --names --loc-out docs/ability-texts.json` → 47 执行器 / 465 能力 / 33384 功能点 ✅
-- **Localization**: `python3 tools/l10n_extract.py --scan` → 能力名称 442/442、能力描述 465/465、XAML 568/568，EN 与 JA 缺口均为 0；词表无重复键 ✅
+- **Capgen**: `dotnet run --project shared/tools/sl-capgen -- --names --loc-out docs/ability-texts.json` → 47 执行器 / 465 能力 / 33384 功能点 ✅
+- **Localization**: `python3 shared/tools/l10n_extract.py --scan` → 词表 EN=JA=3546；能力名称、能力描述、XAML 文案、代码文案四类缺口均为 0；词表无重复键 ✅（扫描范围 windows/android/shared 的活代码，跳过 promo 快照与 legacy）
 - **Screenshots**: 34 pages captured via `--capture-page` CLI, all clean (no ERROR/WARN/Crash in log)
 
 ---
@@ -223,8 +221,8 @@
 | `shared/SL.Core/Account/AccountStore.cs` | Multi-account store (premium + offline) |
 | `windows/SL.App/Localization/LocStrings.En.cs` | English translations (~1105 keys) |
 | `windows/SL.App/Localization/LocStrings.Ja.cs` | Japanese translations (~1105 keys) |
-| `tools/sl-capgen/Program.cs` | Capability manifest generator |
-| `tools/sl-selfcheck/Program.cs` | 56-check verification suite |
+| `shared/tools/sl-capgen/Program.cs` | Capability manifest generator |
+| `shared/tools/sl-selfcheck/Program.cs` | 56-check verification suite |
 | `web/index.html` | Website home page |
 | `web/features.html` | Feature showcase |
 | `web/download.html` | Download page |

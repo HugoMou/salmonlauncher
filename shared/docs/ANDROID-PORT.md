@@ -25,7 +25,7 @@
 | `SL.Data` | `net10.0` | **高**：路径与设置层只需适配 Android 数据目录 |
 | `SL.App`（WinUI 3） | `net10.0-windows10.0.26100.0` | **不可复用**：XAML 树与 `Microsoft.UI` 全要重写 |
 | 本地化词表（3376 条 EN/JA + 简繁） | 纯数据 | **完全复用**：`Loc.T` 机制可原样搬 |
-| `tools/sl-selfcheck` | `net10.0` | **高**：大部分检查可直接跑 |
+| `shared/tools/sl-selfcheck` | `net10.0` | **高**：大部分检查可直接跑 |
 
 ## 3. 技术选型候选
 
@@ -49,7 +49,7 @@
 2. ✅ `SL.Core`/`SL.Data` 增加 `net10.0-android` target（Windows 侧 net10.0 构建不受影响）
 3. ✅ 新建 Android 壳工程 `android/SL.Android`（.NET for Android），接 `SL.Core` + `SL.Shared`：启动即初始化数据目录、能力注册表（465 能力）与四语言词表，并干跑 `dl.game.list` 证明核心可用
 4. ✅ 联机页接入 Campfire Android：下载 APK（SHA-256 校验）、安装引导、分发说明（`MultiplayerPage`；完整 34MB 下载受本网络限制，逻辑已验证）
-5. ✅ `tools/sl-selfcheck` 增加 Android 兼容断言；本机可产出 APK；CI（`.github/workflows/android.yml`）已就位
+5. ✅ `shared/tools/sl-selfcheck` 增加 Android 兼容断言；本机可产出 APK；CI（`.github/workflows/android.yml`）已就位
 6. ✅ 功能中心：Windows 版全部 465 能力上安卓（列表/搜索/详情/参数表单/干跑/真实执行，见 §8）
 7. 更新 `HANDOVER.md` / `CONTEXT.md` —— 构建通过后统一更新
 
