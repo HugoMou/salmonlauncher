@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/SL.Core/**'
-      - 'src/SL.Data/**'
-      - 'src/SL.Shared/**'
-      - 'src/SL.Android/**'
+      - 'src/shared/SL.Core/**'
+      - 'src/shared/SL.Data/**'
+      - 'src/shared/SL.Shared/**'
+      - 'src/android/SL.Android/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
@@ -44,12 +44,12 @@ jobs:
 
       - name: Build APK
         run: |
-          dotnet build src/SL.Android/SL.Android.csproj -c Release \
+          dotnet build src/android/SL.Android/SL.Android.csproj -c Release \
             -p:AndroidSdkDirectory="$RUNNER_TEMP/android-sdk"
 
       - name: Package APK
         run: |
-          APK=$(find src/SL.Android/bin/Release -name '*-Signed.apk' -o -name '*.apk' | head -1)
+          APK=$(find src/android/SL.Android/bin/Release -name '*-Signed.apk' -o -name '*.apk' | head -1)
           echo "APK: $APK"
           "$ANDROID_SDK_ROOT/platform-tools/adb" --version || true
           mkdir -p dist

@@ -567,8 +567,8 @@ internal static class Program
     private static void LocalizationChecks()
     {
         Console.WriteLine("本地化词表");
-        var enPath = FindRepoFile("src/SL.Shared/Localization/LocStrings.En.cs");
-        var jaPath = FindRepoFile("src/SL.Shared/Localization/LocStrings.Ja.cs");
+        var enPath = FindRepoFile("src/shared/SL.Shared/Localization/LocStrings.En.cs");
+        var jaPath = FindRepoFile("src/shared/SL.Shared/Localization/LocStrings.Ja.cs");
         Check("EN 词表存在", File.Exists(enPath), enPath);
         Check("JA 词表存在", File.Exists(jaPath), jaPath);
         if (!File.Exists(enPath) || !File.Exists(jaPath))
@@ -579,7 +579,7 @@ internal static class Program
         Check("EN 词表无重复键", en.Count == en.Keys.Distinct().Count(), $"{en.Count} 条");
         Check("JA 词表无重复键", ja.Count == ja.Keys.Distinct().Count(), $"{ja.Count} 条");
 
-        var executorDir = FindRepoDir("src/SL.Core/Capabilities/Executors");
+        var executorDir = FindRepoDir("src/shared/SL.Core/Capabilities/Executors");
         var rxDescriptor = new Regex(
             @"new\s+CapabilityDescriptor\(\s*""((?:[^""\\]|\\.)*)""\s*,\s*[^,]+,\s*"
             + @"""((?:[^""\\]|\\.)*)""\s*,\s*""((?:[^""\\]|\\.)*)""");

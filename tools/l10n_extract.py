@@ -18,7 +18,7 @@
 
 作用：
 1. 扫描能力注册表源码里的能力名称/描述，以及 XAML 里的静态中文文案；
-2. 与 src/SL.App/Localization/LocStrings.En.cs / LocStrings.Ja.cs 的现有词条比对，
+2. 与 src/desktop/SL.App/Localization/LocStrings.En.cs / LocStrings.Ja.cs 的现有词条比对，
    输出“还缺哪些语言”的工作清单；
 3. 把翻译结果（JSON）合并回 C# 词表，跳过已存在的键，不产生重复键。
 
@@ -38,9 +38,9 @@ import sys
 from typing import Dict, List, Tuple
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXECUTORS = os.path.join(ROOT, "src", "SL.Core", "Capabilities", "Executors")
-APP_DIR = os.path.join(ROOT, "src", "SL.App")
-LOC_DIR = os.path.join(ROOT, "src", "SL.Shared", "Localization")
+EXECUTORS = os.path.join(ROOT, "src", "shared", "SL.Core", "Capabilities", "Executors")
+APP_DIR = os.path.join(ROOT, "src", "desktop", "SL.App")
+LOC_DIR = os.path.join(ROOT, "src", "shared", "SL.Shared", "Localization")
 EN_FILE = os.path.join(LOC_DIR, "LocStrings.En.cs")
 JA_FILE = os.path.join(LOC_DIR, "LocStrings.Ja.cs")
 

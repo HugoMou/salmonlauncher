@@ -139,8 +139,8 @@
 - Runtime translation goes through `Loc.ApplyTo()`; new OAuth-dialog strings live in the dictionaries too.
 
 ### D. Third-Party Auth Login (DONE)
-- New `src/SL.Core/Account/ThirdPartyAuth.cs`: OAuth 2.0 device-authorization flow for Google (`https://oauth2.googleapis.com/device/code`) and GitHub (`https://github.com/login/device/code`), token polling, userinfo fetch.
-- New `src/SL.App/Dialogs/ThirdPartyLoginDialog.xaml(.cs)`: device-code UI with copy/open buttons and polling status, mirroring `DeviceCodeLoginDialog`.
+- New `src/shared/SL.Core/Account/ThirdPartyAuth.cs`: OAuth 2.0 device-authorization flow for Google (`https://oauth2.googleapis.com/device/code`) and GitHub (`https://github.com/login/device/code`), token polling, userinfo fetch.
+- New `src/desktop/SL.App/Dialogs/ThirdPartyLoginDialog.xaml(.cs)`: device-code UI with copy/open buttons and polling status, mirroring `DeviceCodeLoginDialog`.
 - Account page: Google/GitHub sign-in buttons + client-id config buttons; `AccountVM.LoginThirdPartyAsync` / `ConfigureThirdPartyAsync`.
 - Client id comes from env `SL_OAUTH_GOOGLE_CLIENT_ID` / `SL_OAUTH_GITHUB_CLIENT_ID`, or one-time UI entry saved to `<data>/config/oauth.json`.
 - Design: third-party identities are **community identities** only — `AccountStore.UpsertOAuth` never touches the active launch account, and `HomeVM.LaunchAsync` / account deletion fallback skip `Kind == "oauth"` entries.
@@ -164,7 +164,7 @@
 
 - **Build (Windows)**: `dotnet build SalmonLauncher.sln -c Release` → 0 warnings, 0 errors (verified in earlier Windows sessions)
 - **Build (Linux, this round)**: .NET 10 SDK 10.0.404 installed locally; `tools/sl-selfcheck` and `tools/sl-capgen` build with **0 warnings / 0 errors** ✅
-  - `src/SL.App` itself still cannot build on Linux: the WinUI XAML compiler (`XamlCompiler.exe`) is a Windows PE binary and fails with `Exec format error` under Linux. App-level verification still requires Windows.
+  - `src/desktop/SL.App` itself still cannot build on Linux: the WinUI XAML compiler (`XamlCompiler.exe`) is a Windows PE binary and fails with `Exec format error` under Linux. App-level verification still requires Windows.
 - **Selfcheck**: `dotnet run --project tools/sl-selfcheck -c Release` → 通过 56 项，失败 0 项 ✅
   - 清单功能点 33384（真实参数轴，全部由参数穷举而来）
   - 清单与注册表完全一致（无截断/无填充）
@@ -179,32 +179,32 @@
 
 | File | Purpose |
 |------|---------|
-| `src/SL.App/Navigation/PageCatalog.cs` | All page routes (fixed + dynamic `fn.*`/`fn.group.*`) |
-| `src/SL.App/Navigation/NavService.cs` | Navigation service, LastPageKey persistence |
-| `src/SL.App/Capabilities/CapabilityBridge.cs` | Bridge between UI and Core capabilities |
-| `src/SL.App/Capabilities/CapabilityGroups.cs` | Group name/glyph/order mapping (25 groups) |
-| `src/SL.App/Capabilities/CapabilityHistory.cs` | Execution history (max 200) |
-| `src/SL.App/Capabilities/CapabilityPresets.cs` | Parameter presets (max 12/ability) |
-| `src/SL.App/Pages/FeatureCenterPage.xaml(.cs)` | Feature hub: search, stats, tiles, recent, favorites |
-| `src/SL.App/Pages/CapabilityGroupPage.xaml(.cs)` | Per-group ability list |
-| `src/SL.App/Pages/CapabilityDetailPage.xaml(.cs)` | Per-ability parameter form + presets + last-run |
-| `src/SL.App/Pages/CapabilityHistoryPage.xaml(.cs)` | Execution history with stats/filter |
-| `src/SL.App/Pages/FavoritesPage.xaml(.cs)` | Favorites page |
-| `src/SL.App/Pages/RecentPage.xaml(.cs)` | Recent executions page |
-| `src/SL.App/Pages/WorldDetailPage.xaml(.cs)` | World detail (region files, level.dat, session lock) |
-| `src/SL.App/Pages/RulesPage.xaml(.cs)` | Rule library CRUD, import/export |
-| `src/SL.App/Pages/KeysPage.xaml(.cs)` | Key bindings, conflict detection |
-| `src/SL.App/Pages/AccountPage.xaml(.cs)` | Account management, Microsoft login |
-| `src/SL.App/Pages/AppearancePage.xaml(.cs)` | Theme mode (black/white), Mica, wallpaper |
-| `src/SL.App/Themes/ThemeManager.cs` | Theme rendering, accent colors, wallpapers |
-| `src/SL.Core/Settings/AppConfig.cs` | All settings fields |
-| `src/SL.Core/Settings/SettingsService.cs` | Settings load/save, Map() overloads |
-| `src/SL.Data/Settings/AppSettings.cs` | Persisted settings shape |
-| `src/SL.Data/AppPaths.cs` | Data root (portable mode + SL_DATA_DIR) |
-| `src/SL.Core/Account/MsAuth.cs` | Microsoft auth (device code, browser, refresh) |
-| `src/SL.Core/Account/AccountStore.cs` | Multi-account store (premium + offline) |
-| `src/SL.App/Localization/LocStrings.En.cs` | English translations (~1105 keys) |
-| `src/SL.App/Localization/LocStrings.Ja.cs` | Japanese translations (~1105 keys) |
+| `src/desktop/SL.App/Navigation/PageCatalog.cs` | All page routes (fixed + dynamic `fn.*`/`fn.group.*`) |
+| `src/desktop/SL.App/Navigation/NavService.cs` | Navigation service, LastPageKey persistence |
+| `src/desktop/SL.App/Capabilities/CapabilityBridge.cs` | Bridge between UI and Core capabilities |
+| `src/desktop/SL.App/Capabilities/CapabilityGroups.cs` | Group name/glyph/order mapping (25 groups) |
+| `src/desktop/SL.App/Capabilities/CapabilityHistory.cs` | Execution history (max 200) |
+| `src/desktop/SL.App/Capabilities/CapabilityPresets.cs` | Parameter presets (max 12/ability) |
+| `src/desktop/SL.App/Pages/FeatureCenterPage.xaml(.cs)` | Feature hub: search, stats, tiles, recent, favorites |
+| `src/desktop/SL.App/Pages/CapabilityGroupPage.xaml(.cs)` | Per-group ability list |
+| `src/desktop/SL.App/Pages/CapabilityDetailPage.xaml(.cs)` | Per-ability parameter form + presets + last-run |
+| `src/desktop/SL.App/Pages/CapabilityHistoryPage.xaml(.cs)` | Execution history with stats/filter |
+| `src/desktop/SL.App/Pages/FavoritesPage.xaml(.cs)` | Favorites page |
+| `src/desktop/SL.App/Pages/RecentPage.xaml(.cs)` | Recent executions page |
+| `src/desktop/SL.App/Pages/WorldDetailPage.xaml(.cs)` | World detail (region files, level.dat, session lock) |
+| `src/desktop/SL.App/Pages/RulesPage.xaml(.cs)` | Rule library CRUD, import/export |
+| `src/desktop/SL.App/Pages/KeysPage.xaml(.cs)` | Key bindings, conflict detection |
+| `src/desktop/SL.App/Pages/AccountPage.xaml(.cs)` | Account management, Microsoft login |
+| `src/desktop/SL.App/Pages/AppearancePage.xaml(.cs)` | Theme mode (black/white), Mica, wallpaper |
+| `src/desktop/SL.App/Themes/ThemeManager.cs` | Theme rendering, accent colors, wallpapers |
+| `src/shared/SL.Core/Settings/AppConfig.cs` | All settings fields |
+| `src/shared/SL.Core/Settings/SettingsService.cs` | Settings load/save, Map() overloads |
+| `src/shared/SL.Data/Settings/AppSettings.cs` | Persisted settings shape |
+| `src/shared/SL.Data/AppPaths.cs` | Data root (portable mode + SL_DATA_DIR) |
+| `src/shared/SL.Core/Account/MsAuth.cs` | Microsoft auth (device code, browser, refresh) |
+| `src/shared/SL.Core/Account/AccountStore.cs` | Multi-account store (premium + offline) |
+| `src/desktop/SL.App/Localization/LocStrings.En.cs` | English translations (~1105 keys) |
+| `src/desktop/SL.App/Localization/LocStrings.Ja.cs` | Japanese translations (~1105 keys) |
 | `tools/sl-capgen/Program.cs` | Capability manifest generator |
 | `tools/sl-selfcheck/Program.cs` | 56-check verification suite |
 | `web/index.html` | Website home page |

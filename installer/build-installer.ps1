@@ -3,9 +3,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
-# 未显式指定版本时，版本号直接取自 src\SL.App\SL.App.csproj，避免脚本默认值与工程版本漂移。
+# 未显式指定版本时，版本号直接取自 src\desktop\SL.App\SL.App.csproj，避免脚本默认值与工程版本漂移。
 if ([string]::IsNullOrWhiteSpace($Version)) {
-    $csproj = Join-Path $root 'src\SL.App\SL.App.csproj'
+    $csproj = Join-Path $root 'src\desktop\SL.App\SL.App.csproj'
     $match = Select-String -Path $csproj -Pattern '<Version>([^<]+)</Version>' | Select-Object -First 1
     if ($match) { $Version = $match.Matches[0].Groups[1].Value.Trim() }
     else { $Version = '2.0.18' }
@@ -26,7 +26,7 @@ Remove-Item $publish -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 
 Write-Host "== 2/4 Publishing self-contained build" -ForegroundColor Cyan
-& $dotnet publish (Join-Path $root 'src\SL.App\SL.App.csproj') -c Release -p:Platform=x64 `
+& $dotnet publish (Join-Path $root 'src\desktop\SL.App\SL.App.csproj') -c Release -p:Platform=x64 `
     -r win-x64 --self-contained true -o $publish -v m
 if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 

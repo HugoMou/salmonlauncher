@@ -70,7 +70,7 @@ You need the .NET 10 SDK and Windows App SDK 1.8 (restored automatically through
 The output lands in:
 
 ```
-src\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
+src\desktop\SL.App\bin\x64\Debug\net10.0-windows10.0.26100.0\win-x64\SL.exe
 ```
 
 Use `-c Release` for a release build. `TreatWarningsAsErrors` is enabled, so any warning fails the build.
@@ -90,12 +90,12 @@ The project has **two major parts**:
 **Part 1 — the launcher** (desktop + Android share one core):
 
 ```
-src\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
-src\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
-src\SL.Cli      Independent second CLI implementation
-src\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
-src\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
-src\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
+src\desktop\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
+src\android\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
+src\desktop\SL.Cli      Independent second CLI implementation
+src\shared\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
+src\shared\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
+src\shared\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
 ```
 
 **Part 2 — the website** (`web/`): the static site at `sl.hugomou.com` — download page,

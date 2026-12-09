@@ -16,8 +16,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\SL.Core\SL.Core.csproj" />
-    <ProjectReference Include="..\..\src\SL.Data\SL.Data.csproj" />
+    <ProjectReference Include="..\..\src\shared\SL.Core\SL.Core.csproj" />
+    <ProjectReference Include="..\..\src\shared\SL.Data\SL.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>
