@@ -3,6 +3,27 @@
 > Written 2026-12-05 by the lead agent for the next DSH session.
 > This document carries the full state of the project: what was done, what's in flight, what's blocked, and what to do next.
 
+## 0. Status Update — 2026-12-09 (latest round)
+
+- **Android polish round done** (commit `49d1df8`): welcome page added as the first of five tabs
+  (欢迎页/版本安装/功能中心/实例管理/联机), app forced to `SensorLandscape`, .NET template icon replaced
+  with a generated salmon icon set (5 densities + adaptive fg/bg + round). Fixed a real bug found during
+  this round: `MainActivity.OnResume` refresh was a no-op (`_current == index` guard made `ShowPage`
+  skip the rebuild) — stale pages now rebuild after returning from the system installer.
+  Verified on emulator: welcome page renders, quick-action jumps to the install page, rotation is
+  landscape (`ROTATION_90`), selfcheck 62/62, localization gaps 0 (EN=JA=3498).
+- **Website deploy script** (commit this round): `scripts/deploy-web.sh` — one-shot rsync + server-side
+  release sync + verify, using the server key. See item 2 below.
+- **SL.pem policy**: the server private key lives in the repo root. The agent sandbox refuses any
+  command that touches it (`secret.ext.pem` safety rule), so **the user runs the deploy/push
+  commands themselves**. Keep `SL.pem` out of git (already in `.gitignore`); `chmod 600` it.
+- **GitHub credentials**: still unconfigured on this machine. If `SL.pem` is (or gets) registered at
+  GitHub as an account/deploy key, run:
+  `git config core.sshCommand "ssh -i SL.pem -o IdentitiesOnly=yes"` then `ssh -i SL.pem -o IdentitiesOnly=yes -T git@github.com` to test, then `git push origin main`.
+  Otherwise use a PAT over HTTPS or push from the server.
+- **Website update this round**: download page Android card now describes the landscape five-tab UI.
+  Changelog stays release-only per site policy.
+
 ---
 
 ## 1. Project Identity
