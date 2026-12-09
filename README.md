@@ -85,11 +85,22 @@ The script runs `dotnet publish` (Release, self-contained), compiles `installer\
 
 ## Project layout
 
+The project has **two major parts**:
+
+**Part 1 — the launcher** (desktop + Android share one core):
+
 ```
-src\SL.App    Presentation (WinUI 3 pages, controls, navigation, localization, themes)
-src\SL.Core   Business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
-src\SL.Data   Data layer (folder layout, atomic writes, settings and cache)
+src\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
+src\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
+src\SL.Cli      Independent second CLI implementation
+src\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
+src\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
+src\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
 ```
+
+**Part 2 — the website** (`web/`): the static site at `sl.hugomou.com` — download page,
+changelog, feature list and deployment tooling (`scripts/sync-web-repo.sh`,
+`scripts/deploy-web.sh`).
 
 Dependencies flow strictly one way: `SL.App → SL.Core → SL.Data`.
 
