@@ -19,7 +19,10 @@
 
 set -euo pipefail
 
-SSH_KEY="${SSH_KEY:-SL.pem}"
+# Default key: SL.pem; fall back to DSHSL.pem (server key) when present.
+if [ -z "${SSH_KEY:-}" ]; then
+    if [ -f "DSHSL.pem" ]; then SSH_KEY="DSHSL.pem"; else SSH_KEY="SL.pem"; fi
+fi
 SSH_HOST="${SSH_HOST:-root@sl.hugomou.com}"
 WEB_ROOT="${WEB_ROOT:-/www/wwwroot/sl.hugomou.com}"
 
