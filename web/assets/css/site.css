@@ -1,31 +1,12 @@
 /* ============================================================
    SalmonLauncher — site.css
-   设计概念：启动器即流水线。暗底、鲑鱼单强调、等宽元数据、
-   细线框与状态灯。一个记忆点：hero 下方的装配线。
+   设计概念：启动器即流水线。浅底、鲑鱼单强调、等宽元数据、
+   细线框与状态灯。一个记忆点：hero 下方的装配线。站点仅提供浅色模式。
    ============================================================ */
 
 /* ---------- 1. tokens ---------- */
 :root {
-  --bg: #0B0D10;
-  --panel: #12151B;
-  --panel-2: #161B22;
-  --text: #E8EAED;
-  --dim: #9AA3AF;
-  --faint: #757E8B;
-  --accent: #FF6F5E;
-  --accent-ink: #1A0F0D;
-  --ok: #7BD88F;
-  --warn: #E5B567;
-  --line: #232830;
-  --line-strong: #313845;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
-  --wrap: 1180px;
-  --nav-h: 64px;
-}
-[data-theme="light"] {
+  color-scheme: light;
   --bg: #FAFAF7;
   --panel: #FFFFFF;
   --panel-2: #F1F2F4;
@@ -38,8 +19,13 @@
   --warn: #B07A1E;
   --line: #E4E6EA;
   --line-strong: #D2D5DB;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --wrap: 1180px;
+  --nav-h: 64px;
 }
-
 /* ---------- 2. base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -116,16 +102,6 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .nav-links a:hover { color: var(--text); background: var(--panel-2); }
 .nav-links a[aria-current="page"] { color: var(--text); background: var(--panel-2); }
 .nav-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line); background: transparent; color: var(--dim);
-  cursor: pointer; transition: color .15s, border-color .15s;
-}
-.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
-.theme-toggle svg { width: 17px; height: 17px; }
-:root[data-theme="light"] .ico-moon { display: none; }
-:root:not([data-theme="light"]) .ico-sun { display: none; }
 .lang { display: flex; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
 .lang button {
   border: 0; background: transparent; color: var(--dim);
