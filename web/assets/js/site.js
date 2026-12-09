@@ -407,6 +407,57 @@
     });
   }
 
+  function initStarToast() {
+    if (document.getElementById("sl-toast")) return;
+    var msgs = {
+      en: "Download started. If this project helps you, a GitHub Star means a lot \u2014 thank you!",
+      zh: "\u4e0b\u8f7d\u5df2\u5f00\u59cb\u3002\u5982\u679c\u8fd9\u4e2a\u9879\u76ee\u5bf9\u4f60\u6709\u7528\uff0c\u53bb GitHub \u70b9\u4e2a Star \u652f\u6301\u4e00\u4e0b\uff0c\u8c22\u8c22\uff01",
+      "zh-hant": "\u4e0b\u8f09\u5df2\u958b\u59cb\u3002\u5982\u679c\u9019\u500b\u5c08\u6848\u5c0d\u4f60\u6709\u7528\uff0c\u53bb GitHub \u9ede\u500b Star \u652f\u6301\u4e00\u4e0b\uff0c\u8b1d\u8b1d\uff01",
+      ja: "\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3092\u958b\u59cb\u3057\u307e\u3057\u305f\u3002\u3053\u306e\u30d7\u30ed\u30b8\u30a7\u30af\u30c8\u304c\u5f79\u306b\u7acb\u3063\u305f\u3089\u3001GitHub \u3067 Star \u3092\u3044\u305f\u3060\u3051\u308b\u3068\u52b1\u307f\u306b\u306a\u308a\u307e\u3059\uff01"
+    };
+    var btns = { en: "Star on GitHub", zh: "\u53bb\u70b9 Star", "zh-hant": "\u53bb\u9ede Star", ja: "Star \u3092\u3064\u3051\u308b" };
+    var lang = document.documentElement.dataset.lang || "en";
+    var toast = document.createElement("div");
+    toast.id = "sl-toast";
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    var msg = document.createElement("span");
+    msg.className = "toast-msg";
+    msg.textContent = msgs[lang] || msgs.en;
+    var btn = document.createElement("a");
+    btn.className = "btn btn-primary btn-sm";
+    btn.href = "https://github.com/HugoMou/salmonlauncher/stargazers";
+    btn.target = "_blank";
+    btn.rel = "noopener";
+    btn.textContent = btns[lang] || btns.en;
+    toast.appendChild(msg);
+    toast.appendChild(btn);
+    document.body.appendChild(toast);
+    var hideTimer = null;
+    function show() {
+      toast.classList.add("on");
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () { toast.classList.remove("on"); }, 8000);
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest('a[download], .rel-dl') : null;
+      if (!a) return;
+      if (a.classList.contains("gh")) return;
+      show();
+    });
+  }
+
+  function initSentBanner() {
+    var sent = "";
+    try { sent = new URLSearchParams(window.location.search).get("sent") || ""; } catch (err) { /* older browsers */ }
+    if (!sent) return;
+    var banner = document.getElementById("sent-banner");
+    if (!banner) return;
+    banner.hidden = false;
+    if (banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function boot() {
     initLang();
     initMenu();
@@ -420,6 +471,8 @@
     initCopy();
     initMisc();
     initDocNav();
+    initStarToast();
+    initSentBanner();
   }
 
   if (document.readyState === "loading") {
