@@ -31,7 +31,7 @@ using SL.Shared.Localization;
 namespace SL.Android;
 
 /// <summary>
-/// 安卓版主界面：底部五个页签（欢迎页 / 版本安装 / 功能中心 / 实例管理 / 联机），全部走 SL.Core 的同一套实现。
+/// 安卓版主界面：左侧导航栏（欢迎页 / 版本安装 / 功能中心 / 实例管理 / 联机 / 更新），全部走 SL.Core 的同一套实现。
 /// 横屏应用（SensorLandscape）；启动时初始化数据目录（应用专属外部存储）、四语言词表与能力注册表。
 /// </summary>
 [Activity(Label = "@string/app_name", MainLauncher = true,
@@ -76,33 +76,25 @@ public class MainActivity : Activity
 
     private void BuildShell(CapabilityRegistry registry)
     {
-        var root = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        // 横屏布局：左侧导航栏 + 右侧内容区
+        var root = new LinearLayout(this) { Orientation = Orientation.Horizontal };
         root.SetBackgroundColor(Skin.Bg);
 
-        // 顶栏：品牌 + 注册表统计
-        var header = new LinearLayout(this) { Orientation = Orientation.Vertical };
-        header.SetPadding(Skin.Dp(this, 18), Skin.Dp(this, 14), Skin.Dp(this, 18), Skin.Dp(this, 12));
-        header.SetBackgroundColor(Skin.Panel);
+        // 左侧栏：品牌 + 注册表统计 + 导航项
+        var sidebar = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        sidebar.SetBackgroundColor(Skin.Panel);
+        sidebar.LayoutParameters = new LinearLayout.LayoutParams(Skin.Dp(this, 188), ViewGroup.LayoutParams.MatchParent);
 
-        var title = Skin.Title(this, "SalmonLauncher");
-        header.AddView(title);
+        var brand = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        brand.SetPadding(Skin.Dp(this, 18), Skin.Dp(this, 16), Skin.Dp(this, 14), Skin.Dp(this, 12));
+        brand.AddView(Skin.Title(this, "SalmonLauncher", 19));
 
         _header = Skin.Caption(this,
             $"{registry.ExecutorCount} {Loc.T("执行器")} · {registry.All.Count} {Loc.T("能力")} · {registry.VariantTotal()} {Loc.T("功能点")}");
-        header.AddView(_header);
-        root.AddView(header);
+        brand.AddView(_header);
+        sidebar.AddView(brand);
 
-        // 内容区
-        _host = new FrameLayout(this)
-        {
-            LayoutParameters = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MatchParent, 0, 1f),
-        };
-        root.AddView(_host);
-
-        // 底部导航
-        _nav = new LinearLayout(this) { Orientation = Orientation.Horizontal };
-        _nav.SetBackgroundColor(Skin.Panel);
+        _nav = new LinearLayout(this) { Orientation = Orientation.Vertical };
         var tabs = new[] { Loc.T("欢迎页"), Loc.T("版本安装"), Loc.T("功能中心"), Loc.T("实例管理"), Loc.T("联机"), Loc.T("更新") };
         for (var i = 0; i < tabs.Length; i++)
         {
@@ -110,15 +102,25 @@ public class MainActivity : Activity
             var tab = new TextView(this)
             {
                 Text = tabs[i],
-                TextSize = 13,
-                Gravity = GravityFlags.Center,
+                TextSize = 14,
+                Gravity = GravityFlags.CenterVertical,
             };
-            tab.SetPadding(0, Skin.Dp(this, 14), 0, Skin.Dp(this, 14));
-            tab.LayoutParameters = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f);
+            tab.SetPadding(Skin.Dp(this, 18), Skin.Dp(this, 13), Skin.Dp(this, 12), Skin.Dp(this, 13));
+            tab.LayoutParameters = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
             tab.Click += (_, _) => ShowPage(index);
             _nav.AddView(tab);
         }
-        root.AddView(_nav);
+        sidebar.AddView(_nav);
+        root.AddView(sidebar);
+
+        // 内容区
+        _host = new FrameLayout(this)
+        {
+            LayoutParameters = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.MatchParent, 1f),
+        };
+        root.AddView(_host);
 
         SetContentView(root);
     }
@@ -136,13 +138,16 @@ public class MainActivity : Activity
                 _host.AddView(view);
             _current = index;
 
-            // 高亮当前页签
+            // 高亮当前导航项：强调色文字 + 选中底色
             if (_nav is not null)
             {
                 for (var i = 0; i < _nav.ChildCount; i++)
                 {
                     if (_nav.GetChildAt(i) is TextView tab)
+                    {
                         tab.SetTextColor(i == index ? Skin.Accent : Skin.Dim);
+                        tab.SetBackgroundColor(i == index ? Skin.AccentSoft : Skin.Panel);
+                    }
                 }
             }
         }

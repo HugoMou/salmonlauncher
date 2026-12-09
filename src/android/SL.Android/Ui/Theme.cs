@@ -37,7 +37,7 @@ internal static class Skin
 
     public static int Dp(Context ctx, int dp) => (int)(dp * ctx.Resources!.DisplayMetrics!.Density);
 
-    public static TextView Title(Context ctx, string text) => Styled(ctx, text, 22, Text, bold: true);
+    public static TextView Title(Context ctx, string text, int size = 22) => Styled(ctx, text, size, Text, bold: true);
 
     public static TextView Caption(Context ctx, string text, Color? color = null)
         => Styled(ctx, text, 12, color ?? Muted);
