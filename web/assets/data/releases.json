@@ -11,13 +11,15 @@
           "name": "SL-Setup-2.0.17-win64.exe",
           "size": 63549280,
           "sha256": "ab7f0b67434b6c68ebd5983f7ea9baab90974c47774c03b4967713d15cd8a010",
-          "url": "downloads/v2.0.17/SL-Setup-2.0.17-win64.exe"
+          "url": "downloads/v2.0.17/SL-Setup-2.0.17-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.17/SL-Setup-2.0.17-win64.exe"
         },
         {
           "name": "SL-2.0.17-portable-win64.zip",
           "size": 92688527,
           "sha256": "7035e2d60c66a24cfd032548a77e78e54456730109099137ff3ad3127140aaf8",
-          "url": "downloads/v2.0.17/SL-2.0.17-portable-win64.zip"
+          "url": "downloads/v2.0.17/SL-2.0.17-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.17/SL-2.0.17-portable-win64.zip"
         }
       ]
     },
@@ -30,13 +32,15 @@
           "name": "SL-Setup-2.0.16-win64.exe",
           "size": 63527560,
           "sha256": "a82a04717d6a1f99273a0dc552dbcc72600054870b0527e565d54efa478bb08a",
-          "url": "downloads/v2.0.16/SL-Setup-2.0.16-win64.exe"
+          "url": "downloads/v2.0.16/SL-Setup-2.0.16-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.16/SL-Setup-2.0.16-win64.exe"
         },
         {
           "name": "SL-2.0.16-portable-win64.zip",
           "size": 92662841,
           "sha256": "66d493789474eed89118624e4e3768673fb35b781e2f52a1bdd6868fc72fdfee",
-          "url": "downloads/v2.0.16/SL-2.0.16-portable-win64.zip"
+          "url": "downloads/v2.0.16/SL-2.0.16-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.16/SL-2.0.16-portable-win64.zip"
         }
       ]
     },
@@ -49,13 +53,15 @@
           "name": "SL-Setup-2.0.15-win64.exe",
           "size": 63518576,
           "sha256": "DEDA273A1C8D389C4A177CECADB5043BAC754EAE9D870438F1D7AEE1357F850F",
-          "url": "downloads/v2.0.15/SL-Setup-2.0.15-win64.exe"
+          "url": "downloads/v2.0.15/SL-Setup-2.0.15-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.15/SL-Setup-2.0.15-win64.exe"
         },
         {
           "name": "SL-2.0.15-portable-win64.zip",
           "size": 92641074,
           "sha256": "34B7CDE1F47B89F4F491B4FE8C0AC270222D7E1C900209982FFBE730E4DABB19",
-          "url": "downloads/v2.0.15/SL-2.0.15-portable-win64.zip"
+          "url": "downloads/v2.0.15/SL-2.0.15-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.15/SL-2.0.15-portable-win64.zip"
         }
       ]
     },
@@ -68,13 +74,15 @@
           "name": "SL-Setup-2.0.14-win64.exe",
           "size": 63514488,
           "sha256": "7F29AE07E7D02342D712F9D6FFFF5531015F6996A20144D67822EF21DA24458F",
-          "url": "downloads/v2.0.14/SL-Setup-2.0.14-win64.exe"
+          "url": "downloads/v2.0.14/SL-Setup-2.0.14-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.14/SL-Setup-2.0.14-win64.exe"
         },
         {
           "name": "SL-2.0.14-portable-win64.zip",
           "size": 92640905,
           "sha256": "A678101A2958DF4CAEBD3928121B9BAD52A11D21110089EF95F199F1393B790A",
-          "url": "downloads/v2.0.14/SL-2.0.14-portable-win64.zip"
+          "url": "downloads/v2.0.14/SL-2.0.14-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.14/SL-2.0.14-portable-win64.zip"
         }
       ]
     },
@@ -87,7 +95,8 @@
           "name": "SL-Setup-2.0.13-win64.exe",
           "size": 63517072,
           "sha256": "B6CD0E46CFA6AF926D2BD5B35BFCD4ED08107DA7E2F760163CD873E1B6D3E88F",
-          "url": "downloads/v2.0.13/SL-Setup-2.0.13-win64.exe"
+          "url": "downloads/v2.0.13/SL-Setup-2.0.13-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.13/SL-Setup-2.0.13-win64.exe"
         }
       ]
     },
@@ -100,7 +109,8 @@
           "name": "SL-Setup-2.0.12-win64.exe",
           "size": 63521872,
           "sha256": "F4DEFA1D7AFE5F845A696FE79AC461BD0330A364B8CB3326DE7BAB0D04FDBE30",
-          "url": "downloads/v2.0.12/SL-Setup-2.0.12-win64.exe"
+          "url": "downloads/v2.0.12/SL-Setup-2.0.12-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.12/SL-Setup-2.0.12-win64.exe"
         }
       ]
     },
@@ -113,7 +123,8 @@
           "name": "SL-Setup-2.0.11-win64.exe",
           "size": 63510288,
           "sha256": "BB55ABD426B4ABF3484B35FA21E01B9FC843825CBCF4E4D888B611ABEE2581E7",
-          "url": "downloads/v2.0.11/SL-Setup-2.0.11-win64.exe"
+          "url": "downloads/v2.0.11/SL-Setup-2.0.11-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.11/SL-Setup-2.0.11-win64.exe"
         }
       ]
     },
@@ -126,7 +137,8 @@
           "name": "SL-Setup-2.0.10-win64.exe",
           "size": 63504384,
           "sha256": "62E9833FA7695C917B6E4C939C2FC3085FD92430BDEA21330614A7345769BF4B",
-          "url": "downloads/v2.0.10/SL-Setup-2.0.10-win64.exe"
+          "url": "downloads/v2.0.10/SL-Setup-2.0.10-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.10/SL-Setup-2.0.10-win64.exe"
         }
       ]
     },
@@ -139,7 +151,8 @@
           "name": "SL-Setup-2.0.9-win64.exe",
           "size": 63503272,
           "sha256": "AC68E8E29543A49F5D61B320CF8E1E893105B5D93EB8A5F6A6E9EB652EDC5AE8",
-          "url": "downloads/v2.0.9/SL-Setup-2.0.9-win64.exe"
+          "url": "downloads/v2.0.9/SL-Setup-2.0.9-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.9/SL-Setup-2.0.9-win64.exe"
         }
       ]
     },
@@ -152,7 +165,8 @@
           "name": "SL-Setup-2.0.8-win64.exe",
           "size": 63501288,
           "sha256": "A95142CF284751034445D73662E41D9A4A9344C759D3A9CD05CF439F7683ED70",
-          "url": "downloads/v2.0.8/SL-Setup-2.0.8-win64.exe"
+          "url": "downloads/v2.0.8/SL-Setup-2.0.8-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.8/SL-Setup-2.0.8-win64.exe"
         }
       ]
     },
@@ -165,7 +179,8 @@
           "name": "SL-Setup-2.0.7-win64.exe",
           "size": 63495512,
           "sha256": "007BBBA06ACCC417E0373B3AD364D3F8B02861F69FBF6567D477280F7048EE9D",
-          "url": "downloads/v2.0.7/SL-Setup-2.0.7-win64.exe"
+          "url": "downloads/v2.0.7/SL-Setup-2.0.7-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.7/SL-Setup-2.0.7-win64.exe"
         }
       ]
     },
@@ -178,7 +193,8 @@
           "name": "SL-Setup-2.0.6-win64.exe",
           "size": 63486416,
           "sha256": "35F158F238CC47D01CE62934B98DEEDBE94C089A038DFB072CBBD73447C1E9C5",
-          "url": "downloads/v2.0.6/SL-Setup-2.0.6-win64.exe"
+          "url": "downloads/v2.0.6/SL-Setup-2.0.6-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.6/SL-Setup-2.0.6-win64.exe"
         }
       ]
     },
@@ -191,7 +207,8 @@
           "name": "SL-Setup-2.0.5-win64.exe",
           "size": 63499120,
           "sha256": "3CB3364C29765586411271DB5A4DB0D413C239EED481217EB01D124CAE9C0447",
-          "url": "downloads/v2.0.5/SL-Setup-2.0.5-win64.exe"
+          "url": "downloads/v2.0.5/SL-Setup-2.0.5-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.5/SL-Setup-2.0.5-win64.exe"
         }
       ]
     },
@@ -204,7 +221,8 @@
           "name": "SL-Setup-2.0.4-win64.exe",
           "size": 63492248,
           "sha256": "720632E6DCAC6FF28A644042F8B45E69A208F7016FFF23EE0C07D08D600FD1A2",
-          "url": "downloads/v2.0.4/SL-Setup-2.0.4-win64.exe"
+          "url": "downloads/v2.0.4/SL-Setup-2.0.4-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.4/SL-Setup-2.0.4-win64.exe"
         }
       ]
     },
@@ -217,7 +235,8 @@
           "name": "SL-Setup-2.0.3-win64.exe",
           "size": 63496296,
           "sha256": "AB00F0ED14222485BA93E7D8AA64C0818E0A39EA8FBD2192E38C3DFD17843C06",
-          "url": "downloads/v2.0.3/SL-Setup-2.0.3-win64.exe"
+          "url": "downloads/v2.0.3/SL-Setup-2.0.3-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.3/SL-Setup-2.0.3-win64.exe"
         }
       ]
     },
@@ -230,7 +249,8 @@
           "name": "SL-Setup-2.0.2-win64.exe",
           "size": 63490840,
           "sha256": "98ED1F42BA107D4D77E6F22824DA4D8B1C51DEEE309D1CFFBBF21DD464C91A45",
-          "url": "downloads/v2.0.2/SL-Setup-2.0.2-win64.exe"
+          "url": "downloads/v2.0.2/SL-Setup-2.0.2-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.2/SL-Setup-2.0.2-win64.exe"
         }
       ]
     },
@@ -243,7 +263,8 @@
           "name": "SL-Setup-2.0.1-win64.exe",
           "size": 63484560,
           "sha256": "104DE8CD8BA20E9F9B240806A91285E1506FE67DD10E606EE0F0A4281CFDF658",
-          "url": "downloads/v2.0.1/SL-Setup-2.0.1-win64.exe"
+          "url": "downloads/v2.0.1/SL-Setup-2.0.1-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v2.0.1/SL-Setup-2.0.1-win64.exe"
         }
       ]
     },
@@ -256,13 +277,15 @@
           "name": "SL-1.0.3-portable-win64.zip",
           "size": 91275506,
           "sha256": "F3BF1B257FC23B677FDD459BB4F65C1AC0E9062356733925C3819F422B36E38D",
-          "url": "downloads/v1.0.3/SL-1.0.3-portable-win64.zip"
+          "url": "downloads/v1.0.3/SL-1.0.3-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v1.0.3/SL-1.0.3-portable-win64.zip"
         },
         {
           "name": "SL-Setup-1.0.3-win64.exe",
           "size": 62419026,
           "sha256": "E3F26AC075C42F4422DFE0E548F8E6A80E19732A88A192B028C64B45519B1D7E",
-          "url": "downloads/v1.0.3/SL-Setup-1.0.3-win64.exe"
+          "url": "downloads/v1.0.3/SL-Setup-1.0.3-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v1.0.3/SL-Setup-1.0.3-win64.exe"
         }
       ]
     },
@@ -275,13 +298,15 @@
           "name": "SL-1.0.2-portable-win64.zip",
           "size": 91275555,
           "sha256": "AF71961871DF56FF231ADAEA506C801298FE2465D1F0DD64CB1347F0B90A96F6",
-          "url": "downloads/v1.0.2/SL-1.0.2-portable-win64.zip"
+          "url": "downloads/v1.0.2/SL-1.0.2-portable-win64.zip",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v1.0.2/SL-1.0.2-portable-win64.zip"
         },
         {
           "name": "SL-Setup-1.0.2-win64.exe",
           "size": 62422972,
           "sha256": "D8F4BECB6F12F8A74A327306E61E0B37AFB619D3B9E9D84370E0E3C7E8BB4D91",
-          "url": "downloads/v1.0.2/SL-Setup-1.0.2-win64.exe"
+          "url": "downloads/v1.0.2/SL-Setup-1.0.2-win64.exe",
+          "gh": "https://github.com/HugoMou/salmonlauncher/releases/download/v1.0.2/SL-Setup-1.0.2-win64.exe"
         }
       ]
     }

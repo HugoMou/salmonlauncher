@@ -69,6 +69,16 @@
     );
   }
 
+  var GH_PREFIX = "https://github.com/HugoMou/salmonlauncher/releases/download/";
+  function ghSafe(url) {
+    return (
+      typeof url === "string" &&
+      url.indexOf(GH_PREFIX) === 0 &&
+      url.indexOf("..") === -1 &&
+      url.indexOf("\\") === -1
+    );
+  }
+
   function pickAsset(release, kind) {
     var assets = release.assets || [];
     var ext = kind === "installer" ? ".exe" : ".zip";
@@ -125,6 +135,12 @@
         .querySelectorAll('[data-sl-asset-link="' + kind + '"]')
         .forEach(function (el) {
           if (safeUrl(asset.url)) el.setAttribute("href", asset.url);
+        });
+
+      document
+        .querySelectorAll('[data-sl-gh-link="' + kind + '"]')
+        .forEach(function (el) {
+          if (ghSafe(asset.gh)) el.setAttribute("href", asset.gh);
         });
     });
   }
