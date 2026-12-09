@@ -424,3 +424,4 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 /* ---- star cta on download page ---- */
 .star-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 18px; }
 .star-cta p { margin: 0; color: var(--dim); font-size: 14px; flex: 1 1 260px; }
+.form-status { margin: 10px 0 0; font-size: 13.5px; }

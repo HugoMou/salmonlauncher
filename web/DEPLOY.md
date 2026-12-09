@@ -86,3 +86,41 @@ match, since both come from the same uploaded file.
 
 Also open `https://sl.hugomou.com/` and confirm the version in the hero and the
 download page match the newest release — if they do not, step 2 was skipped.
+
+## Dynamic endpoints (subscriptions & contact)
+
+`web/api/` is plain PHP 8 (no framework, no Composer) served by the host nginx.
+It backs the two forms on `contact.html` and a release-notify cron hook.
+
+- `POST /api/subscribe.php` `{email, lang}` — adds a subscriber. With working
+  outbound mail it sends a double-opt-in confirmation link; without it
+  (`smtp_enabled: false`) the address is confirmed directly.
+- `GET  /api/confirm.php?t=<token>` — confirms a pending subscriber, sends the
+  welcome mail, bounces to `contact.html?ok=subscribe` (or `?ok=badlink`).
+- `GET  /api/unsubscribe.php?t=<token>` — marks unsubscribed, bounces to
+  `contact.html?ok=unsubscribe`.
+- `POST /api/contact.php` `{name, email, message, lang}` — stores the message,
+  tries to notify the maintainer by mail (best effort).
+- `php api/notify-release.php <tag>` — CLI: mails confirmed subscribers about a
+  release. Idempotent per tag; a fully failed run is not marked, so the next
+  run retries. `/root/sl-sync/sync-web-releases.sh` calls it after each sync.
+- `GET  /api/admin/index.php` — login with `admin_token`, lists subscribers
+  and messages, CSV export, mark-read/delete.
+
+State lives **outside** the web root at `/www/sl-private/` (0700 `www:www`):
+`config.json` (site base, SMTP user/pass, admin token, `smtp_enabled`),
+`data.sqlite` (subscribers, messages), `notify-state.json`, `notify.log`.
+`config.sample.json` in the repo is a placeholder only — real secrets never
+enter git.
+
+Anti-spam: JSON honeypot field `website`, sliding-window rate limit
+(8 requests / hour / IP), message length cap 5000.
+
+**SMTP status**: this host (overseas) cannot reach `smtp.163.com` — port 25 is
+blocked by the provider, 465/587 are reset by Coremail anti-spam for
+datacenter IPs. `smtp_enabled` is therefore `false`: subscriptions confirm
+directly, contact messages are stored (visible in the admin panel), and
+release mails stay queued until a working mail path exists. To enable mail:
+put reachable SMTP credentials (or an API-based mailer) into
+`/www/sl-private/config.json`, set `smtp_enabled: true`, and new subscribers
+automatically go through double opt-in again.

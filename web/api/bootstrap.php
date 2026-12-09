@@ -1,0 +1,252 @@
+<?php
+/**
+ * SalmonLauncher site API — shared bootstrap.
+ *
+ * Private state lives OUTSIDE the web root (/www/sl-private) so that
+ * rsync-based deploys can never touch credentials or the database.
+ *   /www/sl-private/config.json   — SMTP credentials, admin token, knobs
+ *   /www/sl-private/data.sqlite   — subscribers, messages, rate limits
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+declare(strict_types=1);
+
+const PRIVATE_DIR = '/www/sl-private';
+const CONFIG_FILE = PRIVATE_DIR . '/config.json';
+const DB_FILE = PRIVATE_DIR . '/data.sqlite';
+const NOTIFY_STATE = PRIVATE_DIR . '/notify-state.json';
+
+function load_config(): array {
+    static $cfg = null;
+    if ($cfg !== null) return $cfg;
+    if (!is_file(CONFIG_FILE)) {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => false, 'error' => 'backend not configured']);
+        exit;
+    }
+    $cfg = json_decode((string) file_get_contents(CONFIG_FILE), true) ?: [];
+    return $cfg;
+}
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo !== null) return $pdo;
+    if (!is_dir(PRIVATE_DIR)) @mkdir(PRIVATE_DIR, 0700, true);
+    $pdo = new PDO('sqlite:' . DB_FILE, null, null, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+    $pdo->exec('PRAGMA journal_mode=WAL');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS subscribers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email TEXT UNIQUE NOT NULL,
+        lang TEXT NOT NULL DEFAULT "en",
+        status TEXT NOT NULL DEFAULT "pending",
+        token TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        confirmed_at TEXT,
+        ip TEXT,
+        last_sent TEXT
+    )');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS messages (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT, email TEXT NOT NULL, body TEXT NOT NULL,
+        lang TEXT, created_at TEXT NOT NULL, ip TEXT,
+        read INTEGER NOT NULL DEFAULT 0
+    )');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS rate (
+        ip TEXT NOT NULL, ts INTEGER NOT NULL
+    )');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS idx_rate ON rate(ip, ts)');
+    return $pdo;
+}
+
+/** Sliding-window rate limit per IP. Returns true when allowed. */
+function rate_ok(string $ip, int $limit = 8, int $window = 3600): bool {
+    $pdo = db();
+    $cut = time() - $window;
+    $pdo->prepare('DELETE FROM rate WHERE ts < ?')->execute([$cut]);
+    $st = $pdo->prepare('SELECT COUNT(*) FROM rate WHERE ip = ? AND ts > ?');
+    $st->execute([$ip, $cut]);
+    if ((int) $st->fetchColumn() >= $limit) return false;
+    $pdo->prepare('INSERT INTO rate(ip, ts) VALUES(?, ?)')->execute([$ip, time()]);
+    return true;
+}
+
+function client_ip(): string {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    // Behind CDN/proxy prefer the first public X-Forwarded-For hop.
+    $xff = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+    if ($xff !== '') {
+        foreach (explode(',', $xff) as $hop) {
+            $hop = trim($hop);
+            if ($hop !== '' && !str_starts_with($hop, '10.') && !str_starts_with($hop, '127.')) { $ip = $hop; break; }
+        }
+    }
+    return substr($ip, 0, 64);
+}
+
+function json_out(array $data, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('X-Content-Type-Options: nosniff');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function body_json(): array {
+    $raw = file_get_contents('php://input');
+    if ($raw === '' || $raw === false) return $_POST;
+    $j = json_decode($raw, true);
+    return is_array($j) ? $j : $_POST;
+}
+
+function lang_ok(?string $lang): string {
+    return in_array($lang, ['en', 'zh', 'zh-hant', 'ja'], true) ? $lang : 'en';
+}
+
+/* ---------------------------------------------------------------- SMTP --- */
+
+/**
+ * Minimal SMTP over implicit TLS (smtp.163.com:465) with AUTH LOGIN.
+ * $to is a list of recipient addresses (one mail per call).
+ */
+function smtp_mail(string $to, string $subject, string $html, string $text, ?string $listUnsub = null, array &$log = []): bool {
+    $cfg = load_config();
+    // Outbound SMTP is optional: hosts without a working outbound path (cloud
+    // providers blocking port 25, mailers rejecting datacenter IPs) set
+    // "smtp_enabled": false and the API stores everything locally instead.
+    if (empty($cfg['smtp_enabled'])) { $log[] = 'smtp disabled by config'; return false; }
+    $user = (string) ($cfg['smtp_user'] ?? '');
+    $pass = (string) ($cfg['smtp_pass'] ?? '');
+    if ($user === '' || $pass === '') return false;
+
+    $enc = function (string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; };
+
+    $fp = @fsockopen('ssl://smtp.163.com', 465, $errno, $errstr, 15);
+    if (!$fp) { $log[] = "connect: $errno $errstr"; return false; }
+    $read = function () use ($fp, &$log): string {
+        $data = '';
+        while (($line = fgets($fp, 1024)) !== false) {
+            $data .= $line;
+            if (strlen($line) < 4 || $line[3] !== ' ') break;
+        }
+        $log[] = trim($data);
+        return $data;
+    };
+    $write = function (string $cmd) use ($fp): void { fwrite($fp, $cmd . "\r\n"); };
+
+    $read();                                  // banner
+    $write('EHLO sl.hugomou.com');            $read();
+    $write('AUTH LOGIN');                     $read();
+    $write(base64_encode($user));             $read();
+    $write(base64_encode($pass));             $auth = $read();
+    if (strpos($auth, '235') !== 0) { fclose($fp); return false; }
+    $write('MAIL FROM:<' . $user . '>');      $read();
+    $write('RCPT TO:<' . $to . '>');          $rcpt = $read();
+    if (strpos($rcpt, '250') !== 0) { fclose($fp); return false; }
+    $write('DATA');                           $read();
+
+    $headers = [
+        'From: ' . $enc((string) ($cfg['from_name'] ?? 'SalmonLauncher')) . ' <' . $user . '>',
+        'To: <' . $to . '>',
+        'Subject: ' . $enc($subject),
+        'Date: ' . date('r'),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@sl.hugomou.com>',
+        'MIME-Version: 1.0',
+        'Content-Type: multipart/alternative; boundary="SLBOUNDARY2026"',
+    ];
+    if ($listUnsub !== null) {
+        $headers[] = 'List-Unsubscribe: <' . $listUnsub . '>';
+        $headers[] = 'List-Unsubscribe-Post: List-Unsubscribe=One-Click';
+    }
+    $body = "--SLBOUNDARY2026\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+          . chunk_split(base64_encode($text))
+          . "--SLBOUNDARY2026\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+          . chunk_split(base64_encode($html))
+          . "\r\n--SLBOUNDARY2026--";
+    $payload = implode("\r\n", $headers) . "\r\n\r\n" . $body;
+    // dot-stuffing per RFC 5321
+    $payload = preg_replace('/^\./m', '..', $payload);
+    $write($payload);
+    $write('.');
+    $sent = $read();
+    $write('QUIT');
+    fclose($fp);
+    return strpos($sent, '250') === 0;
+}
+
+/* ------------------------------------------------------- mail templates --- */
+
+function mail_wrap(string $title, string $htmlInner): string {
+    return '<div style="font-family:-apple-system,Segoe UI,Noto Sans SC,sans-serif;max-width:560px;margin:0 auto;'
+         . 'border:1px solid #E4E6EA;border-radius:10px;overflow:hidden">'
+         . '<div style="background:#C93F2E;padding:14px 20px;color:#fff;font-weight:700">' . htmlspecialchars($title) . '</div>'
+         . '<div style="padding:22px 20px;color:#171A1F;line-height:1.7">' . $htmlInner . '</div>'
+         . '<div style="padding:12px 20px;color:#8A9099;font-size:12px;border-top:1px solid #E4E6EA">SalmonLauncher · sl.hugomou.com</div>'
+         . '</div>';
+}
+
+/** Localised strings for every mail we send. $t['confirm_url'] etc. already substituted. */
+function mail_texts(string $lang): array {
+    $L = [
+        'en' => [
+            'confirm_title' => 'Confirm your subscription — SalmonLauncher',
+            'confirm_body' => 'Tap the button below to confirm your subscription. We will only mail you when a new version is released.',
+            'confirm_btn' => 'Confirm subscription',
+            'welcome_subject' => 'Subscription confirmed — SalmonLauncher',
+            'welcome_body' => 'You are on the list. Next time SalmonLauncher ships a new version, you will get one short notice with the highlights and download links.',
+            'release_subject' => 'SalmonLauncher %s is out',
+            'release_intro' => 'A new version just landed. Highlights and download links below.',
+            'release_btn' => 'Download %s',
+            'contact_notify_subject' => '[SalmonLauncher] New contact message',
+            'unsub_line' => 'You are receiving this because you subscribed at sl.hugomou.com/contact.html.',
+            'unsub_link' => 'Unsubscribe',
+            'footer_contact' => 'Reply to this mail or write to ',
+        ],
+        'zh' => [
+            'confirm_title' => '确认订阅 — SalmonLauncher',
+            'confirm_body' => '点击下面的按钮完成订阅确认。之后只有新版本发布时才会给你发邮件。',
+            'confirm_btn' => '确认订阅',
+            'welcome_subject' => '订阅成功 — SalmonLauncher',
+            'welcome_body' => '订阅已生效。下次 SalmonLauncher 发布新版本时，你会收到一封简短的通知（更新内容与下载链接）。',
+            'release_subject' => 'SalmonLauncher %s 发布了',
+            'release_intro' => '新版本已上线，更新内容与下载链接见下。',
+            'release_btn' => '下载 %s',
+            'contact_notify_subject' => '[SalmonLauncher] 新的联系消息',
+            'unsub_line' => '收到这封邮件是因为你在 sl.hugomou.com/contact.html 订阅了更新。',
+            'unsub_link' => '退订',
+            'footer_contact' => '直接回复本邮件，或写信到 ',
+        ],
+        'zh-hant' => [
+            'confirm_title' => '確認訂閱 — SalmonLauncher',
+            'confirm_body' => '點擊下面的按鈕完成訂閱確認。之後只有新版本發布時才會給你發郵件。',
+            'confirm_btn' => '確認訂閱',
+            'welcome_subject' => '訂閱成功 — SalmonLauncher',
+            'welcome_body' => '訂閱已生效。下次 SalmonLauncher 發布新版本時，你會收到一封簡短的通知（更新內容與下載連結）。',
+            'release_subject' => 'SalmonLauncher %s 發布了',
+            'release_intro' => '新版本已上線，更新內容與下載連結見下。',
+            'release_btn' => '下載 %s',
+            'contact_notify_subject' => '[SalmonLauncher] 新的聯繫消息',
+            'unsub_line' => '收到這封郵件是因為你在 sl.hugomou.com/contact.html 訂閱了更新。',
+            'unsub_link' => '退訂',
+            'footer_contact' => '直接回覆本郵件，或寫信到 ',
+        ],
+        'ja' => [
+            'confirm_title' => '購読の確認 — SalmonLauncher',
+            'confirm_body' => '下のボタンから購読を確認してください。新バージョンのリリース時のみメールをお送りします。',
+            'confirm_btn' => '購読を確認',
+            'welcome_subject' => '購読が完了しました — SalmonLauncher',
+            'welcome_body' => '購読ありがとうございます。次に新バージョンがリリースされたとき、更新内容とダウンロードリンクの短いお知らせをお送りします。',
+            'release_subject' => 'SalmonLauncher %s がリリースされました',
+            'release_intro' => '新バージョンが登場しました。更新内容とダウンロードリンクは下記のとおりです。',
+            'release_btn' => '%s をダウンロード',
+            'contact_notify_subject' => '[SalmonLauncher] 新しいお問い合わせ',
+            'unsub_line' => 'このメールは sl.hugomou.com/contact.html で購読された方にお送りしています。',
+            'unsub_link' => '購読解除',
+            'footer_contact' => 'このメールに返信するか、次のアドレスへ： ',
+        ],
+    ];
+    return $L[$lang] ?? $L['en'];
+}

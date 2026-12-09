@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to /www/sl-private/config.json on the server (chmod 600). Never commit real credentials.",
+  "site_base": "https://sl.hugomou.com",
+  "from_name": "SalmonLauncher",
+  "smtp_user": "salmonlauncher@163.com",
+  "smtp_pass": "YOUR_163_SMTP_AUTH_CODE",
+  "admin_token": "REPLACE_WITH_RANDOM_64HEX"
+}

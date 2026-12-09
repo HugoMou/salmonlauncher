@@ -7,7 +7,7 @@
 <meta name="description" data-zh-content="订阅 SalmonLauncher 更新通知，或通过表单 / 邮件直接联系维护者：salmonlauncher@163.com。" content="Subscribe to SalmonLauncher update notices, or reach the maintainer directly via form or email: salmonlauncher@163.com.">
 <meta name="theme-color" content="#FAFAF7">
 <link rel="icon" href="assets/img/favicon.ico">
-<link rel="stylesheet" href="assets/css/site.css?v=2026120904">
+<link rel="stylesheet" href="assets/css/site.css?v=2026120905">
 <link rel="canonical" href="https://sl.hugomou.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SalmonLauncher">
@@ -65,11 +65,9 @@
     </div>
     <p class="sec-intro" data-zh="留下邮箱，新版本发布时我们会给你发一封简短的通知（版本号、更新内容、下载链接）。只有新版本才会发信，不打扰。">Leave your e-mail and we will send one short notice per new release: version, highlights and download links. No other mail, ever.</p>
     <div class="form-card">
-      <form action="https://formsubmit.co/salmonlauncher@163.com" method="POST">
-        <input type="hidden" name="form" value="subscribe">
-        <input type="hidden" name="_subject" value="[SalmonLauncher] 新的订阅请求">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://sl.hugomou.com/contact.html?sent=subscribe">
+      <form id="form-sub" method="POST" novalidate>
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0">
+        <input type="hidden" name="lang" value="en">
         <div class="form-row">
           <label for="sub-email" data-zh="你的邮箱">Your e-mail</label>
           <input id="sub-email" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
@@ -78,7 +76,8 @@
           <button class="btn btn-primary" type="submit" data-zh="订阅更新">Subscribe</button>
           <a class="btn btn-ghost" href="mailto:salmonlauncher@163.com?subject=%5BSalmonLauncher%5D%20%E8%AE%A2%E9%98%85%E8%AF%B7%E6%B1%82&amp;body=%E8%AF%B7%E6%8A%8A%E6%88%91%E5%8A%A0%E5%85%A5%E6%9B%B4%E6%96%B0%E9%80%9A%E7%9F%A5%E5%88%97%E8%A1%A8%EF%BC%9A" data-zh="用邮件客户端订阅">Subscribe via e-mail client</a>
         </div>
-        <p class="form-note" data-zh="首次提交后，邮箱会收到一封来自 FormSubmit 的确认信，点一次确认即可完成订阅。">The first submission triggers a one-time confirmation mail from FormSubmit; confirm it once and the subscription is live.</p>
+        <p class="form-note" data-zh="提交后会收到一封确认邮件，点一次确认链接即完成订阅；之后只有新版本发布时才会发信。">You will receive one confirmation mail — click its link once and the subscription is live. After that we only mail on new releases.</p>
+        <p class="form-status" id="sub-status" hidden></p>
       </form>
     </div>
   </section>
@@ -91,11 +90,9 @@
     </div>
     <p class="sec-intro" data-zh="问题反馈、建议、合作或授权相关，都可以直接写在这里。附上日志或截图链接会更好定位。">Bug reports, ideas, co-operation or licensing questions — all welcome here. Attaching a log or screenshot link makes things faster.</p>
     <div class="form-card">
-      <form action="https://formsubmit.co/salmonlauncher@163.com" method="POST">
-        <input type="hidden" name="form" value="contact">
-        <input type="hidden" name="_subject" value="[SalmonLauncher] 新的联系消息">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://sl.hugomou.com/contact.html?sent=contact">
+      <form id="form-ct" method="POST" novalidate>
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0">
+        <input type="hidden" name="lang" value="en">
         <div class="form-row">
           <label for="ct-name" data-zh="称呼（可选）">Name (optional)</label>
           <input id="ct-name" type="text" name="name" placeholder="…" autocomplete="name">
@@ -113,6 +110,7 @@
           <a class="btn btn-ghost" href="mailto:salmonlauncher@163.com" data-zh="直接写邮件">Write directly</a>
         </div>
         <p class="form-note" data-zh="提交后内容会以邮件形式送达 salmonlauncher@163.com，通常一两天内回复。">Your message arrives as mail at salmonlauncher@163.com; replies usually within a day or two.</p>
+        <p class="form-status" id="ct-status" hidden></p>
       </form>
     </div>
   </section>
@@ -167,7 +165,119 @@
   </div>
 </footer>
 
-<script src="assets/js/i18n.js?v=2026120904"></script>
-<script src="assets/js/site.js?v=2026120904"></script>
+<script src="assets/js/i18n.js?v=2026120905"></script>
+<script src="assets/js/site.js?v=2026120905"></script>
+<script>
+(function () {
+  "use strict";
+  var M = {
+    en: {
+      sentSub: "Confirmation mail sent to {email} — click its link to finish subscribing.",
+      subOk: "Subscribed! We will ping you when a new release ships.",
+      sentCt: "Got it! Your message was sent — we will review and reply soon.",
+      already: "This address is already subscribed.",
+      fail: "Submit failed — please retry later, or just write to salmonlauncher@163.com.",
+      busy: "Too many requests — please try again later.",
+      okSub: "Subscription confirmed — welcome aboard!",
+      okUnsub: "Unsubscribed. You will not receive any more update mails.",
+      okBad: "This link is invalid or has expired."
+    },
+    zh: {
+      sentSub: "确认邮件已发送到 {email}，请查收并点击确认链接完成订阅。",
+      subOk: "订阅成功！新版本发布时我们会通知你。",
+      sentCt: "已收到！你的消息已发送成功，会尽快查看并回复。",
+      already: "这个邮箱已经在订阅列表里了。",
+      fail: "提交失败，请稍后再试，或直接写邮件到 salmonlauncher@163.com。",
+      busy: "请求太频繁，请稍后再试。",
+      okSub: "订阅确认完成！欢迎加入。",
+      okUnsub: "已退订，不会再收到更新邮件。",
+      okBad: "链接无效或已过期。"
+    },
+    "zh-hant": {
+      sentSub: "確認郵件已發送到 {email}，請查收並點擊確認連結完成訂閱。",
+      subOk: "訂閱成功！新版本發布時我們會通知你。",
+      sentCt: "已收到！你的訊息已傳送成功，會盡快查看並回覆。",
+      already: "這個信箱已經在訂閱列表裡了。",
+      fail: "提交失敗，請稍後再試，或直接寫郵件到 salmonlauncher@163.com。",
+      busy: "請求太頻繁，請稍後再試。",
+      okSub: "訂閱確認完成！歡迎加入。",
+      okUnsub: "已退訂，不會再收到更新郵件。",
+      okBad: "連結無效或已過期。"
+    },
+    ja: {
+      sentSub: "{email} 宛に確認メールを送信しました。リンクをクリックして購読を完了してください。",
+      subOk: "購読が完了しました。新リリース時にお知らせします。",
+      sentCt: "受信しました！メッセージは正常に送信されました。なるべく早く確認しご回信します。",
+      already: "このアドレスはすでに購読済みです。",
+      fail: "送信に失敗しました。しばらくしてから再試行するか、salmonlauncher@163.com まで直接メールしてください。",
+      busy: "リクエストが集中しています。しばらくしてからお試しください。",
+      okSub: "購読が確認されました。ようこそ！",
+      okUnsub: "購読を解除しました。今後は更新メールは届きません。",
+      okBad: "このリンクは無効か期限切れです。"
+    }
+  };
+  function lang() {
+    var l = document.documentElement.getAttribute("data-lang");
+    return M[l] ? l : "en";
+  }
+  function fmt(s, email) { return s.replace("{email}", email); }
+  function show(id, msg, isErr) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    el.style.color = isErr ? "#C93F2E" : "#2E8B57";
+  }
+  function post(url, data, statusId, okMsg, okEmail) {
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { code: r.status, j: j }; });
+    }).then(function (res) {
+      if (res.code === 200 && res.j && res.j.ok) {
+        show(statusId, res.j.state === "already" ? fmt(M[lang()].already, okEmail || "") : okMsg, false);
+      } else if (res.code === 429) {
+        show(statusId, M[lang()].busy, true);
+      } else {
+        show(statusId, M[lang()].fail, true);
+      }
+    }).catch(function () {
+      show(statusId, M[lang()].fail, true);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('input[name="lang"]').forEach(function (i) { i.value = lang(); });
+    var sub = document.getElementById("form-sub");
+    if (sub) sub.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = (sub.querySelector('[name="email"]') || {}).value || "";
+      post("/api/subscribe.php", { email: email, lang: lang(), website: sub.website.value },
+        "sub-status", fmt(M[lang()].sentSub, email), email);
+    });
+    var ct = document.getElementById("form-ct");
+    if (ct) ct.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (n) { var el = ct.querySelector('[name="' + n + '"]'); return el ? el.value : ""; };
+      post("/api/contact.php", { name: v("name"), email: v("email"), message: v("message"), lang: lang(), website: v("website") },
+        "ct-status", M[lang()].sentCt, "");
+      ct.reset();
+    });
+    // ?ok= bounce texts (confirm / unsubscribe links)
+    var ok = "";
+    try { ok = new URLSearchParams(location.search).get("ok") || ""; } catch (err) {}
+    if (ok) {
+      var banner = document.getElementById("sent-banner");
+      var texts = { "subscribe": M[lang()].okSub, "unsubscribe": M[lang()].okUnsub, "badlink": M[lang()].okBad };
+      if (banner && texts[ok]) {
+        banner.textContent = texts[ok];
+        banner.hidden = false;
+        if (banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>

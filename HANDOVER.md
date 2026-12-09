@@ -159,6 +159,17 @@
 - New `shared/scripts/sync-web-repo.sh`: rsync `web/` to a sibling website repo or server path; `--dry-run`, `--commit`, and `PUSH_REMOTE` auto-push; excludes generated `downloads/` and `assets/data/releases.json`.
 - Documented in `web/DEPLOY.md` under "Syncing the site to a separate website repository".
 
+### F. Dynamic Website: Contact + Subscribe + Release Mail (DONE 2026-12-09)
+- `web/contact.html`: subscription + message forms POST to the site's own PHP API (JSON, fetch, localized status lines, honeypot `website` field); `?ok=subscribe|unsubscribe|badlink` bounce banners; mailto fallback links kept.
+- `web/api/` (PHP 8, no framework): `bootstrap.php` (config/sqlite/rate-limit/handwritten SMTP), `subscribe.php`, `confirm.php`, `unsubscribe.php`, `contact.php`, `notify-release.php` (CLI, idempotent per tag, failed runs stay unmarked for retry), `admin/index.php` (token login, lists, CSV, read/delete).
+- State outside web root `/www/sl-private/` (0700): `config.json` (SMTP user/pass, admin_token, `smtp_enabled`), `data.sqlite` (subscribers + messages), `notify-state.json`.
+- Anti-spam: honeypot, 8 req/h/IP sliding window, 5000-char cap. Verified live on sl.hugomou.com (422 invalid / 429 limit / honeypot fake-ok / admin list all confirmed).
+- **SMTP limitation**: the overseas host cannot reach `smtp.163.com` (25 blocked by provider, 465/587 reset by Coremail anti-spam). `smtp_enabled: false` → subscriptions confirm directly, contact messages are stored + visible in admin, release mails queue until a mail path exists. Enable path documented in `web/DEPLOY.md`.
+- Release-notify hook appended to `/root/sl-sync/sync-web-releases.sh` (calls `php api/notify-release.php <latest-tag>` after every sync; logs to `/www/sl-private/notify.log`).
+- `web/DEPLOY.md` gained the "Dynamic endpoints" section (routes, private dir, admin panel, SMTP status, enable path).
+- admin_token (store in a password manager, rotate if leaked): `689f0e3b08b9b72108d75b97276472282ee3b566456b573d65e35907ad93a556`.
+- 163 mailbox IMAP auth code lives only in `/www/sl-private/config.json` on the server — never in git; rotate it after any exposure.
+
 ### F. Capability Text Export (DONE)
 - `shared/tools/sl-capgen --names --loc-out <path>` now emits JSON with ability id/group/name/description + parameter name/description/kind for the localization pipeline.
 
