@@ -180,7 +180,9 @@
 - **SMTP SOLVED (2026-12-10)**: hand-written SMTP over PHP streams failed against 163 — PHP's `fgets` returns `false` at TLS record boundaries and 163's Coremail frontend drips multi-line replies line-by-line, so the dialogue desynced. Final fix: `smtp_send_via()` now uses **curl `smtps://`** (libcurl runs the whole EHLO/AUTH/DATA dialogue itself) with a retry wrapper in `smtp_mail()`. Verified live: 163 SMTP connected 6/6, release-notify `sent=1 fail=0` in 3 s, subscribe → confirmation mail sent, confirm link → 302 `?ok=subscribe` + welcome mail, resubscribe → `already`, notify re-run → idempotent. Watch-outs: 163 rate-limits repeat mails to the same recipient (spread ~1 min apart); `smtp_enabled: true` is now set in `/www/sl-private/config.json`.
 - Release-notify hook appended to `/root/sl-sync/sync-web-releases.sh` (calls `php api/notify-release.php <latest-tag>` after every sync; logs to `/www/sl-private/notify.log`).
 - `web/DEPLOY.md` gained the "Dynamic endpoints" section (routes, private dir, admin panel, SMTP status, enable path).
-- admin_token (store in a password manager, rotate if leaked): `689f0e3b08b9b72108d75b97276472282ee3b566456b573d65e35907ad93a556`.
+- 管理后台密码（用户 2026-12-10 指定）：`SalmonLauncher1`，存于服务器 `/www/sl-private/config.json` 的 `admin_password`（旧 admin_token 已删除）。登录框文案已改为"管理员密码"。
+- 邮件 HTML 统一（commit `d2d29e8`）：所有邮件共用 `mail_wrap($title, $inner, $unsubUrl, $unsubLine, $unsubLabel)` + `mail_btn($url, $label)` —— 🐟 品牌带+标题 / 正文 / footer（SalmonLauncher · sl.hugomou.com · 退订链接 + 语言化说明行）。notify-release 此前完全无壳、公告邮件 HTML 无退订链接，均已修复。
+- 服务器 nginx：`/www/server/panel/vhost/nginx/sl.hugomou.com.conf` 的 index 指令已加 `index.php`（否则 /api/admin/ 目录请求 403）。此文件只在服务器上，不在仓库。
 - 163 mailbox IMAP auth code lives only in `/www/sl-private/config.json` on the server — never in git; rotate it after any exposure.
 
 ### F. Capability Text Export (DONE)
