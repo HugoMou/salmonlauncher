@@ -9,7 +9,7 @@ $adminToken = (string) ($cfg['admin_password'] ?? $cfg['admin_token'] ?? '');
 if ($adminToken === '') { http_response_code(500); exit('backend not configured'); }
 
 $err = '';
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['token']) && ($_POST['action'] ?? '') !== 'announce') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['token']) && !in_array(($_POST['action'] ?? ''), ['announce', 'preview', 'testmail'], true)) {
     $tok = (string) ($_POST['token'] ?? '');
     if (hash_equals($adminToken, $tok)) {
         $_SESSION['sl_admin'] = hash('sha256', $tok);
@@ -34,15 +34,64 @@ if (isset($_GET['logout'])) { session_destroy(); header('Location: ./'); exit; }
 if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }
 $csrf = $_SESSION['csrf'];
 $noticeMsg = '';
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'announce') {
+/** Build one admin notice in the unified shell (zh texts for preview/test). */
+function admin_notice_build(string $title, string $body, string $btnUrl, string $btnLabel, string $unsubUrl): array {
+    $t = mail_texts('zh');
+    $inner = '<p>' . $t['notice_intro'] . '</p>'
+           . '<p>' . nl2br(htmlspecialchars($body, ENT_QUOTES, 'UTF-8')) . '</p>'
+           . ($btnUrl !== '' ? mail_btn($btnUrl, $btnLabel !== '' ? $btnLabel : $btnUrl) : '');
+    $html = mail_wrap($title, $inner, $unsubUrl, $t['unsub_line'], $t['unsub_link']);
+    $text = $title . "\n\n" . $body . "\n\n" . $t['unsub_line'] . ($btnUrl !== '' ? "\n" . $btnUrl : '');
+    return [$html, $text];
+}
+
+$act = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' ? (string) ($_POST['action'] ?? '') : '';
+if ($act !== '') {
     if (!hash_equals($csrf, (string) ($_POST['csrf'] ?? ''))) { http_response_code(403); exit('bad csrf'); }
     $atitle = trim((string) ($_POST['title'] ?? ''));
     $abody = trim((string) ($_POST['message'] ?? ''));
-    if ($atitle !== '' && $abody !== '' && mb_strlen($atitle) <= 120 && mb_strlen($abody) <= 4000) {
-        [$nsent, $nfail] = notice_mail_all($atitle, $abody);
-        $noticeMsg = "公告已发送：成功 {$nsent} 封，失败 {$nfail} 封。";
-    } else {
-        $noticeMsg = '标题和正文必须填写（标题≤120字，正文≤4000字）。';
+    $abtnUrl = trim((string) ($_POST['btn_url'] ?? ''));
+    $abtnLabel = trim((string) ($_POST['btn_label'] ?? ''));
+    $valid = $atitle !== '' && $abody !== '' && mb_strlen($atitle) <= 120 && mb_strlen($abody) <= 4000
+          && ($abtnUrl === '' || filter_var($abtnUrl, FILTER_VALIDATE_URL));
+
+    if ($act === 'preview') {
+        // render the exact mail a subscriber would receive; admin checks it in a new tab
+        $tok = str_repeat('0', 32);
+        $baseCfg = rtrim((string) (load_config()['site_base'] ?? 'https://sl.hugomou.com'), '/');
+        $unsub = $baseCfg . '/api/unsubscribe.php?t=' . $tok;
+        if (!$valid) {
+            http_response_code(422);
+            exit('<!doctype html><meta charset="utf-8"><p style="font-family:sans-serif;padding:20px">标题和正文必须填写（标题≤120字，正文≤4000字），按钮链接必须是合法 URL。</p>');
+        }
+        [$ph, ] = admin_notice_build($atitle, $abody, $abtnUrl, $abtnLabel, $unsub);
+        header('Content-Type: text/html; charset=utf-8');
+        exit($ph);
+    }
+
+    if ($act === 'testmail') {
+        $testTo = strtolower(trim((string) ($_POST['test_email'] ?? '')));
+        if ($valid && filter_var($testTo, FILTER_VALIDATE_EMAIL) && strlen($testTo) <= 254) {
+            $tok = str_repeat('0', 32);
+            $baseCfg = rtrim((string) (load_config()['site_base'] ?? 'https://sl.hugomou.com'), '/');
+            $unsub = $baseCfg . '/api/unsubscribe.php?t=' . $tok;
+            [$th, $tt] = admin_notice_build($atitle, $abody, $abtnUrl, $abtnLabel, $unsub);
+            $log = [];
+            $ok = smtp_mail($testTo, $atitle, $th, $tt, $unsub, $log);
+            $noticeMsg = $ok ? "测试邮件已发给 {$testTo}，请查收确认效果后再全员发送。"
+                             : '测试邮件发送失败：' . htmlspecialchars(implode(' | ', array_slice($log, -2)), ENT_QUOTES, 'UTF-8');
+        } else {
+            $noticeMsg = '公告内容不完整，或测试邮箱格式不对。';
+        }
+    }
+
+    if ($act === 'announce') {
+        if ($valid) {
+            [$nsent, $nfail] = notice_mail_all($atitle, $abody, $logRef, $abtnUrl, $abtnLabel);
+            $noticeMsg = "公告已发送：成功 {$nsent} 封，失败 {$nfail} 封。";
+        } else {
+            $noticeMsg = '标题和正文必须填写（标题≤120字，正文≤4000字），按钮链接必须是合法 URL。';
+        }
     }
 }
 
@@ -109,7 +158,16 @@ $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
     <input type="hidden" name="csrf" value="<?= $h($csrf) ?>">
     <input type="text" name="title" required maxlength="120" placeholder="公告标题（如：v2.0.18 重大更新）" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D8DBE0;border-radius:8px;font-size:14px;margin-bottom:10px">
     <textarea name="message" required rows="6" maxlength="4000" placeholder="公告正文（支持换行；≤4000字）" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D8DBE0;border-radius:8px;font-size:14px;margin-bottom:10px"></textarea>
-    <button type="submit" style="background:#C93F2E;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-weight:600;cursor:pointer">发送公告</button>
+    <input type="text" name="btn_url" maxlength="500" placeholder="按钮跳转链接（可选，如 https://sl.hugomou.com/download.html）" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D8DBE0;border-radius:8px;font-size:14px;margin-bottom:10px">
+    <input type="text" name="btn_label" maxlength="40" placeholder="按钮文字（可选，如：立即下载）" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D8DBE0;border-radius:8px;font-size:14px;margin-bottom:10px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button type="submit" name="action" value="preview" formtarget="_blank" style="background:#fff;color:#171A1F;border:1px solid #D8DBE0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer">预览邮件</button>
+      <button type="submit" name="action" value="announce" style="background:#C93F2E;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-weight:600;cursor:pointer">发送全员</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input type="email" name="test_email" maxlength="254" placeholder="发测试邮件到自己的邮箱（可选）" style="flex:1;box-sizing:border-box;padding:9px 11px;border:1px solid #D8DBE0;border-radius:8px;font-size:14px">
+      <button type="submit" name="action" value="testmail" style="background:#fff;color:#C93F2E;border:1px solid #C93F2E;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer">发测试</button>
+    </div>
   </form>
 </div>
 <h2 id="subscribers">Subscribers</h2>

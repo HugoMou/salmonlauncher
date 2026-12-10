@@ -198,7 +198,8 @@ function smtp_send_via(string $host, string $user, string $pass, string $to, str
  * Body is admin-authored text (shown as-is, nl2br); the shell/greeting uses
  * the subscriber's own language. Returns [sent, fail].
  */
-function notice_mail_all(string $title, string $bodyText, array &$log = []): array {
+function notice_mail_all(string $title, string $bodyText, array &$log = [],
+                         string $btnUrl = '', string $btnLabel = ''): array {
     $cfg = load_config();
     $base = rtrim((string) ($cfg['site_base'] ?? ''), '/');
     $pdo = db();
@@ -208,9 +209,11 @@ function notice_mail_all(string $title, string $bodyText, array &$log = []): arr
         $t = mail_texts(lang_ok($r['lang']));
         $unsub = $base . '/api/unsubscribe.php?t=' . $r['token'];
         $inner = '<p>' . $t['notice_intro'] . '</p>'
-               . '<p>' . nl2br(htmlspecialchars($bodyText, ENT_QUOTES, 'UTF-8')) . '</p>';
+               . '<p>' . nl2br(htmlspecialchars($bodyText, ENT_QUOTES, 'UTF-8')) . '</p>'
+               . ($btnUrl !== '' ? mail_btn($btnUrl, $btnLabel !== '' ? $btnLabel : $btnUrl) : '');
         $html = mail_wrap($title, $inner, $unsub, $t['unsub_line'], $t['unsub_link']);
-        $text = $title . "\n\n" . $bodyText . "\n\n" . $t['unsub_line'];
+        $text = $title . "\n\n" . $bodyText . "\n\n" . $t['unsub_line']
+              . ($btnUrl !== '' ? "\n" . $btnUrl : '');
         $l = [];
         if (smtp_mail((string) $r['email'], $title, $html, $text, $unsub, $l)) {
             $sent++;
