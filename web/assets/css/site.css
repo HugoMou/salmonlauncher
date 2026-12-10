@@ -1,11 +1,36 @@
 /* ============================================================
    SalmonLauncher — site.css
-   设计概念：启动器即流水线。浅底、鲑鱼单强调、等宽元数据、
-   细线框与状态灯。一个记忆点：hero 下方的装配线。站点仅提供浅色模式。
+   设计概念：启动器即流水线。暗夜工作台为默认：深底、鲑鱼单强调、
+   等宽元数据、细线框与状态灯。data-theme="light" 切回纸面模式。
+   一个记忆点：hero 下方的装配线。
    ============================================================ */
 
 /* ---------- 1. tokens ---------- */
 :root {
+  color-scheme: dark;
+  --bg: #0D1014;
+  --panel: #151A20;
+  --panel-2: #1B222B;
+  --text: #EEF2F7;
+  --dim: #A8B3C2;
+  --faint: #76828F;
+  --accent: #FF7A5C;
+  --accent-btn: #D5421F;
+  --accent-ink: #FFFFFF;
+  --ok: #4CC38A;
+  --warn: #D9A03F;
+  --line: #222A33;
+  --line-strong: #303A45;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --wrap: 1180px;
+  --nav-h: 64px;
+  --shadow-lift: 0 24px 60px -28px rgba(0, 0, 0, .65);
+}
+/* 纸面模式：完整浅色 token 覆盖 */
+html[data-theme="light"] {
   color-scheme: light;
   --bg: #FAFAF7;
   --panel: #FFFFFF;
@@ -14,21 +39,17 @@
   --dim: #59626E;
   --faint: #6C7480;
   --accent: #C93F2E;
-  --accent-ink: #FFFFFF;
+  --accent-btn: #C93F2E;
   --ok: #2E8B57;
   --warn: #B07A1E;
   --line: #E4E6EA;
   --line-strong: #D2D5DB;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --font: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
-  --wrap: 1180px;
-  --nav-h: 64px;
+  --shadow-lift: 0 24px 60px -30px rgba(23, 26, 31, .35);
 }
 /* ---------- 2. base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -51,12 +72,13 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link {
-  position: fixed; top: -48px; left: 16px; z-index: 99;
+  position: fixed; top: 12px; left: 16px; z-index: 99;
+  transform: translateY(calc(-100% - 16px));
   background: var(--accent); color: var(--accent-ink);
   padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600;
-  transition: top .15s ease;
+  transition: transform .15s ease;
 }
-.skip-link:focus { top: 12px; }
+.skip-link:focus { transform: none; }
 
 /* 图纸底纹：极淡的方格线，呼应"每一步都看得见" */
 .bg-grid {
@@ -110,6 +132,18 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .lang button + button { border-left: 1px solid var(--line); }
 .lang button:hover { color: var(--text); }
 .lang button[aria-pressed="true"] { background: var(--panel-2); color: var(--accent); }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; flex-shrink: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: transparent; color: var(--dim); cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--line-strong); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-moon { display: none; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 .scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
   background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
@@ -123,6 +157,7 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 @media (max-width: 919px) {
   .nav-links { display: none; }
   .lang { display: none; }
+  .nav-in { gap: 16px; }
   .burger {
     display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
     width: 40px; height: 36px; padding: 0 10px;
@@ -143,10 +178,24 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
   .mobile-menu a:last-child { border-bottom: 0; }
   .mobile-menu a:hover { color: var(--text); }
 }
+@media (max-width: 479px) {
+  .nav-tools .btn { display: none; }
+}
 
 /* ---------- 5. hero ---------- */
 .hero { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 40px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+@media (max-width: 919px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-visual { max-width: 560px; }
+}
+/* 鲑鱼光晕：暗色下的工作台氛围，单色系、不喧宾 */
+.hero-visual { position: relative; }
+.hero-visual::before {
+  content: ""; position: absolute; inset: -18%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
+}
+.hero-visual .mock { position: relative; z-index: 1; box-shadow: var(--shadow-lift); }
 .hero-stamp {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 13px; color: var(--dim);
@@ -156,11 +205,18 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .hero-stamp i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: breathe 2.4s ease-in-out infinite; }
 .hero-stamp b { color: var(--text); font-weight: 600; }
 .hero h1 .line2 { color: var(--accent); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1 .line2 {
+    background: linear-gradient(94deg, var(--accent) 20%, color-mix(in srgb, var(--accent) 55%, #FFD9CD));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+}
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0; }
 .hero-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin: 0; color: var(--faint); font-size: 13.5px; }
 .hero-meta b { color: var(--text); font-family: var(--mono); font-weight: 600; margin-right: 6px; }
 
-/* 应用窗口贴纸：细边框伪窗口，不投影不大圆角 */
+/* 应用窗口贴纸：细边框伪窗口，浮起投影 */
 .mock {
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--panel); overflow: hidden;
@@ -169,7 +225,10 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
   display: flex; align-items: center; gap: 10px;
   padding: 10px 14px; border-bottom: 1px solid var(--line);
   font-family: var(--mono); font-size: 12.5px; color: var(--dim);
+  min-width: 0;
 }
+.mock-bar > span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 479px) { .mock-win { display: none; } }
 .mock-bar img { width: 18px; height: 18px; border-radius: 4px; }
 .mock-bar b { color: var(--text); font-weight: 600; }
 .mock-win { margin-left: auto; display: inline-flex; gap: 6px; }
@@ -182,6 +241,12 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 /* ---------- 6. 装配线（全站唯一记忆点） ---------- */
 .line { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 55%, transparent); }
 .line-in { display: flex; align-items: center; padding-top: 24px; padding-bottom: 24px; gap: 0; }
+/* 窄屏：流水线横向滚动，像传送带一样被推走 */
+@media (max-width: 919px) {
+  .line { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .line::-webkit-scrollbar { display: none; }
+  .line-in { min-width: max-content; padding-left: 24px; padding-right: 24px; }
+}
 .line-step {
   display: flex; align-items: center; gap: 10px;
   color: var(--faint);
@@ -216,10 +281,10 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .card {
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--panel); padding: 24px;
-  transition: border-color .15s ease;
+  transition: border-color .15s ease, background .15s ease;
   display: flex; flex-direction: column;
 }
-.card:hover { border-color: var(--accent); }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong)); background: color-mix(in srgb, var(--accent) 3%, var(--panel)); }
 .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .card-tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--accent); }
 .card-num { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
@@ -301,14 +366,17 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 /* ---------- 13. buttons / badge ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 9px;
-  padding: 11px 24px; border-radius: 8px;
+  padding: 11px 24px; border-radius: 10px;
   font: 600 15px/1.2 var(--font);
   border: 1px solid transparent; cursor: pointer;
-  transition: transform .12s ease, border-color .15s, background .15s, color .15s;
+  transition: transform .12s ease, border-color .15s, background .15s, color .15s, box-shadow .15s;
 }
 .btn svg { width: 15px; height: 15px; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); }
+.btn-primary {
+  background: var(--accent-btn); color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 28px -14px color-mix(in srgb, var(--accent-btn) 75%, transparent);
+}
+.btn-primary:hover { background: color-mix(in srgb, var(--accent-btn) 86%, #fff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 12px 32px -14px color-mix(in srgb, var(--accent-btn) 85%, transparent); }
 .btn-ghost { border-color: var(--line-strong); color: var(--text); background: transparent; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 .btn-lg { padding: 14px 26px; font-size: 16px; }
@@ -386,7 +454,7 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .hero-copy, .hero-visual, .feature-copy, .feature-visual { min-width: 0; }
 .link-arrow { color: var(--accent); font-weight: 600; font-size: 14.5px; }
 .link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
-.rel-dl { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font: 600 14px/1.2 var(--font); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 14px; }
+.rel-dl { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font: 600 14px/1.2 var(--font); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 14px; }
 .rel-dl:hover { border-color: var(--accent); color: var(--accent); }
 .rel-dl.gh { color: var(--dim); border-style: dashed; font-weight: 500; }
 .rel-dl.gh:hover { color: var(--accent); }
@@ -454,7 +522,7 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
   flex-wrap: wrap;
 }
 .sub-copy h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
-.sub-copy p { margin: 0; color: #9aa3ad; max-width: 46ch; }
+.sub-copy p { margin: 0; color: var(--dim); max-width: 46ch; }
 .sub-inline {
   display: flex;
   gap: 10px;
@@ -476,16 +544,16 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
   min-width: 180px;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: inherit;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  color: var(--text);
   font: inherit;
 }
-.sub-inline input[type="email"]:focus { outline: none; border-color: #ff6f5e; }
+.sub-inline input[type="email"]:focus { outline: none; border-color: var(--accent); }
 .sub-inline button { padding: 12px 22px; white-space: nowrap; }
-.sub-status { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: #9aa3ad; }
-.sub-status.ok { color: #5bd18b; }
-.sub-status.err { color: #ff8f7d; }
+.sub-status { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: var(--faint); }
+.sub-status.ok { color: var(--ok); }
+.sub-status.err { color: var(--accent); }
 @media (max-width: 720px) {
   .sub-band-in { flex-direction: column; align-items: stretch; }
   .sub-inline { max-width: none; }

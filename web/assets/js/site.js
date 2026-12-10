@@ -458,9 +458,36 @@
     if (banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  /* ---------- theme (dark default, light opt-in) ---------- */
+  var THEME_META_DARK = "#0D1014";
+  var THEME_META_LIGHT = "#FAFAF7";
+
+  function syncThemeMeta() {
+    var light = document.documentElement.dataset.theme === "light";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", light ? THEME_META_LIGHT : THEME_META_DARK);
+  }
+
+  function initTheme() {
+    syncThemeMeta();
+    var btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var toLight = document.documentElement.dataset.theme !== "light";
+      if (toLight) {
+        document.documentElement.dataset.theme = "light";
+      } else {
+        delete document.documentElement.dataset.theme;
+      }
+      try { localStorage.setItem("sl-theme", toLight ? "light" : "dark"); } catch (e) { /* private mode */ }
+      syncThemeMeta();
+    });
+  }
+
   function boot() {
     initLang();
     initMenu();
+    initTheme();
     initReveal();
     initChrome();
     initSpotlight();
