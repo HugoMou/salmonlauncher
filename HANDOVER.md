@@ -130,6 +130,18 @@
 
 ---
 
+## 2.b 订阅者通知约定（用户长期要求，2026-12-10）
+
+**凡有更新或重大通知，必须通知官网订阅者**（sl.hugomou.com/api/data.sqlite 的 confirmed 订阅者）：
+
+1. **新版本发布** — 自动：`/root/sl-sync/sync-web-releases.sh`（cron 每 2h）同步 releases.json 后调 `php api/notify-release.php <tag>`，未通知过的 tag 自动群发（幂等 by tag）。
+2. **重大通知（非版本）** — 两个入口：
+   - 管理面板：`https://sl.hugomou.com/api/admin/` → "发公告"卡片（标题≤120字、正文≤4000字，发全员，CSRF 防护）；
+   - CLI：`cd /www/wwwroot/sl.hugomou.com/api && php notify-release.php --notice "标题" "正文（支持\n换行）"`。
+3. 邮件走 curl smtps（163 授权码，已实测 sent=2 fail=0）；对同一收件人重复发信间隔 ≥1 分钟（163 频控）。
+4. 官网入口：首页/下载页 sub-band 订阅表单（site.js `initInlineSubscribe`，四语言状态提示）+ contact.html#subscribe 完整表单；全站页脚"订阅更新"链接。
+5. 部署 web/ 时 rsync 必须排除 `api/config.json`、`api/data.sqlite*`、`api/*.log`（--delete 会删掉服务器上的邮件配置与订阅库），规则已写进 web/DEPLOY.md。
+
 ## 3. In-Flight / Unfinished Work
 
 ### A. GitHub Push (DONE — 2026-12-09)
