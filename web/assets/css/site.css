@@ -494,7 +494,8 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 /* ---- e-mail verification page ---- */
 .verify-hero { min-height: 52vh; display: flex; align-items: center; padding: 48px 0; }
 .verify-card { max-width: 520px; margin: 0 auto; text-align: center; padding: 40px 32px; }
-.verify-icon { font-size: 40px; line-height: 1; margin-bottom: 14px; }
+.verify-logo { display: block; margin: 0 auto 10px; }
+.verify-icon { font-size: 18px; line-height: 1; color: var(--muted, #8A9099); margin-bottom: 12px; }
 .verify-card h1 { font-size: 30px; margin: 0 0 14px; }
 .verify-email { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--panel-2, rgba(127,127,127,.12)); border: 1px solid var(--line, rgba(127,127,127,.25)); color: var(--text, inherit); font-size: 14px; }
 .verify-card .btn { margin-top: 10px; }

@@ -252,9 +252,13 @@ function mail_wrap(string $title, string $htmlInner, ?string $unsubUrl = null,
     $t = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
     // Header: white bar with the wordmark top-left (NVIDIA-style letterhead),
     // closed by a thin salmon rule.
-    $head = '<div style="background:#FFFFFF;padding:18px 28px;border-bottom:3px solid #C93F2E">'
-          . '<span style="font-size:13px;letter-spacing:2px;font-weight:800;color:#171A1F">'
-          . '&#128031; SALMON<span style="color:#C93F2E">LAUNCHER</span></span></div>';
+    $logo = 'https://sl.hugomou.com/assets/img/logo.png';
+    $head = '<div style="background:#FFFFFF;padding:16px 28px;border-bottom:3px solid #C93F2E">'
+          . '<table role="presentation" cellpadding="0" cellspacing="0"><tr>'
+          . '<td style="vertical-align:middle;padding-right:9px"><img src="' . $logo . '" width="24" height="24" alt="SalmonLauncher logo" style="display:block;border:0"></td>'
+          . '<td style="vertical-align:middle"><span style="font-size:13px;letter-spacing:2px;font-weight:800;color:#171A1F">'
+          . 'SALMON<span style="color:#C93F2E">LAUNCHER</span></span></td>'
+          . '</tr></table></div>';
     // Hero band: announcement subject in large type on the salmon brand color.
     $hero = '<div style="background:#C93F2E;padding:36px 28px">'
           . '<div style="color:#FFFFFF;font-size:25px;font-weight:800;line-height:1.3;'
