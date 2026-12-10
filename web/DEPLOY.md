@@ -116,11 +116,8 @@ enter git.
 Anti-spam: JSON honeypot field `website`, sliding-window rate limit
 (8 requests / hour / IP), message length cap 5000.
 
-**SMTP status**: this host (overseas) cannot reach `smtp.163.com` — port 25 is
-blocked by the provider, 465/587 are reset by Coremail anti-spam for
-datacenter IPs. `smtp_enabled` is therefore `false`: subscriptions confirm
-directly, contact messages are stored (visible in the admin panel), and
-release mails stay queued until a working mail path exists. To enable mail:
-put reachable SMTP credentials (or an API-based mailer) into
-`/www/sl-private/config.json`, set `smtp_enabled: true`, and new subscribers
-automatically go through double opt-in again.
+**SMTP status**: working (2026-12-10). Mail goes out over curl `smtps://`
+(libcurl drives the full SMTP dialogue; the hand-written stream client was
+retired after PHP-TLS desync issues against 163's frontend). `smtp_enabled`
+is `true`; double opt-in is active again for new subscribers. Note 163
+rate-limits repeat mails to the same recipient — keep bursts ~1 min apart.

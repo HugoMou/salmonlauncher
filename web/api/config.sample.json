@@ -4,5 +4,7 @@
   "from_name": "SalmonLauncher",
   "smtp_user": "salmonlauncher@163.com",
   "smtp_pass": "YOUR_163_SMTP_AUTH_CODE",
-  "admin_token": "REPLACE_WITH_RANDOM_64HEX"
+  "admin_token": "REPLACE_WITH_RANDOM_64HEX",
+  "smtp_host": "smtp.163.com",
+  "_notes": "smtp_host may be a hostname (A records are tried in turn — 163 round-robin contains dead nodes) or a literal IP."
 }

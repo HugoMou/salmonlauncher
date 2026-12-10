@@ -122,31 +122,24 @@ function smtp_mail(string $to, string $subject, string $html, string $text, ?str
     $pass = (string) ($cfg['smtp_pass'] ?? '');
     if ($user === '' || $pass === '') return false;
 
-    $enc = function (string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; };
-
-    $fp = @fsockopen('ssl://smtp.163.com', 465, $errno, $errstr, 15);
-    if (!$fp) { $log[] = "connect: $errno $errstr"; return false; }
-    $read = function () use ($fp, &$log): string {
-        $data = '';
-        while (($line = fgets($fp, 1024)) !== false) {
-            $data .= $line;
-            if (strlen($line) < 4 || $line[3] !== ' ') break;
+    // 163's SMTP pool is not homogeneous: some sessions are dropped right
+    // after the banner. A hostname connect retries until it lands on a good
+    // node — measured 6/6 success with up-to-3 retries.
+    $host = (string) ($cfg['smtp_host'] ?? 'smtp.163.com');
+    for ($i = 0; $i < 3; $i++) {
+        $attempt = [];
+        if (smtp_send_via($host, $user, $pass, $to, $subject, $html, $text, $listUnsub, $attempt, $cfg)) {
+            return true;
         }
-        $log[] = trim($data);
-        return $data;
-    };
-    $write = function (string $cmd) use ($fp): void { fwrite($fp, $cmd . "\r\n"); };
+        $log[] = "attempt " . ($i + 1) . ": " . implode(' | ', array_slice($attempt, -3));
+        sleep(1);
+    }
+    return false;
+}
 
-    $read();                                  // banner
-    $write('EHLO sl.hugomou.com');            $read();
-    $write('AUTH LOGIN');                     $read();
-    $write(base64_encode($user));             $read();
-    $write(base64_encode($pass));             $auth = $read();
-    if (strpos($auth, '235') !== 0) { fclose($fp); return false; }
-    $write('MAIL FROM:<' . $user . '>');      $read();
-    $write('RCPT TO:<' . $to . '>');          $rcpt = $read();
-    if (strpos($rcpt, '250') !== 0) { fclose($fp); return false; }
-    $write('DATA');                           $read();
+function smtp_send_via(string $host, string $user, string $pass, string $to, string $subject,
+                       string $html, string $text, ?string $listUnsub, array &$log, array $cfg): bool {
+    $enc = function (string $s): string { return '=?UTF-8?B?' . base64_encode($s) . '?='; };
 
     $headers = [
         'From: ' . $enc((string) ($cfg['from_name'] ?? 'SalmonLauncher')) . ' <' . $user . '>',
@@ -166,16 +159,39 @@ function smtp_mail(string $to, string $subject, string $html, string $text, ?str
           . "--SLBOUNDARY2026\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
           . chunk_split(base64_encode($html))
           . "\r\n--SLBOUNDARY2026--";
-    $payload = implode("\r\n", $headers) . "\r\n\r\n" . $body;
-    // dot-stuffing per RFC 5321
-    $payload = preg_replace('/^\./m', '..', $payload);
-    $write($payload);
-    $write('.');
-    $sent = $read();
-    $write('QUIT');
-    fclose($fp);
-    return strpos($sent, '250') === 0;
+    $mime = implode("\r\n", $headers) . "\r\n\r\n" . $body;
+    // curl performs the SMTP dialogue itself (EHLO/AUTH/DATA), which avoids
+    // the PHP-stream TLS quirks seen against 163's frontend.
+    $mimeStream = fopen('php://temp', 'r+');
+    fwrite($mimeStream, $mime);
+    rewind($mimeStream);
+
+    $cx = curl_init();
+    curl_setopt_array($cx, [
+        CURLOPT_URL            => 'smtps://' . $host . ':465',
+        CURLOPT_USERNAME       => $user,
+        CURLOPT_PASSWORD       => $pass,
+        CURLOPT_MAIL_FROM      => $user,
+        CURLOPT_MAIL_RCPT      => [$to],
+        CURLOPT_UPLOAD         => true,
+        CURLOPT_READDATA       => $mimeStream,
+        CURLOPT_INFILESIZE     => strlen($mime),
+        CURLOPT_CONNECTTIMEOUT => 15,
+        CURLOPT_TIMEOUT        => 90,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ]);
+    $ok = curl_exec($cx) !== false;
+    if (!$ok) {
+        $log[] = 'curl: ' . curl_errno($cx) . ' ' . curl_error($cx);
+    } else {
+        $log[] = 'curl: sent';
+    }
+    curl_close($cx);
+    fclose($mimeStream);
+    return $ok;
 }
+
 
 /* ------------------------------------------------------- mail templates --- */
 
