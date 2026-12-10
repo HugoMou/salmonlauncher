@@ -473,6 +473,73 @@
     initDocNav();
     initStarToast();
     initSentBanner();
+    initInlineSubscribe();
+  }
+
+  // ---- inline subscribe band (index / download) ----
+  var SUBM = {
+    en: {
+      sent: "Confirmation mail sent to {email} — click its link to finish subscribing.",
+      already: "This address is already subscribed.",
+      fail: "Subscription failed — please try again later.",
+      busy: "Sending…"
+    },
+    "zh-CN": {
+      sent: "确认邮件已发送到 {email}，请查收并点击确认链接完成订阅。",
+      already: "该邮箱已订阅。",
+      fail: "订阅失败，请稍后再试。",
+      busy: "发送中…"
+    },
+    "zh-Hant": {
+      sent: "確認郵件已發送到 {email}，請查收並點擊確認連結完成訂閱。",
+      already: "該信箱已訂閱。",
+      fail: "訂閱失敗，請稍後再試。",
+      busy: "傳送中…"
+    },
+    ja: {
+      sent: "{email} 宛に確認メールを送信しました。リンクをクリックして購読を完了してください。",
+      already: "このメールアドレスは既に購読済みです。",
+      fail: "購読に失敗しました。しばらくしてからもう一度お試しください。",
+      busy: "送信中…"
+    }
+  };
+
+  function siteLang() {
+    var h = (document.documentElement.lang || "zh-CN").toLowerCase();
+    if (h.indexOf("zh") === 0) return h.indexOf("hant") >= 0 || h.indexOf("tw") >= 0 || h.indexOf("hk") >= 0 ? "zh-Hant" : "zh-CN";
+    if (h.indexOf("ja") === 0) return "ja";
+    return "en";
+  }
+
+  function initInlineSubscribe() {
+    document.querySelectorAll("form.sub-inline").forEach(function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var st = f.querySelector(".sub-status");
+        var btn = f.querySelector("button");
+        var emailEl = f.querySelector('[name="email"]');
+        var email = (emailEl && emailEl.value || "").trim();
+        var L = SUBM[siteLang()] || SUBM["zh-CN"];
+        if (!st || !btn || !emailEl) return;
+        if (!email || email.indexOf("@") < 1) {
+          st.hidden = false; st.className = "sub-status err"; st.textContent = L.fail;
+          return;
+        }
+        btn.disabled = true; st.hidden = false; st.className = "sub-status"; st.textContent = L.busy;
+        fetch("/api/subscribe.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, lang: siteLang(), website: f.website ? f.website.value : "" })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          var ok = !!(j && j.ok);
+          st.textContent = ok ? (j.state === "already" ? L.already : L.sent.replace("{email}", email)) : L.fail;
+          st.className = "sub-status " + (ok ? "ok" : "err");
+          if (ok && j.state !== "already") emailEl.value = "";
+        }).catch(function () {
+          st.hidden = false; st.textContent = L.fail; st.className = "sub-status err";
+        }).finally(function () { btn.disabled = false; });
+      });
+    });
   }
 
   if (document.readyState === "loading") {

@@ -193,6 +193,37 @@ function smtp_send_via(string $host, string $user, string $pass, string $to, str
 }
 
 
+/**
+ * Send a plain announcement (major notice) to every confirmed subscriber.
+ * Body is admin-authored text (shown as-is, nl2br); the shell/greeting uses
+ * the subscriber's own language. Returns [sent, fail].
+ */
+function notice_mail_all(string $title, string $bodyText, array &$log = []): array {
+    $cfg = load_config();
+    $base = rtrim((string) ($cfg['site_base'] ?? ''), '/');
+    $pdo = db();
+    $rows = $pdo->query('SELECT email, lang, token FROM subscribers WHERE status = "confirmed"')->fetchAll(PDO::FETCH_ASSOC);
+    $sent = 0; $fail = 0;
+    foreach ($rows as $r) {
+        $t = mail_texts(lang_ok($r['lang']));
+        $unsub = $base . '/api/unsubscribe.php?t=' . $r['token'];
+        $inner = '<p>' . $t['notice_intro'] . '</p>'
+               . '<p>' . nl2br(htmlspecialchars($bodyText, ENT_QUOTES, 'UTF-8')) . '</p>'
+               . '<p style="color:#8A9099;font-size:12px">' . $t['unsub_line'] . '</p>';
+        $text = $title . "\n\n" . $bodyText . "\n\n" . $t['unsub_line'];
+        $l = [];
+        if (smtp_mail((string) $r['email'], $title, $inner, $text, $unsub, $l)) {
+            $sent++;
+            $pdo->prepare('UPDATE subscribers SET last_sent = ? WHERE email = ?')->execute(['notice', $r['email']]);
+        } else {
+            $fail++;
+            $log[] = $r['email'] . ': ' . implode(' | ', array_slice($l, -2));
+        }
+        usleep(500000); // 163 SMTP rate limit friendliness
+    }
+    return [$sent, $fail];
+}
+
 /* ------------------------------------------------------- mail templates --- */
 
 function mail_wrap(string $title, string $htmlInner): string {
@@ -218,6 +249,7 @@ function mail_texts(string $lang): array {
             'release_btn' => 'Download %s',
             'contact_notify_subject' => '[SalmonLauncher] New contact message',
             'unsub_line' => 'You are receiving this because you subscribed at sl.hugomou.com/contact.html.',
+        'notice_intro' => 'Here is an important notice from SalmonLauncher:',
             'unsub_link' => 'Unsubscribe',
             'footer_contact' => 'Reply to this mail or write to ',
         ],
@@ -232,6 +264,7 @@ function mail_texts(string $lang): array {
             'release_btn' => '下载 %s',
             'contact_notify_subject' => '[SalmonLauncher] 新的联系消息',
             'unsub_line' => '收到这封邮件是因为你在 sl.hugomou.com/contact.html 订阅了更新。',
+        'notice_intro' => '这是来自 SalmonLauncher 的重要通知：',
             'unsub_link' => '退订',
             'footer_contact' => '直接回复本邮件，或写信到 ',
         ],
@@ -246,6 +279,7 @@ function mail_texts(string $lang): array {
             'release_btn' => '下載 %s',
             'contact_notify_subject' => '[SalmonLauncher] 新的聯繫消息',
             'unsub_line' => '收到這封郵件是因為你在 sl.hugomou.com/contact.html 訂閱了更新。',
+        'notice_intro' => '這是來自 SalmonLauncher 的重要通知：',
             'unsub_link' => '退訂',
             'footer_contact' => '直接回覆本郵件，或寫信到 ',
         ],
@@ -260,6 +294,7 @@ function mail_texts(string $lang): array {
             'release_btn' => '%s をダウンロード',
             'contact_notify_subject' => '[SalmonLauncher] 新しいお問い合わせ',
             'unsub_line' => 'このメールは sl.hugomou.com/contact.html で購読された方にお送りしています。',
+        'notice_intro' => 'SalmonLauncher から重要なお知らせです：',
             'unsub_link' => '購読解除',
             'footer_contact' => 'このメールに返信するか、次のアドレスへ： ',
         ],

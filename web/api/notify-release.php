@@ -10,6 +10,24 @@ declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 
 $isCli = PHP_SAPI === 'cli';
+
+// Manual broadcast: php notify-release.php --notice "标题" "正文（可多行）"
+if ($isCli && ($argv[1] ?? '') === '--notice') {
+    $title = trim((string) ($argv[2] ?? ''));
+    $body = trim((string) ($argv[3] ?? ''));
+    if ($title === '' || $body === '') {
+        fwrite(STDERR, "usage: php notify-release.php --notice \"标题\" \"正文\"\n");
+        exit(1);
+    }
+    if (mb_strlen($title) > 120 || mb_strlen($body) > 4000) {
+        fwrite(STDERR, "notice too long (title<=120, body<=4000)\n");
+        exit(1);
+    }
+    [$sent, $fail] = notice_mail_all($title, $body);
+    echo "notice sent={$sent} fail={$fail}\n";
+    exit(0);
+}
+
 $tag = '';
 if ($isCli) {
     $tag = (string) ($argv[1] ?? '');

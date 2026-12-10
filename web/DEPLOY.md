@@ -30,6 +30,10 @@ repository is only useful as a preview.
    rsync -av --delete \
      --exclude 'downloads/' \
      --exclude 'assets/data/releases.json' \
+     --exclude 'api/config.json' \
+     --exclude 'api/data.sqlite' \
+     --exclude 'api/data.sqlite-*' \
+     --exclude 'api/*.log' \
      web/ /www/wwwroot/sl.hugomou.com/
    ```
 

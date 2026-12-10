@@ -425,3 +425,56 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .star-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 18px; }
 .star-cta p { margin: 0; color: var(--dim); font-size: 14px; flex: 1 1 260px; }
 .form-status { margin: 10px 0 0; font-size: 13.5px; }
+
+/* ---- subscribe band (index / download) ---- */
+.sub-band {
+  margin-top: 56px;
+  padding: 44px 0;
+  background: linear-gradient(120deg, rgba(255, 111, 94, 0.12), rgba(255, 111, 94, 0.03));
+  border-top: 1px solid rgba(255, 111, 94, 0.25);
+  border-bottom: 1px solid rgba(255, 111, 94, 0.25);
+}
+.sub-band-in {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sub-copy h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+.sub-copy p { margin: 0; color: #9aa3ad; max-width: 46ch; }
+.sub-inline {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  position: relative;
+  flex: 1 1 420px;
+  max-width: 520px;
+}
+.sub-inline .hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.sub-inline input[type="email"] {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+}
+.sub-inline input[type="email"]:focus { outline: none; border-color: #ff6f5e; }
+.sub-inline button { padding: 12px 22px; white-space: nowrap; }
+.sub-status { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: #9aa3ad; }
+.sub-status.ok { color: #5bd18b; }
+.sub-status.err { color: #ff8f7d; }
+@media (max-width: 720px) {
+  .sub-band-in { flex-direction: column; align-items: stretch; }
+  .sub-inline { max-width: none; }
+}
