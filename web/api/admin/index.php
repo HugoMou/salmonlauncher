@@ -87,6 +87,7 @@ if ($act !== '') {
 
     if ($act === 'announce') {
         if ($valid) {
+            $logRef = [];
             [$nsent, $nfail] = notice_mail_all($atitle, $abody, $logRef, $abtnUrl, $abtnLabel);
             $noticeMsg = "公告已发送：成功 {$nsent} 封，失败 {$nfail} 封。";
         } else {
