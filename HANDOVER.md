@@ -139,8 +139,9 @@
    - 管理面板：`https://sl.hugomou.com/api/admin/` → "发公告"卡片（标题≤120字、正文≤4000字，发全员，CSRF 防护）；
    - CLI：`cd /www/wwwroot/sl.hugomou.com/api && php notify-release.php --notice "标题" "正文（支持\n换行）"`。
 3. 邮件走 curl smtps（163 授权码，已实测 sent=2 fail=0）；对同一收件人重复发信间隔 ≥1 分钟（163 频控）。
-4. 官网入口：首页/下载页 sub-band 订阅表单（site.js `initInlineSubscribe`，四语言状态提示）+ contact.html#subscribe 完整表单；全站页脚"订阅更新"链接。
+4. 官网入口：首页/下载页 sub-band 订阅表单（site.js `initInlineSubscribe`，四语言状态提示）+ contact.html#subscribe 完整表单 + 独立订阅页 subscribe.html（2026-12-10，hero+表单+三卡+验证流程说明，全站 nav/footer/sitemap 已加链接）；全站页脚"订阅更新"链接。
 5. 部署 web/ 时 rsync 必须排除 `api/config.json`、`api/data.sqlite*`、`api/*.log`（--delete 会删掉服务器上的邮件配置与订阅库），规则已写进 web/DEPLOY.md。
+6. 退订（2026-12-10，commit `8ba9445`）：每封邮件 footer 与 List-Unsubscribe 头都指向 `/api/unsubscribe.php?t=TOKEN`——`?t=` GET 一键退订（幂等，confirmed/pending → unsub）并 302 到落地页 unsubscribe.html；POST 是 RFC 8058 One-Click（204）；`?json=1` 只读 peek（打码邮箱）；`?do=1` 落地页确认按钮。E2E 全过（302 done / already / 204 / 恢复再订阅 pending→confirm→confirmed / 坏 token 404）。重新订阅会复用原行走标准双确认。
 
 ## 3. In-Flight / Unfinished Work
 
