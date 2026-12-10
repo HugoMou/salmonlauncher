@@ -12,7 +12,7 @@ GitHub: `https://github.com/HugoMou/salmonlauncher`（remote `origin` = HTTPS，
 
 ## Current State（2026-12-09 刷新）
 - 本地 HEAD = `origin/main` = `c89d612`（**已推送**，0 领先 / 0 落后）
-- 仓库三部分布局：`windows/`（SL.App + SL.Cli + installer）、`android/`（SL.Android）、`shared/`（SL.Core + SL.Data + SL.Shared + tools + tests + docs + scripts + promo）；30 个历史 patch 脚本在 `shared/tools/legacy/`；`web/` 独立顶层
+- 仓库两部分布局（2026-12-10 起）：`windows/`（SL.App + SL.Cli + installer）、`shared/`（SL.Core + SL.Data + SL.Shared + tools + tests + docs + scripts + promo）；30 个历史 patch 脚本在 `shared/tools/legacy/`；`web/` 独立顶层。**安卓版已于 2026-12-10 按用户决定整体废除**（android/ 目录、android.yml、CampfireAndroid/AppUpdater/AppPaths.Android、官网 Android 卡片与 android-app.json、publish-android-release.sh 全部删除；SL.Core/SL.Data 回到 net10.0 单目标；29/29 测试、62/62 selfcheck 通过）
 - 架构：三层单向依赖 `SL.App → SL.Core → SL.Data`；`windows/SL.Cli` 是独立第二实现（不引用 SL.Core）
 - 能力系统：47 个执行器 / 465 个能力 / 33384 个真实功能点（`docs/features.generated.json`）
 - 版本策略：**2.0.18 = 开发中版本**（`windows/SL.App/SL.App.csproj`、`windows/SL.App/WhatsNew.cs`）；

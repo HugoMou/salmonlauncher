@@ -185,7 +185,7 @@ def extract_xaml() -> List[Tuple[str, str]]:
 def extract_cs_loc_calls() -> List[Tuple[str, str]]:
     """返回 (来源文件, Loc.T 的中文文案)。C# 里运行时取值的文案也要进词表。"""
     items: List[Tuple[str, str]] = []
-    for pattern in ("windows/**/*.cs", "android/**/*.cs", "shared/**/*.cs", "tools/**/*.cs"):
+    for pattern in ("windows/**/*.cs", "shared/**/*.cs", "tools/**/*.cs"):
         for path in sorted(glob.glob(os.path.join(ROOT, pattern), recursive=True)):
             if os.sep + "obj" + os.sep in path or os.sep + "bin" + os.sep in path:
                 continue

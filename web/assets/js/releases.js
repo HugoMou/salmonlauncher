@@ -7,7 +7,6 @@
      local mirrors under downloads/, so visitors never leave the site. */
   var DATA_URL = "assets/data/releases.json";
   var CACHE_KEY = "sl-releases-v3";
-  var ANDROID_DATA_URL = "assets/data/android-app.json";
   var TTL = 30 * 60 * 1000;
   var ASSET_PREFIX = "downloads/";
 
@@ -223,37 +222,6 @@
     });
   }
 
-  /* Android 卡：跟随 android-app.json（publish-android-release.sh 在发版时更新），
-     站内镜像路径固定 /apk/，动态改写 GitHub 直下链接、体积与 SHA-256。 */
-  function renderAndroid() {
-    if (!document.querySelector("[data-sl-android]")) return;
-    fetch(ANDROID_DATA_URL, { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        if (!data || !data.tag || !data.apk) return;
-        if (ghSafe(data.apk)) {
-          document.querySelectorAll("[data-sl-android-gh]").forEach(function (el) {
-            el.setAttribute("href", data.apk);
-          });
-        }
-        if (data.size) {
-          setText("[data-sl-android-size]", formatSize(data.size));
-        }
-        if (data.sha256) {
-          setText("[data-sl-android-hash]", String(data.sha256).toUpperCase());
-        }
-        if (data.version) {
-          setText("[data-sl-android-version]", data.version);
-        }
-      })
-      .catch(function () {
-        /* 兜底：保持 HTML 内静态值 */
-      });
-  }
-
   function render(payload) {
     var releases = ((payload && payload.releases) || [])
       .map(normalize)
@@ -277,7 +245,6 @@
   }
 
   function boot() {
-    renderAndroid();
     if (!document.querySelector("[data-sl-history]")) return;
 
     var cached = readCache(false);

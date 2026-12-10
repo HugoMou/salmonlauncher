@@ -3,7 +3,22 @@
 > Written 2026-12-05 by the lead agent for the next DSH session.
 > This document carries the full state of the project: what was done, what's in flight, what's blocked, and what to do next.
 
-## 0. Status Update — 2026-12-09 (latest round)
+## 0. Status Update — 2026-12-10 (latest round)
+
+- **Android build retired** (user decision, this round): the whole `android/` tree, `.github/workflows/android.yml`,
+  `shared/docs/ANDROID-PORT.md`, `shared/SL.Core/Tools/CampfireAndroid.cs` + `AppUpdater.cs` (both Android-only:
+  APK download/verify/install handoff), `shared/SL.Data/AppPaths.Android.cs`, `web/assets/data/android-app.json`
+  and `shared/scripts/publish-android-release.sh` are **deleted**. `SL.Core`/`SL.Data` are single-target
+  `net10.0` again; `deploy.sh` lost `--with-apk`; `l10n_extract.py` no longer scans `android/**`; README and the
+  site (index/download cards, `releases.js` android renderer) are Windows-only. Verified after removal:
+  SL.Core/SL.Data/SL.Shared/SL.Cli build green, **29/29 tests pass**, selfcheck **62/62**.
+- **Site cleaned**: the Android preview card is gone from `index.html` + `download.html`; the server copy of
+  `web/apk/` should be removed too (site mirror no longer ships an APK).
+- **Mail theming this round**: uniform NVIDIA-bulletin-style shells (white letterhead with the real salmon-logo
+  PNG, salmon hero band, legal footer) across all five mail flows; admin panel gained preview / test-send /
+  button support; real logo replaced the fish emoji in mails and on `verify.html`.
+
+### Earlier — 2026-12-09 round
 
 - **Desktop feature pages migrated to Android** (commit `fea4241`, version 2.0.21): the Android shell now
   has 9 tabs — 欢迎页/版本安装/实例管理/模组仓库/联机/账户/设置/更新/功能中心 — all sharing the same
@@ -48,7 +63,7 @@
 - **Name**: SalmonLauncher (SL)
 - **Repo**: `D:\SalmonLauncher` (GitHub: `https://github.com/HugoMou/salmonlauncher`)
 - **Tech**: WinUI 3 / Windows App SDK 1.8, .NET 10, C#, x64
-- **Architecture**: Repo split into three parts — `windows/` (SL.App + SL.Cli + installer), `android/` (SL.Android), `shared/` (SL.Core/SL.Data/SL.Shared + tools + tests + docs + scripts + promo); layering inside code: `SL.App` → `SL.Core` → `SL.Data`
+- **Architecture**: Repo split into two parts — `windows/` (SL.App + SL.Cli + installer) and `shared/` (SL.Core/SL.Data/SL.Shared + tools + tests + docs + scripts + promo); layering inside code: `SL.App` → `SL.Core` → `SL.Data`. The former `android/` part was **retired on 2026-12-10** (user decision).
 - **Version**: 2.0.18 (development) / 2.0.17 (latest published release); current HEAD: `c89d612` (pushed to origin)
 - **Capability manifest**: 47 executors / 465 abilities / 33384 real feature points
 - **Goal**: "一直增加功能不要停" — keep adding features, user's standing instruction
@@ -119,7 +134,7 @@
 - **Version/hygiene**: installer auto-detects csproj version; `.gitattributes` line endings; `SL.pem` ignored
 - **Verification on Linux**: .NET 10 SDK 10.0.404; selfcheck 62/62, capgen 47/465/33384, l10n scan 0 gaps; App build blocked by Windows-only XAML compiler (see §4)
 
-### Phase 9 — Android Port (2026-12-06, in progress)
+### Phase 9 — Android Port (2026-12-06; **RETIRED 2026-12-10** — kept for history only, the Android build was removed by user decision; see Status Update 2026-12-10)
 - **Plan**: `docs/ANDROID-PORT.md` — .NET for Android (`net10.0-android`) shell reusing `SL.Core` (465 abilities) + `SL.Shared` (localization), WinUI version stays parallel
 - **Campfire Android**: upstream `android-v0.1.2` APK (34.6 MB) on its own release line; `SL.Core/Tools/CampfireAndroid.cs` queries/downloads/verifies SHA-256, never repacks
 - **Built**: `SL.Core`/`SL.Data` multi-target `net10.0;net10.0-android` (both compile); `AppPaths.Android.cs` data root = app-specific external storage; Android MVP screen (registry stats + live `dl.game.list` dry-run + Campfire download/install/open)

@@ -12,13 +12,12 @@ A Minecraft Java Edition launcher built with **WinUI 3 / Windows App SDK** and *
 
 ## Repository layout
 
-The repo is organised into three parts plus the website:
+The repo is organised into two parts plus the website:
 
 | Folder | What lives there |
 | --- | --- |
 | `windows/` | Windows desktop build — `SL.App` (WinUI 3 shell), `SL.Cli`, installer scripts |
-| `android/` | Android build — `SL.Android` (.NET for Android, nine-tab landscape UI) |
-| `shared/` | Everything the two builds share — `SL.Core`, `SL.Data`, `SL.Shared` (localization), tools, tests, docs, scripts, promo assets |
+| `shared/` | Everything the desktop build shares — `SL.Core`, `SL.Data`, `SL.Shared` (localization), tools, tests, docs, scripts, promo assets |
 | `web/` | The website (sl.hugomou.com), deployable independently |
 
 ---
@@ -100,15 +99,14 @@ The script runs `dotnet publish` (Release, self-contained), compiles `installer\
 
 The project has **two major parts**:
 
-**Part 1 — the launcher** (desktop + Android share one core):
+**Part 1 — the launcher** (Windows desktop):
 
 ```
 windows\SL.App      Desktop presentation (WinUI 3 pages, controls, navigation, localization, themes)
-android\SL.Android  Android presentation (landscape UI: welcome / install / feature center / instances / multiplayer)
 windows\SL.Cli      Independent second CLI implementation
 shared\SL.Core     Shared business logic (transfer engine, launch pipeline, metadata, accounts, diagnostics, multiplayer)
 shared\SL.Data     Shared data layer (folder layout, atomic writes, settings and cache)
-shared\SL.Shared   Shared localization dictionaries (EN / JA / Hant) used by both shells
+shared\SL.Shared   Shared localization dictionaries (EN / JA / Hant)
 ```
 
 **Part 2 — the website** (`web/`): the static site at `sl.hugomou.com` — download page,
