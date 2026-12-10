@@ -1,11 +1,11 @@
 <?php
-/** Minimal admin panel: token login → subscriber + message lists + CSV export. */
+/** Minimal admin panel: password login → subscriber + message lists + CSV export. */
 declare(strict_types=1);
 session_start();
 require __DIR__ . '/../bootstrap.php';
 
 $cfg = load_config();
-$adminToken = (string) ($cfg['admin_token'] ?? '');
+$adminToken = (string) ($cfg['admin_password'] ?? $cfg['admin_token'] ?? '');
 if ($adminToken === '') { http_response_code(500); exit('backend not configured'); }
 
 $err = '';
@@ -16,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['token']) &
         header('Location: ' . $_SERVER['REQUEST_URI']);
         exit;
     }
-    $err = 'wrong token';
+    $err = 'wrong password / 密码错误';
 }
 if (empty($_SESSION['sl_admin']) || !hash_equals(hash('sha256', $adminToken), (string) $_SESSION['sl_admin'])) {
     ?><!doctype html><meta charset="utf-8"><title>SalmonLauncher admin</title>
@@ -24,7 +24,7 @@ if (empty($_SESSION['sl_admin']) || !hash_equals(hash('sha256', $adminToken), (s
     <form method="post" style="background:#fff;border:1px solid #E4E6EA;border-radius:10px;padding:28px;width:300px">
       <h2 style="margin:0 0 14px;font-size:18px">SalmonLauncher admin</h2>
       <?php if ($err !== '') echo '<p style="color:#C93F2E;margin:0 0 10px;font-size:13px">' . htmlspecialchars($err) . '</p>'; ?>
-      <input name="token" type="password" placeholder="admin token" required style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D2D5DB;border-radius:8px;margin-bottom:12px">
+      <input name="token" type="password" placeholder="admin password / 管理员密码" required style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #D2D5DB;border-radius:8px;margin-bottom:12px">
       <button style="width:100%;padding:10px;background:#C93F2E;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer">Sign in</button>
     </form></body><?php
     exit;

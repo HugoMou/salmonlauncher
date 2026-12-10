@@ -208,11 +208,11 @@ function notice_mail_all(string $title, string $bodyText, array &$log = []): arr
         $t = mail_texts(lang_ok($r['lang']));
         $unsub = $base . '/api/unsubscribe.php?t=' . $r['token'];
         $inner = '<p>' . $t['notice_intro'] . '</p>'
-               . '<p>' . nl2br(htmlspecialchars($bodyText, ENT_QUOTES, 'UTF-8')) . '</p>'
-               . '<p style="color:#8A9099;font-size:12px">' . $t['unsub_line'] . '</p>';
+               . '<p>' . nl2br(htmlspecialchars($bodyText, ENT_QUOTES, 'UTF-8')) . '</p>';
+        $html = mail_wrap($title, $inner, $unsub, $t['unsub_line'], $t['unsub_link']);
         $text = $title . "\n\n" . $bodyText . "\n\n" . $t['unsub_line'];
         $l = [];
-        if (smtp_mail((string) $r['email'], $title, $inner, $text, $unsub, $l)) {
+        if (smtp_mail((string) $r['email'], $title, $html, $text, $unsub, $l)) {
             $sent++;
             $pdo->prepare('UPDATE subscribers SET last_sent = ? WHERE email = ?')->execute(['notice', $r['email']]);
         } else {
@@ -226,12 +226,41 @@ function notice_mail_all(string $title, string $bodyText, array &$log = []): arr
 
 /* ------------------------------------------------------- mail templates --- */
 
-function mail_wrap(string $title, string $htmlInner): string {
+/** Uniform primary button used by every mail. */
+function mail_btn(string $url, string $label, string $color = '#C93F2E'): string {
+    $safe = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    $lab  = htmlspecialchars($label, ENT_QUOTES, 'UTF-8');
+    return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0">'
+         . '<tr><td bgcolor="' . $color . '" style="border-radius:8px">'
+         . '<a href="' . $safe . '" style="display:inline-block;padding:11px 22px;border-radius:8px;'
+         . 'background:' . $color . ';color:#fff;text-decoration:none;font-weight:600">' . $lab . '</a>'
+         . '</td></tr></table>';
+}
+
+/**
+ * The single mail shell every message shares: brand band, title, body,
+ * and a footer that always carries the working unsubscribe link.
+ * $unsubUrl = the per-recipient unsubscribe link (null for admin notices),
+ * $unsubLine = localised "why am I getting this" sentence,
+ * $unsubLabel = localised link label ("Unsubscribe"/"退订").
+ */
+function mail_wrap(string $title, string $htmlInner, ?string $unsubUrl = null,
+                   ?string $unsubLine = null, string $unsubLabel = 'Unsubscribe'): string {
+    $t = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+    $brand = '<div style="font-size:11px;letter-spacing:1.5px;font-weight:700;opacity:.85">&#128031; SALMONLAUNCHER</div>'
+           . '<div style="font-size:17px;font-weight:700;margin-top:3px">' . $t . '</div>';
+    $foot = '<b style="color:#171A1F">SalmonLauncher</b> · sl.hugomou.com';
+    if ($unsubUrl !== null) {
+        $foot .= ' · <a href="' . htmlspecialchars($unsubUrl, ENT_QUOTES, 'UTF-8')
+              . '" style="color:#8A9099">' . htmlspecialchars($unsubLabel, ENT_QUOTES, 'UTF-8') . '</a>';
+    }
+    $line = $unsubLine !== null ? '<p style="margin:6px 0 0">' . htmlspecialchars($unsubLine, ENT_QUOTES, 'UTF-8') . '</p>' : '';
     return '<div style="font-family:-apple-system,Segoe UI,Noto Sans SC,sans-serif;max-width:560px;margin:0 auto;'
          . 'border:1px solid #E4E6EA;border-radius:10px;overflow:hidden">'
-         . '<div style="background:#C93F2E;padding:14px 20px;color:#fff;font-weight:700">' . htmlspecialchars($title) . '</div>'
+         . '<div style="background:#C93F2E;padding:15px 20px;color:#fff">' . $brand . '</div>'
          . '<div style="padding:22px 20px;color:#171A1F;line-height:1.7">' . $htmlInner . '</div>'
-         . '<div style="padding:12px 20px;color:#8A9099;font-size:12px;border-top:1px solid #E4E6EA">SalmonLauncher · sl.hugomou.com</div>'
+         . '<div style="padding:12px 20px;color:#8A9099;font-size:12px;border-top:1px solid #E4E6EA">'
+         . '<p style="margin:0">' . $foot . '</p>' . $line . '</div>'
          . '</div>';
 }
 

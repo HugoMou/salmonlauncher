@@ -48,7 +48,8 @@ if (!$bad) {
             $lang = lang_ok((string) ($g->fetchColumn() ?: 'en'));
             $unsubUrl = $base . '/api/unsubscribe.php?t=' . $token;
             $t = mail_texts($lang);
-            $html = mail_wrap($t['welcome_subject'], '<p>' . $t['welcome_body'] . '</p>');
+            $html = mail_wrap($t['welcome_subject'], '<p>' . $t['welcome_body'] . '</p>',
+                $unsubUrl, $t['unsub_line'], $t['unsub_link']);
             smtp_mail($email, $t['welcome_subject'], $html, $t['welcome_body'], $unsubUrl);
         }
     }

@@ -91,12 +91,11 @@ foreach ($rows as $row) {
         . '<p><b>' . htmlspecialchars($tag, ENT_QUOTES, 'UTF-8') . '</b> · ' . htmlspecialchars($date, ENT_QUOTES, 'UTF-8')
         . ($pre ? ' · <span style="color:#B07A1E">Preview</span>' : '') . '</p>'
         . ($assetHtml !== '' ? '<p>' . $assetHtml . '</p>' : '')
-        . '<p style="margin:24px 0"><a href="' . $dlPage . '" style="background:#C93F2E;color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600">'
-        . sprintf($t['release_btn'], $version) . '</a></p>'
-        . '<p style="color:#8A9099;font-size:12px">' . $t['unsub_line'] . '</p>';
+        . mail_btn($dlPage, sprintf($t['release_btn'], $version));
+    $html = mail_wrap($subject, $inner, $unsubUrl, $t['unsub_line'], $t['unsub_link']);
     $text = sprintf($t['release_subject'], $version) . "\n" . $t['release_intro'] . "\n\n" . $tag . ' · ' . $date . "\n" . $assetText . "\n\n" . $dlPage . "\n\n" . $t['unsub_line'];
     $log = [];
-    if (smtp_mail((string) $row['email'], $subject, $inner, $text, $unsubUrl, $log)) {
+    if (smtp_mail((string) $row['email'], $subject, $html, $text, $unsubUrl, $log)) {
         $sent++;
         $pdo->prepare('UPDATE subscribers SET last_sent = ? WHERE email = ?')->execute([$tag, $row['email']]);
     } else {

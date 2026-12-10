@@ -47,8 +47,8 @@ $t = mail_texts($lang);
 
 $html = mail_wrap($t['confirm_title'],
     '<p>' . htmlspecialchars($email) . '</p><p>' . $t['confirm_body'] . '</p>'
-    . '<p style="margin:26px 0"><a href="' . $confirmUrl . '" style="background:#C93F2E;color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600">' . $t['confirm_btn'] . '</a></p>'
-    . '<p style="color:#8A9099;font-size:12px">' . $t['unsub_line'] . '</p>');
+    . mail_btn($confirmUrl, $t['confirm_btn']),
+    $unsubUrl, $t['unsub_line'], $t['unsub_link']);
 $text = $t['confirm_body'] . "\n" . $confirmUrl . "\n\n" . $t['unsub_line'];
 
 $smtpOn = !empty(load_config()['smtp_enabled']);
