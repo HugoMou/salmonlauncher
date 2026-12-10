@@ -422,8 +422,10 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0, 0, 0, .1); padding: 12px 16px; font-size: 14px; color: var(--text); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 90; max-width: min(92vw, 540px); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 /* ---- star cta on download page ---- */
-.star-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; margin-top: 18px; }
-.star-cta p { margin: 0; color: var(--dim); font-size: 14px; flex: 1 1 260px; }
+.star-cta { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; background: none; border: 0; border-radius: 0; padding: 0; margin-top: 14px; }
+.star-cta p { margin: 0; color: var(--faint, var(--dim)); font-size: 12.5px; flex: 0 1 auto; }
+.star-cta .star-link { color: var(--dim); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed var(--line); }
+.star-cta .star-link:hover { color: var(--text); border-bottom-color: var(--accent); }
 .form-status { margin: 10px 0 0; font-size: 13.5px; }
 
 /* ---- subscribe band (index / download) ---- */
