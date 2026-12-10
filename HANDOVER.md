@@ -14,6 +14,9 @@
   SL.Core/SL.Data/SL.Shared/SL.Cli build green, **29/29 tests pass**, selfcheck **62/62**.
 - **Site cleaned**: the Android preview card is gone from `index.html` + `download.html`; the server copy of
   `web/apk/` should be removed too (site mirror no longer ships an APK).
+- **Admin panel entry**: `/admin` and `/admin/` now 302-redirect to `/api/admin/` (added to the server-only
+  nginx conf `/www/server/panel/vhost/nginx/sl.hugomou.com.conf`, backup kept at `*.bak-admin-redirect`) —
+  users no longer hit a bare 404 when typing /admin. Password stays `SalmonLauncher1` (config `admin_password`).
 - **Mail theming this round**: uniform NVIDIA-bulletin-style shells (white letterhead with the real salmon-logo
   PNG, salmon hero band, legal footer) across all five mail flows; admin panel gained preview / test-send /
   button support; real logo replaced the fish emoji in mails and on `verify.html`.
