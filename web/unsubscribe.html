@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh-title="已退订 — SalmonLauncher">Unsubscribed — SalmonLauncher</title>
+<meta name="description" data-zh-content="退订 SalmonLauncher 邮件：一键退订，立即生效，随时可以重新订阅。" content="Unsubscribe from SalmonLauncher mails: one click, effective immediately, re-subscribe anytime.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="assets/css/site.css?v=2026121001">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
+      <span class="brand-name">SalmonLauncher</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="features.html" data-zh="功能">Features</a>
+      <a href="download.html" data-zh="下载">Download</a>
+      <a href="docs.html" data-zh="文档">Docs</a>
+      <a href="changelog.html" data-zh="更新日志">Changelog</a>
+      <a href="about.html" data-zh="关于">About</a>
+      <a href="contact.html" data-zh="联系">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="lang-btn">EN</button>
+        <button type="button" data-set-lang="zh" class="lang-btn">简</button>
+        <button type="button" data-set-lang="zh-hant" class="lang-btn">繁</button>
+        <button type="button" data-set-lang="ja" class="lang-btn">日本語</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-head">
+    <div class="sec-head">
+      <span class="mono" data-zh="退订">Unsubscribe</span>
+      <h1 data-zh="已退订邮件通知">Unsubscribed from updates</h1>
+      <span class="mono">one click</span>
+    </div>
+    <p class="sec-intro" data-zh="退订立即生效：你的邮箱会从订阅列表移除，之后不会再收到任何邮件。随时可以重新订阅。">Unsubscribing takes effect immediately: the address leaves the list and no further mails will be sent. You can re-subscribe anytime.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="v-card">
+      <span class="v-icon" id="u-icon" aria-hidden="true">…</span>
+
+      <div id="u-checking" hidden>
+        <p class="v-line" data-zh="正在处理退订…">Working on it…</p>
+      </div>
+
+      <div id="u-done" hidden>
+        <p class="v-line" data-zh="已退订。">Done — you are off the list.</p>
+        <p class="v-email mono" id="u-email" hidden></p>
+        <p class="v-sub" data-zh="这个邮箱之后不会再收到任何邮件。">No further mails will be sent to this address.</p>
+      </div>
+
+      <div id="u-already" hidden>
+        <p class="v-line" data-zh="这个邮箱此前已经退订过，不会收到任何邮件。">This address was already unsubscribed and receives no mails.</p>
+      </div>
+
+      <div id="u-active" hidden>
+        <p class="v-line" data-zh="点击下面的按钮，确认退订：">Press the button below to confirm the unsubscribe:</p>
+        <p class="v-email mono" id="u-email2" hidden></p>
+        <button class="btn btn-primary" id="u-confirm" type="button" data-zh="确认退订">Confirm unsubscribe</button>
+      </div>
+
+      <div id="u-bad" hidden>
+        <p class="v-line" data-zh="链接无效或已过期。如需退订，请写邮件到 salmonlauncher@163.com。">This link is invalid or expired. To unsubscribe, write to salmonlauncher@163.com.</p>
+      </div>
+    </div>
+    <p class="v-again"><a href="subscribe.html" data-zh="改变主意了？随时重新订阅。">Changed your mind? Re-subscribe anytime.</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Hugo Mou · SalmonLauncher</span>
+      <span data-zh="非 Mojang Studios 或 Microsoft 官方产品。Minecraft 为 Mojang Studios 商标。">Not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js?v=2026121001"></script>
+<script src="assets/js/site.js?v=2026121001"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function icon(ch) { var el = $("u-icon"); if (el) el.textContent = ch; }
+  function setState(name) {
+    ["u-checking", "u-done", "u-already", "u-active", "u-bad"].forEach(function (id) {
+      var el = $(id); if (el) el.hidden = (id !== name);
+    });
+  }
+  function showEmail(elId, masked) {
+    var el = $(elId);
+    if (el && masked) { el.textContent = masked; el.hidden = false; }
+  }
+
+  var sm = location.search.match(/[?&]state=(done|already|unknown)/);
+  var m = location.search.match(/[?&]t=([0-9a-fA-F]{32})/);
+  var token = m ? m[1] : "";
+  var paramState = sm ? sm[1] : "";
+
+  if (paramState === "done") { icon("✓"); setState("u-done"); }
+  else if (paramState === "already") { icon("✓"); setState("u-already"); }
+  else if (paramState === "unknown") { icon("⚠"); setState("u-bad"); }
+  else if (!token) { icon("⚠"); setState("u-bad"); }
+  else { icon("…"); setState("u-checking"); }
+
+  if (token) {
+    fetch("/api/unsubscribe.php?t=" + token + "&json=1")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) { if (!paramState) { icon("⚠"); setState("u-bad"); } return; }
+        if (paramState === "done") { showEmail("u-email", j.email); return; }
+        if (j.state === "unsub") { icon("✓"); setState("u-already"); return; }
+        if (paramState) return; // 302 已带结果，不覆盖
+        icon("✉");
+        showEmail("u-email2", j.email);
+        setState("u-active");
+        var btn = $("u-confirm");
+        if (btn) btn.addEventListener("click", function () {
+          btn.disabled = true;
+          fetch("/api/unsubscribe.php?t=" + token + "&do=1")
+            .then(function (r) { return r.json(); })
+            .then(function (j2) {
+              if (j2 && j2.ok && j2.state === "done") { icon("✓"); setState("u-done"); }
+              else if (j2 && j2.ok) { icon("✓"); setState("u-already"); }
+              else { icon("⚠"); setState("u-bad"); }
+            })
+            .catch(function () { btn.disabled = false; });
+        });
+      })
+      .catch(function () { if (!paramState) { icon("⚠"); setState("u-bad"); } });
+  }
+})();
+</script>
+</body>
+</html>

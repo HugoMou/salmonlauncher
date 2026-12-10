@@ -428,6 +428,16 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .star-cta .star-link:hover { color: var(--text); border-bottom-color: var(--accent); }
 .form-status { margin: 10px 0 0; font-size: 13.5px; }
 
+/* ---- verify / unsubscribe landing cards ---- */
+.v-card { max-width: 520px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 34px 28px; text-align: center; }
+.v-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,111,94,.12); color: var(--accent); font-size: 26px; margin-bottom: 14px; }
+.v-line { margin: 6px 0 10px; font-size: 17px; font-weight: 600; }
+.v-email { margin: 10px 0; font-size: 14px; color: var(--text); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 14px; display: inline-block; }
+.v-sub { margin: 8px 0 0; font-size: 13.5px; color: var(--dim); }
+.v-again { text-align: center; margin-top: 18px; font-size: 13.5px; }
+.v-again a { color: var(--dim); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+.v-again a:hover { color: var(--accent); }
+
 /* ---- subscribe band (index / download) ---- */
 .sub-band {
   margin-top: 56px;
