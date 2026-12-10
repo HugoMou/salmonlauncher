@@ -250,21 +250,34 @@ function mail_btn(string $url, string $label, string $color = '#C93F2E'): string
 function mail_wrap(string $title, string $htmlInner, ?string $unsubUrl = null,
                    ?string $unsubLine = null, string $unsubLabel = 'Unsubscribe'): string {
     $t = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
-    $brand = '<div style="font-size:11px;letter-spacing:1.5px;font-weight:700;opacity:.85">&#128031; SALMONLAUNCHER</div>'
-           . '<div style="font-size:17px;font-weight:700;margin-top:3px">' . $t . '</div>';
-    $foot = '<b style="color:#171A1F">SalmonLauncher</b> · sl.hugomou.com';
+    // Header: white bar with the wordmark top-left (NVIDIA-style letterhead),
+    // closed by a thin salmon rule.
+    $head = '<div style="background:#FFFFFF;padding:18px 28px;border-bottom:3px solid #C93F2E">'
+          . '<span style="font-size:13px;letter-spacing:2px;font-weight:800;color:#171A1F">'
+          . '&#128031; SALMON<span style="color:#C93F2E">LAUNCHER</span></span></div>';
+    // Hero band: announcement subject in large type on the salmon brand color.
+    $hero = '<div style="background:#C93F2E;padding:36px 28px">'
+          . '<div style="color:#FFFFFF;font-size:25px;font-weight:800;line-height:1.3;'
+          . 'letter-spacing:.2px">' . $t . '</div></div>';
+    $foot = '<b style="color:#171A1F">SalmonLauncher</b> · <a href="https://sl.hugomou.com" style="color:#8A9099;text-decoration:none">sl.hugomou.com</a>';
     if ($unsubUrl !== null) {
         $foot .= ' · <a href="' . htmlspecialchars($unsubUrl, ENT_QUOTES, 'UTF-8')
               . '" style="color:#8A9099">' . htmlspecialchars($unsubLabel, ENT_QUOTES, 'UTF-8') . '</a>';
     }
-    $line = $unsubLine !== null ? '<p style="margin:6px 0 0">' . htmlspecialchars($unsubLine, ENT_QUOTES, 'UTF-8') . '</p>' : '';
-    return '<div style="font-family:-apple-system,Segoe UI,Noto Sans SC,sans-serif;max-width:560px;margin:0 auto;'
-         . 'border:1px solid #E4E6EA;border-radius:10px;overflow:hidden">'
-         . '<div style="background:#C93F2E;padding:15px 20px;color:#fff">' . $brand . '</div>'
-         . '<div style="padding:22px 20px;color:#171A1F;line-height:1.7">' . $htmlInner . '</div>'
-         . '<div style="padding:12px 20px;color:#8A9099;font-size:12px;border-top:1px solid #E4E6EA">'
-         . '<p style="margin:0">' . $foot . '</p>' . $line . '</div>'
-         . '</div>';
+    $line = $unsubLine !== null ? '<p style="margin:0 0 8px">' . htmlspecialchars($unsubLine, ENT_QUOTES, 'UTF-8') . '</p>' : '';
+    $legal = '<p style="margin:0">&copy; ' . date('Y') . ' Hugo Mou. Not affiliated with Mojang Studios or Microsoft.'
+           . '<br>Minecraft is a trademark of Mojang Studios.</p>';
+    // Footer: light warm-grey legal block, quiet grey type.
+    $footBlock = '<div style="background:#FAFAF7;border-top:1px solid #E4E6EA;padding:18px 28px 14px;'
+               . 'color:#8A9099;font-size:12px;line-height:1.6">'
+               . '<p style="margin:0 0 8px">' . $foot . '</p>' . $line . $legal . '</div>';
+    // Outer grey mat + white content card, square corners like a news bulletin.
+    return '<div style="background:#F2F1EC;padding:28px 12px">'
+         . '<div style="font-family:-apple-system,Segoe UI,Noto Sans SC,sans-serif;max-width:600px;margin:0 auto;background:#FFFFFF">'
+         . $head . $hero
+         . '<div style="padding:30px 28px;color:#171A1F;line-height:1.75">' . $htmlInner . '</div>'
+         . $footBlock
+         . '</div></div>';
 }
 
 /** Localised strings for every mail we send. $t['confirm_url'] etc. already substituted. */
