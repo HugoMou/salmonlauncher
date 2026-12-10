@@ -27,7 +27,7 @@ repository is only useful as a preview.
    folders:
 
    ```bash
-   rsync -av --delete \
+   rsync -av --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
      --exclude 'downloads/' \
      --exclude 'assets/data/releases.json' \
      --exclude 'api/config.json' \

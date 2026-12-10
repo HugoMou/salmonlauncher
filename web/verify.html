@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh-title="完成邮箱验证 — SalmonLauncher">Verify your e-mail — SalmonLauncher</title>
+<meta name="description" data-zh-content="完成 SalmonLauncher 订阅邮箱的身份验证：确认链接属于你，订阅才生效。" content="Finish the identity check for your SalmonLauncher subscription: the link must be yours before the subscription takes effect.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="stylesheet" href="assets/css/site.css?v=2026121001">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#main" data-zh="跳到主要内容">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
+      <span class="brand-name">SalmonLauncher</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="features.html" data-zh="功能">Features</a>
+      <a href="download.html" data-zh="下载">Download</a>
+      <a href="docs.html" data-zh="文档">Docs</a>
+      <a href="changelog.html" data-zh="更新日志">Changelog</a>
+      <a href="about.html" data-zh="关于">About</a>
+      <a href="contact.html" data-zh="联系">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="lang-btn">EN</button>
+        <button type="button" data-set-lang="zh" class="lang-btn">简</button>
+        <button type="button" data-set-lang="zh-hant" class="lang-btn">繁</button>
+        <button type="button" data-set-lang="ja" class="lang-btn">日本語</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="verify-hero">
+    <div class="wrap">
+      <div class="form-card verify-card">
+        <div class="verify-icon" id="v-icon" aria-hidden="true">✉</div>
+        <h1 data-zh="完成邮箱验证">Verify your e-mail</h1>
+        <p class="verify-email mono" id="v-email" hidden></p>
+        <div id="v-checking">
+          <p data-zh="正在核对验证链接…">Checking your verification link…</p>
+        </div>
+        <div id="v-ready" hidden>
+          <p data-zh="为保护你的邮箱，请点击下方按钮完成订阅验证。">To protect your inbox, click the button below to finish the verification.</p>
+          <button class="btn btn-primary btn-lg" id="v-confirm" data-zh="确认订阅">Confirm subscription</button>
+        </div>
+        <div id="v-done" hidden>
+          <p data-zh="订阅已完成！新版本与重要通知会第一时间发送到你的邮箱。">You're in! New releases and important notices will land in your inbox first.</p>
+          <a class="btn btn-ghost" href="index.html" data-zh="返回首页">Back to home</a>
+        </div>
+        <div id="v-already" hidden>
+          <p data-zh="这个邮箱已经完成过订阅验证，无需重复操作。">This e-mail was already verified — nothing more to do.</p>
+          <a class="btn btn-ghost" href="index.html" data-zh="返回首页">Back to home</a>
+        </div>
+        <div id="v-bad" hidden>
+          <p data-zh="验证链接无效或已过期。请重新订阅获取新的确认邮件。">This verification link is invalid or has expired. Subscribe again to receive a fresh confirmation mail.</p>
+          <a class="btn btn-primary" href="contact.html#subscribe" data-zh="重新订阅">Subscribe again</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <img loading="lazy" src="assets/img/logo.png" width="26" height="26" decoding="async" alt="SalmonLauncher logo">
+          <span class="brand-name">SalmonLauncher</span>
+        </a>
+        <p data-zh="一个开源的 Minecraft Java 版启动器：安装、启动、模组、联机、诊断，全部本地完成。">An open-source Minecraft: Java Edition launcher. Install, launch, mod, play together and diagnose — all locally.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-zh="产品">Product</h4>
+        <a href="features.html" data-zh="功能">Features</a>
+        <a href="download.html" data-zh="下载">Download</a>
+        <a href="changelog.html" data-zh="更新日志">Changelog</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-zh="资源">Resources</h4>
+        <a href="docs.html" data-zh="文档">Documentation</a>
+        <a href="https://github.com/HugoMou/salmonlauncher" target="_blank" rel="noopener">GitHub</a>
+        <a href="download.html#history" data-zh="所有版本">All releases</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-zh="法律">Legal</h4>
+        <a href="about.html" data-zh="关于与许可">About &amp; licence</a>
+        <a href="about.html#disclaimer" data-zh="免责声明">Disclaimer</a>
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Hugo Mou · SalmonLauncher</span>
+      <span data-zh="非 Mojang Studios 或 Microsoft 官方产品。Minecraft 为 Mojang Studios 商标。">Not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js?v=2026121001"></script>
+<script src="assets/js/site.js?v=2026121001"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function show(id) { var el = $(id); if (el) el.hidden = false; }
+  function icon(ch) { var el = $("v-icon"); if (el) el.textContent = ch; }
+  function setState(name) {
+    ["v-checking", "v-ready", "v-done", "v-already", "v-bad"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.hidden = (id !== name);
+    });
+  }
+
+  var m = location.search.match(/[?&]t=([0-9a-fA-F]{32})/);
+  var token = m ? m[1] : "";
+
+  if (!token) { icon("⚠"); setState("v-bad"); return; }
+
+  fetch("/api/confirm.php?t=" + token + "&peek=1")
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || !j.ok) { icon("⚠"); setState("v-bad"); return; }
+      var em = $("v-email");
+      if (em && j.email) { em.textContent = j.email; em.hidden = false; }
+      if (j.state === "confirmed") { icon("✓"); setState("v-already"); return; }
+      icon("✉"); setState("v-ready");
+      var btn = $("v-confirm");
+      if (btn) btn.addEventListener("click", function () {
+        btn.disabled = true;
+        fetch("/api/confirm.php?t=" + token + "&json=1")
+          .then(function (r) { return r.json(); })
+          .then(function (j2) {
+            if (j2 && j2.ok && j2.state === "confirmed") { icon("✓"); setState("v-done"); }
+            else if (j2 && j2.ok) { icon("✓"); setState("v-already"); }
+            else { icon("⚠"); setState("v-bad"); }
+          })
+          .catch(function () { btn.disabled = false; });
+      });
+    })
+    .catch(function () { icon("⚠"); setState("v-bad"); });
+})();
+</script>
+</body>
+</html>

@@ -41,7 +41,7 @@ if ($row) {
 }
 
 $base = (string) (load_config()['site_base'] ?? 'https://sl.hugomou.com');
-$confirmUrl = $base . '/api/confirm.php?t=' . $token;
+$confirmUrl = $base . '/verify.html?t=' . $token;
 $unsubUrl = $base . '/api/unsubscribe.php?t=' . $token;
 $t = mail_texts($lang);
 
