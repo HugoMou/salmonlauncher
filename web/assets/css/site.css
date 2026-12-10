@@ -486,3 +486,9 @@ code, kbd, pre, .mono { font-family: var(--mono); font-size: .86em; }
 .verify-card h1 { font-size: 30px; margin: 0 0 14px; }
 .verify-email { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--panel-2, rgba(127,127,127,.12)); border: 1px solid var(--line, rgba(127,127,127,.25)); color: var(--text, inherit); font-size: 14px; }
 .verify-card .btn { margin-top: 10px; }
+
+.facts.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 767px) { .facts.three { grid-template-columns: 1fr; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sub-steps { margin: 24px 0 0; padding-left: 22px; color: var(--dim, inherit); }
+.sub-steps li { margin-bottom: 8px; }
