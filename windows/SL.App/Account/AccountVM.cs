@@ -193,7 +193,7 @@ public sealed class AccountVM : VmBase
         var choice = await AppServices.Dialogs.ChooseAsync(
             Loc.T("正版授权登录"),
             Loc.T("选择一种登录方式;令牌只保存在本机。"),
-            [
+            (string[])[
                 Loc.T("浏览器授权(在启动器内置窗口直接登录)"),
                 Loc.T("设备码登录(到 microsoft.com/link 输入一次性代码)"),
                 Loc.T("系统浏览器登录(自动打开浏览器,完成后把回跳链接粘贴回来)"),

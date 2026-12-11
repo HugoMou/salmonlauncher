@@ -320,7 +320,7 @@ public sealed partial class InstanceModsPage : Page
         if (mismatch && manifest.NeedsLoader && manifest.GameVersion.Length > 0)
         {
             var wanted = $"{manifest.GameVersion}-{manifest.Loader.ToLowerInvariant()}";
-            var choice = await AppServices.Dialogs.ChooseAsync(Loc.T("导入整合包"), summary, [
+            var choice = await AppServices.Dialogs.ChooseAsync(Loc.T("导入整合包"), summary, (string[])[
                 string.Format(Loc.T("自动创建 {0} 实例并导入(推荐)"), wanted),
                 string.Format(Loc.T("仍然导入到当前实例 {0}"), current),
                 Loc.T("取消"),

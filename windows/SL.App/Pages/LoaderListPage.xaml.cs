@@ -72,7 +72,7 @@ public sealed partial class LoaderListPage : Page
             ? string.Format(Loc.T("Minecraft {0} · 选择要一起安装的加载器"), InstallWizard.VersionId)
             : Loc.T("尚未选择游戏版本 · 请先回到「资源 → 游戏版本」选择一个版本");
 
-    private IReadOnlyList<LoaderRow> BuildRows() =>
+    private LoaderRow[] BuildRows() =>
     [
         new(Loc.T("原版(纯净)"), Loc.T("推荐"), Loc.T("只安装官方核心、库与资源;可随时再加模组。"), "\uE7FC", true,
             () => ChooseVanilla()),
