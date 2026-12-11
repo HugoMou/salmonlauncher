@@ -25,25 +25,25 @@ namespace SL.App;
 public static class WhatsNew
 {
     /// <summary>Version these notes describe; compared with the stored "last seen" version.</summary>
-    public const string Version = "2.0.18";
+    public const string Version = "2.0.19";
 
     public static IReadOnlyList<WhatsNewItem> Items { get; } =
     [
-        new("\uE960",
-            Loc.T("整合包一键导入并启动"),
-            Loc.T("在「整合包仓库」点下载后不再只是丢文件：启动器会读清单、必要时自动建对应实例并导入，完成后直接问你要不要立即开玩。")),
         new("\uE8B9",
-            Loc.T("资源包与光影缩略图"),
-            Loc.T("资源包、光影与存档列表会直接显示包自带的 pack.png / icon.png，没有图片时回退到字形图标。")),
-        new("\uE74E",
-            Loc.T("备份恢复更稳"),
-            Loc.T("修复从 zip 恢复到全新实例时因目录不存在而报错的问题；临时目录不可写时会自动回退到数据目录。")),
-        new("\uE7BA",
-            Loc.T("可离线自检"),
-            Loc.T("仓库新增 31 项自检（Java 版本推断、模组依赖检查、实例 zip 往返），发版本前可一键验证核心逻辑。")),
-        new("\uE74C",
-            Loc.T("清理遗留产物"),
-            Loc.T("删除录制与调试阶段遗留的散落图片与临时脚本，仓库体积和查找成本都降下来了。")),
+            Loc.T("功能中心"),
+            Loc.T("侧边栏「工具」新增功能中心，按 F1 也可打开：按分组浏览全部能力，支持搜索、收藏、最近执行与批量执行。")),
+        new("\uE768",
+            Loc.T("启动进度与取消"),
+            Loc.T("启动时显示准备账户、检查文件、构造命令等阶段日志；准备阶段可以随时取消，不再只能看着转圈。")),
+        new("\uE713",
+            Loc.T("启动前快捷设置"),
+            Loc.T("启动卡片内可直接调整内存、窗口尺寸与 JVM 参数，修改后立即保存，不必再跳到设置页。")),
+        new("\uE77B",
+            Loc.T("多账户快捷切换"),
+            Loc.T("首页账户卡支持直接切换离线与正版账户，启动时始终使用当前选中的账户。")),
+        new("\uE8A7",
+            Loc.T("实例卡片右键菜单"),
+            Loc.T("实例卡片显示加载器、Minecraft 版本、最近游玩时间与大小；右键可打开目录、进入设置、复制或删除实例。")),
     ];
 
     /// <summary>

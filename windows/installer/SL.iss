@@ -3,7 +3,7 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ;
 ; Build: run dotnet publish to produce the self-contained output in artifacts\publish,
-; then run ISCC.exe /DAppVersion=2.0.18 installer\SL.iss
+; then run ISCC.exe /DAppVersion=2.0.19 installer\SL.iss
 ; or simply run installer\build-installer.ps1.
 
 #define AppName "SalmonLauncher"
@@ -12,7 +12,7 @@
 #define AppUrl "https://github.com/HugoMou/salmonlauncher"
 
 #ifndef AppVersion
-  #define AppVersion "2.0.18"
+  #define AppVersion "2.0.19"
 #endif
 
 #define BuildDir "..\artifacts\publish"

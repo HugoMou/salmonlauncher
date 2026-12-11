@@ -237,11 +237,44 @@
                             </Grid>
                         </Button>
 
-                        <ProgressBar IsIndeterminate="True"
-                                     Height="3"
-                                     Foreground="{ThemeResource Brush.Accent}"
-                                     Background="Transparent"
-                                     Visibility="{Binding ProgressVisibility}" />
+                        <StackPanel Spacing="8" Visibility="{Binding ProgressVisibility}">
+                            <ProgressBar IsIndeterminate="True"
+                                         Height="3"
+                                         Foreground="{ThemeResource Brush.Accent}"
+                                         Background="Transparent" />
+
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <ScrollViewer MaxHeight="72"
+                                              VerticalAlignment="Center"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding LaunchSteps}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}"
+                                                           FontSize="11.5"
+                                                           Foreground="{ThemeResource Brush.FgDim}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+
+                                <Button x:Name="CancelLaunchButton"
+                                        Grid.Column="1"
+                                        Command="{Binding CancelLaunchCommand}"
+                                        Visibility="{Binding CancelVisibility}"
+                                        MinWidth="72"
+                                        Height="30"
+                                        FontSize="12"
+                                        CornerRadius="8"
+                                        Content="取消" />
+                            </Grid>
+                        </StackPanel>
 
                         <Grid ColumnSpacing="10">
                             <Grid.ColumnDefinitions>
@@ -259,6 +292,68 @@
                                        Foreground="{ThemeResource Brush.FgDim}"
                                        VerticalAlignment="Center" />
                         </Grid>
+
+                        <!-- 启动前快捷设置：内存 / 窗口 / JVM 参数，改动即持久化 -->
+                        <Expander HorizontalAlignment="Stretch"
+                                  HorizontalContentAlignment="Stretch"
+                                  IsExpanded="False">
+                            <Expander.Header>
+                                <TextBlock x:Name="LaunchSettingsHeaderText"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+                            </Expander.Header>
+
+                            <Grid ColumnSpacing="12" RowSpacing="10" Padding="0,4,0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="MemoryLabelText"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+                                <NumberBox x:Name="MemoryBox"
+                                           Grid.Column="1"
+                                           Minimum="512"
+                                           Maximum="32768"
+                                           SmallChange="512"
+                                           LargeChange="1024"
+                                           SpinButtonPlacementMode="Compact"
+                                           Value="{Binding MemoryMb, Mode=TwoWay}" />
+
+                                <TextBlock x:Name="WindowLabelText"
+                                           Grid.Row="1"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+                                <ComboBox Grid.Row="1"
+                                          Grid.Column="1"
+                                          HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding WindowPresets}"
+                                          SelectedItem="{Binding SelectedWindowPreset, Mode=TwoWay}"
+                                          DisplayMemberPath="Label" />
+
+                                <TextBlock x:Name="JvmArgsLabelText"
+                                           Grid.Row="2"
+                                           VerticalAlignment="Center"
+                                           FontSize="12.5"
+                                           Foreground="{ThemeResource Brush.FgDim}" />
+                                <TextBox x:Name="JvmArgsBox"
+                                         Grid.Row="2"
+                                         Grid.Column="1"
+                                         Text="{Binding JvmArgsText, Mode=OneWay}"
+                                         PlaceholderText="-XX:+UseG1GC …"
+                                         TextWrapping="NoWrap"
+                                         LostFocus="OnJvmArgsLostFocus" />
+                            </Grid>
+                        </Expander>
                     </StackPanel>
                 </Border>
 
@@ -267,6 +362,13 @@
                     <StackPanel Spacing="14">
                         <TextBlock Text="账户"
                                    Style="{StaticResource SectionHeaderStyle}" />
+
+                        <ComboBox x:Name="AccountBox"
+                                  HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding Accounts}"
+                                  SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
+                                  DisplayMemberPath="Label"
+                                  PlaceholderText="选择账户" />
 
                         <Grid ColumnSpacing="14">
                             <Grid.ColumnDefinitions>
@@ -335,8 +437,9 @@
                             <DataTemplate>
                                 <Button Tag="{Binding}"
                                         Click="OnPickInstance"
+                                        RightTapped="OnInstanceRightTapped"
                                         Style="{ThemeResource Style.Tile}"
-                                        Height="72"
+                                        Height="80"
                                         MinWidth="220"
                                         Padding="14,0"
                                         CornerRadius="12"

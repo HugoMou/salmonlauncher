@@ -3781,5 +3781,26 @@ public static partial class Loc
 
         // ---- 本地化补全（tools/l10n_extract.py --merge 自动生成，勿手工重排） ----
         ["版本 {0} · 功能点 {1}"] = "Version {0} · {1} feature points",
+
+        // ---- launch panel: progress, quick settings, accounts, instance actions ----
+        ["最近 {0}"] = "Last played {0}",
+        ["未运行"] = "Never played",
+        ["正在取消启动…"] = "Cancelling launch…",
+        ["已取消启动"] = "Launch cancelled",
+        ["默认窗口"] = "Default window",
+        ["启动设置"] = "Launch settings",
+        ["内存"] = "Memory",
+        ["窗口"] = "Window",
+        ["选择账户"] = "Select account",
+        ["正在复制实例 {0}…"] = "Duplicating instance {0}…",
+        ["已复制为 {0}"] = "Copied as {0}",
+        ["已复制实例为 {0}"] = "Instance copied as {0}",
+        ["复制实例"] = "Duplicate instance",
+        ["复制实例失败"] = "Failed to duplicate instance",
+        ["删除实例"] = "Delete instance",
+        ["确定删除实例 {0} 吗？模组、存档与配置都会一并删除，此操作不可撤销。"] = "Delete instance {0}? Its mods, saves and config will be removed. This cannot be undone.",
+        ["正在删除实例 {0}…"] = "Deleting instance {0}…",
+        ["已删除实例 {0}"] = "Deleted instance {0}",
+        ["删除实例失败"] = "Failed to delete instance",
 };
 }

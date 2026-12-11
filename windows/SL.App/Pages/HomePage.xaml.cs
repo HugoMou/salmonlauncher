@@ -15,6 +15,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 using SL.App.Localization;
 
@@ -49,6 +50,12 @@ public sealed partial class HomePage : Page
         AutoAnalyzeLogsText.Text = Loc.T("自动分析日志");
         AppLogsText.Text = Loc.T("应用日志");
         RunHistoryText.Text = Loc.T("运行记录");
+        LaunchSettingsHeaderText.Text = Loc.T("启动设置");
+        MemoryLabelText.Text = Loc.T("内存");
+        WindowLabelText.Text = Loc.T("窗口");
+        JvmArgsLabelText.Text = Loc.T("JVM 参数");
+        CancelLaunchButton.Content = Loc.T("取消");
+        AccountBox.PlaceholderText = Loc.T("选择账户");
     }
 
     /// <summary>状态点语义：选中实例=就绪（绿），未选=待配置（灰）。</summary>
@@ -115,12 +122,15 @@ public sealed partial class HomePage : Page
 
     /// <summary>Open the selected instance's folder in Explorer; jumps to the instances root when none is selected.</summary>
     private void OnOpenInstanceFolder(object sender, RoutedEventArgs e)
+        => OpenInstanceFolder(_vm.SelectedInstance);
+
+    private void OpenInstanceFolder(InstanceRow? row)
     {
         try
         {
             var root = SL.Core.Boot.Runtime.InstancesDir;
-            var target = _vm.SelectedInstance is { } row
-                ? SL.Core.Instances.InstanceRegistry.InstanceDirOf(row.Id)
+            var target = row is { } picked
+                ? SL.Core.Instances.InstanceRegistry.InstanceDirOf(picked.Id)
                 : root;
 
             if (!Directory.Exists(target))
@@ -136,6 +146,50 @@ public sealed partial class HomePage : Page
         {
             Core.Logging.AppLog.Warn("Home", "打开实例目录失败:" + ex.Message);
         }
+    }
+
+    /// <summary>Persist JVM arguments only when the text box loses focus, not on every keystroke.</summary>
+    private void OnJvmArgsLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox box)
+            _vm.SetJvmArgs(box.Text);
+    }
+
+    /// <summary>Right-click menu on an instance card: folder, settings, duplicate, delete.</summary>
+    private void OnInstanceRightTapped(object sender, RightTappedRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: InstanceRow row } target)
+            return;
+
+        var menu = new MenuFlyout();
+
+        var open = new MenuFlyoutItem { Text = Loc.T("打开游戏目录") };
+        open.Click += (_, _) => OpenInstanceFolder(row);
+        menu.Items.Add(open);
+
+        var settings = new MenuFlyoutItem { Text = Loc.T("实例设置") };
+        settings.Click += (_, _) => OpenInstanceSettings(row);
+        menu.Items.Add(settings);
+
+        menu.Items.Add(new MenuFlyoutSeparator());
+
+        var copy = new MenuFlyoutItem { Text = Loc.T("复制实例") };
+        copy.Click += async (_, _) => await _vm.DuplicateAsync(row);
+        menu.Items.Add(copy);
+
+        var delete = new MenuFlyoutItem { Text = Loc.T("删除实例") };
+        delete.Click += async (_, _) => await _vm.DeleteAsync(row);
+        menu.Items.Add(delete);
+
+        menu.ShowAt(target);
+        e.Handled = true;
+    }
+
+    private void OpenInstanceSettings(InstanceRow row)
+    {
+        _vm.SelectedInstance = row;
+        SL.App.Instances.InstanceContext.Select(row.Id);
+        Infrastructure.AppServices.Nav.Navigate("inst.cfg");
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

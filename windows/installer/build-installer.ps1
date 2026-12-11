@@ -8,15 +8,27 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
     $csproj = Join-Path $root 'windows\SL.App\SL.App.csproj'
     $match = Select-String -Path $csproj -Pattern '<Version>([^<]+)</Version>' | Select-Object -First 1
     if ($match) { $Version = $match.Matches[0].Groups[1].Value.Trim() }
-    else { $Version = '2.0.18' }
+    else { $Version = '2.0.19' }
 }
 $publish = Join-Path $root 'artifacts\publish'
 $dist = Join-Path $root 'dist'
-$dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+$dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue).Source
+if (-not $dotnet -and (Test-Path 'C:\Program Files\dotnet\dotnet.exe')) {
+    $dotnet = 'C:\Program Files\dotnet\dotnet.exe'
+}
+if (-not $dotnet) { throw 'dotnet was not found. Install the .NET 10 SDK first.' }
+
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) {
-    $candidate = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'
-    if (Test-Path $candidate) { $iscc = $candidate }
+    $pf86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
+    $candidates = @(
+        (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe')
+    )
+    if ($pf86) { $candidates += (Join-Path $pf86 'Inno Setup 6\ISCC.exe') }
+    if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe') }
+    foreach ($candidate in $candidates) {
+        if ($candidate -and (Test-Path $candidate)) { $iscc = $candidate; break }
+    }
 }
 if (-not $iscc) { throw 'Inno Setup (ISCC.exe) was not found. Install Inno Setup 6 first.' }
 
@@ -40,31 +52,36 @@ foreach ($base in @('C:\Program Files (x86)\Windows Kits\10\bin','C:\Program Fil
         if ($found) { $signtool = $found.FullName; break }
     }
 }
-if (-not $signtool) { throw 'signtool.exe not found. Install the Windows SDK.' }
+$signArg = ''
+if ($signtool) {
+    # Resolve or create the code-signing certificate (self-signed, test-only)
+    $cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert -ErrorAction SilentlyContinue |
+        Where-Object { $_.Subject -like '*SalmonLauncher*' } | Select-Object -First 1
+    if (-not $cert) {
+        Write-Host "  Creating self-signed code-signing certificate (test-only)..." -ForegroundColor DarkGray
+        $cert = New-SelfSignedCertificate -Type CodeSigningCert `
+            -Subject 'CN=SalmonLauncher, O=Hugo Mou' `
+            -CertStoreLocation 'Cert:\CurrentUser\My' `
+            -KeyUsage DigitalSignature -KeyUsageProperty Sign `
+            -HashAlgorithm SHA256 -KeyLength 2048 `
+            -NotAfter (Get-Date).AddYears(10) `
+            -FriendlyName 'SalmonLauncher Code Signing'
+    }
+    $thumbprint = $cert.Thumbprint
+    Write-Host "  signing with cert: $thumbprint" -ForegroundColor DarkGray
 
-# Resolve or create the code-signing certificate (self-signed, test-only)
-$cert = Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert -ErrorAction SilentlyContinue |
-    Where-Object { $_.Subject -like '*SalmonLauncher*' } | Select-Object -First 1
-if (-not $cert) {
-    Write-Host "  Creating self-signed code-signing certificate (test-only)..." -ForegroundColor DarkGray
-    $cert = New-SelfSignedCertificate -Type CodeSigningCert `
-        -Subject 'CN=SalmonLauncher, O=Hugo Mou' `
-        -CertStoreLocation 'Cert:\CurrentUser\My' `
-        -KeyUsage DigitalSignature -KeyUsageProperty Sign `
-        -HashAlgorithm SHA256 -KeyLength 2048 `
-        -NotAfter (Get-Date).AddYears(10) `
-        -FriendlyName 'SalmonLauncher Code Signing'
+    # Inno Setup SignTool definition: $f is replaced by the file to sign
+    $signArg = "/S`"signtool=$signtool sign /sha1 $thumbprint /fd SHA256 `$f`" "
+} else {
+    Write-Warning 'signtool.exe not found; building an unsigned installer.'
 }
-$thumbprint = $cert.Thumbprint
-Write-Host "  signing with cert: $thumbprint" -ForegroundColor DarkGray
 
-# Inno Setup SignTool definition: $f is replaced by the file to sign
 # ISCC /S parameter contains quotes and spaces; use ProcessStartInfo to
 # bypass PowerShell 5.1 argument parsing for native executables.
 $issPath = Join-Path $root 'installer\SL.iss'
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $iscc
-$psi.Arguments = "/DAppVersion=$Version /S`"signtool=$signtool sign /sha1 $thumbprint /fd SHA256 `$f`" `"$issPath`""
+$psi.Arguments = "/DAppVersion=$Version $signArg`"$issPath`""
 $psi.RedirectStandardOutput = $true
 $psi.RedirectStandardError = $true
 $psi.UseShellExecute = $false

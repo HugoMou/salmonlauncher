@@ -14,6 +14,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 using System.Collections.ObjectModel;
+using System.Text.RegularExpressions;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using SL.Core.Account;
@@ -36,8 +37,62 @@ public sealed class InstanceRow : System.ComponentModel.INotifyPropertyChanged
     public InstanceRow(InstanceInfo info)
     {
         Id = info.InstanceId;
-        Detail = string.Format(Loc.T("安装于 {0} · {1} MB"), DateText.Short(info.InstalledAt), info.SizeMb);
+        Loader = LoaderOf(info.InstanceId);
+        MinecraftVersion = VersionOf(info.InstanceId);
         Badge = BadgeOf(info.InstanceId);
+        LastPlayedText = LastPlayedOf(info.InstanceId);
+        Detail = string.IsNullOrEmpty(MinecraftVersion)
+            ? string.Format(Loc.T("{0} · {1} · {2} MB"), Loader, LastPlayedText, info.SizeMb)
+            : string.Format(Loc.T("{0} · {1} · {2} · {3} MB"), Loader, MinecraftVersion, LastPlayedText, info.SizeMb);
+    }
+
+    /// <summary>加载器名称（Fabric / Forge / NeoForge / Quilt / OptiFine / 原版）。</summary>
+    public string Loader { get; }
+
+    /// <summary>从实例 id 里解析出的 Minecraft 版本号；解析不出时为空。</summary>
+    public string MinecraftVersion { get; }
+
+    /// <summary>最近一次运行时间（取自 logs/latest.log）；从未启动过则显示「未运行」。</summary>
+    public string LastPlayedText { get; }
+
+    private static string LastPlayedOf(string instanceId)
+    {
+        try
+        {
+            var log = Path.Combine(InstanceRegistry.InstanceDirOf(instanceId), "logs", "latest.log");
+            if (File.Exists(log))
+                return string.Format(Loc.T("最近 {0}"), DateText.Short(File.GetLastWriteTimeUtc(log)));
+        }
+        catch (Exception ex)
+        {
+            AppLog.Warn("Home", "读取实例日志时间失败:" + ex.Message);
+        }
+
+        return Loc.T("未运行");
+    }
+
+    private static readonly Regex VersionPattern = new(@"\d+\.\d+(?:\.\d+)?", RegexOptions.Compiled);
+
+    private static string VersionOf(string id)
+    {
+        var matches = VersionPattern.Matches(id);
+        return matches.Count == 0 ? "" : matches[^1].Value;
+    }
+
+    private static string LoaderOf(string id)
+    {
+        var text = id.ToLowerInvariant();
+        if (text.Contains("neoforge"))
+            return "NeoForge";
+        if (text.Contains("fabric"))
+            return "Fabric";
+        if (text.Contains("quilt"))
+            return "Quilt";
+        if (text.Contains("forge"))
+            return "Forge";
+        if (text.Contains("optifine"))
+            return "OptiFine";
+        return Loc.T("原版");
     }
 
     public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
@@ -87,6 +142,35 @@ public sealed class InstanceRow : System.ComponentModel.INotifyPropertyChanged
     public override string ToString() => Id;
 }
 
+/// <summary>One switchable account on the home page (offline or Microsoft).</summary>
+public sealed class AccountRow
+{
+    public AccountRow(SL.Core.Account.AccountEntry entry)
+    {
+        Id = entry.Id;
+        Name = entry.Name;
+        Kind = entry.Kind;
+        TypeText = entry.Kind == "msa" ? Loc.T("正版账户") : Loc.T("离线账户");
+        Glyph = entry.Kind == "msa" ? "\uE8EA" : "\uE77B";
+    }
+
+    public string Id { get; }
+    public string Name { get; }
+    public string Kind { get; }
+    public string TypeText { get; }
+    public string Glyph { get; }
+
+    public string Label => Name + " · " + TypeText;
+
+    public override string ToString() => Label;
+}
+
+/// <summary>A game-window size preset shown on the launch panel.</summary>
+public sealed record WindowPreset(string Label, int Width, int Height)
+{
+    public override string ToString() => Label;
+}
+
 /// <summary>Home view model: instance selection, account identity, one-click launch, and shortcuts.</summary>
 public sealed class HomeVM : VmBase
 {
@@ -101,8 +185,13 @@ public sealed class HomeVM : VmBase
         OpenDiagCommand = new RelayCommand(() => AppServices.Nav.Navigate("tools.diag"));
         OpenLogsCommand = new RelayCommand(() => AppServices.Nav.Navigate("tools.log"));
         OpenAccountCommand = new RelayCommand(() => AppServices.Nav.Navigate("st.account"));
+        CancelLaunchCommand = new RelayCommand(CancelLaunch, () => _launchCts is not null);
         // After creating / signing in to an account in the welcome page, the home card must update immediately (the user has not left home yet, so re-entry refresh will not run)
-        AppServices.Settings.Changed += _ => RefreshAccount();
+        AppServices.Settings.Changed += _ =>
+        {
+            RefreshAccount();
+            RefreshLaunchSettings();
+        };
         Refresh();
     }
 
@@ -114,6 +203,132 @@ public sealed class HomeVM : VmBase
     public RelayCommand OpenDiagCommand { get; }
     public RelayCommand OpenLogsCommand { get; }
     public RelayCommand OpenAccountCommand { get; }
+    public RelayCommand CancelLaunchCommand { get; }
+
+    // ------------------------------------------------------------ Startup progress
+
+    /// <summary>Recent launch-pipeline steps, newest last (bounded so the panel never grows unbounded).</summary>
+    public ObservableCollection<string> LaunchSteps { get; } = [];
+
+    private CancellationTokenSource? _launchCts;
+
+    /// <summary>Cancel is only meaningful while the pipeline is still preparing (before the game process starts).</summary>
+    public Visibility CancelVisibility => _launchCts is not null ? Visibility.Visible : Visibility.Collapsed;
+
+    private void CancelLaunch()
+    {
+        if (_launchCts is null)
+            return;
+        StatusText = Loc.T("正在取消启动…");
+        try { _launchCts.Cancel(); }
+        catch (ObjectDisposedException) { }
+    }
+
+    // ------------------------------------------------------------ Launch settings
+
+    public ObservableCollection<WindowPreset> WindowPresets { get; } =
+    [
+        new(Loc.T("默认窗口"), 0, 0),
+        new("854 × 480", 854, 480),
+        new("1280 × 720", 1280, 720),
+        new("1600 × 900", 1600, 900),
+        new("1920 × 1080", 1920, 1080),
+    ];
+
+    /// <summary>Memory in MB; NumberBox binds to double, so the conversion lives here.</summary>
+    public double MemoryMb
+    {
+        get => AppServices.Settings.Current.MemoryMb;
+        set
+        {
+            var clamped = Math.Clamp((int)Math.Round(value / 256) * 256, 512, 32768);
+            if (clamped == AppServices.Settings.Current.MemoryMb)
+                return;
+            AppServices.Settings.Update(c => c.MemoryMb = clamped);
+            On(nameof(MemoryMb));
+        }
+    }
+
+    private WindowPreset? _selectedWindowPreset;
+
+    public WindowPreset? SelectedWindowPreset
+    {
+        get => _selectedWindowPreset;
+        set
+        {
+            if (!Set(ref _selectedWindowPreset, value) || value is null)
+                return;
+            AppServices.Settings.Update(c =>
+            {
+                c.GameWidth = value.Width;
+                c.GameHeight = value.Height;
+            });
+        }
+    }
+
+    public string JvmArgsText => AppServices.Settings.Current.JvmExtraArgs;
+
+    /// <summary>Persist the JVM arguments when the text box loses focus instead of on every keystroke.</summary>
+    public void SetJvmArgs(string text)
+    {
+        var args = (text ?? "").Trim();
+        if (args == AppServices.Settings.Current.JvmExtraArgs)
+            return;
+        AppServices.Settings.Update(c => c.JvmExtraArgs = args);
+        On(nameof(JvmArgsText));
+    }
+
+    private void RefreshLaunchSettings()
+    {
+        On(nameof(MemoryMb));
+        On(nameof(JvmArgsText));
+        SyncWindowPresetFromSettings();
+    }
+
+    private void SyncWindowPresetFromSettings()
+    {
+        var cfg = AppServices.Settings.Current;
+        var match = WindowPresets.FirstOrDefault(p => p.Width == cfg.GameWidth && p.Height == cfg.GameHeight)
+                    ?? WindowPresets[0];
+        if (!ReferenceEquals(_selectedWindowPreset, match))
+            Set(ref _selectedWindowPreset, match, nameof(SelectedWindowPreset));
+        else
+            On(nameof(SelectedWindowPreset));
+    }
+
+    // ------------------------------------------------------------ Accounts
+
+    public ObservableCollection<AccountRow> Accounts { get; } = [];
+
+    private AccountRow? _selectedAccount;
+
+    public AccountRow? SelectedAccount
+    {
+        get => _selectedAccount;
+        set
+        {
+            if (!Set(ref _selectedAccount, value) || value is null || _suppressAccountSync)
+                return;
+
+            SL.Core.Account.AccountStore.SetActive(value.Id);
+            AppServices.Settings.Update(c =>
+            {
+                c.ActiveAccountId = value.Id;
+                c.AccountName = value.Name;
+                c.AccountType = value.Kind == "msa" ? "msa" : "offline";
+            });
+            ApplyAccount(value);
+        }
+    }
+
+    private bool _suppressAccountSync;
+
+    private void ApplyAccount(AccountRow row)
+    {
+        AccountGlyph = row.Glyph;
+        AccountName = row.Name;
+        AccountDetail = row.TypeText + " · " + Loc.T("点击前往账户管理");
+    }
 
     private InstanceRow? _selectedInstance;
     public InstanceRow? SelectedInstance
@@ -218,23 +433,110 @@ public sealed class HomeVM : VmBase
         On(nameof(LaunchHint));
 
         RefreshAccount();
+        RefreshLaunchSettings();
     }
 
     private void RefreshAccount()
     {
         var repo = AccountStore.Load();
-        var active = repo.Accounts.FirstOrDefault(a => a.Id == repo.ActiveId);
+        // OAuth identities (Google / GitHub) are not Minecraft accounts and must not become the launch account.
+        var launchable = repo.Accounts.Where(a => a.Kind != "oauth").ToList();
+
+        _suppressAccountSync = true;
+        Accounts.Clear();
+        foreach (var entry in launchable)
+            Accounts.Add(new AccountRow(entry));
+
+        var active = Accounts.FirstOrDefault(a => a.Id == repo.ActiveId) ?? Accounts.FirstOrDefault();
+        SelectedAccount = active;
+        _suppressAccountSync = false;
+
         if (active is null)
         {
             AccountGlyph = "\uE77B";
             AccountName = AppServices.Settings.Current.AccountName;
             AccountDetail = Loc.T("离线名 · 前往「账户」页管理账户");
+            return;
         }
-        else
+
+        // A stale ActiveId (or a store with only OAuth entries) still needs a launchable active account.
+        if (active.Id != repo.ActiveId)
         {
-            AccountGlyph = active.Kind == "msa" ? "\uE8EA" : "\uE77B";
-            AccountName = active.Name;
-            AccountDetail = (active.Kind == "msa" ? Loc.T("正版账户") : Loc.T("离线账户")) + " · " + Loc.T("点击前往账户管理");
+            SL.Core.Account.AccountStore.SetActive(active.Id);
+            AppServices.Settings.Update(c =>
+            {
+                c.ActiveAccountId = active.Id;
+                c.AccountName = active.Name;
+                c.AccountType = active.Kind == "msa" ? "msa" : "offline";
+            });
+        }
+
+        ApplyAccount(active);
+    }
+
+    /// <summary>Copy an instance (mods, saves, config) without blocking the UI thread.</summary>
+    public async Task DuplicateAsync(InstanceRow row)
+    {
+        if (Busy)
+            return;
+
+        Busy = true;
+        StatusText = string.Format(Loc.T("正在复制实例 {0}…"), row.Id);
+        try
+        {
+            var newId = await Task.Run(() => InstanceRegistry.DuplicateInstance(row.Id)).ConfigureAwait(true);
+            Refresh();
+            SelectedInstance = Instances.FirstOrDefault(r => r.Id == newId);
+            AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已复制为 {0}"), newId));
+            StatusText = string.Format(Loc.T("已复制实例为 {0}"), newId);
+            AppLog.Info("Home", $"实例已复制:{row.Id} -> {newId}");
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("Home", ex);
+            await AppServices.Dialogs.AlertAsync(Loc.T("复制实例失败"), ex.Message, MsgMark.Warning).ConfigureAwait(true);
+            StatusText = Loc.T("复制实例失败");
+        }
+        finally
+        {
+            Busy = false;
+        }
+    }
+
+    /// <summary>Delete an instance directory after confirmation; never deletes the shared versions/libraries.</summary>
+    public async Task DeleteAsync(InstanceRow row)
+    {
+        if (Busy)
+            return;
+
+        var ok = await AppServices.Dialogs.ConfirmAsync(
+            Loc.T("删除实例"),
+            string.Format(Loc.T("确定删除实例 {0} 吗？模组、存档与配置都会一并删除，此操作不可撤销。"), row.Id),
+            MsgMark.Warning,
+            Loc.T("删除"),
+            Loc.T("取消")).ConfigureAwait(true);
+        if (!ok)
+            return;
+
+        Busy = true;
+        StatusText = string.Format(Loc.T("正在删除实例 {0}…"), row.Id);
+        try
+        {
+            await Task.Run(() => InstanceRegistry.DeleteInstance(row.Id)).ConfigureAwait(true);
+            Refresh();
+            AppServices.Notify.Publish(NotifyKind.Success, string.Format(Loc.T("已删除实例 {0}"), row.Id));
+            StatusText = string.Format(Loc.T("已删除实例 {0}"), row.Id);
+            AppLog.Info("Home", $"实例已删除:{row.Id}");
+        }
+        catch (Exception ex)
+        {
+            AppLog.Error("Home", ex);
+            await AppServices.Dialogs.AlertAsync(Loc.T("删除实例失败"), ex.Message, MsgMark.Warning).ConfigureAwait(true);
+            StatusText = Loc.T("删除实例失败");
+        }
+        finally
+        {
+            Busy = false;
         }
     }
 
@@ -243,6 +545,11 @@ public sealed class HomeVM : VmBase
         if (Busy)
             return;
         Busy = true;
+        var cts = new CancellationTokenSource();
+        _launchCts = cts;
+        LaunchSteps.Clear();
+        On(nameof(CancelVisibility));
+        CancelLaunchCommand.NotifyCanExecuteChanged();
         try
         {
             var repo = AccountStore.Load();
@@ -294,13 +601,18 @@ public sealed class HomeVM : VmBase
             try
             {
                 result = await LaunchPipeline.StartAsync(instanceId, accountName, cfg.MemoryMb,
-                    CancellationToken.None, identity, cfg.JvmExtraArgs, cfg.GameWidth, cfg.GameHeight)
+                    cts.Token, identity, cfg.JvmExtraArgs, cfg.GameWidth, cfg.GameHeight)
                     .ConfigureAwait(true);
             }
             finally
             {
                 LaunchPipeline.Step -= OnPipelineStep;
             }
+
+            // Preparation is over (success or failure); cancelling would no longer abort anything.
+            _launchCts = null;
+            On(nameof(CancelVisibility));
+            CancelLaunchCommand.NotifyCanExecuteChanged();
 
             if (result.Success)
             {
@@ -328,6 +640,12 @@ public sealed class HomeVM : VmBase
                     AppServices.Nav.Navigate("tools.diag");
             }
         }
+        catch (OperationCanceledException)
+        {
+            AppLog.Info("Launch", "启动已取消");
+            AppServices.Notify.Publish(NotifyKind.Info, Loc.T("已取消启动"));
+            StatusText = Loc.T("已取消启动");
+        }
         catch (Exception ex)
         {
             AppLog.Error("Launch", ex);
@@ -336,10 +654,22 @@ public sealed class HomeVM : VmBase
         }
         finally
         {
+            if (ReferenceEquals(_launchCts, cts))
+            {
+                _launchCts = null;
+                On(nameof(CancelVisibility));
+                CancelLaunchCommand.NotifyCanExecuteChanged();
+            }
             Busy = false;
         }
     }
 
     private void OnPipelineStep(string step)
-        => _ui.TryEnqueue(() => StatusText = step);
+        => _ui.TryEnqueue(() =>
+        {
+            StatusText = step;
+            LaunchSteps.Add(step);
+            while (LaunchSteps.Count > 6)
+                LaunchSteps.RemoveAt(0);
+        });
 }

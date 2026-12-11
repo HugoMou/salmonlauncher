@@ -1,0 +1,46 @@
+name: Build Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build (for example 2.0.19)
+        required: true
+        default: 2.0.19
+  push:
+    tags:
+      - 'v2.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Ensure Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build installer and portable package
+        shell: pwsh
+        run: ./windows/installer/build-installer.ps1 -Version ${{ inputs.version || '2.0.19' }}
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: SalmonLauncher-${{ inputs.version || '2.0.19' }}-win64
+          path: |
+            dist/SL-Setup-*.exe
+            dist/SL-*-portable-win64.zip
+          if-no-files-found: error

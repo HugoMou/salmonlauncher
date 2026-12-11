@@ -28,26 +28,26 @@ namespace SL.App.Localization;
 /// </summary>
 public static class Loc
 {
-    public const string AutoCode = Shared.Loc.AutoCode;
-    public const string SourceLang = Shared.Loc.SourceLang;
+    public const string AutoCode = SL.Shared.Localization.Loc.AutoCode;
+    public const string SourceLang = SL.Shared.Localization.Loc.SourceLang;
 
-    public static IReadOnlyList<LanguageOption> Languages => Shared.Loc.Languages;
+    public static IReadOnlyList<LanguageOption> Languages => SL.Shared.Localization.Loc.Languages;
 
     public static string Setting
     {
-        get => Shared.Loc.Setting;
-        private set => Shared.Loc.Setting = value;
+        get => SL.Shared.Localization.Loc.Setting;
+        private set => SL.Shared.Localization.Loc.Setting = value;
     }
 
-    public static string Current => Shared.Loc.Current;
+    public static string Current => SL.Shared.Localization.Loc.Current;
 
     public static event Action? Changed
     {
-        add => Shared.Loc.Changed += value;
-        remove => Shared.Loc.Changed -= value;
+        add => SL.Shared.Localization.Loc.Changed += value;
+        remove => SL.Shared.Localization.Loc.Changed -= value;
     }
 
-    public static string DisplayName(string code) => Shared.Loc.DisplayName(code);
+    public static string DisplayName(string code) => SL.Shared.Localization.Loc.DisplayName(code);
 
     /// <summary>Initialize (called once at startup); follows the Windows system languages when set to auto.</summary>
     public static void Initialize(string? setting)
@@ -61,17 +61,17 @@ public static class Loc
         {
             languages = null;
         }
-        Shared.Loc.Initialize(setting, languages);
+        SL.Shared.Localization.Loc.Initialize(setting, languages);
     }
 
     /// <summary>Translate a Simplified Chinese source string.</summary>
-    public static string T(string source) => Shared.Loc.T(source);
+    public static string T(string source) => SL.Shared.Localization.Loc.T(source);
 
     /// <summary>Formats a count with its unit, singular at exactly 1.</summary>
-    public static string Count(int count, string unit) => Shared.Loc.Count(count, unit);
+    public static string Count(int count, string unit) => SL.Shared.Localization.Loc.Count(count, unit);
 
     /// <summary>Whether the current language's text is translated (for self-checks).</summary>
-    public static int TranslatedCount => Shared.Loc.TranslatedCount;
+    public static int TranslatedCount => SL.Shared.Localization.Loc.TranslatedCount;
 
     /// <summary>Switch language and update the whole tree in place (without rebuilding pages).</summary>
     public static void SwitchTo(string setting, DependencyObject? root)
@@ -90,21 +90,21 @@ public static class Loc
         var oldMap = MapOf(old);
         var oldHant = old == "zh-Hant";
 
-        Shared.Loc.Initialize(setting, languages);
+        SL.Shared.Localization.Loc.Initialize(setting, languages);
 
         if (root is not null)
         {
             Walk(root, v =>
             {
                 var zh = ToSource(v, old, oldMap, oldHant);
-                return Shared.Loc.T(zh);
+                return SL.Shared.Localization.Loc.T(zh);
             });
         }
 
-        Shared.Loc.NotifyChanged();
+        SL.Shared.Localization.Loc.NotifyChanged();
     }
 
-    private static Dictionary<string, string>? MapOf(string lang) => Shared.Loc.MapOfPublic(lang);
+    private static Dictionary<string, string>? MapOf(string lang) => SL.Shared.Localization.Loc.MapOfPublic(lang);
 
     private static string ToSource(string value, string oldLang, Dictionary<string, string>? oldMap, bool oldHant)
     {

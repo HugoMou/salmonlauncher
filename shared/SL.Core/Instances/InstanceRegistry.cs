@@ -173,6 +173,27 @@ public static class InstanceRegistry
     public static string InstanceDirOf(string instanceId)
         => Path.Combine(Boot.Runtime.InstancesDir, instanceId);
 
+    /// <summary>
+    /// Delete an instance directory (mods, saves, config included). Only direct children of the
+    /// instances root are accepted, so a bad id can never remove anything outside the data folder.
+    /// Shared versions and libraries are not touched.
+    /// </summary>
+    public static void DeleteInstance(string instanceId)
+    {
+        if (string.IsNullOrWhiteSpace(instanceId))
+            throw new ArgumentException("实例 id 不能为空", nameof(instanceId));
+
+        var dir = Path.GetFullPath(InstanceDirOf(instanceId));
+        var trimmed = Path.TrimEndingDirectorySeparator(dir);
+        var parent = Path.GetDirectoryName(trimmed);
+        var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Boot.Runtime.InstancesDir));
+        if (!string.Equals(parent, root, StringComparison.OrdinalIgnoreCase))
+            throw new IOException("拒绝删除实例根目录之外的路径:" + dir);
+
+        if (Directory.Exists(dir))
+            Directory.Delete(dir, recursive: true);
+    }
+
     // ------------------------------------------------------------ Saves (stage 4 wrap-up)
 
     /// <summary>A save entry.</summary>
