@@ -1,7 +1,7 @@
 ﻿param([string]$Version = "")
 
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 # 未显式指定版本时，版本号直接取自 windows\SL.App\SL.App.csproj，避免脚本默认值与工程版本漂移。
 if ([string]::IsNullOrWhiteSpace($Version)) {
@@ -78,7 +78,7 @@ if ($signtool) {
 
 # ISCC /S parameter contains quotes and spaces; use ProcessStartInfo to
 # bypass PowerShell 5.1 argument parsing for native executables.
-$issPath = Join-Path $root 'installer\SL.iss'
+$issPath = Join-Path $root 'windows\installer\SL.iss'
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $iscc
 $psi.Arguments = "/DAppVersion=$Version $signArg`"$issPath`""

@@ -90,7 +90,7 @@ Use `-c Release` for a release build. `TreatWarningsAsErrors` is enabled, so any
 ### Build the installer and portable package
 
 ```powershell
-.\installer\build-installer.ps1 -Version 2.0.19
+.\windows\installer\build-installer.ps1 -Version 2.0.19
 ```
 
 The script runs `dotnet publish` (Release, self-contained), compiles `installer\SL.iss` with Inno Setup, and writes `SL-Setup-<version>-win64.exe` plus `SL-<version>-portable-win64.zip` into `dist\`. [Inno Setup 6](https://jrsoftware.org/isinfo.php) is required.

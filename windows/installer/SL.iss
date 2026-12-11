@@ -15,7 +15,7 @@
   #define AppVersion "2.0.19"
 #endif
 
-#define BuildDir "..\artifacts\publish"
+#define BuildDir "..\..\artifacts\publish"
 
 [Setup]
 AppId={{6F1A4C2E-9B7D-4E83-A5C1-2D7F8E9A0B3C}
@@ -36,9 +36,9 @@ DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
-OutputDir=..\dist
+OutputDir=..\..\dist
 OutputBaseFilename=SL-Setup-{#AppVersion}-win64
-SetupIconFile=..\windows\SL.App\Assets\Logo.ico
+SetupIconFile=..\SL.App\Assets\Logo.ico
 SignTool=signtool
 SignedUninstaller=yes
 UninstallDisplayIcon={app}\{#AppExe}
@@ -49,7 +49,7 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.19041
-LicenseFile=..\LICENSE
+LicenseFile=..\..\LICENSE
 CloseApplications=yes
 
 ; Four-language setup wizard; .isl files live in the Inno Setup 6 Languages folder.
