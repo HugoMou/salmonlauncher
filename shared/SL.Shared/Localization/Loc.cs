@@ -83,7 +83,7 @@ public static partial class Loc
     }
 
     /// <summary>System preferred languages -> supported language; falls back to English when unsupported.</summary>
-    private static string DetectSystem(IEnumerable<string?>? languages)
+    public static string DetectSystem(IEnumerable<string?>? languages)
     {
         try
         {

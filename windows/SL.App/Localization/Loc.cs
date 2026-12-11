@@ -33,11 +33,7 @@ public static class Loc
 
     public static IReadOnlyList<LanguageOption> Languages => SL.Shared.Localization.Loc.Languages;
 
-    public static string Setting
-    {
-        get => SL.Shared.Localization.Loc.Setting;
-        private set => SL.Shared.Localization.Loc.Setting = value;
-    }
+    public static string Setting => SL.Shared.Localization.Loc.Setting;
 
     public static string Current => SL.Shared.Localization.Loc.Current;
 
@@ -72,6 +68,28 @@ public static class Loc
 
     /// <summary>Whether the current language's text is translated (for self-checks).</summary>
     public static int TranslatedCount => SL.Shared.Localization.Loc.TranslatedCount;
+
+    /// <summary>Resolve the Windows system languages to a supported language code.</summary>
+    public static string DetectSystem()
+    {
+        try
+        {
+            return SL.Shared.Localization.Loc.DetectSystem(
+                Windows.System.UserProfile.GlobalizationPreferences.Languages);
+        }
+        catch
+        {
+            return SourceLang;
+        }
+    }
+
+    /// <summary>Apply the current language to an already-loaded visual tree in place.</summary>
+    public static void ApplyTo(DependencyObject? root)
+    {
+        if (root is null)
+            return;
+        Walk(root, SL.Shared.Localization.Loc.T);
+    }
 
     /// <summary>Switch language and update the whole tree in place (without rebuilding pages).</summary>
     public static void SwitchTo(string setting, DependencyObject? root)
@@ -111,7 +129,7 @@ public static class Loc
         if (oldLang == SourceLang || string.IsNullOrEmpty(value))
             return value;
         if (oldHant)
-            return FromHant(value);
+            return SL.Shared.Localization.Loc.FromHant(value);
         if (oldMap is not null)
         {
             foreach (var kv in oldMap)

@@ -70,7 +70,7 @@ public static partial class Loc
     }
 
     /// <summary>繁体还原(用于切回其他语言时复原原文)。</summary>
-    private static string FromHant(string source)
+    public static string FromHant(string source)
     {
         if (string.IsNullOrEmpty(source))
             return source;
