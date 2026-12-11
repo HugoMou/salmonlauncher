@@ -67,7 +67,7 @@ public static class CapabilityGroups
     }
 
     /// <summary>按排序权重排好的全部已知分组。</summary>
-    public static IReadOnlyList<Info> KnownGroups { get; } = [.. Table.OrderBy(i => i.Order)];
+    public static IReadOnlyList<Info> KnownGroups { get; } = Table.OrderBy(i => i.Order).ToArray();
 
     /// <summary>分组中文名；未知分组回退为英文 id。</summary>
     public static string NameOf(string group)

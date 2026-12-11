@@ -150,12 +150,12 @@ public static class NavGroups
     /// 一条导航项。带 <paramref name="Children"/> 时它是可展开的分组父项（本身不可导航），
     /// 把同类二级页面收进「更多」，免得侧栏一眼二十多条把人绕晕。
     /// </summary>
-    public sealed record Item(string Key, string Label, string Glyph, IReadOnlyList<Item>? Children = null);
+    public sealed record Item(string Key, string Label, string Glyph, Item[]? Children = null);
 
-    public sealed record Group(string Title, IReadOnlyList<Item> Items);
+    public sealed record Group(string Title, Item[] Items);
 
     public static IReadOnlyList<Group> All { get; } =
-    [
+    (Group[])[
         new("启动", [
             new("launch.home", "启动面板", "\uE80F"),
             new("launch.tasks", "任务中心", "\uE823"),

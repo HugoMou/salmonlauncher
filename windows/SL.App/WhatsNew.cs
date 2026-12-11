@@ -28,7 +28,7 @@ public static class WhatsNew
     public const string Version = "2.0.19";
 
     public static IReadOnlyList<WhatsNewItem> Items { get; } =
-    [
+    (WhatsNewItem[])[
         new("\uE8B9",
             Loc.T("功能中心"),
             Loc.T("侧边栏「工具」新增功能中心，按 F1 也可打开：按分组浏览全部能力，支持搜索、收藏、最近执行与批量执行。")),

@@ -55,7 +55,7 @@ public sealed class VersionRow
 public sealed class VersionListVM : VmBase, IRefreshable
 {
     private readonly DispatcherQueue _ui = DispatcherQueue.GetForCurrentThread();
-    private IReadOnlyList<VersionRow> _all = [];
+    private IReadOnlyList<VersionRow> _all = Array.Empty<VersionRow>();
     private bool _loading;
 
     public VersionListVM()
