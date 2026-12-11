@@ -456,7 +456,7 @@ public sealed partial class MainWindow : Window
             CornerRadius = new CornerRadius(7),
         };
 
-        if (item.Children is { Count: > 0 } children)
+        if (item.Children is { Length: > 0 } children)
         {
             foreach (var child in children)
                 node.MenuItems.Add(BuildNavItem(child));
