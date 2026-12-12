@@ -87,9 +87,12 @@ $psi.RedirectStandardError = $true
 $psi.UseShellExecute = $false
 $psi.CreateNoWindow = $true
 $proc = [System.Diagnostics.Process]::Start($psi)
-$procOut = $proc.StandardOutput.ReadToEnd()
+$outTask = $proc.StandardOutput.ReadToEndAsync()
+$errTask = $proc.StandardError.ReadToEndAsync()
 $proc.WaitForExit()
-if ($proc.ExitCode -ne 0) { Write-Host $procOut; throw 'ISCC compilation failed.' }
+$procOut = $outTask.Result
+$procErr = $errTask.Result
+if ($proc.ExitCode -ne 0) { Write-Host $procOut; Write-Host $procErr; throw 'ISCC compilation failed.' }
 if ($procOut -match 'Successfully signed') { Write-Host '  installer + uninstaller signed OK' -ForegroundColor DarkGray }
 
 Write-Host "== 4/4 Creating portable package" -ForegroundColor Cyan
